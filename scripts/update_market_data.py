@@ -14,6 +14,7 @@ import csv
 import datetime as dt
 import io
 import json
+import os
 import re
 import sys
 import time
@@ -51,6 +52,110 @@ HEADERS = {
 }
 
 
+def fetch_tiingo_chart(symbol: str, api_key: str) -> dict | None:
+    """Fetch 400 days of daily adjusted OHLC bars from Tiingo (free tier, CI-friendly)."""
+    end = dt.date.today()
+    start = end - dt.timedelta(days=400)
+    url = (
+        f"https://api.tiingo.com/tiingo/daily/{symbol.lower()}/prices"
+        f"?startDate={start:%Y-%m-%d}&endDate={end:%Y-%m-%d}&token={api_key}"
+    )
+    req = urllib.request.Request(
+        url,
+        headers={
+            "User-Agent": HEADERS["User-Agent"],
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+        },
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=20) as resp:
+            rows = json.loads(resp.read().decode("utf-8"))
+    except urllib.error.HTTPError as exc:
+        print(f"[warn] {symbol} (tiingo): HTTP {exc.code}", file=sys.stderr)
+        return None
+    except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as exc:
+        print(f"[warn] {symbol} (tiingo): fetch failed ({exc})", file=sys.stderr)
+        return None
+
+    if not isinstance(rows, list) or len(rows) < 5:
+        print(f"[warn] {symbol} (tiingo): insufficient bars returned", file=sys.stderr)
+        return None
+
+    highs, lows, closes = [], [], []
+    last_date = ""
+    for row in rows:
+        try:
+            h = float(row.get("adjHigh") if row.get("adjHigh") is not None else row["high"])
+            l = float(row.get("adjLow") if row.get("adjLow") is not None else row["low"])
+            c = float(row.get("adjClose") if row.get("adjClose") is not None else row["close"])
+            highs.append(h)
+            lows.append(l)
+            closes.append(c)
+            last_date = str(row.get("date", ""))[:10]
+        except (KeyError, TypeError, ValueError):
+            continue
+
+    if len(closes) < 5:
+        return None
+
+    return {
+        "source": f"Tiingo ({last_date})",
+        "meta": {
+            "regularMarketPrice": closes[-1],
+            "chartPreviousClose": closes[-2] if len(closes) >= 2 else closes[-1],
+        },
+        "indicators": {"quote": [{"high": highs, "low": lows, "close": closes}]},
+    }
+
+
+def fetch_twelvedata_chart(symbol: str, api_key: str) -> dict | None:
+    """Fetch up to 260 daily OHLC bars from Twelve Data (free tier, 8 req/min)."""
+    url = (
+        f"https://api.twelvedata.com/time_series?symbol={symbol.upper()}"
+        f"&interval=1day&outputsize=260&order=ASC&apikey={api_key}"
+    )
+    req = urllib.request.Request(url, headers=HEADERS)
+    try:
+        with urllib.request.urlopen(req, timeout=20) as resp:
+            payload = json.loads(resp.read().decode("utf-8"))
+    except urllib.error.HTTPError as exc:
+        print(f"[warn] {symbol} (twelvedata): HTTP {exc.code}", file=sys.stderr)
+        return None
+    except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as exc:
+        print(f"[warn] {symbol} (twelvedata): fetch failed ({exc})", file=sys.stderr)
+        return None
+
+    values = payload.get("values")
+    if not isinstance(values, list) or len(values) < 5:
+        msg = payload.get("message") or "no bars returned"
+        print(f"[warn] {symbol} (twelvedata): {msg}", file=sys.stderr)
+        return None
+
+    highs, lows, closes = [], [], []
+    last_date = ""
+    for row in values:
+        try:
+            highs.append(float(row["high"]))
+            lows.append(float(row["low"]))
+            closes.append(float(row["close"]))
+            last_date = str(row.get("datetime", ""))[:10]
+        except (KeyError, TypeError, ValueError):
+            continue
+
+    if len(closes) < 5:
+        return None
+
+    return {
+        "source": f"Twelve Data ({last_date})",
+        "meta": {
+            "regularMarketPrice": closes[-1],
+            "chartPreviousClose": closes[-2] if len(closes) >= 2 else closes[-1],
+        },
+        "indicators": {"quote": [{"high": highs, "low": lows, "close": closes}]},
+    }
+
+
 def fetch_stooq_chart(symbol: str) -> dict | None:
     """Fetch 1y+ daily OHLC bars from Stooq CSV (free, no API key, GH-friendly)."""
     end = dt.date.today()
@@ -74,7 +179,8 @@ def fetch_stooq_chart(symbol: str) -> dict | None:
         return None
 
     if not text or text.lower().startswith("no data") or "Date,Open,High,Low,Close" not in text.splitlines()[0]:
-        print(f"[warn] {symbol} (stooq): no CSV bars returned", file=sys.stderr)
+        preview = " ".join(text.splitlines()[:2])[:100]
+        print(f"[warn] {symbol} (stooq): no CSV bars ({preview!r})", file=sys.stderr)
         return None
 
     rows = []
@@ -142,6 +248,18 @@ def fetch_yahoo_chart(symbol: str) -> dict | None:
 
 
 def fetch_chart(symbol: str) -> dict | None:
+    tiingo_key = os.environ.get("TIINGO_API_KEY", "").strip()
+    if tiingo_key:
+        chart = fetch_tiingo_chart(symbol, tiingo_key)
+        if chart is not None:
+            return chart
+
+    td_key = os.environ.get("TWELVEDATA_API_KEY", "").strip()
+    if td_key:
+        chart = fetch_twelvedata_chart(symbol, td_key)
+        if chart is not None:
+            return chart
+
     chart = fetch_stooq_chart(symbol)
     if chart is not None:
         return chart
@@ -409,6 +527,10 @@ def main() -> int:
     updated_tickers: list[dict] = []
     live_count = 0
 
+    tiingo_key = os.environ.get("TIINGO_API_KEY", "").strip()
+    td_key = os.environ.get("TWELVEDATA_API_KEY", "").strip()
+    pace_secs = 8.0 if (td_key and not tiingo_key) else 0.35
+
     for symbol, name, category in UNIVERSE:
         prev = prev_by_symbol.get(symbol)
         chart = fetch_chart(symbol)
@@ -424,7 +546,7 @@ def main() -> int:
             updated_tickers.append(fallback)
         else:
             print(f"[warn] {symbol}: skipped (no live or previous data)", file=sys.stderr)
-        time.sleep(0.35)
+        time.sleep(pace_secs)
 
     if live_count == 0:
         print("[error] All ticker fetches failed; leaving existing data untouched.", file=sys.stderr)
@@ -503,7 +625,8 @@ def main() -> int:
             "snapshotDate": f"{date_label} ({time_label})",
             "dteWindow": dte_window,
             "sourceNote": (
-                f"Automated refresh ({live_count}/{len(UNIVERSE)} tickers fetched via Stooq daily CSV / Yahoo Finance fallback on {date_label} at {time_label}). "
+                f"Automated refresh ({live_count}/{len(UNIVERSE)} tickers fetched on {date_label} at {time_label}). "
+                "Daily OHLCV bars power 20/50/200-day SMAs, RSI(14), MACD, and pivot S/R levels. "
                 "Live option quotes, Greeks, and IV Rank require a dedicated options feed and are explicitly marked Unavailable."
             ),
             "updatedAtUtc": now_utc.strftime("%Y-%m-%dT%H:%M:%SZ"),

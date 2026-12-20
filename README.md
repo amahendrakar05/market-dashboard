@@ -4,7 +4,7 @@ Light-theme, zero-build static HTML dashboard deployed on Vercel (**https://mak-
 
 ## How it works
 
-1. **`scripts/update_market_data.py`** (pure Python stdlib, no API key needed) fetches 1-year daily bars for all 14 tickers (`AVGO, NVDA, SNDK, SMCI, TSLA, SPCX, MU, QQQ, SPY, MSFT, UNH, TQQQ, SQQQ, GLD`) from Yahoo Finance's public chart endpoint and computes:
+1. **`scripts/update_market_data.py`** (pure Python stdlib, zero pip packages) fetches 1-year daily bars for all 14 tickers (`AVGO, NVDA, SNDK, SMCI, TSLA, SPCX, MU, QQQ, SPY, MSFT, UNH, TQQQ, SQQQ, GLD`) — using **Tiingo** (`TIINGO_API_KEY` secret, recommended for GitHub Actions — free 1,000 req/day) or **Twelve Data** (`TWELVEDATA_API_KEY` secret, free 800 req/day / 8 req/min), with Stooq & Yahoo Finance as unauthenticated fallbacks — and computes:
    - Latest spot price & 1-day % change (plus pre-market price when returned)
    - Exact **20 / 50 / 200-day SMAs**
    - Exact **RSI(14)** (Wilder smoothing)

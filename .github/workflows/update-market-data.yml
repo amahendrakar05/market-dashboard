@@ -22,6 +22,9 @@ jobs:
           python-version: '3.12'
 
       - name: Refresh 14-ticker technical data
+        env:
+          TIINGO_API_KEY: ${{ secrets.TIINGO_API_KEY }}
+          TWELVEDATA_API_KEY: ${{ secrets.TWELVEDATA_API_KEY }}
         run: python scripts/update_market_data.py
 
       - name: Commit and push updated data (triggers Vercel auto-deploy)
