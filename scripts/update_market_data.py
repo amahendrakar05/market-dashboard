@@ -10,10 +10,13 @@ explicitly marked "Unavailable" unless an options feed is added.
 
 from __future__ import annotations
 
+import csv
 import datetime as dt
+import io
 import json
 import re
 import sys
+import time
 import urllib.error
 import urllib.request
 from pathlib import Path
@@ -48,17 +51,101 @@ HEADERS = {
 }
 
 
-def fetch_chart(symbol: str) -> dict | None:
-    url = f"https://query1.finance.yahoo.com/v8/finance/chart/{symbol}?range=1y&interval=1d"
-    req = urllib.request.Request(url, headers=HEADERS)
+def fetch_stooq_chart(symbol: str) -> dict | None:
+    """Fetch 1y+ daily OHLC bars from Stooq CSV (free, no API key, GH-friendly)."""
+    end = dt.date.today()
+    start = end - dt.timedelta(days=400)
+    url = (
+        f"https://stooq.com/q/d/l/?s={symbol.lower()}.us"
+        f"&d1={start:%Y%m%d}&d2={end:%Y%m%d}&i=d"
+    )
+    req = urllib.request.Request(
+        url,
+        headers={
+            "User-Agent": HEADERS["User-Agent"],
+            "Accept": "text/csv,text/plain,*/*",
+        },
+    )
     try:
         with urllib.request.urlopen(req, timeout=20) as resp:
-            payload = json.loads(resp.read().decode("utf-8"))
-        results = payload.get("chart", {}).get("result") or []
-        return results[0] if results else None
-    except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, KeyError) as exc:
-        print(f"[warn] {symbol}: fetch failed ({exc})", file=sys.stderr)
+            text = resp.read().decode("utf-8", errors="replace").strip()
+    except (urllib.error.URLError, TimeoutError) as exc:
+        print(f"[warn] {symbol} (stooq): fetch failed ({exc})", file=sys.stderr)
         return None
+
+    if not text or text.lower().startswith("no data") or "Date,Open,High,Low,Close" not in text.splitlines()[0]:
+        print(f"[warn] {symbol} (stooq): no CSV bars returned", file=sys.stderr)
+        return None
+
+    rows = []
+    reader = csv.DictReader(io.StringIO(text))
+    for row in reader:
+        try:
+            date_s = (row.get("Date") or "").strip()
+            h = float(row["High"])
+            l = float(row["Low"])
+            c = float(row["Close"])
+            if date_s:
+                rows.append((date_s, h, l, c))
+        except (KeyError, TypeError, ValueError):
+            continue
+
+    if len(rows) < 5:
+        return None
+
+    rows.sort(key=lambda r: r[0])
+    last_date, _, _, last_close = rows[-1]
+    prev_close = rows[-2][3] if len(rows) >= 2 else last_close
+    return {
+        "source": f"Stooq ({last_date})",
+        "meta": {
+            "regularMarketPrice": last_close,
+            "chartPreviousClose": prev_close,
+        },
+        "indicators": {
+            "quote": [
+                {
+                    "high": [r[1] for r in rows],
+                    "low": [r[2] for r in rows],
+                    "close": [r[3] for r in rows],
+                }
+            ]
+        },
+    }
+
+
+def fetch_yahoo_chart(symbol: str) -> dict | None:
+    """Fallback to Yahoo Finance chart JSON (query2 then query1) with backoff."""
+    hosts = ("query2.finance.yahoo.com", "query1.finance.yahoo.com")
+    for host in hosts:
+        url = f"https://{host}/v8/finance/chart/{symbol}?range=1y&interval=1d"
+        req = urllib.request.Request(url, headers=HEADERS)
+        for attempt in range(2):
+            try:
+                with urllib.request.urlopen(req, timeout=20) as resp:
+                    payload = json.loads(resp.read().decode("utf-8"))
+                results = payload.get("chart", {}).get("result") or []
+                if results:
+                    results[0]["source"] = "Yahoo Finance"
+                    return results[0]
+                break
+            except urllib.error.HTTPError as exc:
+                if exc.code == 429 and attempt == 0:
+                    time.sleep(2.0)
+                    continue
+                print(f"[warn] {symbol} ({host}): HTTP {exc.code}", file=sys.stderr)
+                break
+            except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, KeyError) as exc:
+                print(f"[warn] {symbol} ({host}): fetch failed ({exc})", file=sys.stderr)
+                break
+    return None
+
+
+def fetch_chart(symbol: str) -> dict | None:
+    chart = fetch_stooq_chart(symbol)
+    if chart is not None:
+        return chart
+    return fetch_yahoo_chart(symbol)
 
 
 def sma(values: list[float], period: int) -> float | None:
@@ -325,6 +412,8 @@ def main() -> int:
     for symbol, name, category in UNIVERSE:
         prev = prev_by_symbol.get(symbol)
         chart = fetch_chart(symbol)
+        if chart is not None:
+            print(f"[ok] {symbol}: fetched via {chart.get('source', 'unknown')}")
         entry = build_ticker_entry(symbol, name, category, chart, dte_window, prev) if chart else None
         if entry is not None:
             updated_tickers.append(entry)
@@ -335,6 +424,7 @@ def main() -> int:
             updated_tickers.append(fallback)
         else:
             print(f"[warn] {symbol}: skipped (no live or previous data)", file=sys.stderr)
+        time.sleep(0.35)
 
     if live_count == 0:
         print("[error] All ticker fetches failed; leaving existing data untouched.", file=sys.stderr)
@@ -413,7 +503,7 @@ def main() -> int:
             "snapshotDate": f"{date_label} ({time_label})",
             "dteWindow": dte_window,
             "sourceNote": (
-                f"Automated refresh ({live_count}/{len(UNIVERSE)} tickers fetched from Yahoo Finance daily chart bars on {date_label} at {time_label}). "
+                f"Automated refresh ({live_count}/{len(UNIVERSE)} tickers fetched via Stooq daily CSV / Yahoo Finance fallback on {date_label} at {time_label}). "
                 "Live option quotes, Greeks, and IV Rank require a dedicated options feed and are explicitly marked Unavailable."
             ),
             "updatedAtUtc": now_utc.strftime("%Y-%m-%dT%H:%M:%SZ"),
