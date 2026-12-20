@@ -30,7 +30,11 @@
     return '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>';
   }
 
-  /* ── Shared Sticky Navbar ─────────────────────────────────────────────── */
+  function printIcon() {
+    return '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>';
+  }
+
+  /* ── Shared Sticky Navbar (frozen, menu-only) ─────────────────────────── */
   function mountTopbar(activePage, meta) {
     const host = document.getElementById("topbar");
     if (!host) return;
@@ -40,17 +44,19 @@
     host.className = "topbar";
     host.innerHTML = `
       <div class="topbar-inner">
-        <a href="index.html" class="brand">
+        <a href="index.html" class="brand" aria-label="MarketLens Home">
           <span class="brand-mark">${brandIcon()}</span>
-          <span>MarketLens <span style="font-weight:500;color:var(--text-muted);font-size:13px;">· 14 Tickers</span></span>
+          <span>MarketLens</span>
         </a>
         <nav class="nav-links" aria-label="Primary">
           <a href="index.html" class="nav-link ${activePage === "overview" ? "active" : ""}">Overview</a>
-          <a href="ticker.html" class="nav-link ${activePage === "ticker" ? "active" : ""}">Charts &amp; Levels</a>
-          <a href="options.html" class="nav-link ${activePage === "options" ? "active" : ""}">Options Playbook</a>
+          <a href="index.html#macro-calendar" class="nav-link ${activePage === "macro" ? "active" : ""}">Calendar</a>
+          <a href="ticker.html" class="nav-link ${activePage === "ticker" ? "active" : ""}">Charts</a>
+          <a href="options.html" class="nav-link ${activePage === "options" ? "active" : ""}">Options</a>
         </nav>
         <div class="nav-right">
           <span class="badge ${statusCls}" id="navStatusBadge"><span class="badge-dot"></span><span>${escapeHtml(statusText)}</span></span>
+          <button type="button" class="icon-btn" onclick="window.print()" title="Print / Save PDF" aria-label="Print or save PDF">${printIcon()}</button>
           <button type="button" class="icon-btn" data-theme-toggle></button>
         </div>
       </div>

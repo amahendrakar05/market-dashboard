@@ -703,6 +703,21 @@ def main() -> int:
         "tickers": clean_tickers,
     }
 
+    # Preserve curated macro/earnings/movers/targets/options/news/playbook sections across OHLC refreshes
+    for key in (
+        "macroIntel",
+        "earnings",
+        "movers",
+        "targets",
+        "optionsIntel",
+        "highProbTrades",
+        "traderFramework",
+        "news",
+        "playbook",
+    ):
+        if key in existing:
+            new_data[key] = existing[key]
+
     DATA_PATH.write_text(json.dumps(new_data, indent=2) + "\n", encoding="utf-8")
     print(f"[ok] Wrote {DATA_PATH} ({live_count}/{len(UNIVERSE)} tickers updated)")
 

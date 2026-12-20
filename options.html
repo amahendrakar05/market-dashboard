@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MarketLens — 60–90 DTE Options Playbook</title>
+  <title>MarketLens — Options Playbook &amp; Volatility</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
@@ -12,34 +12,35 @@
 <body>
   <header id="topbar"></header>
 
-  <main class="container">
-    <section class="page-hero">
-      <div>
-        <h1>60–90 DTE Options Playbook</h1>
-        <p id="optSubtitle">Structured vertical spreads, diagonals, and directional setups grouped by market bias.</p>
-      </div>
-      <div class="hero-actions">
-        <a href="index.html" class="btn">← Overview</a>
-        <a href="ticker.html?s=MU" class="btn btn-primary">Inspect Charts →</a>
-      </div>
-    </section>
+  <main class="container" style="padding-top:16px;">
+    <p id="optSubtitle" style="display:none;"></p>
+    <!-- SPY / QQQ Volatility Regime -->
+    <div id="volRegimeWrap"></div>
 
-    <div class="notice">
-      <span>⚠️</span>
-      <div><strong>Live option quotes, Greeks &amp; IV Rank disclaimer:</strong> Daily OHLC refreshes do not include live options chain pricing or IV Rank. Where IV Rank is unavailable, it is explicitly marked <strong>Unavailable</strong> rather than estimated — always confirm live bid/ask, IV, and earnings dates in your broker before trading.</div>
-    </div>
+    <!-- Expected Move Matrix -->
+    <div id="expectedMoveWrap"></div>
+
+    <!-- Horizon Strategy Comparison -->
+    <div id="horizonWrap"></div>
+
+    <!-- High-Probability SPY & QQQ Options Matrix (Multi-DTE) -->
+    <div id="highProbWrap"></div>
 
     <!-- Strategy Guide -->
-    <div class="guide-grid">
+    <div class="section-head">
+      <h2>Options Structure Selection Rules</h2>
+      <span>Choose structure based on live IV Rank and underlying product mechanics</span>
+    </div>
+    <div class="guide-grid" style="margin-top:0;">
       <div class="card">
         <span class="badge badge-green" style="margin-bottom:8px;">Low / Subdued IV</span>
         <h3 style="margin:4px 0 6px;font-size:15px;">Debit Spreads &amp; Diagonals</h3>
         <p style="margin:0;font-size:12.5px;color:var(--text-secondary);">When IV Rank is low, options are relatively inexpensive — long calls/puts, debit verticals, and calendar/diagonal spreads benefit from directional moves and potential IV expansion.</p>
       </div>
       <div class="card">
-        <span class="badge badge-amber" style="margin-bottom:8px;">Elevated IV</span>
+        <span class="badge badge-amber" style="margin-bottom:8px;">Elevated IV / Steep Skew</span>
         <h3 style="margin:4px 0 6px;font-size:15px;">Defined-Risk Credit / Vertical Spreads</h3>
-        <p style="margin:0;font-size:12.5px;color:var(--text-secondary);">When IV is elevated, selling an offsetting leg (bull put or bear call vertical) helps reduce vega exposure and lowers breakeven cost compared to naked long options.</p>
+        <p style="margin:0;font-size:12.5px;color:var(--text-secondary);">When IV or put skew is elevated (like QQQ's +6.9–7.3 pt skew), selling an offsetting leg reduces vega exposure and lowers breakeven cost compared to naked long options.</p>
       </div>
       <div class="card">
         <span class="badge badge-purple" style="margin-bottom:8px;">±3x Leveraged ETFs</span>
@@ -68,12 +69,207 @@
 
       const meta = data.meta || {};
       const tickers = data.tickers;
+      const bySym = Object.fromEntries(tickers.map(t => [t.symbol, t]));
       const dte = meta.dteWindow || "60–90 DTE";
       ML.mountTopbar("options", meta);
       document.getElementById("optSubtitle").textContent =
-        `Target expiration window: ${dte} · Grouped by technical bias with direct links to each ticker's interactive S/R chart.`;
+        `Target expiration window: ${dte} · SPY & QQQ volatility regime, 1σ expected moves, and bias-grouped 60–90 DTE setups.`;
       document.getElementById("footerMeta").textContent =
         `Snapshot: ${meta.snapshotDate || "—"} · Auto-refreshed via GitHub Actions + Vercel`;
+
+      /* Volatility Regime + Expected Moves + Horizon Playbook */
+      const oi = data.optionsIntel;
+      if (oi && Array.isArray(oi.volRegime) && oi.volRegime.length) {
+        document.getElementById("volRegimeWrap").innerHTML = `
+          <div class="section-head" style="margin-top:8px;">
+            <h2>SPY &amp; QQQ Volatility Regime &amp; Skew</h2>
+            <span>${ML.escapeHtml(oi.asOf || "")}</span>
+          </div>
+          <div class="intel-grid">
+            ${oi.volRegime.map(v => `
+              <div class="card">
+                <div class="macro-top" style="margin-bottom:8px;">
+                  <div>
+                    <span class="macro-sym">${ML.escapeHtml(v.symbol)}</span>
+                    <div class="cell-sub">${ML.escapeHtml(v.volIndex)}</div>
+                  </div>
+                  <span class="badge ${v.symbol === "QQQ" ? "badge-amber" : "badge-blue"}">IV30 ${ML.escapeHtml(v.iv30)}</span>
+                </div>
+                <table class="compact-table">
+                  <tbody>
+                    <tr><td><strong>IV Rank / Pct</strong></td><td class="mono">${ML.escapeHtml(v.ivRank)}</td></tr>
+                    <tr><td><strong>Put / Call Ratio</strong></td><td class="mono">${ML.escapeHtml(v.pcRatio)}</td></tr>
+                    <tr><td><strong>Term Structure</strong></td><td>${ML.escapeHtml(v.term)}</td></tr>
+                    <tr><td><strong>25Δ Skew</strong></td><td>${ML.escapeHtml(v.skew)}</td></tr>
+                  </tbody>
+                </table>
+                <p style="margin:10px 0 0;font-size:12.5px;color:var(--text-secondary);">${ML.escapeHtml(v.note)}</p>
+              </div>
+            `).join("")}
+          </div>
+        `;
+
+        const fmtEM = (spot, iv, dteDays) => {
+          const frac = dteDays === 1 ? Math.sqrt(1 / 252) : Math.sqrt(dteDays / 365);
+          const pct = iv * frac;
+          const usd = spot * pct;
+          return `±$${usd.toFixed(2)} <span style="color:var(--text-faint);">(±${(pct * 100).toFixed(1)}%)</span>`;
+        };
+        const horizonsDte = [
+          { label: "1-Day (Intraday)", days: 1 },
+          { label: "30 DTE", days: 30 },
+          { label: "60 DTE", days: 60 },
+          { label: "90 DTE", days: 90 },
+          { label: "180 DTE (6-Mo)", days: 180 },
+        ];
+        const spyObj = oi.volRegime.find(x => x.symbol === "SPY");
+        const qqqObj = oi.volRegime.find(x => x.symbol === "QQQ");
+        const spySpot = (bySym.SPY && ML.getLevels(bySym.SPY).spot) || 727;
+        const qqqSpot = (bySym.QQQ && ML.getLevels(bySym.QQQ).spot) || 677.90;
+
+        if (spyObj && qqqObj) {
+          document.getElementById("expectedMoveWrap").innerHTML = `
+            <div class="section-head">
+              <h2>1σ Implied Expected Move Matrix</h2>
+              <span>Auto-calculated from latest spot · Formula: Spot × IV × √(DTE/365) (1D uses √(1/252))</span>
+            </div>
+            <div class="card table-scroll">
+              <table class="compact-table">
+                <thead>
+                  <tr>
+                    <th>Horizon</th>
+                    <th>SPY (${ML.fmtUsd(spySpot)}) @ ${(spyObj.iv30Num * 100).toFixed(2)}% IV30</th>
+                    <th>SPY @ ${ML.escapeHtml(spyObj.altIvLabel)}</th>
+                    <th>QQQ (${ML.fmtUsd(qqqSpot)}) @ ${(qqqObj.iv30Num * 100).toFixed(1)}% IV</th>
+                    <th>QQQ @ ${ML.escapeHtml(qqqObj.altIvLabel)}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${horizonsDte.map(h => `
+                    <tr>
+                      <td><strong>${h.label}</strong></td>
+                      <td class="mono">${fmtEM(spySpot, spyObj.iv30Num, h.days)}</td>
+                      <td class="mono">${fmtEM(spySpot, spyObj.altIvNum, h.days)}</td>
+                      <td class="mono">${fmtEM(qqqSpot, qqqObj.iv30Num, h.days)}</td>
+                      <td class="mono">${fmtEM(qqqSpot, qqqObj.altIvNum, h.days)}</td>
+                    </tr>
+                  `).join("")}
+                </tbody>
+              </table>
+            </div>
+          `;
+        }
+      }
+
+      if (oi && Array.isArray(oi.horizons) && oi.horizons.length) {
+        document.getElementById("horizonWrap").innerHTML = `
+          <div class="section-head">
+            <h2>Strategy Playbook by Timeframe (SPY &amp; QQQ)</h2>
+            <span>Target deltas, wing widths, management &amp; risk caps</span>
+          </div>
+          <div class="card table-scroll">
+            <table class="compact-table">
+              <thead>
+                <tr>
+                  <th>Horizon</th>
+                  <th>SPY Structure</th>
+                  <th>QQQ Structure</th>
+                  <th>Targets, Stops &amp; Management</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${oi.horizons.map(h => `
+                  <tr>
+                    <td style="white-space:nowrap;"><strong>${ML.escapeHtml(h.horizon)}</strong></td>
+                    <td>${ML.escapeHtml(h.spy)}</td>
+                    <td>${ML.escapeHtml(h.qqq)}</td>
+                    <td>${ML.escapeHtml(h.rules)}</td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        `;
+      }
+
+      /* Interactive Filterable Multi-DTE High-Probability SPY & QQQ Matrix */
+      if (oi && Array.isArray(oi.highProbSetups) && oi.highProbSetups.length) {
+        const hpWrap = document.getElementById("highProbWrap");
+        hpWrap.innerHTML = `
+          <div class="section-head">
+            <h2>High-Probability SPY &amp; QQQ Options Setups (${oi.highProbSetups.length})</h2>
+            <span>Filter by underlying &amp; DTE bucket</span>
+          </div>
+          <div class="controls-bar" style="margin-bottom:10px;">
+            <div class="pills" id="hpSymPills">
+              <button type="button" class="pill active" data-hpsym="all">All (SPY &amp; QQQ)</button>
+              <button type="button" class="pill" data-hpsym="SPY">SPY Only</button>
+              <button type="button" class="pill" data-hpsym="QQQ">QQQ Only</button>
+            </div>
+            <div class="pills" id="hpDtePills">
+              <button type="button" class="pill active" data-hpdte="all">All DTEs</button>
+              <button type="button" class="pill" data-hpdte="0-2">0–2 DTE</button>
+              <button type="button" class="pill" data-hpdte="7-14">7–14 DTE</button>
+              <button type="button" class="pill" data-hpdte="30-45">30–45 DTE</button>
+              <button type="button" class="pill" data-hpdte="60-90">60–90 DTE</button>
+              <button type="button" class="pill" data-hpdte="150-180">150–180 DTE</button>
+            </div>
+          </div>
+          <div class="card table-scroll">
+            <table class="compact-table">
+              <thead>
+                <tr>
+                  <th>Ticker</th>
+                  <th>DTE</th>
+                  <th>Strategy &amp; Bias</th>
+                  <th>Target Strike Zone</th>
+                  <th>Est. PoP*</th>
+                  <th>Edge / Rationale</th>
+                  <th>Profit Target &amp; Stop Rule</th>
+                </tr>
+              </thead>
+              <tbody id="hpBody"></tbody>
+            </table>
+          </div>
+          <div class="cell-sub" style="margin-top:6px;">${ML.escapeHtml(oi.highProbNote || "")} *Diagonal/BWB PoP depends on live debit/credit pricing and roll path.</div>
+        `;
+
+        let hpSym = "all";
+        let hpDte = "all";
+        function renderHp() {
+          const rows = oi.highProbSetups.filter(r =>
+            (hpSym === "all" || r.symbol === hpSym) &&
+            (hpDte === "all" || r.dteBucket === hpDte)
+          );
+          document.getElementById("hpBody").innerHTML = rows.length
+            ? rows.map(r => `
+              <tr>
+                <td><strong>${ML.escapeHtml(r.symbol)}</strong></td>
+                <td class="mono" style="white-space:nowrap;">${ML.escapeHtml(r.dteLabel)}</td>
+                <td>
+                  <strong>${ML.escapeHtml(r.strategy)}</strong>
+                  <div style="margin-top:3px;"><span class="badge ${r.biasClass}">${ML.escapeHtml(r.bias)}</span></div>
+                </td>
+                <td class="mono" style="min-width:170px;">${ML.escapeHtml(r.strikes)}</td>
+                <td class="mono chg-pos" style="white-space:nowrap;">${ML.escapeHtml(r.estPop)}</td>
+                <td>${ML.escapeHtml(r.why)}</td>
+                <td>${ML.escapeHtml(r.exitRule)}</td>
+              </tr>
+            `).join("")
+            : `<tr><td colspan="7" style="text-align:center;color:var(--text-muted);padding:18px;">No setups match the selected filter.</td></tr>`;
+        }
+        hpWrap.querySelectorAll("[data-hpsym]").forEach(btn => btn.addEventListener("click", () => {
+          hpSym = btn.dataset.hpsym;
+          hpWrap.querySelectorAll("[data-hpsym]").forEach(b => b.classList.toggle("active", b === btn));
+          renderHp();
+        }));
+        hpWrap.querySelectorAll("[data-hpdte]").forEach(btn => btn.addEventListener("click", () => {
+          hpDte = btn.dataset.hpdte;
+          hpWrap.querySelectorAll("[data-hpdte]").forEach(b => b.classList.toggle("active", b === btn));
+          renderHp();
+        }));
+        renderHp();
+      }
 
       const groups = [
         {
