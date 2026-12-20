@@ -1,0 +1,452 @@
+#!/usr/bin/env python3
+"""
+Refresh market-dashboard data.json (and embedded fallback JSON in index.html)
+using Yahoo Finance public daily chart JSON bars.
+
+Zero external dependencies (Python 3.10+ stdlib only).
+Does NOT fabricate live option quotes, Greeks, or IV Rank — those stay
+explicitly marked "Unavailable" unless an options feed is added.
+"""
+
+from __future__ import annotations
+
+import datetime as dt
+import json
+import re
+import sys
+import urllib.error
+import urllib.request
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+DATA_PATH = ROOT / "data.json"
+INDEX_PATH = ROOT / "index.html"
+
+UNIVERSE = [
+    ("AVGO", "Broadcom Inc.", "Equity"),
+    ("NVDA", "NVIDIA Corp.", "Equity"),
+    ("SNDK", "SanDisk Corp.", "Equity"),
+    ("SMCI", "Super Micro Computer, Inc.", "Equity"),
+    ("TSLA", "Tesla, Inc.", "Equity"),
+    ("SPCX", "SpaceX (Post-IPO)", "Equity"),
+    ("MU", "Micron Technology, Inc.", "Equity"),
+    ("QQQ", "Invesco QQQ Trust", "ETF"),
+    ("SPY", "SPDR S&P 500 ETF Trust", "ETF"),
+    ("MSFT", "Microsoft Corp.", "Equity"),
+    ("UNH", "UnitedHealth Group Inc.", "Equity"),
+    ("TQQQ", "ProShares UltraPro QQQ (3x Daily)", "ETF"),
+    ("SQQQ", "ProShares UltraPro Short QQQ (-3x)", "ETF"),
+    ("GLD", "SPDR Gold Shares", "ETF"),
+]
+
+HEADERS = {
+    "User-Agent": (
+        "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
+        "(KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
+    ),
+    "Accept": "application/json",
+}
+
+
+def fetch_chart(symbol: str) -> dict | None:
+    url = f"https://query1.finance.yahoo.com/v8/finance/chart/{symbol}?range=1y&interval=1d"
+    req = urllib.request.Request(url, headers=HEADERS)
+    try:
+        with urllib.request.urlopen(req, timeout=20) as resp:
+            payload = json.loads(resp.read().decode("utf-8"))
+        results = payload.get("chart", {}).get("result") or []
+        return results[0] if results else None
+    except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, KeyError) as exc:
+        print(f"[warn] {symbol}: fetch failed ({exc})", file=sys.stderr)
+        return None
+
+
+def sma(values: list[float], period: int) -> float | None:
+    if len(values) < period:
+        return None
+    return sum(values[-period:]) / period
+
+
+def ema_series(values: list[float], period: int) -> list[float]:
+    if not values:
+        return []
+    k = 2.0 / (period + 1)
+    out = [values[0]]
+    for v in values[1:]:
+        out.append(v * k + out[-1] * (1.0 - k))
+    return out
+
+
+def rsi_wilder(values: list[float], period: int = 14) -> float | None:
+    if len(values) <= period:
+        return None
+    gains = []
+    losses = []
+    for i in range(1, len(values)):
+        diff = values[i] - values[i - 1]
+        gains.append(max(diff, 0.0))
+        losses.append(max(-diff, 0.0))
+    avg_gain = sum(gains[:period]) / period
+    avg_loss = sum(losses[:period]) / period
+    for i in range(period, len(gains)):
+        avg_gain = (avg_gain * (period - 1) + gains[i]) / period
+        avg_loss = (avg_loss * (period - 1) + losses[i]) / period
+    if avg_loss == 0:
+        return 100.0
+    rs = avg_gain / avg_loss
+    return 100.0 - (100.0 / (1.0 + rs))
+
+
+def macd_values(values: list[float]) -> tuple[float, float, float] | None:
+    if len(values) < 35:
+        return None
+    e12 = ema_series(values, 12)
+    e26 = ema_series(values, 26)
+    line = [a - b for a, b in zip(e12, e26)]
+    sig = ema_series(line, 9)
+    return line[-1], sig[-1], line[-1] - sig[-1]
+
+
+def fmt_price(val: float | None) -> str:
+    return "Unavailable" if val is None else f"${val:,.2f}"
+
+
+def round_strike(val: float) -> float:
+    if val >= 200:
+        return round(val / 5.0) * 5.0
+    if val >= 50:
+        return round(val / 2.5) * 2.5
+    return round(val, 0)
+
+
+def compute_bias(
+    price: float,
+    sma50: float | None,
+    sma200: float | None,
+    rsi: float | None,
+    symbol: str,
+) -> tuple[str, str, str]:
+    if symbol == "TQQQ":
+        return "Neutral (3x QQQ)", "Neutral", "badge-purple"
+    if symbol == "SQQQ":
+        return "Inverse Hedge (-3x)", "Neutral", "badge-purple"
+
+    score = 0
+    if sma50 is not None:
+        score += 1 if price >= sma50 else -1
+    if sma200 is not None:
+        score += 1 if price >= sma200 else -1
+    if rsi is not None:
+        if rsi >= 55:
+            score += 1
+        elif rsi <= 45:
+            score -= 1
+
+    if score >= 2:
+        return "Bullish", "Bullish", "badge-green"
+    if score == 1:
+        return "Neutral-Bullish", "Bullish", "badge-green"
+    if score <= -2:
+        return "Bearish", "Bearish", "badge-red"
+    if score == -1:
+        return "Neutral-Bearish", "Bearish", "badge-red"
+    return "Neutral", "Neutral", "badge-blue"
+
+
+def build_ticker_entry(
+    symbol: str,
+    name: str,
+    category: str,
+    chart: dict,
+    dte_window: str,
+    prev_entry: dict | None,
+) -> dict | None:
+    meta = chart.get("meta") or {}
+    quote = ((chart.get("indicators") or {}).get("quote") or [{}])[0]
+    raw_closes = quote.get("close") or []
+    raw_highs = quote.get("high") or []
+    raw_lows = quote.get("low") or []
+
+    bars = [
+        (h, l, c)
+        for h, l, c in zip(raw_highs, raw_lows, raw_closes)
+        if h is not None and l is not None and c is not None
+    ]
+    if len(bars) < 5:
+        return None
+
+    highs = [b[0] for b in bars]
+    lows = [b[1] for b in bars]
+    closes = [b[2] for b in bars]
+
+    spot = float(meta.get("regularMarketPrice") or closes[-1])
+    prev_close = closes[-2] if len(closes) >= 2 else float(meta.get("chartPreviousClose") or spot)
+    chg_pct = ((spot - prev_close) / prev_close * 100.0) if prev_close else 0.0
+
+    pre_price = meta.get("preMarketPrice")
+    if pre_price is not None:
+        pre_str = f"Pre-market: ${float(pre_price):,.2f} · 1D: {chg_pct:+.2f}%"
+    else:
+        pre_str = f"1D close chg: {chg_pct:+.2f}% · Pre-market: Unavail."
+
+    s20 = sma(closes, 20)
+    s50 = sma(closes, 50)
+    s200 = sma(closes, 200)
+    rsi = rsi_wilder(closes, 14)
+    macd = macd_values(closes)
+
+    # Classic floor pivots from prior completed session
+    ph, pl, pc = highs[-2], lows[-2], closes[-2]
+    pivot = (ph + pl + pc) / 3.0
+    r1_piv = 2.0 * pivot - pl
+    s1_piv = 2.0 * pivot - ph
+    r2_piv = pivot + (ph - pl)
+    s2_piv = pivot - (ph - pl)
+
+    # Combine with recent 20-day swing levels when pivots sit too tight
+    swing_low_20 = min(lows[-20:]) if len(lows) >= 20 else min(lows)
+    swing_high_20 = max(highs[-20:]) if len(highs) >= 20 else max(highs)
+    s1 = round(min(s1_piv, spot * 0.995), 2)
+    s2 = round(min(s2_piv, swing_low_20, s1 * 0.98), 2)
+    r1 = round(max(r1_piv, spot * 1.005), 2)
+    r2 = round(max(r2_piv, swing_high_20, r1 * 1.02), 2)
+
+    span = max(r2 - s2, 1e-6)
+    marker_pct = int(round(max(4.0, min(96.0, ((spot - s2) / span) * 100.0))))
+
+    bias_label, bias_group, badge_class = compute_bias(spot, s50, s200, rsi, symbol)
+
+    rsi_str = "Unavailable"
+    if rsi is not None:
+        tag = " (OB)" if rsi >= 70 else (" (OS)" if rsi <= 30 else "")
+        rsi_str = f"{rsi:.1f}{tag}"
+
+    macd_str = "Unavailable"
+    if macd is not None:
+        m_line, m_sig, m_hist = macd
+        macd_str = f"{m_line:+.2f} / sig {m_sig:+.2f} (hist {m_hist:+.2f})"
+
+    # Options setup framework anchored to real spot/S/R; IV stays Unavailable
+    lo_strike = round_strike(s1 if bias_group == "Bullish" else spot * 0.95)
+    hi_strike = round_strike(r1 if bias_group == "Bullish" else spot * 1.05)
+    if lo_strike == hi_strike:
+        hi_strike = round_strike(spot * 1.05)
+
+    if symbol == "TQQQ":
+        setup_short = f"Prefer QQQ verticals (avoid 3x decay)"
+        setup_detail = (
+            f"3x daily-rebalanced ETF; avoid unhedged 60–90 DTE ({dte_window}) calls due to "
+            "compounding decay. Express directional views via QQQ spreads instead. Live option quotes and IV unavailable."
+        )
+    elif symbol == "SQQQ":
+        setup_short = "Prefer QQQ bear put spreads (avoid -3x decay)"
+        setup_detail = (
+            f"-3x daily-rebalanced ETF; avoid long 60–90 DTE ({dte_window}) SQQQ options due to "
+            "compounding decay. Prefer QQQ bear put debit spreads instead. Live option quotes and IV unavailable."
+        )
+    elif bias_group == "Bullish":
+        setup_short = f"Bull Call Spread (${lo_strike:g}/${hi_strike:g})"
+        setup_detail = (
+            f"Trend leans bullish; prefer a defined-risk bull call debit spread (~${lo_strike:g}/${hi_strike:g}) "
+            f"for {dte_window} on pullback near {fmt_price(s1)} or breakout above {fmt_price(r1)}. "
+            "Live option quotes and IV Rank unavailable."
+        )
+    elif bias_group == "Bearish":
+        put_hi = round_strike(spot)
+        put_lo = round_strike(max(s2, spot * 0.90))
+        setup_short = f"Bear Put Spread (${put_hi:g}/${put_lo:g})"
+        setup_detail = (
+            f"Trend leans bearish; prefer a defined-risk bear put debit spread (~${put_hi:g}/${put_lo:g}) "
+            f"for {dte_window} on rejection near {fmt_price(r1)} or break below {fmt_price(s1)}. "
+            "Live option quotes and IV Rank unavailable."
+        )
+    else:
+        setup_short = f"Defined-Risk Vertical (${lo_strike:g}/${hi_strike:g})"
+        setup_detail = (
+            f"Neutral/mixed trend; wait for a confirmed break above {fmt_price(r1)} (bull call spread) "
+            f"or below {fmt_price(s1)} (bear put spread) for {dte_window}. Live option quotes and IV Rank unavailable."
+        )
+
+    pullback = f"~{fmt_price(s1)} (invalidated <{fmt_price(s2)})"
+    breakout = f">{fmt_price(r1)} (invalidated <{fmt_price(spot * 0.985)})"
+
+    if symbol in ("TQQQ", "SQQQ"):
+        sma_note = " (daily reset decay)"
+    else:
+        sma_note = ""
+
+    return {
+        "symbol": symbol,
+        "name": name,
+        "category": category,
+        "price": fmt_price(spot),
+        "spotMid": round(spot, 2),
+        "preMarket": pre_str,
+        "biasLabel": bias_label,
+        "biasGroup": bias_group,
+        "badgeClass": badge_class,
+        "sma20": fmt_price(s20) + sma_note if s20 is not None else "Unavailable",
+        "sma50": fmt_price(s50) + sma_note if s50 is not None else "Unavailable",
+        "sma200": fmt_price(s200) + sma_note if s200 is not None else "Unavailable",
+        "rsi": rsi_str,
+        "macd": macd_str,
+        "s1": fmt_price(s1),
+        "s2": fmt_price(s2),
+        "r1": fmt_price(r1),
+        "r2": fmt_price(r2),
+        "markerPct": None if symbol in ("TQQQ", "SQQQ") else marker_pct,
+        "iv30": "Unavailable",
+        "ivRank": "Unavailable",
+        "ivRankSort": -1,
+        "pullback": pullback,
+        "breakout": breakout,
+        "setupShort": setup_short,
+        "setupDetail": setup_detail,
+        "_score": (1 if bias_group == "Bullish" else (-1 if bias_group == "Bearish" else 0)),
+        "_rsiVal": rsi if rsi is not None else 50.0,
+        "_chgPct": chg_pct,
+    }
+
+
+def main() -> int:
+    existing = json.loads(DATA_PATH.read_text(encoding="utf-8")) if DATA_PATH.exists() else {}
+    prev_by_symbol = {t["symbol"]: t for t in existing.get("tickers", [])}
+
+    now_utc = dt.datetime.now(dt.timezone.utc)
+    dte60 = now_utc + dt.timedelta(days=60)
+    dte90 = now_utc + dt.timedelta(days=90)
+    dte_window = f"{dte60.strftime('%b %d')} – {dte90.strftime('%b %d, %Y')}"
+    date_label = now_utc.strftime("%b %d, %Y")
+    time_label = now_utc.strftime("%H:%M UTC")
+
+    updated_tickers: list[dict] = []
+    live_count = 0
+
+    for symbol, name, category in UNIVERSE:
+        prev = prev_by_symbol.get(symbol)
+        chart = fetch_chart(symbol)
+        entry = build_ticker_entry(symbol, name, category, chart, dte_window, prev) if chart else None
+        if entry is not None:
+            updated_tickers.append(entry)
+            live_count += 1
+        elif prev is not None:
+            fallback = dict(prev)
+            fallback["preMarket"] = f"Stale (fetch failed {date_label})"
+            updated_tickers.append(fallback)
+        else:
+            print(f"[warn] {symbol}: skipped (no live or previous data)", file=sys.stderr)
+
+    if live_count == 0:
+        print("[error] All ticker fetches failed; leaving existing data untouched.", file=sys.stderr)
+        return 1
+
+    by_sym = {t["symbol"]: t for t in updated_tickers}
+
+    # Build Macro cards
+    def macro_card(sym: str, fallback_ticker_label: str) -> dict:
+        t = by_sym.get(sym)
+        if not t:
+            return {"ticker": fallback_ticker_label, "price": "Unavailable", "badge": "Unavailable", "badgeClass": "badge-muted", "body": "Data unavailable on this run."}
+        return {
+            "ticker": fallback_ticker_label,
+            "price": t["price"],
+            "badge": t["biasLabel"],
+            "badgeClass": t["badgeClass"],
+            "body": (
+                f"50d SMA: {t['sma50']} · 200d SMA: {t['sma200']} · RSI(14): {t['rsi']}. "
+                f"Support: {t['s1']} / {t['s2']} · Resistance: {t['r1']} / {t['r2']}."
+            ),
+        }
+
+    tqqq = by_sym.get("TQQQ")
+    sqqq = by_sym.get("SQQQ")
+    macro_cards = [
+        macro_card("SPY", "SPY"),
+        macro_card("QQQ", "QQQ"),
+        {
+            "ticker": "TQQQ / SQQQ",
+            "price": f"TQQQ {tqqq['price'] if tqqq else 'Unavail.'} · SQQQ {sqqq['price'] if sqqq else 'Unavail.'}",
+            "badge": "±3x Daily Reset",
+            "badgeClass": "badge-purple",
+            "body": (
+                "Daily rebalancing introduces compounding decay on multi-week holds. "
+                "Use QQQ options for 60–90 DTE positioning or limit TQQQ/SQQQ to short-term defined-risk spreads."
+            ),
+        },
+        macro_card("GLD", "GLD"),
+    ]
+
+    # Pick Top 3 non-leveraged setups by trend strength without extreme overbought RSI
+    candidates = [
+        t for t in updated_tickers
+        if t["symbol"] not in ("TQQQ", "SQQQ", "SPY", "QQQ") and "_rsiVal" in t
+    ]
+    candidates.sort(
+        key=lambda t: (
+            t["biasGroup"] == "Bullish",
+            1 if 42 <= t["_rsiVal"] <= 66 else 0,
+            t.get("_chgPct", 0.0),
+        ),
+        reverse=True,
+    )
+    top3 = []
+    for idx, t in enumerate(candidates[:3], start=1):
+        top3.append({
+            "rank": f"#{idx} · {t['biasLabel']} Technical Setup",
+            "symbol": t["symbol"],
+            "price": t["price"],
+            "thesis": f"50d SMA: {t['sma50']} · 200d SMA: {t['sma200']} · RSI(14): {t['rsi']}. MACD: {t['macd']}.",
+            "action": f"{t['setupShort']} ({dte_window}) — pullback {t['pullback']} or breakout {t['breakout']}.",
+        })
+
+    # Strip internal helper fields before serializing
+    clean_tickers = []
+    for t in updated_tickers:
+        clean_tickers.append({k: v for k, v in t.items() if not k.startswith("_")})
+
+    new_data = {
+        "meta": {
+            "title": "14-Ticker Market & Options Snapshot",
+            "subtitle": "Technical indicators, key support/resistance, entries, and 60–90 DTE options setups",
+            "statusLabel": f"Auto-Updated · {date_label} {time_label}",
+            "statusBadgeClass": "badge-green",
+            "snapshotDate": f"{date_label} ({time_label})",
+            "dteWindow": dte_window,
+            "sourceNote": (
+                f"Automated refresh ({live_count}/{len(UNIVERSE)} tickers fetched from Yahoo Finance daily chart bars on {date_label} at {time_label}). "
+                "Live option quotes, Greeks, and IV Rank require a dedicated options feed and are explicitly marked Unavailable."
+            ),
+            "updatedAtUtc": now_utc.strftime("%Y-%m-%dT%H:%M:%SZ"),
+        },
+        "macro": macro_cards,
+        "top3": top3,
+        "tickers": clean_tickers,
+    }
+
+    DATA_PATH.write_text(json.dumps(new_data, indent=2) + "\n", encoding="utf-8")
+    print(f"[ok] Wrote {DATA_PATH} ({live_count}/{len(UNIVERSE)} tickers updated)")
+
+    # Keep inline fallback JSON inside index.html in sync
+    if INDEX_PATH.exists():
+        html = INDEX_PATH.read_text(encoding="utf-8")
+        pattern = re.compile(
+            r'(<script id="embedded-data" type="application/json">)(.*?)(</script>)',
+            re.DOTALL,
+        )
+        if pattern.search(html):
+            embedded = json.dumps(new_data, indent=2).replace("</", "<\\/")
+            new_html = pattern.sub(
+                lambda m: f"{m.group(1)}\n{embedded}\n  {m.group(3)}",
+                html,
+                count=1,
+            )
+            INDEX_PATH.write_text(new_html, encoding="utf-8")
+            print(f"[ok] Synced embedded fallback JSON in {INDEX_PATH}")
+        else:
+            print("[warn] embedded-data script tag not found in index.html", file=sys.stderr)
+
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

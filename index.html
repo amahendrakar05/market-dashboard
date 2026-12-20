@@ -1,0 +1,1364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>14-Ticker Technical &amp; 60–90 DTE Options Snapshot</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --bg-elev: #eef2f7;
+      --bg-card: #ffffff;
+      --bg-hover: #f1f5f9;
+      --border: #d8e0ec;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-dim: #64748b;
+      --accent: #0284c7;
+      --accent-soft: rgba(2, 132, 199, 0.10);
+      --green: #059669;
+      --green-soft: rgba(5, 150, 105, 0.12);
+      --red: #e11d48;
+      --red-soft: rgba(225, 29, 72, 0.10);
+      --amber: #b45309;
+      --amber-soft: rgba(217, 119, 6, 0.12);
+      --purple: #7c3aed;
+      --purple-soft: rgba(124, 58, 237, 0.10);
+      --radius: 14px;
+      --radius-sm: 9px;
+      --shadow: 0 10px 26px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      background:
+        radial-gradient(1200px 600px at 10% -10%, rgba(2, 132, 199, 0.08), transparent 60%),
+        radial-gradient(900px 500px at 95% 0%, rgba(124, 58, 237, 0.06), transparent 55%),
+        var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    .num { font-variant-numeric: tabular-nums; }
+
+    .container {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 24px 20px 60px;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+
+    .title-block h1 {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .title-block p {
+      color: var(--text-muted);
+      margin-top: 4px;
+      font-size: 13px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+
+    .badge-dot {
+      width: 6px; height: 6px; border-radius: 50%; background: currentColor;
+    }
+
+    .badge-amber { background: var(--amber-soft); color: var(--amber); border-color: rgba(217,119,6,0.32); }
+    .badge-green { background: var(--green-soft); color: var(--green); border-color: rgba(5,150,105,0.28); }
+    .badge-red { background: var(--red-soft); color: var(--red); border-color: rgba(225,29,72,0.26); }
+    .badge-blue { background: var(--accent-soft); color: var(--accent); border-color: rgba(2,132,199,0.28); }
+    .badge-purple { background: var(--purple-soft); color: var(--purple); border-color: rgba(124,58,237,0.26); }
+    .badge-muted { background: rgba(100,116,139,0.12); color: var(--text-muted); border-color: rgba(100,116,139,0.24); }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    button.btn {
+      background: var(--bg-card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 7px 13px;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    button.btn:hover {
+      background: var(--bg-hover);
+      border-color: #94a3b8;
+    }
+
+    .disclaimer {
+      background: #fffbeb;
+      border: 1px solid rgba(217, 119, 6, 0.35);
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      color: #78350f;
+      font-size: 12.5px;
+      margin-bottom: 22px;
+    }
+
+    .disclaimer strong { color: var(--amber); }
+
+    .section-title {
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--text);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .section-sub {
+      font-size: 12px;
+      font-weight: 400;
+      color: var(--text-muted);
+    }
+
+    .macro-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 26px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+    }
+
+    .macro-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .macro-ticker {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .macro-price {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .macro-body {
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .top3-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .setup-card {
+      background: linear-gradient(180deg, rgba(2, 132, 199, 0.07), #ffffff 48%);
+      border: 1px solid rgba(2, 132, 199, 0.30);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      cursor: pointer;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+      transition: transform 0.15s, border-color 0.15s;
+    }
+
+    .setup-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+    }
+
+    .setup-rank {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .setup-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .setup-ticker { font-size: 19px; font-weight: 700; }
+    .setup-price { font-size: 13.5px; color: var(--text-muted); }
+    .setup-thesis { font-size: 12.5px; color: var(--text-muted); }
+
+    .setup-action {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 9px 11px;
+      font-size: 12px;
+      color: var(--text);
+      margin-top: auto;
+    }
+
+    .setup-action span { color: var(--green); font-weight: 600; }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1 1 240px;
+      max-width: 340px;
+    }
+
+    .search-box input {
+      width: 100%;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 8px 12px;
+      color: var(--text);
+      font-size: 13px;
+      outline: none;
+    }
+
+    .search-box input:focus { border-color: var(--accent); }
+
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .pill {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .pill:hover { color: var(--text); border-color: #94a3b8; }
+    .pill.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: rgba(2, 132, 199, 0.45);
+    }
+
+    .table-wrap {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow-x: auto;
+      margin-bottom: 30px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 980px;
+    }
+
+    thead th {
+      background: var(--bg-elev);
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      text-align: left;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      user-select: none;
+      white-space: nowrap;
+    }
+
+    thead th:hover { color: var(--text); }
+    thead th .sort-ind { margin-left: 4px; opacity: 0.55; font-size: 10px; }
+
+    tbody tr {
+      border-bottom: 1px solid #e2e8f0;
+      transition: background 0.12s;
+      cursor: pointer;
+    }
+
+    tbody tr:last-child { border-bottom: none; }
+    tbody tr:hover { background: var(--bg-hover); }
+
+    tbody td {
+      padding: 11px 14px;
+      vertical-align: top;
+      font-size: 12.8px;
+    }
+
+    .t-sym { font-weight: 700; font-size: 13.5px; color: var(--text); }
+    .t-name { font-size: 11.5px; color: var(--text-dim); margin-top: 2px; }
+    .t-muted { color: var(--text-muted); }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .ticker-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      scroll-margin-top: 18px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .ticker-card.highlight {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(2, 132, 199, 0.22);
+    }
+
+    .tc-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .tc-symbol { font-size: 18px; font-weight: 700; }
+    .tc-name { font-size: 12px; color: var(--text-muted); }
+    .tc-price { font-size: 15px; font-weight: 600; text-align: right; }
+    .tc-pre { font-size: 11px; color: var(--text-dim); text-align: right; }
+
+    .tc-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .kv {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 8px 10px;
+    }
+
+    .kv-label {
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-dim);
+      margin-bottom: 2px;
+    }
+
+    .kv-val {
+      font-size: 12.5px;
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .sr-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+
+    .sr-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11.5px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .sr-sup { color: var(--green); }
+    .sr-res { color: var(--red); }
+
+    .sr-track {
+      position: relative;
+      height: 6px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(5,150,105,0.42), rgba(148,163,184,0.35), rgba(225,29,72,0.42));
+      margin: 8px 0 2px;
+    }
+
+    .sr-marker {
+      position: absolute;
+      top: 50%;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--text);
+      border: 2px solid #ffffff;
+      transform: translate(-50%, -50%);
+      box-shadow: 0 0 0 2px var(--accent);
+    }
+
+    .tc-options {
+      background: rgba(2, 132, 199, 0.06);
+      border: 1px solid rgba(2, 132, 199, 0.22);
+      border-radius: 9px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+    }
+
+    .tc-options-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+    }
+
+    .tc-entries {
+      font-size: 12.3px;
+      color: var(--text-muted);
+    }
+
+    .tc-entries strong { color: var(--text); }
+
+    footer {
+      margin-top: 36px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--text-dim);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .empty-state {
+      text-align: center;
+      color: var(--text-muted);
+      padding: 36px 20px;
+      background: var(--bg-card);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+    }
+
+    @media (max-width: 1100px) {
+      .macro-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .top3-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 820px) {
+      .detail-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 560px) {
+      .macro-grid { grid-template-columns: 1fr; }
+      .tc-grid { grid-template-columns: 1fr; }
+      .container { padding: 16px 14px 48px; }
+    }
+
+    @media print {
+      body { background: #fff; color: #111; }
+      .controls, .header-actions { display: none; }
+      .card, .ticker-card, .table-wrap, .setup-card {
+        background: #fff; color: #111; border-color: #ddd; box-shadow: none; break-inside: avoid;
+      }
+      .t-muted, .tc-name, .macro-body, .setup-thesis, .tc-entries, .kv-label { color: #444; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="title-block">
+        <h1>
+          <span id="pageTitle">14-Ticker Market &amp; Options Snapshot</span>
+          <span class="badge badge-amber" id="statusBadge"><span class="badge-dot"></span><span id="statusText">Loading…</span></span>
+        </h1>
+        <p id="pageSubtitle">Technical indicators, key support/resistance, entries, and 60–90 DTE options setups.</p>
+      </div>
+      <div class="header-actions">
+        <button class="btn" id="resetBtn" type="button">Reset Filters</button>
+        <button class="btn" onclick="window.print()" type="button">Print / Save PDF</button>
+      </div>
+    </header>
+
+    <div class="disclaimer">
+      <strong>Note:</strong> Informational market analysis only — not financial advice. <span id="sourceNote"></span>
+    </div>
+
+    <div class="section-title">
+      <span>Macro Overview</span>
+      <span class="section-sub">SPY · QQQ · TQQQ / SQQQ · GLD</span>
+    </div>
+    <section class="macro-grid" id="macroGrid"></section>
+
+    <div class="section-title">
+      <span>Top 3 High-Conviction 60–90 DTE Setups</span>
+      <span class="section-sub">Click a card to jump to its detailed breakdown</span>
+    </div>
+    <section class="top3-grid" id="top3Grid"></section>
+
+    <div class="section-title" style="margin-top: 8px;">
+      <span>14-Ticker Summary Table</span>
+      <span class="section-sub" id="matchCount">Showing 0 tickers</span>
+    </div>
+    <div class="controls">
+      <div class="search-box">
+        <input type="search" id="searchInput" placeholder="Search ticker or name (e.g., NVDA, Micron)..." aria-label="Search tickers" />
+      </div>
+      <div class="pills" id="filterPills"></div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th data-sort="symbol">Ticker <span class="sort-ind">⇅</span></th>
+            <th data-sort="spotMid">Approx. Range / Spot <span class="sort-ind">⇅</span></th>
+            <th data-sort="biasGroup">Trend &amp; Bias <span class="sort-ind">⇅</span></th>
+            <th>Support (S1 / S2)</th>
+            <th>Resistance (R1 / R2)</th>
+            <th data-sort="ivRankSort">IV30 / IV Rank <span class="sort-ind">⇅</span></th>
+            <th>Preferred 60–90 DTE Setup</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+    </div>
+
+    <div class="section-title">
+      <span>Per-Ticker Breakdowns</span>
+      <span class="section-sub" id="dteSub">Target expiration window: —</span>
+    </div>
+    <section class="detail-grid" id="detailGrid"></section>
+    <div class="empty-state" id="emptyState" hidden>No tickers match the current search and filter.</div>
+
+    <footer>
+      <span id="footerDate">Snapshot Date: —</span>
+      <span>Informational market analysis only — not financial advice. Verify live quotes before trading.</span>
+    </footer>
+  </div>
+
+  <script id="embedded-data" type="application/json">
+{
+  "meta": {
+    "title": "14-Ticker Market & Options Snapshot",
+    "subtitle": "Technical indicators, key support/resistance, entries, and 60–90 DTE options setups",
+    "statusLabel": "Market Closed · Dec 19, 2026",
+    "statusBadgeClass": "badge-amber",
+    "snapshotDate": "December 19, 2026",
+    "dteWindow": "Feb 19 – Mar 19, 2027",
+    "sourceNote": "Initial snapshot reflects mid-to-late December 2026 web search data (Saturday, Dec 19, 2026; US markets closed). Automated GitHub Actions runs refresh price, 20/50/200-day SMAs, RSI(14), MACD, and pivot S/R levels from Yahoo Finance daily chart bars. Live option quotes and IV Rank remain marked Unavailable without a paid options data feed.",
+    "updatedAtUtc": "2026-12-20T04:00:00Z"
+  },
+  "macro": [
+    {
+      "ticker": "SPY",
+      "price": "~$696 – $727",
+      "badge": "Neutral",
+      "badgeClass": "badge-blue",
+      "body": "Stabilizing in neutral RSI (~36–52) while testing or sitting beneath its 50-day (~$707–$744) and 200-day (~$726–$735) SMAs. Low option pricing (IV30 ~14.7%, IVR 19%–56%) favors debit structures over credit selling."
+    },
+    {
+      "ticker": "QQQ",
+      "price": "~$638 – $677",
+      "badge": "Neutral",
+      "badgeClass": "badge-blue",
+      "body": "Consolidating (RSI ~40–53) after a tight death cross near the 50-day (~$646–$686) and 200-day (~$655–$685) SMAs. Moderate IV (IV30 ~20.9%, IVR 20%–44%) supports directional verticals anchored to $619–$633 / $652–$678."
+    },
+    {
+      "ticker": "TQQQ / SQQQ",
+      "price": "TQQQ ~$45 · SQQQ Unavail.",
+      "badge": "±3x Daily Reset",
+      "badgeClass": "badge-purple",
+      "body": "Daily rebalancing erodes multi-week SMAs and 60–90 DTE long options via volatility decay. Express multi-month Nasdaq views with QQQ options, or limit TQQQ/SQQQ to tight, defined-risk vertical spreads."
+    },
+    {
+      "ticker": "GLD",
+      "price": "~$333 – $339",
+      "badge": "Soft-Bearish",
+      "badgeClass": "badge-red",
+      "body": "Corrective posture (RSI ~42–47) below both its 50-day (~$340–$358) and 200-day (~$345–$395) SMAs. Immediate pivot floor at $329–$333, overhead resistance at $340–$342."
+    }
+  ],
+  "top3": [
+    {
+      "rank": "#1 · Low-IV Trend Continuation",
+      "symbol": "MU",
+      "price": "~$801 – $806",
+      "thesis": "Holding above 50-day (~$776–$801) and 200-day (~$724–$798) SMAs with neutral RSI (~53–55) and bottom-decile IV Rank (13%–18%, IV30 ~59.0%).",
+      "action": "60–90 DTE bull call debit spread or diagonal ($790–$860) on pullback to ~$776–$798 or breakout >$827."
+    },
+    {
+      "rank": "#2 · Reclaimed SMAs + Subdued IV",
+      "symbol": "TSLA",
+      "price": "~$393 – $394",
+      "thesis": "Trading above 50-day (~$365–$382) and 200-day (~$373–$382) SMAs with low IV Rank (19%, IV30 ~40.6%). RSI (~70) argues for patience before entry.",
+      "action": "Wait for pullback to ~$373–$382 or breakout >$410 for a 60–90 DTE long call, diagonal, or bull call spread ($385–$420)."
+    },
+    {
+      "rank": "#3 · Post-Earnings IV Crush",
+      "symbol": "AVGO",
+      "price": "~$385 – $391",
+      "thesis": "Reclaimed 50-day (~$334–$358) and 200-day (~$335–$367) SMAs with post-earnings IV Rank compressed to 16%–31% (IV30 ~43.1%). RSI ~67–70 is near overbought.",
+      "action": "60–90 DTE bull call debit spread or call diagonal ($370–$410) on pullback near ~$352–$367 or breakout >$400."
+    }
+  ],
+  "tickers": [
+    {
+      "symbol": "AVGO",
+      "name": "Broadcom Inc.",
+      "category": "Equity",
+      "price": "~$385–$391",
+      "spotMid": 388,
+      "preMarket": "Pre-market & exact close: Unavailable",
+      "biasLabel": "Bullish",
+      "biasGroup": "Bullish",
+      "badgeClass": "badge-green",
+      "sma20": "Unavailable",
+      "sma50": "~$334–$358",
+      "sma200": "~$335–$367",
+      "rsi": "~67–70 (near OB)",
+      "macd": "Unavailable",
+      "s1": "$352.30",
+      "s2": "$335–$340",
+      "r1": "$392.00",
+      "r2": "$400+",
+      "markerPct": 80,
+      "iv30": "~43.1%",
+      "ivRank": "16%–31% (Low-Mod)",
+      "ivRankSort": 23.5,
+      "pullback": "~$352–$367 (invalidated <$335)",
+      "breakout": ">$392–$400 (invalidated <$385)",
+      "setupShort": "Bull Call Spread or Diagonal ($370–$410)",
+      "setupDetail": "Post-earnings IV compression favors a bull call debit spread or call diagonal (strike zone ~$370–$410) on pullback or confirmed breakout. Live option quotes unavailable."
+    },
+    {
+      "symbol": "NVDA",
+      "name": "NVIDIA Corp.",
+      "category": "Equity",
+      "price": "~$124–$141",
+      "spotMid": 132.5,
+      "preMarket": "Pre-market & exact close: Unavailable",
+      "biasLabel": "Neutral-Bearish",
+      "biasGroup": "Bearish",
+      "badgeClass": "badge-red",
+      "sma20": "Unavailable",
+      "sma50": "~$160–$174",
+      "sma200": "~$198–$201",
+      "rsi": "~46–48",
+      "macd": "Unavailable",
+      "s1": "$118.25–$121.93",
+      "s2": "$110–$118",
+      "r1": "$129.50–$135.50",
+      "r2": "$146.00",
+      "markerPct": 52,
+      "iv30": "~52.7%–59.2%",
+      "ivRank": "44%–88% (Elevated)",
+      "ivRankSort": 66,
+      "pullback": "~$118–$122 (invalidated <$110)",
+      "breakout": ">$135.50 (invalidated <$128)",
+      "setupShort": "Bull Put ($115/$105) or Bull Call ($130/$145)",
+      "setupDetail": "Elevated IV favors defined-risk vertical spreads to offset vega: bull put credit spread (~$115/$105) at support, or bull call spread (~$130/$145) on breakout. Live option quotes unavailable."
+    },
+    {
+      "symbol": "SNDK",
+      "name": "SanDisk Corp.",
+      "category": "Equity",
+      "price": "~$92.30",
+      "spotMid": 92.3,
+      "preMarket": "Pre-market: Unavailable",
+      "biasLabel": "Bearish",
+      "biasGroup": "Bearish",
+      "badgeClass": "badge-red",
+      "sma20": "Unavailable",
+      "sma50": "Unavailable (sloping down)",
+      "sma200": "Unavailable (sloping down)",
+      "rsi": "Unavailable (weak)",
+      "macd": "Unavailable",
+      "s1": "~$88.00",
+      "s2": "~$85.00",
+      "r1": "~$100.00",
+      "r2": "~$105.00",
+      "markerPct": 36,
+      "iv30": "Unavailable",
+      "ivRank": "Unavailable",
+      "ivRankSort": -1,
+      "pullback": "~$85–$88 bounce (invalidated <$84)",
+      "breakout": ">$105 (invalidated <$98)",
+      "setupShort": "Bear Put ($95/$85) or Bull Call >$105",
+      "setupDetail": "With weak momentum and IV unavailable, stick to defined-risk vertical spreads: bear put spread (~$95/$85) on breakdown <$85, or bull call spread (~$95/$110) only if >$105 clears. Live quotes unavailable."
+    },
+    {
+      "symbol": "SMCI",
+      "name": "Super Micro Computer, Inc.",
+      "category": "Equity",
+      "price": "~$21–$23",
+      "spotMid": 22,
+      "preMarket": "Pre-market & exact close: Unavailable",
+      "biasLabel": "Bearish",
+      "biasGroup": "Bearish",
+      "badgeClass": "badge-red",
+      "sma20": "~$23.50–$24.60",
+      "sma50": "~$29.00–$31.00",
+      "sma200": "~$31.60–$32.00",
+      "rsi": "~35–43 (weak)",
+      "macd": "Unavailable",
+      "s1": "$21.00",
+      "s2": "$20.76",
+      "r1": "$23.50–$24.60",
+      "r2": "$29.00–$31.00",
+      "markerPct": 16,
+      "iv30": "Unavailable",
+      "ivRank": "Unavailable",
+      "ivRankSort": -1,
+      "pullback": "Breakdown short <$20.76 (inv. >$22.50)",
+      "breakout": ">$24.60 (invalidated <$23.00)",
+      "setupShort": "Bear Put ($22/$18) <$20.76 or Bull Call >$24.60",
+      "setupDetail": "IV metrics unavailable; use defined-risk verticals: bear put spread (~$22/$18) below $20.76, or bull call spread (~$23/$28) only on a confirmed break above $24.60 (20-day SMA). Live quotes unavailable."
+    },
+    {
+      "symbol": "TSLA",
+      "name": "Tesla, Inc.",
+      "category": "Equity",
+      "price": "~$393–$394",
+      "spotMid": 393.5,
+      "preMarket": "Pre-market: Unavailable",
+      "biasLabel": "Bullish",
+      "biasGroup": "Bullish",
+      "badgeClass": "badge-green",
+      "sma20": "Unavailable",
+      "sma50": "~$365–$382",
+      "sma200": "~$373–$382",
+      "rsi": "~70 (near OB)",
+      "macd": "Unavailable",
+      "s1": "~$373",
+      "s2": "~$364",
+      "r1": "~$400",
+      "r2": "~$410",
+      "markerPct": 68,
+      "iv30": "~40.6%",
+      "ivRank": "19% (Subdued)",
+      "ivRankSort": 19,
+      "pullback": "~$373–$382 (invalidated <$364)",
+      "breakout": ">$410 (invalidated <$395)",
+      "setupShort": "Long Call / Bull Call / Diagonal ($385–$420)",
+      "setupDetail": "Subdued IV (19% IVR) favors long calls, bull call debit spreads, or diagonals (~$385–$420) on a pullback rather than chasing RSI ~70. Live option quotes unavailable."
+    },
+    {
+      "symbol": "SPCX",
+      "name": "SpaceX (Post-IPO)",
+      "category": "Equity",
+      "price": "~$152",
+      "spotMid": 152,
+      "preMarket": "Pre-market: Unavailable",
+      "biasLabel": "Bullish",
+      "biasGroup": "Bullish",
+      "badgeClass": "badge-green",
+      "sma20": "Unavailable",
+      "sma50": "~$142–$144",
+      "sma200": "~$138–$141",
+      "rsi": "~61–67",
+      "macd": "Unavailable",
+      "s1": "$144–$145",
+      "s2": "$142–$144",
+      "r1": "~$152",
+      "r2": "~$157",
+      "markerPct": 68,
+      "iv30": "Unavailable",
+      "ivRank": "Unavailable",
+      "ivRankSort": -1,
+      "pullback": "~$144–$145 (invalidated <$140)",
+      "breakout": ">$157 (invalidated <$150)",
+      "setupShort": "Bull Call Spread or Diagonal ($145–$165)",
+      "setupDetail": "Bullish structure above 50/200 SMAs, though IV metrics are unavailable. Prefer a defined-risk bull call debit spread or diagonal (~$145–$165) on pullback to $144–$145 or breakout >$157. Live quotes unavailable."
+    },
+    {
+      "symbol": "MU",
+      "name": "Micron Technology, Inc.",
+      "category": "Equity",
+      "price": "~$801–$806",
+      "spotMid": 803.5,
+      "preMarket": "Pre-market: Unavailable",
+      "biasLabel": "Neutral-Bullish",
+      "biasGroup": "Bullish",
+      "badgeClass": "badge-green",
+      "sma20": "Unavailable",
+      "sma50": "~$776–$801",
+      "sma200": "~$724–$798",
+      "rsi": "~53–55",
+      "macd": "Unavailable",
+      "s1": "$731–$737",
+      "s2": "$650–$666",
+      "r1": "$810–$827",
+      "r2": "~$990",
+      "markerPct": 50,
+      "iv30": "~59.0%",
+      "ivRank": "13%–18% (Subdued)",
+      "ivRankSort": 15.5,
+      "pullback": "~$776–$798 or $731–$737 (inv. <$724)",
+      "breakout": ">$827 (invalidated <$795)",
+      "setupShort": "Long Call / Bull Call / Diagonal ($790–$860)",
+      "setupDetail": "Bottom-decile IV Rank (13%–18%) despite ~59% IV30 strongly favors debit structures — long calls, bull call debit spreads, or diagonals (~$790–$860). Live option quotes unavailable."
+    },
+    {
+      "symbol": "QQQ",
+      "name": "Invesco QQQ Trust",
+      "category": "ETF",
+      "price": "~$638–$677",
+      "spotMid": 657.5,
+      "preMarket": "Pre-market & exact close: Unavailable",
+      "biasLabel": "Neutral (Death Cross)",
+      "biasGroup": "Neutral",
+      "badgeClass": "badge-blue",
+      "sma20": "Unavailable",
+      "sma50": "~$646–$686",
+      "sma200": "~$655–$685",
+      "rsi": "~40–53",
+      "macd": "Unavailable",
+      "s1": "~$633",
+      "s2": "~$619",
+      "r1": "~$652",
+      "r2": "~$678",
+      "markerPct": 56,
+      "iv30": "~20.9%",
+      "ivRank": "20%–44% (Moderate)",
+      "ivRankSort": 32,
+      "pullback": "~$619–$633 (invalidated <$615)",
+      "breakout": ">$652–$678 (invalidated <$645)",
+      "setupShort": "Bull Call ($640–$675) >$652 or Bear Put <$633",
+      "setupDetail": "Moderate IV favors directional debit spreads/diagonals: bull call spread (~$640–$675) above $652, or bear put debit spread (~$640/$615) on a break below $633. Live option quotes unavailable."
+    },
+    {
+      "symbol": "SPY",
+      "name": "SPDR S&P 500 ETF Trust",
+      "category": "ETF",
+      "price": "~$696–$727",
+      "spotMid": 711.5,
+      "preMarket": "Pre-market & exact close: Unavailable",
+      "biasLabel": "Neutral",
+      "biasGroup": "Neutral",
+      "badgeClass": "badge-blue",
+      "sma20": "Unavailable",
+      "sma50": "~$707–$744",
+      "sma200": "~$726–$735",
+      "rsi": "~36–52",
+      "macd": "Unavailable",
+      "s1": "~$684",
+      "s2": "~$670",
+      "r1": "~$710",
+      "r2": "~$735",
+      "markerPct": 58,
+      "iv30": "~14.7%",
+      "ivRank": "19%–56% (Low-Mod)",
+      "ivRankSort": 37.5,
+      "pullback": "~$670–$684 (invalidated <$665)",
+      "breakout": ">$710–$735 (invalidated <$705)",
+      "setupShort": "Long Call / Bull Call / Diagonal ($695–$725)",
+      "setupDetail": "Low absolute IV (~14.7%) with subdued-to-moderate IVR favors long calls, bull call debit spreads, or diagonals (~$695–$725). Live option quotes unavailable."
+    },
+    {
+      "symbol": "MSFT",
+      "name": "Microsoft Corp.",
+      "category": "Equity",
+      "price": "~$450–$452",
+      "spotMid": 451,
+      "preMarket": "Pre-market: Unavailable",
+      "biasLabel": "Neutral-Bullish",
+      "biasGroup": "Neutral",
+      "badgeClass": "badge-blue",
+      "sma20": "Unavailable",
+      "sma50": "~$437–$455",
+      "sma200": "~$457–$480",
+      "rsi": "~68 (near OB)",
+      "macd": "Unavailable",
+      "s1": "~$443",
+      "s2": "~$437",
+      "r1": "~$458",
+      "r2": "~$467–$480",
+      "markerPct": 48,
+      "iv30": "~32.0%",
+      "ivRank": "45%–66% (Mod-Elev.)",
+      "ivRankSort": 55.5,
+      "pullback": "~$437–$443 (invalidated <$432)",
+      "breakout": ">$467 (invalidated <$455)",
+      "setupShort": "Bull Call ($445–$475) or Bear Call >$467",
+      "setupDetail": "With RSI ~68 right below the 200-SMA ($457–$480) and mod-elevated IVR, use bull call spreads (~$445–$475) on a dip or bear call credit spreads above $467–$480 on rejection. Live quotes unavailable."
+    },
+    {
+      "symbol": "UNH",
+      "name": "UnitedHealth Group Inc.",
+      "category": "Equity",
+      "price": "~$349",
+      "spotMid": 349,
+      "preMarket": "Pre-market: Unavailable",
+      "biasLabel": "Bearish-Neutral",
+      "biasGroup": "Bearish",
+      "badgeClass": "badge-red",
+      "sma20": "Unavailable",
+      "sma50": "~$375–$380",
+      "sma200": "~$363–$374",
+      "rsi": "~43–44",
+      "macd": "Unavailable",
+      "s1": "~$327",
+      "s2": "~$317",
+      "r1": "~$370",
+      "r2": "~$374",
+      "markerPct": 55,
+      "iv30": "~33.3%",
+      "ivRank": "54% (Moderate)",
+      "ivRankSort": 54,
+      "pullback": "~$317–$327 bounce (invalidated <$314)",
+      "breakout": ">$374 (invalidated <$363)",
+      "setupShort": "Bear Spread ($360/$335) or Bull Put ~$327",
+      "setupDetail": "Moderate IVR (54%) suits defined-risk verticals: bull put credit spreads (~$325/$310) near S1/S2, or bear put debit / bear call credit spreads (~$360/$335) below $370–$374. Live quotes unavailable."
+    },
+    {
+      "symbol": "TQQQ",
+      "name": "ProShares UltraPro QQQ (3x Daily)",
+      "category": "ETF",
+      "price": "~$45.00",
+      "spotMid": 45,
+      "preMarket": "Pre-market & exact close: Unavailable",
+      "biasLabel": "Neutral (3x QQQ)",
+      "biasGroup": "Neutral",
+      "badgeClass": "badge-purple",
+      "sma20": "Unavailable (3x decay)",
+      "sma50": "Unavailable (3x decay)",
+      "sma200": "Unavailable (3x decay)",
+      "rsi": "Unavailable",
+      "macd": "Unavailable",
+      "s1": "Mirrors QQQ ~$633",
+      "s2": "Mirrors QQQ ~$619",
+      "r1": "Mirrors QQQ ~$652",
+      "r2": "Mirrors QQQ ~$678",
+      "markerPct": null,
+      "iv30": "Unavailable",
+      "ivRank": "Unavailable",
+      "ivRankSort": -1,
+      "pullback": "QQQ $619–$633 (inv. QQQ <$615)",
+      "breakout": "QQQ >$652 (inv. QQQ <$645)",
+      "setupShort": "Prefer QQQ verticals (avoid 3x decay)",
+      "setupDetail": "Avoid unhedged 60–90 DTE TQQQ calls due to 3x daily compounding decay. Use QQQ bull call spreads instead, or tight defined-risk TQQQ verticals around ~$45. Live quotes unavailable."
+    },
+    {
+      "symbol": "SQQQ",
+      "name": "ProShares UltraPro Short QQQ (-3x)",
+      "category": "ETF",
+      "price": "Unavailable",
+      "spotMid": -1,
+      "preMarket": "Spot, close & pre-market: Unavailable",
+      "biasLabel": "Inverse Hedge (-3x)",
+      "biasGroup": "Neutral",
+      "badgeClass": "badge-purple",
+      "sma20": "Unavailable (-3x decay)",
+      "sma50": "Unavailable (-3x decay)",
+      "sma200": "Unavailable (-3x decay)",
+      "rsi": "Unavailable",
+      "macd": "Unavailable",
+      "s1": "Mirrors QQQ ~$652",
+      "s2": "Mirrors QQQ ~$678",
+      "r1": "Mirrors QQQ ~$633",
+      "r2": "Mirrors QQQ ~$619",
+      "markerPct": null,
+      "iv30": "Unavailable",
+      "ivRank": "Unavailable",
+      "ivRankSort": -1,
+      "pullback": "Hedge on QQQ rejection $652–$678",
+      "breakout": "QQQ <$633 (inv. QQQ >$678)",
+      "setupShort": "Prefer QQQ Bear Put (~$640–$615)",
+      "setupDetail": "Prefer QQQ bear put spreads (~$640–$615) over 60–90 DTE SQQQ options to avoid -3x decay; if hedging directly on SQQQ, use tight bull call debit spreads. Live quotes unavailable."
+    },
+    {
+      "symbol": "GLD",
+      "name": "SPDR Gold Shares",
+      "category": "ETF",
+      "price": "~$333–$339",
+      "spotMid": 336,
+      "preMarket": "Pre-market: Unavailable",
+      "biasLabel": "Soft-Bearish",
+      "biasGroup": "Bearish",
+      "badgeClass": "badge-red",
+      "sma20": "Unavailable",
+      "sma50": "~$340–$358",
+      "sma200": "~$345–$395",
+      "rsi": "~42–47",
+      "macd": "Unavailable",
+      "s1": "~$333",
+      "s2": "~$329",
+      "r1": "~$340",
+      "r2": "~$342",
+      "markerPct": 54,
+      "iv30": "Unavailable",
+      "ivRank": "Unavailable",
+      "ivRankSort": -1,
+      "pullback": "Breakdown short <$329 (inv. >$336)",
+      "breakout": ">$342 (invalidated <$338)",
+      "setupShort": "Bear Put ($335/$320) <$329 or Bull Call >$342",
+      "setupDetail": "IV metrics unavailable. Use defined-risk verticals: bear put debit spread (~$335/$320) on a break below $329, or wait for a reclaim above $342 for a bull call spread (~$340/$355). Live quotes unavailable."
+    }
+  ]
+}
+  </script>
+
+  <script>
+    const FILTERS = [
+      { id: "all", label: "All" },
+      { id: "bullish", label: "Bullish" },
+      { id: "neutral", label: "Neutral" },
+      { id: "bearish", label: "Bearish" },
+      { id: "etf", label: "ETF / Macro" },
+      { id: "lowiv", label: "Low IV (≤35%)" },
+      { id: "eleviv", label: "Elevated IV (≥45%)" }
+    ];
+
+    let DASH = null;
+    let state = { search: "", filter: "all", sortKey: null, sortDir: 1 };
+
+    const macroGrid = document.getElementById("macroGrid");
+    const top3Grid = document.getElementById("top3Grid");
+    const filterPills = document.getElementById("filterPills");
+    const tableBody = document.getElementById("tableBody");
+    const detailGrid = document.getElementById("detailGrid");
+    const matchCount = document.getElementById("matchCount");
+    const emptyState = document.getElementById("emptyState");
+    const searchInput = document.getElementById("searchInput");
+    const resetBtn = document.getElementById("resetBtn");
+
+    function renderMeta() {
+      const m = DASH.meta || {};
+      const title = m.title || "14-Ticker Market & Options Snapshot";
+      const dte = m.dteWindow || "—";
+      document.title = `${title} — ${m.snapshotDate || ""}`;
+      document.getElementById("pageTitle").textContent = title;
+      document.getElementById("pageSubtitle").textContent =
+        `${m.subtitle || "Technical indicators, levels, and 60–90 DTE options setups"} (target window: ${dte}).`;
+      const badge = document.getElementById("statusBadge");
+      badge.className = `badge ${m.statusBadgeClass || "badge-amber"}`;
+      document.getElementById("statusText").textContent = m.statusLabel || m.snapshotDate || "Snapshot";
+      document.getElementById("sourceNote").textContent = m.sourceNote || "";
+      document.getElementById("dteSub").textContent = `Target expiration window: ${dte} (60–90 DTE)`;
+      document.getElementById("footerDate").textContent =
+        `Snapshot Date: ${m.snapshotDate || "—"} · Auto-refreshed via GitHub Actions + Vercel.`;
+    }
+
+    function renderMacro() {
+      macroGrid.innerHTML = (DASH.macro || []).map(m => `
+        <article class="card">
+          <div class="macro-head">
+            <span class="macro-ticker">${m.ticker}</span>
+            <span class="badge ${m.badgeClass}">${m.badge}</span>
+          </div>
+          <div class="macro-price num">${m.price}</div>
+          <div class="macro-body">${m.body}</div>
+        </article>
+      `).join("");
+    }
+
+    function renderTop3() {
+      top3Grid.innerHTML = (DASH.top3 || []).map(s => `
+        <article class="setup-card" data-jump="${s.symbol}" tabindex="0" role="button" aria-label="Jump to ${s.symbol} breakdown">
+          <div class="setup-rank">${s.rank}</div>
+          <div class="setup-title-row">
+            <span class="setup-ticker">${s.symbol}</span>
+            <span class="setup-price num">${s.price}</span>
+          </div>
+          <p class="setup-thesis">${s.thesis}</p>
+          <div class="setup-action"><span>Setup:</span> ${s.action}</div>
+        </article>
+      `).join("");
+
+      top3Grid.querySelectorAll("[data-jump]").forEach(el => {
+        el.addEventListener("click", () => jumpToTicker(el.dataset.jump));
+        el.addEventListener("keydown", e => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            jumpToTicker(el.dataset.jump);
+          }
+        });
+      });
+    }
+
+    function renderPills() {
+      const total = (DASH.tickers || []).length;
+      filterPills.innerHTML = FILTERS.map(f => {
+        const label = f.id === "all" ? `All (${total})` : f.label;
+        return `<button type="button" class="pill ${state.filter === f.id ? "active" : ""}" data-filter="${f.id}">${label}</button>`;
+      }).join("");
+
+      filterPills.querySelectorAll("[data-filter]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.filter = btn.dataset.filter;
+          renderPills();
+          renderData();
+        });
+      });
+    }
+
+    function getFilteredTickers() {
+      const tickers = DASH.tickers || [];
+      const q = state.search.trim().toLowerCase();
+      let list = tickers.filter(t => {
+        const matchesSearch = !q ||
+          t.symbol.toLowerCase().includes(q) ||
+          t.name.toLowerCase().includes(q) ||
+          t.setupShort.toLowerCase().includes(q);
+        if (!matchesSearch) return false;
+
+        switch (state.filter) {
+          case "bullish": return t.biasGroup === "Bullish";
+          case "neutral": return t.biasGroup === "Neutral";
+          case "bearish": return t.biasGroup === "Bearish";
+          case "etf": return t.category === "ETF";
+          case "lowiv": return t.ivRankSort >= 0 && t.ivRankSort <= 35;
+          case "eleviv": return t.ivRankSort >= 45;
+          default: return true;
+        }
+      });
+
+      if (state.sortKey) {
+        const key = state.sortKey;
+        list = [...list].sort((a, b) => {
+          const av = a[key];
+          const bv = b[key];
+          if (typeof av === "number" && typeof bv === "number") {
+            return (av - bv) * state.sortDir;
+          }
+          return String(av).localeCompare(String(bv)) * state.sortDir;
+        });
+      }
+      return list;
+    }
+
+    function jumpToTicker(symbol) {
+      if (!document.getElementById("card-" + symbol)) {
+        state.filter = "all";
+        state.search = "";
+        searchInput.value = "";
+        renderPills();
+        renderData();
+      }
+      const el = document.getElementById("card-" + symbol);
+      if (!el) return;
+      el.scrollIntoView({ behavior: "smooth", block: "center" });
+      el.classList.add("highlight");
+      setTimeout(() => el.classList.remove("highlight"), 1600);
+    }
+
+    function renderData() {
+      const all = DASH.tickers || [];
+      const list = getFilteredTickers();
+      const dte = (DASH.meta && DASH.meta.dteWindow) || "60–90 DTE";
+      matchCount.textContent = `Showing ${list.length} of ${all.length} tickers`;
+      emptyState.hidden = list.length > 0;
+
+      tableBody.innerHTML = list.map(t => `
+        <tr data-jump="${t.symbol}">
+          <td>
+            <div class="t-sym">${t.symbol}</div>
+            <div class="t-name">${t.name}</div>
+          </td>
+          <td class="num">${t.price}</td>
+          <td>
+            <span class="badge ${t.badgeClass}">${t.biasLabel}</span>
+            <div class="t-name num">RSI: ${t.rsi}</div>
+          </td>
+          <td class="num t-muted">${t.s1} / ${t.s2}</td>
+          <td class="num t-muted">${t.r1} / ${t.r2}</td>
+          <td class="num">
+            <div>${t.iv30}</div>
+            <div class="t-name">${t.ivRank}</div>
+          </td>
+          <td>${t.setupShort}</td>
+        </tr>
+      `).join("");
+
+      tableBody.querySelectorAll("[data-jump]").forEach(row => {
+        row.addEventListener("click", () => jumpToTicker(row.dataset.jump));
+      });
+
+      detailGrid.innerHTML = list.map(t => `
+        <article class="ticker-card" id="card-${t.symbol}">
+          <div class="tc-head">
+            <div>
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <span class="tc-symbol">${t.symbol}</span>
+                <span class="badge ${t.badgeClass}">${t.biasLabel}</span>
+              </div>
+              <div class="tc-name">${t.name} · ${t.category}</div>
+            </div>
+            <div>
+              <div class="tc-price num">${t.price}</div>
+              <div class="tc-pre">${t.preMarket}</div>
+            </div>
+          </div>
+
+          <div class="tc-grid">
+            <div class="kv">
+              <div class="kv-label">20 / 50 / 200-Day SMAs</div>
+              <div class="kv-val num">20d: ${t.sma20}<br/>50d: ${t.sma50}<br/>200d: ${t.sma200}</div>
+            </div>
+            <div class="kv">
+              <div class="kv-label">Momentum &amp; Volatility</div>
+              <div class="kv-val num">RSI(14): ${t.rsi}<br/>MACD: ${t.macd}<br/>IV30: ${t.iv30} · IVR: ${t.ivRank}</div>
+            </div>
+          </div>
+
+          <div class="sr-box">
+            <div class="sr-labels num">
+              <span class="sr-sup"><strong>S2:</strong> ${t.s2} &nbsp; <strong>S1:</strong> ${t.s1}</span>
+              <span class="sr-res"><strong>R1:</strong> ${t.r1} &nbsp; <strong>R2:</strong> ${t.r2}</span>
+            </div>
+            ${t.markerPct !== null && t.markerPct !== undefined
+              ? `<div class="sr-track" title="Approximate relative spot position between S2 and R2"><div class="sr-marker" style="left:${t.markerPct}%;"></div></div>`
+              : `<div style="font-size:11px;color:var(--text-dim);margin-top:4px;">Relative position bar omitted (leveraged ETF levels track QQQ).</div>`
+            }
+          </div>
+
+          <div class="tc-entries">
+            <strong>Pullback Entry:</strong> ${t.pullback}<br/>
+            <strong>Breakout Entry:</strong> ${t.breakout}
+          </div>
+
+          <div class="tc-options">
+            <div class="tc-options-head">
+              <span>60–90 DTE Options Setup</span>
+              <span>${dte}</span>
+            </div>
+            <div>${t.setupDetail}</div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function renderAll() {
+      renderMeta();
+      renderMacro();
+      renderTop3();
+      renderPills();
+      renderData();
+    }
+
+    async function loadDashboard() {
+      const embeddedEl = document.getElementById("embedded-data");
+      let fallback = null;
+      try {
+        fallback = JSON.parse(embeddedEl.textContent);
+      } catch (e) {
+        console.error("Failed to parse embedded data", e);
+      }
+
+      if (location.protocol.startsWith("http")) {
+        try {
+          const resp = await fetch(`./data.json?v=${Date.now()}`, { cache: "no-store" });
+          if (resp.ok) {
+            DASH = await resp.json();
+            renderAll();
+            return;
+          }
+        } catch (e) {
+          console.warn("Using embedded fallback data:", e);
+        }
+      }
+      DASH = fallback;
+      if (DASH) renderAll();
+    }
+
+    document.querySelectorAll("thead th[data-sort]").forEach(th => {
+      th.addEventListener("click", () => {
+        const key = th.dataset.sort;
+        if (state.sortKey === key) {
+          state.sortDir *= -1;
+        } else {
+          state.sortKey = key;
+          state.sortDir = key === "ivRankSort" ? -1 : 1;
+        }
+        renderData();
+      });
+    });
+
+    searchInput.addEventListener("input", e => {
+      state.search = e.target.value;
+      renderData();
+    });
+
+    resetBtn.addEventListener("click", () => {
+      state = { search: "", filter: "all", sortKey: null, sortDir: 1 };
+      searchInput.value = "";
+      renderPills();
+      renderData();
+    });
+
+    loadDashboard();
+  </script>
+</body>
+</html>
