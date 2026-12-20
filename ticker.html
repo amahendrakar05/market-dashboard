@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MarketLens — Stock Chart &amp; S/R Levels</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header id="topbar"></header>
+
+  <main class="container">
+    <!-- Quick 14-Ticker Switcher -->
+    <div class="switcher-strip" id="switcherStrip" aria-label="Switch ticker"></div>
+
+    <!-- Hero Summary -->
+    <section class="detail-hero" id="detailHero"></section>
+
+    <!-- Full-Width Interactive Stock Chart -->
+    <section class="chart-card">
+      <div class="chart-toolbar">
+        <div class="chart-title">
+          <span id="chartHeading">Price Chart &amp; Support / Resistance</span>
+          <span class="badge badge-muted" id="chartSourceTag">—</span>
+        </div>
+        <div class="chart-toggles">
+          <div class="segmented" role="group" aria-label="Chart style">
+            <button type="button" class="seg-btn active" data-mode="candle">Candles</button>
+            <button type="button" class="seg-btn" data-mode="line">Line</button>
+          </div>
+          <div class="segmented" role="group" aria-label="Date range">
+            <button type="button" class="seg-btn" data-range="22">1M</button>
+            <button type="button" class="seg-btn" data-range="65">3M</button>
+            <button type="button" class="seg-btn active" data-range="90">All</button>
+          </div>
+          <button type="button" class="chip-toggle on" data-toggle="showSR"><span class="swatch" style="background:var(--green);"></span>S/R Lines</button>
+          <button type="button" class="chip-toggle on" data-toggle="showSMA20"><span class="swatch" style="background:var(--sma20);"></span>SMA 20</button>
+          <button type="button" class="chip-toggle on" data-toggle="showSMA50"><span class="swatch" style="background:var(--sma50);"></span>SMA 50</button>
+          <button type="button" class="chip-toggle" data-toggle="showSMA200"><span class="swatch" style="background:var(--sma200);"></span>SMA 200</button>
+        </div>
+      </div>
+
+      <div class="chart-stage" id="chartStage">
+        <div class="chart-tooltip" id="chartTooltip"></div>
+      </div>
+
+      <div class="chart-note" id="chartNote"></div>
+    </section>
+
+    <!-- Two-Column Deep Analysis -->
+    <section class="analysis-grid">
+      <div class="card">
+        <h2 class="panel-title">Support &amp; Resistance Ladder</h2>
+        <table class="levels-table" id="levelsTable"></table>
+      </div>
+
+      <div class="card">
+        <h2 class="panel-title">Trend, Moving Averages &amp; Momentum</h2>
+        <div id="momentumPanel"></div>
+      </div>
+
+      <div class="card">
+        <h2 class="panel-title">Entry &amp; Invalidation Playbook</h2>
+        <div class="playbook-grid" id="playbookPanel"></div>
+      </div>
+
+      <div class="card">
+        <h2 class="panel-title">60–90 DTE Options Setup</h2>
+        <div id="optionsPanel"></div>
+      </div>
+    </section>
+
+    <!-- Prev / Next Ticker Navigation -->
+    <div class="prev-next-bar" id="prevNextBar"></div>
+
+    <footer>
+      <span id="footerMeta">Snapshot Date: —</span>
+      <span>Informational market analysis only — not financial advice. Verify live quotes before trading.</span>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+  <script>
+    (async function () {
+      const ML = window.MarketLens;
+      const data = await ML.loadDashboardData();
+      if (!data || !Array.isArray(data.tickers) || !data.tickers.length) {
+        ML.mountTopbar("ticker", { statusLabel: "Data Unavailable", statusBadgeClass: "badge-red" });
+        document.getElementById("chartStage").innerHTML = '<div class="empty-state">Could not load data.json.</div>';
+        return;
+      }
+
+      const meta = data.meta || {};
+      const tickers = data.tickers;
+      ML.mountTopbar("ticker", meta);
+
+      const params = new URLSearchParams(location.search);
+      let activeSym = (params.get("s") || tickers[0].symbol).toUpperCase();
+      if (!tickers.some(t => t.symbol === activeSym)) activeSym = tickers[0].symbol;
+
+      const chartOpts = {
+        mode: "candle",
+        range: 90,
+        showSR: true,
+        showSMA20: true,
+        showSMA50: true,
+        showSMA200: false,
+      };
+
+      const switcherStrip = document.getElementById("switcherStrip");
+      const chartStage = document.getElementById("chartStage");
+
+      function renderTooltipEl() {
+        let el = document.getElementById("chartTooltip");
+        if (!el) {
+          el = document.createElement("div");
+          el.id = "chartTooltip";
+          el.className = "chart-tooltip";
+          chartStage.appendChild(el);
+        }
+        return el;
+      }
+
+      function pctDiff(target, spot) {
+        if (!Number.isFinite(target) || !Number.isFinite(spot) || spot <= 0) return "—";
+        const d = ((target - spot) / spot) * 100;
+        return `${d >= 0 ? "+" : ""}${d.toFixed(1)}%`;
+      }
+
+      function renderChartOnly(ticker) {
+        const tip = renderTooltipEl();
+        const wrap = document.createElement("div");
+        chartStage.innerHTML = "";
+        chartStage.appendChild(wrap);
+        chartStage.appendChild(tip);
+
+        const res = ML.renderInteractiveChart(wrap, tip, ticker, chartOpts) || { hasHistory: false, barCount: 0 };
+        const tag = document.getElementById("chartSourceTag");
+        const note = document.getElementById("chartNote");
+        if (res.hasHistory) {
+          tag.className = "badge badge-green";
+          tag.textContent = `${res.barCount} Daily Bars`;
+          note.innerHTML = `<span>Hover or drag over the chart to inspect exact daily O/H/L/C and SMAs. Red shaded zone = Resistance (R1–R2) · Green shaded zone = Support (S1–S2).</span><span class="mono">Updated: ${ML.escapeHtml(meta.snapshotDate || "—")}</span>`;
+        } else {
+          tag.className = "badge badge-amber";
+          tag.textContent = "S/R Price Ladder";
+          note.innerHTML = `<span>Showing exact-scale Support/Resistance &amp; SMA ladder. Run GitHub Actions once with the updated script to load 90-day interactive OHLC candles.</span><span class="mono">Updated: ${ML.escapeHtml(meta.snapshotDate || "—")}</span>`;
+        }
+      }
+
+      function renderPage(sym) {
+        activeSym = sym;
+        const idx = tickers.findIndex(t => t.symbol === sym);
+        const t = tickers[idx];
+        const lv = ML.getLevels(t);
+        const dte = meta.dteWindow || "60–90 DTE";
+
+        document.title = `${t.symbol} Chart & Analysis — MarketLens`;
+        history.replaceState(null, "", `?s=${encodeURIComponent(t.symbol)}`);
+
+        /* Switcher pills */
+        switcherStrip.innerHTML = tickers.map(item =>
+          `<button type="button" class="ticker-pill ${item.symbol === sym ? "active" : ""}" data-sym="${item.symbol}">${item.symbol}</button>`
+        ).join("");
+        switcherStrip.querySelectorAll("[data-sym]").forEach(btn => {
+          btn.addEventListener("click", () => renderPage(btn.dataset.sym));
+        });
+
+        /* Hero */
+        const chgLine = Number.isFinite(lv.chgPct)
+          ? `<span style="color:${lv.chgPct >= 0 ? "var(--green)" : "var(--red)"};">${lv.chgPct >= 0 ? "+" : ""}${lv.chgPct.toFixed(2)}% 1D</span> · ${ML.escapeHtml(t.preMarket)}`
+          : ML.escapeHtml(t.preMarket || "Pre-market: Unavailable");
+
+        document.getElementById("detailHero").innerHTML = `
+          <div class="dh-left">
+            <h1>
+              <span>${ML.escapeHtml(t.symbol)}</span>
+              <span class="badge ${t.badgeClass}">${ML.escapeHtml(t.biasLabel)}</span>
+              <span class="badge badge-muted">${ML.escapeHtml(t.category)}</span>
+            </h1>
+            <div class="dh-sub">${ML.escapeHtml(t.name)} · Snapshot: ${ML.escapeHtml(meta.snapshotDate || "—")}</div>
+          </div>
+          <div class="dh-price-block">
+            <div class="dh-price num">${ML.escapeHtml(t.price)}</div>
+            <div class="dh-chg num">${chgLine}</div>
+          </div>
+        `;
+
+        document.getElementById("chartHeading").textContent = `${t.symbol} Stock Chart & Support / Resistance`;
+        renderChartOnly(t);
+
+        /* Levels Table */
+        const rows = [
+          { name: "Resistance R2", badge: "badge-red", text: t.r2, num: lv.r2 },
+          { name: "Resistance R1", badge: "badge-red", text: t.r1, num: lv.r1 },
+          { name: "Current Spot / Range", badge: "badge-blue", text: t.price, num: lv.spot, isSpot: true },
+          { name: "Support S1", badge: "badge-green", text: t.s1, num: lv.s1 },
+          { name: "Support S2", badge: "badge-green", text: t.s2, num: lv.s2 },
+        ];
+        document.getElementById("levelsTable").innerHTML = rows.map(r => `
+          <tr>
+            <td><span class="badge ${r.badge}">${r.name}</span></td>
+            <td class="mono">${ML.escapeHtml(r.text)}</td>
+            <td class="mono" style="color:${r.isSpot ? "var(--primary)" : "var(--text-muted)"};">${r.isSpot ? "—" : pctDiff(r.num, lv.spot)}</td>
+          </tr>
+        `).join("");
+
+        /* Momentum Panel */
+        function smaRow(label, color, text, num) {
+          const vs = Number.isFinite(num) && Number.isFinite(lv.spot)
+            ? `<span style="color:${lv.spot >= num ? "var(--green)" : "var(--red)"};font-weight:600;">${lv.spot >= num ? "Above" : "Below"} (${pctDiff(lv.spot, num)})</span>`
+            : `<span style="color:var(--text-faint);">—</span>`;
+          return `
+            <tr>
+              <td><span class="swatch" style="background:${color};margin-right:6px;"></span>${label}</td>
+              <td class="mono">${ML.escapeHtml(text)}</td>
+              <td style="text-align:right;font-size:12px;">${vs}</td>
+            </tr>
+          `;
+        }
+        document.getElementById("momentumPanel").innerHTML = `
+          <table class="levels-table" style="margin-bottom:14px;">
+            ${smaRow("20-day SMA", "var(--sma20)", t.sma20, lv.sma20)}
+            ${smaRow("50-day SMA", "var(--sma50)", t.sma50, lv.sma50)}
+            ${smaRow("200-day SMA", "var(--sma200)", t.sma200, lv.sma200)}
+          </table>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;padding-top:6px;">
+            <div>
+              <div style="font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--text-muted);font-weight:600;margin-bottom:4px;">RSI(14) Gauge</div>
+              ${ML.renderRsiGauge(t.rsi, lv.rsi)}
+            </div>
+            <div style="flex:1;min-width:180px;">
+              <div style="font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--text-muted);font-weight:600;margin-bottom:4px;">MACD (12, 26, 9)</div>
+              <div class="mono" style="font-size:12.5px;color:var(--text);">${ML.escapeHtml(t.macd || "Unavailable")}</div>
+            </div>
+          </div>
+        `;
+
+        /* Entry Playbook */
+        document.getElementById("playbookPanel").innerHTML = `
+          <div class="play-box pullback">
+            <div class="play-label">Pullback Entry &amp; Invalidation</div>
+            <div style="font-size:13px;font-weight:500;">${ML.escapeHtml(t.pullback)}</div>
+          </div>
+          <div class="play-box breakout">
+            <div class="play-label">Breakout Entry &amp; Invalidation</div>
+            <div style="font-size:13px;font-weight:500;">${ML.escapeHtml(t.breakout)}</div>
+          </div>
+        `;
+
+        /* Options Panel */
+        document.getElementById("optionsPanel").innerHTML = `
+          <div class="options-callout">
+            <div class="options-callout-head">
+              <span>${ML.escapeHtml(t.setupShort)}</span>
+              <span>${ML.escapeHtml(dte)}</span>
+            </div>
+            <p style="margin:0 0 10px;font-size:13px;color:var(--text);">${ML.escapeHtml(t.setupDetail)}</p>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;color:var(--text-muted);">
+              <span class="mono">IV30: ${ML.escapeHtml(t.iv30)} · IVR: ${ML.escapeHtml(t.ivRank)}</span>
+              <a href="options.html" style="color:var(--primary);font-weight:600;">Full Playbook →</a>
+            </div>
+          </div>
+        `;
+
+        /* Prev / Next */
+        const prevT = tickers[(idx - 1 + tickers.length) % tickers.length];
+        const nextT = tickers[(idx + 1) % tickers.length];
+        document.getElementById("prevNextBar").innerHTML = `
+          <a href="ticker.html?s=${encodeURIComponent(prevT.symbol)}" class="btn">← ${prevT.symbol}</a>
+          <a href="index.html" class="btn">Back to Overview</a>
+          <a href="ticker.html?s=${encodeURIComponent(nextT.symbol)}" class="btn">${nextT.symbol} →</a>
+        `;
+
+        document.getElementById("footerMeta").textContent =
+          `Snapshot: ${meta.snapshotDate || "—"} · Auto-refreshed via GitHub Actions + Vercel`;
+      }
+
+      /* Toolbar listeners */
+      document.querySelectorAll("[data-mode]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          chartOpts.mode = btn.dataset.mode;
+          document.querySelectorAll("[data-mode]").forEach(b => b.classList.toggle("active", b === btn));
+          renderChartOnly(tickers.find(t => t.symbol === activeSym));
+        });
+      });
+
+      document.querySelectorAll("[data-range]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          chartOpts.range = parseInt(btn.dataset.range, 10);
+          document.querySelectorAll("[data-range]").forEach(b => b.classList.toggle("active", b === btn));
+          renderChartOnly(tickers.find(t => t.symbol === activeSym));
+        });
+      });
+
+      document.querySelectorAll("[data-toggle]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const k = btn.dataset.toggle;
+          chartOpts[k] = !chartOpts[k];
+          btn.classList.toggle("on", chartOpts[k]);
+          renderChartOnly(tickers.find(t => t.symbol === activeSym));
+        });
+      });
+
+      renderPage(activeSym);
+    })();
+  </script>
+</body>
+</html>

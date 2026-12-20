@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MarketLens — 60–90 DTE Options Playbook</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header id="topbar"></header>
+
+  <main class="container">
+    <section class="page-hero">
+      <div>
+        <h1>60–90 DTE Options Playbook</h1>
+        <p id="optSubtitle">Structured vertical spreads, diagonals, and directional setups grouped by market bias.</p>
+      </div>
+      <div class="hero-actions">
+        <a href="index.html" class="btn">← Overview</a>
+        <a href="ticker.html?s=MU" class="btn btn-primary">Inspect Charts →</a>
+      </div>
+    </section>
+
+    <div class="notice">
+      <span>⚠️</span>
+      <div><strong>Live option quotes, Greeks &amp; IV Rank disclaimer:</strong> Daily OHLC refreshes do not include live options chain pricing or IV Rank. Where IV Rank is unavailable, it is explicitly marked <strong>Unavailable</strong> rather than estimated — always confirm live bid/ask, IV, and earnings dates in your broker before trading.</div>
+    </div>
+
+    <!-- Strategy Guide -->
+    <div class="guide-grid">
+      <div class="card">
+        <span class="badge badge-green" style="margin-bottom:8px;">Low / Subdued IV</span>
+        <h3 style="margin:4px 0 6px;font-size:15px;">Debit Spreads &amp; Diagonals</h3>
+        <p style="margin:0;font-size:12.5px;color:var(--text-secondary);">When IV Rank is low, options are relatively inexpensive — long calls/puts, debit verticals, and calendar/diagonal spreads benefit from directional moves and potential IV expansion.</p>
+      </div>
+      <div class="card">
+        <span class="badge badge-amber" style="margin-bottom:8px;">Elevated IV</span>
+        <h3 style="margin:4px 0 6px;font-size:15px;">Defined-Risk Credit / Vertical Spreads</h3>
+        <p style="margin:0;font-size:12.5px;color:var(--text-secondary);">When IV is elevated, selling an offsetting leg (bull put or bear call vertical) helps reduce vega exposure and lowers breakeven cost compared to naked long options.</p>
+      </div>
+      <div class="card">
+        <span class="badge badge-purple" style="margin-bottom:8px;">±3x Leveraged ETFs</span>
+        <h3 style="margin:4px 0 6px;font-size:15px;">Avoid Long 60–90 DTE Decay</h3>
+        <p style="margin:0;font-size:12.5px;color:var(--text-secondary);"><strong>TQQQ</strong> and <strong>SQQQ</strong> reset daily — multi-month option holds suffer volatility drag. Express 60–90 DTE Nasdaq views via <strong>QQQ</strong> verticals whenever possible.</p>
+      </div>
+    </div>
+
+    <div id="groupedSections"></div>
+
+    <footer>
+      <span id="footerMeta">Snapshot Date: —</span>
+      <span>Informational market analysis only — not financial advice.</span>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+  <script>
+    (async function () {
+      const ML = window.MarketLens;
+      const data = await ML.loadDashboardData();
+      if (!data || !Array.isArray(data.tickers)) {
+        ML.mountTopbar("options", { statusLabel: "Data Unavailable", statusBadgeClass: "badge-red" });
+        return;
+      }
+
+      const meta = data.meta || {};
+      const tickers = data.tickers;
+      const dte = meta.dteWindow || "60–90 DTE";
+      ML.mountTopbar("options", meta);
+      document.getElementById("optSubtitle").textContent =
+        `Target expiration window: ${dte} · Grouped by technical bias with direct links to each ticker's interactive S/R chart.`;
+      document.getElementById("footerMeta").textContent =
+        `Snapshot: ${meta.snapshotDate || "—"} · Auto-refreshed via GitHub Actions + Vercel`;
+
+      const groups = [
+        {
+          title: "Bullish Setups",
+          sub: "Favor pullbacks to S1 / reclaimed SMAs or confirmed breakouts above R1",
+          items: tickers.filter(t => t.biasGroup === "Bullish"),
+        },
+        {
+          title: "Neutral / Range Setups",
+          sub: "Wait for directional break outside S1–R1 or use defined-risk index spreads",
+          items: tickers.filter(t => t.biasGroup === "Neutral" && !["TQQQ", "SQQQ"].includes(t.symbol)),
+        },
+        {
+          title: "Bearish Setups",
+          sub: "Watch rejection at overhead resistance / SMAs or breakdowns below S1",
+          items: tickers.filter(t => t.biasGroup === "Bearish"),
+        },
+        {
+          title: "±3x Leveraged ETF Hedges (TQQQ / SQQQ)",
+          sub: "Prefer QQQ 60–90 DTE verticals to avoid daily-reset compounding decay",
+          items: tickers.filter(t => ["TQQQ", "SQQQ"].includes(t.symbol)),
+        },
+      ];
+
+      document.getElementById("groupedSections").innerHTML = groups
+        .filter(g => g.items.length)
+        .map(g => `
+          <div class="section-head">
+            <h2>${g.title} (${g.items.length})</h2>
+            <span>${g.sub}</span>
+          </div>
+          <div class="opt-group-grid">
+            ${g.items.map(t => `
+              <a href="ticker.html?s=${encodeURIComponent(t.symbol)}" class="opt-card">
+                <div class="macro-top">
+                  <div>
+                    <span class="macro-sym">${ML.escapeHtml(t.symbol)}</span>
+                    <div class="cell-sub">${ML.escapeHtml(t.name)}</div>
+                  </div>
+                  <span class="badge ${t.badgeClass}">${ML.escapeHtml(t.biasLabel)}</span>
+                </div>
+                <div style="display:flex;justify-content:space-between;align-items:baseline;">
+                  <span class="num" style="font-size:17px;font-weight:700;">${ML.escapeHtml(t.price)}</span>
+                  <span class="mono" style="font-size:11px;color:var(--text-muted);">IVR: ${ML.escapeHtml(t.ivRank)}</span>
+                </div>
+                <div style="font-size:12px;color:var(--text-muted);" class="num">
+                  <span style="color:var(--green);font-weight:600;">S1 ${ML.escapeHtml(t.s1)}</span> ·
+                  <span style="color:var(--red);font-weight:600;">R1 ${ML.escapeHtml(t.r1)}</span> ·
+                  IV30 ${ML.escapeHtml(t.iv30)}
+                </div>
+                <div class="setup-box" style="margin-top:0;">
+                  <div style="font-size:11px;font-weight:700;color:var(--primary);text-transform:uppercase;letter-spacing:.04em;margin-bottom:3px;">${ML.escapeHtml(t.setupShort)}</div>
+                  <div style="font-size:12.3px;color:var(--text-secondary);">${ML.escapeHtml(t.setupDetail)}</div>
+                </div>
+                <div class="setup-foot"><span>Open ${t.symbol} Chart</span><span>→</span></div>
+              </a>
+            `).join("")}
+          </div>
+        `).join("");
+    })();
+  </script>
+</body>
+</html>

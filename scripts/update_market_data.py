@@ -82,17 +82,21 @@ def fetch_tiingo_chart(symbol: str, api_key: str) -> dict | None:
         print(f"[warn] {symbol} (tiingo): insufficient bars returned", file=sys.stderr)
         return None
 
-    highs, lows, closes = [], [], []
+    dates, opens, highs, lows, closes = [], [], [], [], []
     last_date = ""
     for row in rows:
         try:
+            date_s = str(row.get("date", ""))[:10]
+            o = float(row.get("adjOpen") if row.get("adjOpen") is not None else row["open"])
             h = float(row.get("adjHigh") if row.get("adjHigh") is not None else row["high"])
             l = float(row.get("adjLow") if row.get("adjLow") is not None else row["low"])
             c = float(row.get("adjClose") if row.get("adjClose") is not None else row["close"])
+            dates.append(date_s)
+            opens.append(o)
             highs.append(h)
             lows.append(l)
             closes.append(c)
-            last_date = str(row.get("date", ""))[:10]
+            last_date = date_s
         except (KeyError, TypeError, ValueError):
             continue
 
@@ -101,11 +105,12 @@ def fetch_tiingo_chart(symbol: str, api_key: str) -> dict | None:
 
     return {
         "source": f"Tiingo ({last_date})",
+        "dates": dates,
         "meta": {
             "regularMarketPrice": closes[-1],
             "chartPreviousClose": closes[-2] if len(closes) >= 2 else closes[-1],
         },
-        "indicators": {"quote": [{"high": highs, "low": lows, "close": closes}]},
+        "indicators": {"quote": [{"open": opens, "high": highs, "low": lows, "close": closes}]},
     }
 
 
@@ -132,14 +137,17 @@ def fetch_twelvedata_chart(symbol: str, api_key: str) -> dict | None:
         print(f"[warn] {symbol} (twelvedata): {msg}", file=sys.stderr)
         return None
 
-    highs, lows, closes = [], [], []
+    dates, opens, highs, lows, closes = [], [], [], [], []
     last_date = ""
     for row in values:
         try:
+            date_s = str(row.get("datetime", ""))[:10]
+            dates.append(date_s)
+            opens.append(float(row["open"]))
             highs.append(float(row["high"]))
             lows.append(float(row["low"]))
             closes.append(float(row["close"]))
-            last_date = str(row.get("datetime", ""))[:10]
+            last_date = date_s
         except (KeyError, TypeError, ValueError):
             continue
 
@@ -148,11 +156,12 @@ def fetch_twelvedata_chart(symbol: str, api_key: str) -> dict | None:
 
     return {
         "source": f"Twelve Data ({last_date})",
+        "dates": dates,
         "meta": {
             "regularMarketPrice": closes[-1],
             "chartPreviousClose": closes[-2] if len(closes) >= 2 else closes[-1],
         },
-        "indicators": {"quote": [{"high": highs, "low": lows, "close": closes}]},
+        "indicators": {"quote": [{"open": opens, "high": highs, "low": lows, "close": closes}]},
     }
 
 
@@ -188,11 +197,12 @@ def fetch_stooq_chart(symbol: str) -> dict | None:
     for row in reader:
         try:
             date_s = (row.get("Date") or "").strip()
+            o = float(row["Open"])
             h = float(row["High"])
             l = float(row["Low"])
             c = float(row["Close"])
             if date_s:
-                rows.append((date_s, h, l, c))
+                rows.append((date_s, o, h, l, c))
         except (KeyError, TypeError, ValueError):
             continue
 
@@ -200,10 +210,11 @@ def fetch_stooq_chart(symbol: str) -> dict | None:
         return None
 
     rows.sort(key=lambda r: r[0])
-    last_date, _, _, last_close = rows[-1]
-    prev_close = rows[-2][3] if len(rows) >= 2 else last_close
+    last_date, _, _, _, last_close = rows[-1]
+    prev_close = rows[-2][4] if len(rows) >= 2 else last_close
     return {
         "source": f"Stooq ({last_date})",
+        "dates": [r[0] for r in rows],
         "meta": {
             "regularMarketPrice": last_close,
             "chartPreviousClose": prev_close,
@@ -211,9 +222,10 @@ def fetch_stooq_chart(symbol: str) -> dict | None:
         "indicators": {
             "quote": [
                 {
-                    "high": [r[1] for r in rows],
-                    "low": [r[2] for r in rows],
-                    "close": [r[3] for r in rows],
+                    "open": [r[1] for r in rows],
+                    "high": [r[2] for r in rows],
+                    "low": [r[3] for r in rows],
+                    "close": [r[4] for r in rows],
                 }
             ]
         },
@@ -371,18 +383,27 @@ def build_ticker_entry(
     raw_closes = quote.get("close") or []
     raw_highs = quote.get("high") or []
     raw_lows = quote.get("low") or []
+    raw_opens = quote.get("open") or [None] * len(raw_closes)
+    raw_dates = chart.get("dates") or [
+        dt.datetime.fromtimestamp(ts, tz=dt.timezone.utc).strftime("%Y-%m-%d")
+        for ts in (chart.get("timestamp") or [])
+    ]
+    if len(raw_dates) < len(raw_closes):
+        raw_dates = [""] * len(raw_closes)
 
     bars = [
-        (h, l, c)
-        for h, l, c in zip(raw_highs, raw_lows, raw_closes)
+        (d, o if o is not None else c, h, l, c)
+        for d, o, h, l, c in zip(raw_dates, raw_opens, raw_highs, raw_lows, raw_closes)
         if h is not None and l is not None and c is not None
     ]
     if len(bars) < 5:
         return None
 
-    highs = [b[0] for b in bars]
-    lows = [b[1] for b in bars]
-    closes = [b[2] for b in bars]
+    dates = [b[0] for b in bars]
+    opens = [b[1] for b in bars]
+    highs = [b[2] for b in bars]
+    lows = [b[3] for b in bars]
+    closes = [b[4] for b in bars]
 
     spot = float(meta.get("regularMarketPrice") or closes[-1])
     prev_close = closes[-2] if len(closes) >= 2 else float(meta.get("chartPreviousClose") or spot)
@@ -480,6 +501,35 @@ def build_ticker_entry(
     else:
         sma_note = ""
 
+    # Build compact 90-day OHLC + rolling SMA history for interactive charts
+    def rolling_sma(vals: list[float], period: int) -> list[float | None]:
+        out: list[float | None] = []
+        running = 0.0
+        for i, v in enumerate(vals):
+            running += v
+            if i >= period:
+                running -= vals[i - period]
+            out.append(round(running / period, 2) if i >= period - 1 else None)
+        return out
+
+    rs20 = rolling_sma(closes, 20)
+    rs50 = rolling_sma(closes, 50)
+    rs200 = rolling_sma(closes, 200)
+    start_idx = max(0, len(closes) - 90)
+    history = [
+        {
+            "d": dates[i],
+            "o": round(opens[i], 2),
+            "h": round(highs[i], 2),
+            "l": round(lows[i], 2),
+            "c": round(closes[i], 2),
+            "s20": rs20[i],
+            "s50": rs50[i],
+            "s200": rs200[i],
+        }
+        for i in range(start_idx, len(closes))
+    ]
+
     return {
         "symbol": symbol,
         "name": name,
@@ -507,6 +557,23 @@ def build_ticker_entry(
         "breakout": breakout,
         "setupShort": setup_short,
         "setupDetail": setup_detail,
+        "levels": {
+            "spot": round(spot, 2),
+            "prevClose": round(prev_close, 2),
+            "chgPct": round(chg_pct, 2),
+            "sma20": round(s20, 2) if s20 is not None else None,
+            "sma50": round(s50, 2) if s50 is not None else None,
+            "sma200": round(s200, 2) if s200 is not None else None,
+            "rsi": round(rsi, 1) if rsi is not None else None,
+            "s1": s1,
+            "s2": s2,
+            "r1": r1,
+            "r2": r2,
+            "macdLine": round(macd[0], 2) if macd is not None else None,
+            "macdSignal": round(macd[1], 2) if macd is not None else None,
+            "macdHist": round(macd[2], 2) if macd is not None else None,
+        },
+        "history": history,
         "_score": (1 if bias_group == "Bullish" else (-1 if bias_group == "Bearish" else 0)),
         "_rsiVal": rsi if rsi is not None else 50.0,
         "_chgPct": chg_pct,
