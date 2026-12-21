@@ -1,0 +1,119 @@
+//@version=5
+indicator("Clean S/R + 9/21 EMA & Entry Points", shorttitle="Clean S/R + EMA", overlay=true, max_lines_count=25, max_labels_count=25)
+
+// ── Inputs ────────────────────────────────────────────────────────────────────
+grpSR        = "Support & Resistance (Straight Horizontal Lines)"
+showR2       = input.bool(true, "Show R2", group=grpSR)
+showR1       = input.bool(true, "Show R1", group=grpSR)
+showS1       = input.bool(true, "Show S1", group=grpSR)
+showS2       = input.bool(true, "Show S2", group=grpSR)
+srMode       = input.string("Daily Classic Pivots", "Level Source", options=["Daily Classic Pivots", "20-Day Swing + Pivots", "Custom"], group=grpSR)
+customR2     = input.float(695.0, "Custom R2", step=0.5, group=grpSR)
+customR1     = input.float(681.0, "Custom R1", step=0.5, group=grpSR)
+customS1     = input.float(656.0, "Custom S1", step=0.5, group=grpSR)
+customS2     = input.float(606.0, "Custom S2", step=0.5, group=grpSR)
+
+grpEMA       = "9 / 21 EMA & Entry Points"
+showEMA      = input.bool(true, "Show 9 & 21 EMA", group=grpEMA)
+emaFastLen   = input.int(9,  "Fast EMA Length", minval=1, group=grpEMA)
+emaSlowLen   = input.int(21, "Slow EMA Length", minval=1, group=grpEMA)
+showEntries  = input.bool(true, "Show BUY / SHORT Entry Labels", group=grpEMA)
+showLastLine = input.bool(true, "Show Straight Line at Last Entry", group=grpEMA)
+useFilter    = input.bool(false, "Filter Entries (RSI 50 + Above-Avg Vol)", group=grpEMA)
+
+grpOpt       = "Optional Options OI Walls (OFF by default)"
+showWalls    = input.bool(false, "Show Call Wall / Put Wall / Max Pain", group=grpOpt)
+expiryPreset = input.string("Jan 15, 2027", "SPY/QQQ Expiry", options=["Dec 21, 2026", "Dec 24, 2026", "Jan 15, 2027"], group=grpOpt)
+
+// ── Daily S/R Levels (Prior Completed Session, Non-Repainting) ────────────────
+prevH   = request.security(syminfo.tickerid, "D", high[1], barmerge.gaps_off, barmerge.lookahead_on)
+prevL   = request.security(syminfo.tickerid, "D", low[1],  barmerge.gaps_off, barmerge.lookahead_on)
+prevC   = request.security(syminfo.tickerid, "D", close[1], barmerge.gaps_off, barmerge.lookahead_on)
+hi20    = request.security(syminfo.tickerid, "D", ta.highest(high, 20)[1], barmerge.gaps_off, barmerge.lookahead_on)
+lo20    = request.security(syminfo.tickerid, "D", ta.lowest(low, 20)[1],   barmerge.gaps_off, barmerge.lookahead_on)
+
+pivP    = (prevH + prevL + prevC) / 3.0
+r1Piv   = 2.0 * pivP - prevL
+s1Piv   = 2.0 * pivP - prevH
+r2Piv   = pivP + (prevH - prevL)
+s2Piv   = pivP - (prevH - prevL)
+
+float r2 = srMode == "Custom" ? customR2 : srMode == "20-Day Swing + Pivots" ? math.max(r2Piv, hi20) : r2Piv
+float r1 = srMode == "Custom" ? customR1 : r1Piv
+float s1 = srMode == "Custom" ? customS1 : s1Piv
+float s2 = srMode == "Custom" ? customS2 : srMode == "20-Day Swing + Pivots" ? math.min(s2Piv, lo20) : s2Piv
+
+// ── 9 & 21 EMA + Clean Entry Signals ──────────────────────────────────────────
+emaFast = ta.ema(close, emaFastLen)
+emaSlow = ta.ema(close, emaSlowLen)
+
+plot(showEMA ? emaFast : na, "EMA 9",  color=color.new(#0ea5e9, 0), linewidth=2)
+plot(showEMA ? emaSlow : na, "EMA 21", color=color.new(#f59e0b, 0), linewidth=2)
+
+rsiVal    = ta.rsi(close, 14)
+volOk     = volume > ta.sma(volume, 20)
+bullCross = ta.crossover(emaFast, emaSlow)
+bearCross = ta.crossunder(emaFast, emaSlow)
+
+bool longEntry  = bullCross and (not useFilter or (rsiVal > 50 and volOk))
+bool shortEntry = bearCross and (not useFilter or (rsiVal < 50 and volOk))
+
+plotshape(showEntries and longEntry,  title="BUY Entry (9/21 EMA)",   style=shape.labelup,   location=location.belowbar, color=color.new(#059669, 0), text="BUY",   textcolor=color.white, size=size.tiny)
+plotshape(showEntries and shortEntry, title="SHORT Entry (9/21 EMA)", style=shape.labeldown, location=location.abovebar, color=color.new(#dc2626, 0), text="SHORT", textcolor=color.white, size=size.tiny)
+
+var float  lastEntryPrice = na
+var string lastEntryTag   = ""
+var color  lastEntryCol   = color.new(#2563eb, 0)
+
+if longEntry
+    lastEntryPrice := close
+    lastEntryTag   := "BUY ENTRY"
+    lastEntryCol   := color.new(#059669, 0)
+else if shortEntry
+    lastEntryPrice := close
+    lastEntryTag   := "SHORT ENTRY"
+    lastEntryCol   := color.new(#dc2626, 0)
+
+// ── Optional SPY / QQQ OI Wall Presets (OFF by default) ───────────────────────
+sym   = syminfo.ticker
+isSPY = str.contains(sym, "SPY")
+isQQQ = str.contains(sym, "QQQ")
+float callWall = na
+float putWall  = na
+float maxPain  = na
+
+if isSPY
+    callWall := expiryPreset == "Dec 21, 2026" ? 730.0 : expiryPreset == "Dec 24, 2026" ? 735.0 : 750.0
+    putWall  := 700.0
+    maxPain  := expiryPreset == "Dec 21, 2026" ? 710.0 : expiryPreset == "Dec 24, 2026" ? 715.0 : 725.0
+else if isQQQ
+    callWall := expiryPreset == "Dec 21, 2026" ? 680.0 : expiryPreset == "Dec 24, 2026" ? 690.0 : 705.0
+    putWall  := expiryPreset == "Dec 21, 2026" ? 640.0 : expiryPreset == "Dec 24, 2026" ? 635.0 : 610.0
+    maxPain  := expiryPreset == "Dec 21, 2026" ? 650.0 : expiryPreset == "Dec 24, 2026" ? 655.0 : 665.0
+
+// ── Helper: Draw One Straight Horizontal Line + Right Label ───────────────────
+drawLevel(bool enabled, float price, string tag, color col, int width, string style) =>
+    var line ln  = na
+    var label lb = na
+    if barstate.islast
+        line.delete(ln)
+        label.delete(lb)
+        if enabled and not na(price)
+            ln := line.new(bar_index - 1, price, bar_index, price, xloc=xloc.bar_index, extend=extend.both, color=col, width=width, style=style)
+            lb := label.new(bar_index + 3, price, tag + "  $" + str.tostring(price, "#.##"), xloc=xloc.bar_index, style=label.style_label_left, color=col, textcolor=color.white, size=size.small)
+
+// ── Render Straight Lines Only ────────────────────────────────────────────────
+drawLevel(showR2, r2, "R2", color.new(#dc2626, 0), 2, line.style_dashed)
+drawLevel(showR1, r1, "R1", color.new(#dc2626, 0), 2, line.style_solid)
+drawLevel(showS1, s1, "S1", color.new(#059669, 0), 2, line.style_solid)
+drawLevel(showS2, s2, "S2", color.new(#059669, 0), 2, line.style_dashed)
+
+drawLevel(showLastLine and not na(lastEntryPrice), lastEntryPrice, lastEntryTag, lastEntryCol, 1, line.style_dashed)
+
+drawLevel(showWalls, callWall, "CALL WALL", color.new(#b91c1c, 0), 1, line.style_dotted)
+drawLevel(showWalls, maxPain,  "MAX PAIN",  color.new(#7c3aed, 0), 1, line.style_dotted)
+drawLevel(showWalls, putWall,  "PUT WALL",  color.new(#047857, 0), 1, line.style_dotted)
+
+// ── Alerts ────────────────────────────────────────────────────────────────────
+alertcondition(longEntry,  title="BUY Entry (9/21 EMA Cross Up)",    message="Clean S/R + EMA: 9 EMA crossed ABOVE 21 EMA (BUY entry).")
+alertcondition(shortEntry, title="SHORT Entry (9/21 EMA Cross Down)", message="Clean S/R + EMA: 9 EMA crossed BELOW 21 EMA (SHORT entry).")

@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MarketLens — 2. Stock Analysis</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header id="topbar"></header>
+
+  <main class="container">
+    <section class="page-hero">
+      <div>
+        <h1>Stock Analysis · 14-Ticker Watchlist</h1>
+        <p id="stocksSubtitle">Macro pulse, technical screener, high-probability stock trades, 6-month targets, and Wall Street intraday &amp; swing framework.</p>
+      </div>
+      <div class="hero-actions">
+        <a href="index.html" class="btn">← 1. News</a>
+        <a href="ticker.html?s=SPY" class="btn btn-primary">Interactive Charts →</a>
+        <a href="options.html" class="btn">3. Options →</a>
+      </div>
+    </section>
+
+    <div class="jump-strip" aria-label="Jump to section">
+      <a href="#macro-pulse" class="jump-pill">Macro Pulse ↓</a>
+      <a href="#top3" class="jump-pill">Top 3 Setups ↓</a>
+      <a href="#screener" class="jump-pill">14-Stock Screener ↓</a>
+      <a href="#high-prob-trades" class="jump-pill">High-Prob Trades ↓</a>
+      <a href="#targets" class="jump-pill">6-Mo Targets ↓</a>
+      <a href="#ws-framework" class="jump-pill">WS Checklist ↓</a>
+    </div>
+
+    <div class="notice">
+      <span>ℹ️</span>
+      <div><strong>Informational market analysis only — not financial advice.</strong> Click any ticker row or card to open its full interactive candlestick chart &amp; S/R ladder.</div>
+    </div>
+
+    <!-- KPI Strip -->
+    <section class="kpi-strip" id="kpiStrip"></section>
+
+    <!-- Macro Pulse -->
+    <section id="macro-pulse">
+      <div class="section-head">
+        <h2>Macro Pulse</h2>
+        <span>SPY · QQQ · TQQQ / SQQQ · GLD</span>
+      </div>
+      <div class="macro-grid" id="macroGrid"></div>
+    </section>
+
+    <!-- Top 3 High-Conviction Setups -->
+    <section id="top3">
+      <div class="section-head">
+        <h2>Top 3 High-Conviction Setups</h2>
+        <span id="dteLabel">Target expiration window: —</span>
+      </div>
+      <div class="top3-grid" id="top3Grid"></div>
+    </section>
+
+    <!-- 14-Ticker Screener -->
+    <section id="screener">
+      <div class="section-head">
+        <h2>All 14 Watchlist Stocks</h2>
+        <span id="matchCount">Showing 0 tickers</span>
+      </div>
+
+      <div class="controls-bar">
+        <div class="search-wrap">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input type="search" id="searchInput" placeholder="Search ticker, name, or setup…" aria-label="Search tickers" />
+        </div>
+        <div class="controls-right">
+          <div class="pills" id="filterPills"></div>
+          <div class="segmented" role="group" aria-label="View mode">
+            <button type="button" class="seg-btn active" data-view="table">Table</button>
+            <button type="button" class="seg-btn" data-view="grid">Cards</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="table-card" id="tableWrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th data-sort="symbol">Ticker ↕</th>
+              <th data-sort="spotMid">Price / 1D ↕</th>
+              <th>30d Trend</th>
+              <th data-sort="biasGroup">Bias ↕</th>
+              <th>RSI(14)</th>
+              <th>Support (S1 / S2)</th>
+              <th>Resistance (R1 / R2)</th>
+              <th>60–90 DTE Setup</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+      </div>
+
+      <section class="ticker-grid" id="cardGrid" hidden></section>
+      <div class="empty-state" id="emptyState" hidden>No tickers match the current search and filter.</div>
+    </section>
+
+    <!-- High-Probability Stock Trade Setups -->
+    <section id="high-prob-trades"></section>
+
+    <!-- 6-Month Targets & Wall Street 2027 Forecasts -->
+    <section id="targets"></section>
+
+    <!-- Wall Street Trader Framework + Intraday / Swing Rules -->
+    <section id="ws-framework"></section>
+
+    <footer>
+      <span id="footerMeta">Snapshot Date: —</span>
+      <span>Informational market analysis only — not financial advice. Verify live quotes before trading.</span>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+  <script>
+    (async function () {
+      const ML = window.MarketLens;
+      const data = await ML.loadDashboardData();
+      if (!data || !Array.isArray(data.tickers)) {
+        ML.mountTopbar("stocks", { statusLabel: "Data Unavailable", statusBadgeClass: "badge-red" });
+        document.getElementById("emptyState").hidden = false;
+        document.getElementById("emptyState").textContent = "Could not load data.json. Run via local server or check deployment.";
+        return;
+      }
+
+      const meta = data.meta || {};
+      const tickers = data.tickers;
+      const bySym = Object.fromEntries(tickers.map(t => [t.symbol, t]));
+
+      ML.mountTopbar("stocks", meta);
+      document.getElementById("dteLabel").textContent = `Target expiration window: ${meta.dteWindow || "60–90 DTE"}`;
+      document.getElementById("footerMeta").textContent =
+        `Snapshot: ${meta.snapshotDate || "—"} · Auto-refreshed via GitHub Actions + Vercel`;
+
+      /* KPI Strip */
+      const bull = tickers.filter(t => t.biasGroup === "Bullish").length;
+      const neut = tickers.filter(t => t.biasGroup === "Neutral").length;
+      const bear = tickers.filter(t => t.biasGroup === "Bearish").length;
+      const rsiNums = tickers.map(t => ML.getLevels(t).rsi).filter(Number.isFinite);
+      const avgRsi = rsiNums.length ? (rsiNums.reduce((a, b) => a + b, 0) / rsiNums.length).toFixed(1) : "—";
+      const withHist = tickers.filter(t => Array.isArray(t.history) && t.history.length >= 5).length;
+
+      document.getElementById("kpiStrip").innerHTML = `
+        <div class="kpi"><div class="kpi-label">Bullish Bias</div><div class="kpi-value num" style="color:var(--green);">${bull}</div><div class="kpi-sub">of ${tickers.length} tickers</div></div>
+        <div class="kpi"><div class="kpi-label">Neutral / Hedge</div><div class="kpi-value num" style="color:var(--primary);">${neut}</div><div class="kpi-sub">includes ±3x ETFs</div></div>
+        <div class="kpi"><div class="kpi-label">Bearish Bias</div><div class="kpi-value num" style="color:var(--red);">${bear}</div><div class="kpi-sub">of ${tickers.length} tickers</div></div>
+        <div class="kpi"><div class="kpi-label">Average RSI(14)</div><div class="kpi-value num">${avgRsi}</div><div class="kpi-sub">across ${rsiNums.length} reported</div></div>
+        <div class="kpi"><div class="kpi-label">Chart History</div><div class="kpi-value num">${withHist}/${tickers.length}</div><div class="kpi-sub">${withHist ? "90d OHLC candles" : "S/R ladder ready"}</div></div>
+      `;
+
+      /* Macro Cards */
+      document.getElementById("macroGrid").innerHTML = (data.macro || []).map(m => {
+        const primarySym = m.ticker.includes("TQQQ") ? "TQQQ" : m.ticker.split(" ")[0];
+        const t = bySym[primarySym];
+        return `
+          <a href="ticker.html?s=${encodeURIComponent(primarySym)}" class="macro-card">
+            <div class="macro-top">
+              <span class="macro-sym">${ML.escapeHtml(m.ticker)}</span>
+              <span class="badge ${m.badgeClass}">${ML.escapeHtml(m.badge)}</span>
+            </div>
+            <div class="macro-price num">${ML.escapeHtml(m.price)}</div>
+            <p class="macro-desc">${ML.escapeHtml(m.body)}</p>
+            <div class="macro-spark">${t ? ML.renderSparkline(t, 220, 38) : ""}</div>
+          </a>
+        `;
+      }).join("");
+
+      /* Top 3 Setups */
+      document.getElementById("top3Grid").innerHTML = (data.top3 || []).map(s => {
+        const t = bySym[s.symbol];
+        return `
+          <a href="ticker.html?s=${encodeURIComponent(s.symbol)}" class="setup-card">
+            <div class="setup-kicker">${ML.escapeHtml(s.rank)}</div>
+            <div class="setup-head">
+              <span class="setup-sym">${ML.escapeHtml(s.symbol)}</span>
+              <span class="setup-price num">${ML.escapeHtml(s.price)}</span>
+            </div>
+            ${t ? `<div>${ML.renderSparkline(t, 280, 42)}</div>` : ""}
+            <p class="setup-thesis">${ML.escapeHtml(s.thesis)}</p>
+            <div class="setup-box"><strong>Setup:</strong> ${ML.escapeHtml(s.action)}</div>
+            <div class="setup-foot"><span>Inspect Chart &amp; S/R Lines</span><span>→</span></div>
+          </a>
+        `;
+      }).join("");
+
+      /* Screener */
+      const FILTERS = [
+        { id: "all", label: `All (${tickers.length})` },
+        { id: "bullish", label: "Bullish" },
+        { id: "neutral", label: "Neutral" },
+        { id: "bearish", label: "Bearish" },
+        { id: "etf", label: "ETFs" },
+      ];
+      let state = { search: "", filter: "all", view: "table", sortKey: null, sortDir: 1 };
+
+      const filterPills = document.getElementById("filterPills");
+      const tableWrap = document.getElementById("tableWrap");
+      const tableBody = document.getElementById("tableBody");
+      const cardGrid = document.getElementById("cardGrid");
+      const emptyState = document.getElementById("emptyState");
+      const matchCount = document.getElementById("matchCount");
+
+      function renderPills() {
+        filterPills.innerHTML = FILTERS.map(f =>
+          `<button type="button" class="pill ${state.filter === f.id ? "active" : ""}" data-filter="${f.id}">${f.label}</button>`
+        ).join("");
+        filterPills.querySelectorAll("[data-filter]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            state.filter = btn.dataset.filter;
+            renderPills();
+            renderList();
+          });
+        });
+      }
+
+      function getFiltered() {
+        const q = state.search.trim().toLowerCase();
+        let list = tickers.filter(t => {
+          if (q && !(
+            t.symbol.toLowerCase().includes(q) ||
+            t.name.toLowerCase().includes(q) ||
+            (t.setupShort || "").toLowerCase().includes(q)
+          )) return false;
+          if (state.filter === "bullish") return t.biasGroup === "Bullish";
+          if (state.filter === "neutral") return t.biasGroup === "Neutral";
+          if (state.filter === "bearish") return t.biasGroup === "Bearish";
+          if (state.filter === "etf") return t.category === "ETF";
+          return true;
+        });
+        if (state.sortKey) {
+          const k = state.sortKey;
+          list = [...list].sort((a, b) => {
+            if (typeof a[k] === "number" && typeof b[k] === "number") return (a[k] - b[k]) * state.sortDir;
+            return String(a[k] ?? "").localeCompare(String(b[k] ?? "")) * state.sortDir;
+          });
+        }
+        return list;
+      }
+
+      function renderList() {
+        const list = getFiltered();
+        matchCount.textContent = `Showing ${list.length} of ${tickers.length} tickers`;
+        emptyState.hidden = list.length > 0;
+        tableWrap.hidden = state.view !== "table" || list.length === 0;
+        cardGrid.hidden = state.view !== "grid" || list.length === 0;
+
+        tableBody.innerHTML = list.map(t => {
+          const lv = ML.getLevels(t);
+          const chg = Number.isFinite(lv.chgPct)
+            ? `<div class="cell-sub num" style="color:${lv.chgPct >= 0 ? "var(--green)" : "var(--red)"};font-weight:600;">${lv.chgPct >= 0 ? "+" : ""}${lv.chgPct.toFixed(2)}% 1D</div>`
+            : `<div class="cell-sub">${ML.escapeHtml(t.preMarket || "")}</div>`;
+          return `
+            <tr data-href="ticker.html?s=${encodeURIComponent(t.symbol)}">
+              <td><div class="cell-sym">${ML.escapeHtml(t.symbol)}</div><div class="cell-sub">${ML.escapeHtml(t.name)}</div></td>
+              <td><div class="num" style="font-weight:700;">${ML.escapeHtml(t.price)}</div>${chg}</td>
+              <td>${ML.renderSparkline(t, 108, 32)}</td>
+              <td><span class="badge ${t.badgeClass}">${ML.escapeHtml(t.biasLabel)}</span></td>
+              <td>${ML.renderRsiGauge(t.rsi, lv.rsi)}</td>
+              <td class="num"><div class="cell-sup">${ML.escapeHtml(t.s1)}</div><div class="cell-sub">S2: ${ML.escapeHtml(t.s2)}</div></td>
+              <td class="num"><div class="cell-res">${ML.escapeHtml(t.r1)}</div><div class="cell-sub">R2: ${ML.escapeHtml(t.r2)}</div></td>
+              <td style="max-width:210px;font-size:12.5px;color:var(--text-secondary);">${ML.escapeHtml(t.setupShort)}</td>
+              <td><a href="ticker.html?s=${encodeURIComponent(t.symbol)}" class="view-chart-btn">Chart →</a></td>
+            </tr>
+          `;
+        }).join("");
+
+        tableBody.querySelectorAll("tr[data-href]").forEach(row => {
+          row.addEventListener("click", e => {
+            if (e.target.closest("a")) return;
+            location.href = row.dataset.href;
+          });
+        });
+
+        cardGrid.innerHTML = list.map(t => {
+          const lv = ML.getLevels(t);
+          return `
+            <a href="ticker.html?s=${encodeURIComponent(t.symbol)}" class="mini-ticker-card">
+              <div class="macro-top">
+                <div><span class="macro-sym">${ML.escapeHtml(t.symbol)}</span><div class="cell-sub">${ML.escapeHtml(t.name)}</div></div>
+                <span class="badge ${t.badgeClass}">${ML.escapeHtml(t.biasLabel)}</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+                <span class="macro-price num">${ML.escapeHtml(t.price)}</span>
+                ${ML.renderRsiGauge(t.rsi, lv.rsi)}
+              </div>
+              <div>${ML.renderSparkline(t, 260, 44)}</div>
+              <div style="display:flex;justify-content:space-between;font-size:12px;" class="num">
+                <span class="cell-sup">S1 ${ML.escapeHtml(t.s1)}</span>
+                <span class="cell-res">R1 ${ML.escapeHtml(t.r1)}</span>
+              </div>
+              <div style="font-size:12px;color:var(--text-secondary);padding-top:6px;border-top:1px solid var(--border);">${ML.escapeHtml(t.setupShort)}</div>
+            </a>
+          `;
+        }).join("");
+      }
+
+      document.getElementById("searchInput").addEventListener("input", e => {
+        state.search = e.target.value;
+        renderList();
+      });
+      document.querySelectorAll("[data-view]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.view = btn.dataset.view;
+          document.querySelectorAll("[data-view]").forEach(b => b.classList.toggle("active", b === btn));
+          renderList();
+        });
+      });
+      document.querySelectorAll("thead th[data-sort]").forEach(th => {
+        th.addEventListener("click", () => {
+          const k = th.dataset.sort;
+          state.sortDir = state.sortKey === k ? state.sortDir * -1 : 1;
+          state.sortKey = k;
+          renderList();
+        });
+      });
+
+      renderPills();
+      renderList();
+
+      /* High-Probability Stock Trade Setups */
+      if (Array.isArray(data.highProbTrades) && data.highProbTrades.length) {
+        document.getElementById("high-prob-trades").innerHTML = `
+          <div class="section-head">
+            <h2>High-Probability Stock Trade Setups (${data.highProbTrades.length})</h2>
+            <span>Anchored to exact data.json SMAs &amp; S/R levels · Verify RVOL &amp; VWAP before entry</span>
+          </div>
+          <div class="card table-scroll">
+            <table class="compact-table">
+              <thead>
+                <tr>
+                  <th>Ticker</th><th>Setup Type &amp; Horizon</th><th>Entry Trigger</th><th>Invalidation / Stop</th><th>Target Zone</th><th>Est. R:R</th><th>Thesis / Edge</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${data.highProbTrades.map(tr => `
+                  <tr>
+                    <td><strong><a href="ticker.html?s=${encodeURIComponent(tr.symbol)}" style="color:var(--primary);">${ML.escapeHtml(tr.symbol)}</a></strong></td>
+                    <td><span class="badge ${tr.badgeClass}">${ML.escapeHtml(tr.type)}</span><div class="cell-sub" style="margin-top:3px;">${ML.escapeHtml(tr.horizon)}</div></td>
+                    <td class="mono">${ML.escapeHtml(tr.trigger)}</td>
+                    <td class="mono chg-neg">${ML.escapeHtml(tr.stop)}</td>
+                    <td class="mono chg-pos">${ML.escapeHtml(tr.target)}</td>
+                    <td class="mono" style="white-space:nowrap;"><strong>${ML.escapeHtml(tr.rr)}</strong></td>
+                    <td>${ML.escapeHtml(tr.rationale)}</td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+          <div class="cell-sub" style="margin-top:6px;">
+            Looking for SPY &amp; QQQ options spreads, OI walls, Max Pain &amp; copy-style orders?
+            <a href="options.html" style="color:var(--primary);font-weight:600;">Go to Page 3: Options →</a>
+          </div>
+        `;
+      }
+
+      /* 6-Month Targets & Wall Street 2027 Forecasts */
+      const tg = data.targets;
+      if (tg) {
+        document.getElementById("targets").innerHTML = `
+          <div class="section-head">
+            <h2>${ML.escapeHtml(tg.horizonLabel || "6-Month Targets")}</h2>
+            <span>SPX ref close: ${ML.escapeHtml(tg.spxRef || "—")}</span>
+          </div>
+          <div class="intel-grid-3" style="margin-bottom:14px;">
+            ${(tg.scenarios || []).map(s => `
+              <div class="scenario-card ${s.id}">
+                <div class="macro-top"><span class="badge ${s.badgeClass}">${ML.escapeHtml(s.label)}</span></div>
+                <div class="scenario-targets">
+                  <div class="scenario-metric"><div class="lbl">SPX</div><div class="val num">${ML.escapeHtml(s.spx)}</div><div class="sub">${ML.escapeHtml(s.spxSub)}</div></div>
+                  <div class="scenario-metric"><div class="lbl">SPY</div><div class="val num">${ML.escapeHtml(s.spy)}</div><div class="sub">${ML.escapeHtml(s.spySub)}</div></div>
+                  <div class="scenario-metric"><div class="lbl">QQQ</div><div class="val num">${ML.escapeHtml(s.qqq)}</div><div class="sub">${ML.escapeHtml(s.qqqSub)}</div></div>
+                </div>
+                <p style="margin:2px 0 0;font-size:12.2px;color:var(--text-secondary);"><strong>Triggers:</strong> ${ML.escapeHtml(s.trigger)}</p>
+              </div>
+            `).join("")}
+          </div>
+          <div class="card table-scroll">
+            <div class="mini-kicker"><span>Wall Street Full-Year 2027 S&amp;P 500 Forecasts</span><span>vs ${ML.escapeHtml(tg.spxRef || "7,301.33")}</span></div>
+            <table class="compact-table">
+              <thead><tr><th>Firm</th><th>2027 Target</th><th>Implied Chg</th><th>Key Thesis</th></tr></thead>
+              <tbody>
+                ${(tg.wallStreet2027 || []).map(w => `
+                  <tr>
+                    <td><strong>${ML.escapeHtml(w.firm)}</strong></td>
+                    <td class="mono"><strong>${ML.escapeHtml(w.spx)}</strong></td>
+                    <td class="mono chg-pos">${ML.escapeHtml(w.implied)}</td>
+                    <td>${ML.escapeHtml(w.thesis)}</td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+          <div class="cell-sub" style="margin-top:6px;">${ML.escapeHtml(tg.disclaimer || "")}</div>
+        `;
+      }
+
+      /* Wall Street Framework + Intraday / Swing Rules */
+      const tf = data.traderFramework;
+      const pb = data.playbook;
+      if (tf || pb) {
+        const fwList = (items) => (items || []).map(x => `
+          <li class="event-item"><div class="event-item-head"><strong>${ML.escapeHtml(x.factor)}</strong></div><div>${ML.escapeHtml(x.why)}</div></li>
+        `).join("");
+        document.getElementById("ws-framework").innerHTML = `
+          <div class="section-head">
+            <h2>Wall Street Playbook &amp; Trader Checklist (SPY / QQQ)</h2>
+            <span>Intraday tape rules, swing risk sizing &amp; selection factors</span>
+          </div>
+          ${pb ? `
+            <div class="intel-grid" style="margin-bottom:14px;">
+              <div class="card">
+                <div class="mini-kicker"><span style="color:var(--primary);">Intraday Execution Rules (SPY / QQQ)</span><span>0–2 DTE / Shares</span></div>
+                <ul class="event-list">${(pb.intraday || []).map(i => `<li class="event-item">${ML.escapeHtml(i)}</li>`).join("")}</ul>
+              </div>
+              <div class="card">
+                <div class="mini-kicker"><span style="color:var(--green);">Swing &amp; Portfolio Rules</span><span>Risk &amp; sizing</span></div>
+                <ul class="event-list">${(pb.swing || []).map(i => `<li class="event-item">${ML.escapeHtml(i)}</li>`).join("")}</ul>
+              </div>
+            </div>
+          ` : ""}
+          ${tf ? `
+            <div class="intel-grid">
+              <div class="card">
+                <div class="mini-kicker"><span style="color:var(--primary);">What Intraday Desks Check Beyond RSI/MACD</span><span>9:30 AM – 4:00 PM ET</span></div>
+                <ul class="event-list">${fwList(tf.intraday)}</ul>
+              </div>
+              <div class="card">
+                <div class="mini-kicker"><span style="color:var(--green);">What Swing Desks Check Beyond RSI/MACD</span><span>Multi-day to multi-week</span></div>
+                <ul class="event-list">${fwList(tf.swing)}</ul>
+              </div>
+            </div>
+          ` : ""}
+        `;
+      }
+    })();
+  </script>
+</body>
+</html>
