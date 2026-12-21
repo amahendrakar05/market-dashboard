@@ -49,10 +49,9 @@
           <span>MarketLens</span>
         </a>
         <nav class="nav-links" aria-label="Primary">
-          <a href="index.html" class="nav-link ${activePage === "overview" ? "active" : ""}">Overview</a>
-          <a href="index.html#macro-calendar" class="nav-link ${activePage === "macro" ? "active" : ""}">Calendar</a>
-          <a href="ticker.html" class="nav-link ${activePage === "ticker" ? "active" : ""}">Charts</a>
-          <a href="options.html" class="nav-link ${activePage === "options" ? "active" : ""}">Options</a>
+          <a href="index.html" class="nav-link ${activePage === "news" || activePage === "overview" ? "active" : ""}">1. News</a>
+          <a href="stocks.html" class="nav-link ${activePage === "stocks" || activePage === "ticker" ? "active" : ""}">2. Stock Analysis</a>
+          <a href="options.html" class="nav-link ${activePage === "options" ? "active" : ""}">3. Options</a>
         </nav>
         <div class="nav-right">
           <span class="badge ${statusCls}" id="navStatusBadge"><span class="badge-dot"></span><span>${escapeHtml(statusText)}</span></span>
