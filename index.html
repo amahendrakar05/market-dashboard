@@ -19,7 +19,7 @@
       <a href="#macro-calendar" class="subnav-link">Macro Calendar</a>
       <a href="#earnings-calendar" class="subnav-link">Earnings</a>
       <a href="#movers" class="subnav-link">Movers &amp; Losers</a>
-      <a href="stocks.html" class="subnav-link" style="margin-left:auto;color:var(--primary);">Equities →</a>
+      <a href="stocks.html" class="subnav-link" style="margin-left:auto;color:var(--primary-text);">Equities →</a>
     </div>
   </nav>
 
@@ -49,7 +49,7 @@
 
     <footer>
       <span id="footerMeta">Snapshot Date: —</span>
-      <span>Page 1 of 3 · <a href="stocks.html" style="color:var(--primary);font-weight:600;">2. Stocks →</a> · <a href="options.html" style="color:var(--primary);font-weight:600;">3. Options →</a></span>
+      <span>Page 1 of 3 · <a href="stocks.html" style="color:var(--primary-text);font-weight:600;">2. Stocks →</a> · <a href="options.html" style="color:var(--primary-text);font-weight:600;">3. Options →</a></span>
     </footer>
   </main>
 
@@ -14681,7 +14681,7 @@
               const dots = [...new Set(evs.map(e => e.type))].slice(0, 3).map(t => `<span class="cal-mini-dot ${t}"></span>`).join("");
               days += `<div class="cal-mini-day ${evs.length ? "has-ev" : ""}" ${evs.length ? `data-day="${key}"` : ""} title="${evs.map(e => e.short).join(", ")}"><span>${d}</span>${dots ? `<div class="cal-mini-dots">${dots}</div>` : ""}</div>`;
             }
-            return `<div class="cal-mini"><div class="cal-mini-title" data-open-month="${m}"><span>${MONTH_NAMES[m]} 2027</span><span style="font-size:11px;color:var(--primary);">Expand →</span></div><div class="cal-mini-grid">${dows.map(x => `<div class="cal-mini-dow">${x}</div>`).join("")}${days}</div></div>`;
+            return `<div class="cal-mini"><div class="cal-mini-title" data-open-month="${m}"><span>${MONTH_NAMES[m]} 2027</span><span style="font-size:11px;color:var(--primary-text);">Expand →</span></div><div class="cal-mini-grid">${dows.map(x => `<div class="cal-mini-dow">${x}</div>`).join("")}${days}</div></div>`;
           }).join("")}</div>`;
           body.querySelectorAll("[data-open-month]").forEach(el => el.addEventListener("click", () => {
             calState.mode = "month"; calState.y = 2027; calState.m = parseInt(el.dataset.openMonth, 10); renderCalendar();
@@ -14748,7 +14748,7 @@
               <div class="mini-kicker"><span>Next Watchlist Earnings (Early 2027)</span><span>Verify before trading</span></div>
               <table class="compact-table">
                 <thead><tr><th>Ticker</th><th>Company</th><th>Expected Window</th><th>Status</th></tr></thead>
-                <tbody>${(er.upcoming || []).map(u => `<tr><td><strong><a href="ticker.html?s=${encodeURIComponent(u.symbol)}" class="sym-with-avatar" style="color:var(--primary);">${ML.tickerAvatar(u.symbol, 24)}<span>${ML.escapeHtml(u.symbol)}</span></a></strong></td><td>${ML.escapeHtml(u.company)}</td><td class="mono" style="white-space:nowrap;">${ML.escapeHtml(u.window)}</td><td><span class="badge ${u.statusClass}">${ML.escapeHtml(u.status)}</span></td></tr>`).join("")}</tbody>
+                <tbody>${(er.upcoming || []).map(u => `<tr><td><strong><a href="ticker.html?s=${encodeURIComponent(u.symbol)}" class="sym-with-avatar" style="color:var(--primary-text);">${ML.tickerAvatar(u.symbol, 24)}<span>${ML.escapeHtml(u.symbol)}</span></a></strong></td><td>${ML.escapeHtml(u.company)}</td><td class="mono" style="white-space:nowrap;">${ML.escapeHtml(u.window)}</td><td><span class="badge ${u.statusClass}">${ML.escapeHtml(u.status)}</span></td></tr>`).join("")}</tbody>
               </table>
             </div>
           </div>

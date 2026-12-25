@@ -20,7 +20,7 @@
       <a href="#high-prob-trades" class="subnav-link">High-Prob Trades</a>
       <a href="#targets" class="subnav-link">6-Mo Targets</a>
       <a href="#ws-framework" class="subnav-link">WS Checklist</a>
-      <a href="ticker.html?s=SPY" class="subnav-link" style="margin-left:auto;color:var(--primary);">Charts →</a>
+      <a href="ticker.html?s=SPY" class="subnav-link" style="margin-left:auto;color:var(--primary-text);">Charts →</a>
     </div>
   </nav>
 
@@ -132,7 +132,7 @@
 
       document.getElementById("kpiStrip").innerHTML = `
         <div class="kpi"><div class="kpi-label">Bullish Bias</div><div class="kpi-value num" style="color:var(--green);">${bull}</div><div class="kpi-sub">of ${tickers.length} tickers</div></div>
-        <div class="kpi"><div class="kpi-label">Neutral / Hedge</div><div class="kpi-value num" style="color:var(--primary);">${neut}</div><div class="kpi-sub">includes ±3x ETFs</div></div>
+        <div class="kpi"><div class="kpi-label">Neutral / Hedge</div><div class="kpi-value num" style="color:var(--primary-text);">${neut}</div><div class="kpi-sub">includes ±3x ETFs</div></div>
         <div class="kpi"><div class="kpi-label">Bearish Bias</div><div class="kpi-value num" style="color:var(--red);">${bear}</div><div class="kpi-sub">of ${tickers.length} tickers</div></div>
         <div class="kpi"><div class="kpi-label">Average RSI(14)</div><div class="kpi-value num">${avgRsi}</div><div class="kpi-sub">across ${rsiNums.length} reported</div></div>
         <div class="kpi"><div class="kpi-label">90d Charts</div><div class="kpi-value num">${withHist}/${tickers.length}</div><div class="kpi-sub">${withHist ? "OHLC + S/R lines" : "S/R ladder ready"}</div></div>
@@ -343,7 +343,7 @@
               <tbody>
                 ${data.highProbTrades.map(tr => `
                   <tr>
-                    <td><strong><a href="ticker.html?s=${encodeURIComponent(tr.symbol)}" class="sym-with-avatar" style="color:var(--primary);">${ML.tickerAvatar(tr.symbol, 24)}<span>${ML.escapeHtml(tr.symbol)}</span></a></strong></td>
+                    <td><strong><a href="ticker.html?s=${encodeURIComponent(tr.symbol)}" class="sym-with-avatar" style="color:var(--primary-text);">${ML.tickerAvatar(tr.symbol, 24)}<span>${ML.escapeHtml(tr.symbol)}</span></a></strong></td>
                     <td><span class="badge ${tr.badgeClass}">${ML.escapeHtml(tr.type)}</span><div class="cell-sub" style="margin-top:3px;">${ML.escapeHtml(tr.horizon)}</div></td>
                     <td class="mono">${ML.escapeHtml(tr.trigger)}</td>
                     <td class="mono chg-neg">${ML.escapeHtml(tr.stop)}</td>
@@ -430,7 +430,7 @@
           ${pb ? `
             <div class="intel-grid" style="margin-bottom:14px;">
               <div class="card table-scroll">
-                <div class="mini-kicker"><span style="color:var(--primary);">Intraday Execution Rules</span><span>0–2 DTE / Shares</span></div>
+                <div class="mini-kicker"><span style="color:var(--primary-text);">Intraday Execution Rules</span><span>0–2 DTE / Shares</span></div>
                 <table class="compact-table"><tbody>${(pb.intraday || []).map((i, n) => `<tr><td style="width:36px;"><span class="badge badge-blue">#${n + 1}</span></td><td>${ML.escapeHtml(i)}</td></tr>`).join("")}</tbody></table>
               </div>
               <div class="card table-scroll">
@@ -441,7 +441,7 @@
           ${tf ? `
             <div class="intel-grid">
               <div class="card table-scroll">
-                <div class="mini-kicker"><span style="color:var(--primary);">Intraday Desk Factors</span><span>9:30 AM – 4:00 PM ET</span></div>
+                <div class="mini-kicker"><span style="color:var(--primary-text);">Intraday Desk Factors</span><span>9:30 AM – 4:00 PM ET</span></div>
                 <table class="compact-table"><thead><tr><th>Factor</th><th>Why Desks Check It</th></tr></thead><tbody>${(tf.intraday || []).map(x => `<tr><td style="white-space:nowrap;"><strong>${ML.escapeHtml(x.factor)}</strong></td><td>${ML.escapeHtml(x.why)}</td></tr>`).join("")}</tbody></table>
               </div>
               <div class="card table-scroll">
