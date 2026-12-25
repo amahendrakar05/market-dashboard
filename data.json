@@ -2,14 +2,14 @@
   "meta": {
     "title": "14-Ticker Market & Options Snapshot",
     "subtitle": "Technical indicators, key support/resistance, entries, and 60\u201390 DTE options setups",
-    "statusLabel": "Auto-Updated \u00b7 Dec 25, 2026 05:36 UTC",
+    "statusLabel": "Auto-Updated \u00b7 Dec 25, 2026 19:25 UTC",
     "statusBadgeClass": "badge-green",
-    "snapshotDate": "Dec 25, 2026 (05:36 UTC)",
+    "snapshotDate": "Dec 25, 2026 (19:25 UTC)",
     "dteWindow": "Feb 23 \u2013 Mar 25, 2027",
-    "sourceNote": "Automated refresh (14/14 tickers fetched on Dec 25, 2026 at 05:36 UTC). Daily OHLCV bars power 20/50/200-day SMAs, RSI(14), MACD, and pivot S/R levels. Live option quotes, Greeks, and IV Rank require a dedicated options feed and are explicitly marked Unavailable.",
-    "updatedAtUtc": "2026-12-25T05:36:26Z",
-    "briefingUpdated": "Dec 25, 2026 19:06 UTC",
-    "newsUpdatedAtUtc": "2026-12-25T19:06:36Z",
+    "sourceNote": "Automated refresh (14/14 tickers fetched on Dec 25, 2026 at 19:25 UTC). Daily OHLCV bars power 20/50/200-day SMAs, RSI(14), MACD, and pivot S/R levels. Live option quotes, Greeks, and IV Rank require a dedicated options feed and are explicitly marked Unavailable.",
+    "updatedAtUtc": "2026-12-25T19:25:40Z",
+    "briefingUpdated": "Dec 25, 2026 19:25 UTC",
+    "newsUpdatedAtUtc": "2026-12-25T19:25:47Z",
     "newsSources": "CNBC, CNBC Markets, MarketWatch, Google News \u00b7 Markets, Google News \u00b7 Watchlist"
   },
   "macro": [
@@ -14288,6 +14288,16 @@
   "news": [
     {
       "tag": "Markets",
+      "badgeClass": "badge-blue",
+      "title": "I\u2019m the Secret Santa for an unpopular co-worker. Do I buy him a $25 copy of \u2018How to Win Friends and Influence People\u2019?",
+      "body": "\u201cAll he does is grunt and groan, and give people side-eye and the silent treatment.\u201d",
+      "source": "MarketWatch",
+      "url": "https://www.marketwatch.com/story/im-the-secret-santa-for-an-unpopular-coworker-do-i-buy-him-a-25-copy-of-how-to-win-friends-and-influence-people-dfbb0625?mod=mw_rss_topstories",
+      "publishedAt": "2026-12-25T19:15:00Z",
+      "publishedLabel": "Dec 25 \u00b7 19:15 UTC"
+    },
+    {
+      "tag": "Markets",
       "badgeClass": "badge-purple",
       "title": "S&P 500 Laggards: What Went Wrong For FICO, Coinbase, Intuit And Lululemon? - TalkMarkets",
       "body": "Howl.link",
@@ -14339,32 +14349,22 @@
     {
       "tag": "Chips / AI",
       "badgeClass": "badge-purple",
-      "title": "Selling AI Servers Beat Owning Nvidia in 2026: HPE, Dell and Cisco Crushed Nvidia",
-      "body": "24/7 Wall St.",
-      "source": "24/7 Wall St.",
-      "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNVEhnNUdRcXFPTW5uMTZ5VTJBTzJXYW41S0Y2VWJuYzJraUFNbS0yVTdoZldJX3pxa1NORjVqYl9EY3J0ZW0wUEFMWDVmUGRXa0haS0RrNUJVUnBLZUYxLXQ1dE0taEx1WTR1YklLbTZjMmxEVVdDRl8yV1RQZ2pGSnVWLVpiRUlPNmdpU2hrRjRzUjFrSnU1clV6a3o4em5TbnFCQ184TXRNYURRWE9NcjJsdWxIVnFxaWphcTcyb00?oc=5",
+      "title": "Nvidia\u2019s biggest bull resets his stock price target for 2027",
+      "body": "Yahoo Finance",
+      "source": "Yahoo Finance",
+      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQX1M0NHk3Qk0tbEFFVDRyU0RlTW14NWdfbjR4dUZ2b2dQdWV4ZkNvVGt1dlp0eGVwaUY2UV91ZFdfcmF0ai1iWDBLOEZ4UGFNM1BmTjRmT2JsZDNIaUwtWldMSkZlV1FIcHgwaGpvSW9Ec2ttYk5qWW1kVmFWMlY0WUNHWnFQUXJrdVpkaGZLVUdTazV0cUhXUVNLMW5QUQ?oc=5",
       "publishedAt": "2026-12-25T18:17:00Z",
       "publishedLabel": "Dec 25 \u00b7 18:17 UTC"
     },
     {
-      "tag": "Markets",
-      "badgeClass": "badge-purple",
-      "title": "Stock Market Today: Russell 2000 Outperforms the S&P 500 and Nasdaq in 2026",
-      "body": "CryptoRank",
-      "source": "CryptoRank",
-      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOQ3pMSENPczNRcVp4V1lkeTVFcWU4Tko4bGZnTkpEbmhRZkZHWXBzUUNzcU53REpMVlZFdTlQMVI5UzJ4UTBUSVRBVGFJbkl0UDZ4bGtaemowaVMyWWY3TkxDYlZsbTlLb2xhY0tBWnpDU1NjQVljYjdnX1hWdzFfVGRjQXZxUEMyUVBWN3hPNHNIdzhHX2NsX2gyVmktVi1abjI0bzY4bGJ5TGtEcFllUXZkZEp0SXc?oc=5",
-      "publishedAt": "2026-12-25T18:09:58Z",
-      "publishedLabel": "Dec 25 \u00b7 18:09 UTC"
-    },
-    {
       "tag": "Chips / AI",
       "badgeClass": "badge-purple",
-      "title": "The Best 4 Stocks to Own for 2027 That Aren't Nvidia",
-      "body": "Nasdaq",
-      "source": "Nasdaq",
-      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1tcDJCeWJqMVA4Vm1nTHpPWThraURKY2xUNWt6SVprRm51Uk1COGhBNlBHdUhRZVM1VjlpZGY2RHc5UVpHUTdZN2xPa1E5aV9ObG9YYnFabG95N0lQZUhzTVBjQ3Axb0loRDl3SWdMMjJXaWNsZUE?oc=5",
-      "publishedAt": "2026-12-25T18:03:00Z",
-      "publishedLabel": "Dec 25 \u00b7 18:03 UTC"
+      "title": "Selling AI Servers Beat Owning Nvidia in 2026: HPE, Dell and Cisco Crushed Nvidia",
+      "body": "24/7 Wall St.",
+      "source": "24/7 Wall St.",
+      "url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxOUXBEM24tVmhqRHVjTnRhVU1falBieEFBMmR5ek0tNTlWNHJ1eEgtc3UzWFBOWnJJd2Y1elVUdnRNWHM5R0ZwbWl0RklwTkxBckxHT1ZDUVlTU3lxVE9FTmVYRm1vREN0aUVuQXhyTUxURDhPcEtkUldQZ1lmX2lkaV9hQlAxcmo2SzFhNWVnOHYySXFBR0hVbkNueGxNUU1rSU9ZOTltVGNHblZZU2FKRFAzT0ZOOXJFNmhMdkxzdEhUaENtSDRYVDRDOElvWW9LamE5OFpXWWgxQWRtM0VlTE1rcG5LVmFqTGRVVkNVNA?oc=5",
+      "publishedAt": "2026-12-25T18:17:00Z",
+      "publishedLabel": "Dec 25 \u00b7 18:17 UTC"
     }
   ],
   "playbook": {
