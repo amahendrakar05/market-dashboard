@@ -8,8 +8,8 @@
     "dteWindow": "Feb 23 \u2013 Mar 25, 2027",
     "sourceNote": "Automated refresh (14/14 tickers fetched on Dec 25, 2026 at 21:02 UTC). Daily OHLCV bars power 20/50/200-day SMAs, RSI(14), MACD, and pivot S/R levels. Live option quotes, Greeks, and IV Rank require a dedicated options feed and are explicitly marked Unavailable.",
     "updatedAtUtc": "2026-12-25T21:02:28Z",
-    "briefingUpdated": "Dec 25, 2026 21:02 UTC",
-    "newsUpdatedAtUtc": "2026-12-25T21:02:36Z",
+    "briefingUpdated": "Dec 25, 2026 23:36 UTC",
+    "newsUpdatedAtUtc": "2026-12-25T23:36:39Z",
     "newsSources": "CNBC, CNBC Markets, MarketWatch, Google News \u00b7 Markets, Google News \u00b7 Watchlist"
   },
   "macro": [
@@ -14288,83 +14288,83 @@
   "news": [
     {
       "tag": "Markets",
-      "badgeClass": "badge-purple",
-      "title": "Anthropic Just Joined the Nasdaq-100 While CoreWeave Was Kicked Out. Here's the 1 I'd Buy for 2027.",
-      "body": "The Motley Fool",
-      "source": "The Motley Fool",
-      "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxQYVJ0ZU0xMlMwUl9mSWtiWkpGcndiUDFhektaYkVOUGI4UVZmZEtheDdWUkxCQUdmYmhjaVFNVDVfb29LWjZFSE1XRlVnM3dzNFJwczIwalZzWDJ3UXVRdWx3UDlPX3lSOF9Eai1VVjJ2ZmpvVlhrZHNFeG5TRWlSdzlLdC02NUk1X28zS2c4dUdmYXBtNHJWNjFsMkIwczdrZ3lYTWkxM1Izb0xDZUh6TkI1TzhmeGdxSVU3d0NoRF9rWG1Tc1MzdFlWOGQxTW5vaWtlaEZGaw?oc=5",
-      "publishedAt": "2026-12-25T20:39:02Z",
-      "publishedLabel": "Dec 25 \u00b7 20:39 UTC"
-    },
-    {
-      "tag": "Earnings",
-      "badgeClass": "badge-green",
-      "title": "\u2018This keeps me awake at night\u2019: Could rogue AI agents empty my bank account and life savings?",
-      "body": "The National Security Agency warned that AI\u2019s ability to improve itself could overwhelm current security defenses.",
-      "source": "MarketWatch",
-      "url": "https://www.marketwatch.com/story/this-keeps-me-awake-at-night-could-rogue-ai-agents-empty-my-bank-account-and-life-savings-814bf053?mod=mw_rss_topstories",
-      "publishedAt": "2026-12-25T20:30:00Z",
-      "publishedLabel": "Dec 25 \u00b7 20:30 UTC"
-    },
-    {
-      "tag": "Markets",
       "badgeClass": "badge-blue",
-      "title": "My daughter, 39, earns $115,000, lives rent-free \u2014 and has $30,000 for retirement. Is it too late to catch up?",
-      "body": "\u201cHer employer does not offer any retirement plan.\u201d",
-      "source": "MarketWatch",
-      "url": "https://www.marketwatch.com/story/she-has-no-plans-for-marriage-my-daughter-39-earns-115-000-lives-rent-free-but-only-has-30-000-for-retirement-what-should-she-do-923c358a?mod=mw_rss_topstories",
-      "publishedAt": "2026-12-25T20:12:00Z",
-      "publishedLabel": "Dec 25 \u00b7 20:12 UTC"
+      "title": "Kaplan Fox Encourages Freedom Holding Corp. (NASDAQ: FRHC) Investors to Learn More About Their Legal Rights",
+      "body": "InsuranceNewsNet",
+      "source": "InsuranceNewsNet",
+      "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQTzNpdXhIbUZxZElpcVZrLVhfUVU3RFBEUWxRek5RLUt1bmZXMFRBellmb2RMNDkxWXRIMXdDOE5VUWhNSHItNlpLdTZtUUVQME1DV3U5UEFLY2tmZlV3anp2VENKaVpldjhVVWFPX1pqd18zcTAxYzhiN01keG8zY0w5YUw4MUN3QzMyU2lORkdsYzktbS1ZNm5Tek9rWnJsUHZRWHlKMjZRUkhsbllfNTZENHNUYU5feHZRTy1QQ1prNHhMVWxRVWhYSDlSX2RjUVlQZ3VGNno?oc=5",
+      "publishedAt": "2026-12-25T22:43:59Z",
+      "publishedLabel": "Dec 25 \u00b7 22:43 UTC"
     },
     {
       "tag": "Markets",
       "badgeClass": "badge-purple",
-      "title": "Three of 2025\u2019s Best S&P 500 Stocks Doubled Again in 2026",
-      "body": "24/7 Wall St.",
-      "source": "24/7 Wall St.",
-      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNWl9HRjRldUxJV2FQcnhEb3NRbnp1MW5OQ0tiMGdVTnBCZFpTY2FLN295a3o1MXpxMzRLLWdzbEdSTGY2NG1HOGVjczdRNmtfSjBqX1VhNFpJVUJtVWVacXkxV3JucEo3T1lBNXcwWDNsLXNBclJYd2V6STdKd0tOVy1KeHBuRFZkczNiSUR3a1Q1U0RpNlN6UkF3dC1WWjVx?oc=5",
-      "publishedAt": "2026-12-25T20:02:00Z",
-      "publishedLabel": "Dec 25 \u00b7 20:02 UTC"
-    },
-    {
-      "tag": "Watchlist",
-      "badgeClass": "badge-blue",
-      "title": "Dow Jones Futures: Will Market Extend Santa Claus Rally? Amazon, SpaceX, Visa Lead 10 Stocks Near Buy Points",
-      "body": "Investor's Business Daily",
-      "source": "Investor's Business Daily",
-      "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxPQjRhYWE3bWFjTl85ZnpLX0hFNlByZHhhRmxCLTQ3c3BqaExFSEQzMDcxVDVfYmx5cENXZENTU05yQ2ZMVWJlX0JZWkdlTERYOVJRV3RpV05BVjFpb3JTR3JRSWJjX3daUWhaS2FNckhpOUtOVHlpS3NMZ2xOM1hLN0VUb0RsSzNDUnZwaDdLQ2hNM2NjcHMtU3Z4dkdDSjViM09EQUJDZ2pqZHJnOENUQVktU2ZqYzVWTGJZdTJPM25WR0pYX2pNVEdiWjdEVmttX1RpcXNR?oc=5",
-      "publishedAt": "2026-12-25T19:49:00Z",
-      "publishedLabel": "Dec 25 \u00b7 19:49 UTC"
+      "title": "Dow Drops 100, Nasdaq Adds 84, S&P 500 Inches Up 5",
+      "body": "TV News Check",
+      "source": "TV News Check",
+      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQUG1PRE1VelhXWXZfZWNZV2ktVFVfQVdmbEZxRlhxbi13V0ZIZk1ZZmY4dFR0MUFFOGMtN1FFR29tQWNKd3BqR3RabWdhWnktR0VVRzFqZVdkRVM2cW5MdGlQMmpQbVBXOTdPZU5PWEJwVVRKQXFtODdfZFlzWC1jRHRMMHJiMjRzRTR6VmRnUmpJZVU?oc=5",
+      "publishedAt": "2026-12-25T22:33:39Z",
+      "publishedLabel": "Dec 25 \u00b7 22:33 UTC"
     },
     {
       "tag": "Markets",
       "badgeClass": "badge-blue",
-      "title": "Warren Buffett Said This Is the Best Investment for Most People, and It Could Turn $500 per Month Into $1.7 Million",
-      "body": "The Motley Fool",
-      "source": "The Motley Fool",
-      "url": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxPYW9WODd2OTFTb0l3eUdWSWlGRVpDWmV4eFhTcVdpTnhubWRQT0xfZ2ZEWDhkNUpvMndHblEwUkEzcjZQSnpaMTFuU0ZLdGN3X3pQRUt0NERZQVU3Q3FuT0NrTG56cDEwRnpHMmltZ2YtVlFtM0V0OVNZc3lRck9KVFhTWDA1WUlHSmVCMUNSMHQxX0xmQ0ZrMTVwaWx2UFdMXzlWY1JVaDg5U29ETmNSOW83cVFrNTQzeTZRQnV4anFyTXVrT21CYzVJOVEya2dJR3NTMmdaZ3IyQ3NaWm96VWkxT2V3TlIzY3FtSHNJQXFicEk?oc=5",
-      "publishedAt": "2026-12-25T19:30:02Z",
-      "publishedLabel": "Dec 25 \u00b7 19:30 UTC"
+      "title": "If You Invest $300 a Month in the Vanguard Morningstar Growth ETF Starting in January 2027, Here's What History Says You Could Have in 25 Years",
+      "body": "Nasdaq",
+      "source": "Nasdaq",
+      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOY1ZlUmRUcnBibGhnN2ZpelkwU1lLNE4tSEJ6LUgzVGYwcjg3VkpUTzZkRjJ2YUpONmd6TVVwYV9LNjRGczAzVW9mLWhhRU1TbEswQmZ2dUdvVm82bDI3TzFWMUwxQ19KSHV5aFEwM1J1dG5uYnc2TC1GWXBoYlRsSTBnZlp4MHA1NDNnYzNWOVZFUG1EUXY4dVlLdVA2bm9ZTFJQNWJvXzA1ekdzS283UW1kSHdiRkxfdU53Vw?oc=5",
+      "publishedAt": "2026-12-25T22:25:00Z",
+      "publishedLabel": "Dec 25 \u00b7 22:25 UTC"
     },
     {
       "tag": "Markets",
       "badgeClass": "badge-blue",
-      "title": "I\u2019m the Secret Santa for an unpopular co-worker. Do I buy him a $25 copy of \u2018How to Win Friends and Influence People\u2019?",
-      "body": "\u201cAll he does is grunt and groan, and give people side-eye and the silent treatment.\u201d",
-      "source": "MarketWatch",
-      "url": "https://www.marketwatch.com/story/im-the-secret-santa-for-an-unpopular-coworker-do-i-buy-him-a-25-copy-of-how-to-win-friends-and-influence-people-dfbb0625?mod=mw_rss_topstories",
-      "publishedAt": "2026-12-25T19:15:00Z",
-      "publishedLabel": "Dec 25 \u00b7 19:15 UTC"
+      "title": "Disney Stock: Buy, Sell, or Hold in 2027?",
+      "body": "Nasdaq",
+      "source": "Nasdaq",
+      "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5VTlgzWHBjeDdPMnF6QlhFblZwUHRuV3B1M3loTUZmblBrbTJPemtfMVVkajFDcW9sVUQ3VjhKSmQ3VnZYeEl1QzVUTDZzUzM4RzY1dE1xYjNZS0dvTXk5U0xPUGpOcGtDS2RhNVB1YmVfWnB4?oc=5",
+      "publishedAt": "2026-12-25T21:36:00Z",
+      "publishedLabel": "Dec 25 \u00b7 21:36 UTC"
     },
     {
       "tag": "Markets",
-      "badgeClass": "badge-purple",
-      "title": "S&P 500 Laggards: What Went Wrong For FICO, Coinbase, Intuit And Lululemon? - TalkMarkets",
-      "body": "Howl.link",
-      "source": "Howl.link",
-      "url": "https://news.google.com/rss/articles/CBMiO0FVX3lxTE9SSDlyVzJnVW81RlYwWWs4TlFiRFJiTmEyWlJtV0k3WWVsYU1nak9XQXhmX1p4NWRJcEJJ?oc=5",
-      "publishedAt": "2026-12-25T18:58:00Z",
-      "publishedLabel": "Dec 25 \u00b7 18:58 UTC"
+      "badgeClass": "badge-blue",
+      "title": "The Year-End Portfolio Review I Do Every December",
+      "body": "Nasdaq",
+      "source": "Nasdaq",
+      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOOGY4QnBUcDZ4ajlCOG1HMEFramNRbTUtTVQyMWh0a3p4N1ZwTmhQMkx0cXBnUkp1YWZWY2pxX0czejNrdno1V1N1WFFVTV9OS0VmVFBiTDMxbzBIVUw2cUpxekRLUDJSak9MODlSUTlNNk9mSzVpanlWUkRFR01WNXVfaw?oc=5",
+      "publishedAt": "2026-12-25T21:36:00Z",
+      "publishedLabel": "Dec 25 \u00b7 21:36 UTC"
+    },
+    {
+      "tag": "Markets",
+      "badgeClass": "badge-blue",
+      "title": "Corn Ticking Slightly Higher on Christmas Eve Trade",
+      "body": "Nasdaq",
+      "source": "Nasdaq",
+      "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQUExCWFVsdGVULUhjYnBReG5HeWNZdFpsZFVYZUkteDhrTU1jZHlXMDBMd0xiTnFVczBUWjV6czlkeWJ4QUZ3QjhfcENDSlpUcnJybXFQajZXUXBRODkzVklCcC02LVJPN3BBUGVnaXVHak5pUEZYWjQ2UkVyb3FWcXpfS2VFUnM?oc=5",
+      "publishedAt": "2026-12-25T21:19:00Z",
+      "publishedLabel": "Dec 25 \u00b7 21:19 UTC"
+    },
+    {
+      "tag": "Markets",
+      "badgeClass": "badge-blue",
+      "title": "QuantumScape vs. Solid Power: Which Battery Stock Is Less Risky?",
+      "body": "Nasdaq",
+      "source": "Nasdaq",
+      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQdk56YzFEVDgxRkYtdFQzT0tnMXdRM2g1ak1ObmZoY1dPeEs2M084a0pOMW5aY2ZLa1lIdW9ENWNHU1puSm1VZ0FFZ1Y1VlJUenV0MGlFdzhWdFkySkNIU3NqZzU0M3d3UnVKWjZaX0o4LXdiMlA3cjRwUVRkRnZmdDU5M1hBQnh2MVR4NHBsYUctN3Fs?oc=5",
+      "publishedAt": "2026-12-25T21:13:00Z",
+      "publishedLabel": "Dec 25 \u00b7 21:13 UTC"
+    },
+    {
+      "tag": "Markets",
+      "badgeClass": "badge-blue",
+      "title": "Cocoa Prices Mixed on West African Weather and Larger Global Supplies",
+      "body": "Nasdaq",
+      "source": "Nasdaq",
+      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQaE40eHFOYnM4TTUyb3MtRG1FcHU2bDJ6RGZtTi1yenN2VVh2UDg2cnJ2ME1CSld2RjRJWXAtX1N3NFJKYkN6ZlFLdmVpd2VyOEdCNG1reWZHSVZEbExXWWhSWmU5Q2NBbzBJV0JLRW5aOWR6WEZFTU83U2tNSGZCS2FyaHk5M3lBa0ZBNFlhd2l5UzhTY1dIT01mZENxVkk?oc=5",
+      "publishedAt": "2026-12-25T21:07:00Z",
+      "publishedLabel": "Dec 25 \u00b7 21:07 UTC"
     }
   ],
   "playbook": {
