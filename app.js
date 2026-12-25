@@ -534,7 +534,10 @@
 
   /* ── Scroll-Spy Helper for Frozen Subnav ──────────────────────────────── */
   function attachScrollSpy() {
-    const subLinks = [...document.querySelectorAll(".subnav-link")];
+    const subLinks = [...document.querySelectorAll(".subnav-link")].filter(a => {
+      const href = a.getAttribute("href") || "";
+      return href.startsWith("#") && href.length > 1;
+    });
     if (!subLinks.length) return;
     const sections = subLinks.map(a => document.querySelector(a.getAttribute("href"))).filter(Boolean);
     if (!sections.length) return;
