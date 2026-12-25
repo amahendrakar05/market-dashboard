@@ -2,12 +2,12 @@
   "meta": {
     "title": "14-Ticker Market & Options Snapshot",
     "subtitle": "Technical indicators, key support/resistance, entries, and 60\u201390 DTE options setups",
-    "statusLabel": "Auto-Updated \u00b7 Dec 25, 2026 02:02 UTC",
+    "statusLabel": "Auto-Updated \u00b7 Dec 25, 2026 04:37 UTC",
     "statusBadgeClass": "badge-green",
-    "snapshotDate": "Dec 25, 2026 (02:02 UTC)",
+    "snapshotDate": "Dec 25, 2026 (04:37 UTC)",
     "dteWindow": "Feb 23 \u2013 Mar 25, 2027",
-    "sourceNote": "Automated refresh (14/14 tickers fetched on Dec 25, 2026 at 02:02 UTC). Daily OHLCV bars power 20/50/200-day SMAs, RSI(14), MACD, and pivot S/R levels. Live option quotes, Greeks, and IV Rank require a dedicated options feed and are explicitly marked Unavailable.",
-    "updatedAtUtc": "2026-12-25T02:02:05Z"
+    "sourceNote": "Automated refresh (14/14 tickers fetched on Dec 25, 2026 at 04:37 UTC). Daily OHLCV bars power 20/50/200-day SMAs, RSI(14), MACD, and pivot S/R levels. Live option quotes, Greeks, and IV Rank require a dedicated options feed and are explicitly marked Unavailable.",
+    "updatedAtUtc": "2026-12-25T04:37:49Z"
   },
   "macro": [
     {
