@@ -1,11 +1,64 @@
-/* MarketLens — Shared app helpers, theme switcher, nav & interactive SVG stock charts */
+/* MarketLens v2 — Unified App Shell, Command Palette, Ticker Tape, Watchlist & Interactive Charts */
 (function () {
   const THEME_KEY = "marketlens_theme";
-  const CACHE_KEY = "marketlens_data_cache_v2";
+  const ACCENT_KEY = "marketlens_accent";
+  const CACHE_KEY = "marketlens_data_cache_v3";
+  const FAV_KEY = "marketlens_favorites_v1";
 
-  /* ── Theme ────────────────────────────────────────────────────────────── */
+  let _cachedData = null;
+  let _cmdOpen = false;
+  let _cmdSelected = 0;
+
+  /* ── Signature Ticker Avatar Gradients ────────────────────────────────── */
+  const AVATAR_COLORS = {
+    AVGO: "linear-gradient(135deg,#e11d48,#f97316)",
+    NVDA: "linear-gradient(135deg,#16a34a,#65a30d)",
+    SNDK: "linear-gradient(135deg,#ef4444,#b91c1c)",
+    SMCI: "linear-gradient(135deg,#0284c7,#2563eb)",
+    TSLA: "linear-gradient(135deg,#dc2626,#7f1d1d)",
+    SPCX: "linear-gradient(135deg,#0f172a,#475569)",
+    MU:   "linear-gradient(135deg,#2563eb,#7c3aed)",
+    QQQ:  "linear-gradient(135deg,#4f46e5,#06b6d4)",
+    SPY:  "linear-gradient(135deg,#059669,#0284c7)",
+    MSFT: "linear-gradient(135deg,#0ea5e9,#10b981)",
+    UNH:  "linear-gradient(135deg,#1d4ed8,#0e7490)",
+    TQQQ: "linear-gradient(135deg,#7c3aed,#ec4899)",
+    SQQQ: "linear-gradient(135deg,#be123c,#9333ea)",
+    GLD:  "linear-gradient(135deg,#f59e0b,#b45309)",
+    NKE:  "linear-gradient(135deg,#111827,#4b5563)",
+    FDX:  "linear-gradient(135deg,#6d28d9,#ea580c)",
+  };
+
+  function tickerAvatar(symbol, size = 30) {
+    const sym = String(symbol || "?").toUpperCase();
+    const bg = AVATAR_COLORS[sym] || "linear-gradient(135deg,#4f46e5,#2563eb)";
+    const label = sym.length <= 2 ? sym : sym.slice(0, 2);
+    const fs = Math.round(size * 0.36);
+    return `<span class="t-avatar" style="width:${size}px;height:${size}px;font-size:${fs}px;background:${bg};" aria-hidden="true">${escapeHtml(label)}</span>`;
+  }
+
+  function pctPill(str, isPosOverride) {
+    const pct = parsePct(str);
+    const pos = isPosOverride !== undefined ? isPosOverride : (pct !== null ? pct >= 0 : true);
+    const arrow = pos ? "▲" : "▼";
+    return `<span class="pct-pill ${pos ? "pos" : "neg"}">${arrow} ${escapeHtml(str)}</span>`;
+  }
+
+  /* ── Theme & Accent Switcher ──────────────────────────────────────────── */
   function getTheme() {
     return localStorage.getItem(THEME_KEY) || "light";
+  }
+
+  function getAccent() {
+    return localStorage.getItem(ACCENT_KEY) || "indigo";
+  }
+
+  function applyAccent(accent) {
+    document.documentElement.setAttribute("data-accent", accent);
+    localStorage.setItem(ACCENT_KEY, accent);
+    document.querySelectorAll("[data-accent-pick]").forEach(btn => {
+      btn.classList.toggle("active", btn.dataset.accentPick === accent);
+    });
   }
 
   function applyTheme(theme) {
@@ -18,52 +71,433 @@
     });
   }
 
+  /* ── Icons ────────────────────────────────────────────────────────────── */
   function sunIcon() {
     return '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>';
   }
-
   function moonIcon() {
     return '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
   }
-
   function brandIcon() {
-    return '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>';
+    return '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>';
   }
-
+  function searchIcon(sz = 14) {
+    return `<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>`;
+  }
   function printIcon() {
     return '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>';
   }
 
-  /* ── Shared Sticky Navbar (frozen, menu-only) ─────────────────────────── */
+  /* ── Watchlist Favorites (localStorage) ───────────────────────────────── */
+  function getFavorites() {
+    try {
+      const arr = JSON.parse(localStorage.getItem(FAV_KEY) || "[]");
+      return new Set(Array.isArray(arr) ? arr : []);
+    } catch (_) {
+      return new Set();
+    }
+  }
+
+  function isFavorite(symbol) {
+    return getFavorites().has(String(symbol).toUpperCase());
+  }
+
+  function toggleFavorite(symbol) {
+    const sym = String(symbol).toUpperCase();
+    const favs = getFavorites();
+    let added = false;
+    if (favs.has(sym)) {
+      favs.delete(sym);
+    } else {
+      favs.add(sym);
+      added = true;
+    }
+    try { localStorage.setItem(FAV_KEY, JSON.stringify([...favs])); } catch (_) {}
+    showToast(added ? `Added ${sym} to Watchlist` : `Removed ${sym} from Watchlist`);
+    document.querySelectorAll(`[data-fav-sym="${sym}"]`).forEach(btn => {
+      btn.classList.toggle("active", added);
+      btn.textContent = added ? "★" : "☆";
+    });
+    window.dispatchEvent(new CustomEvent("marketlens:favchange", { detail: { symbol: sym, added } }));
+    return added;
+  }
+
+  /* ── Toast ────────────────────────────────────────────────────────────── */
+  function showToast(msg) {
+    let el = document.getElementById("mlToast");
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "mlToast";
+      el.className = "ml-toast";
+      document.body.appendChild(el);
+    }
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(el._t);
+    el._t = setTimeout(() => el.classList.remove("show"), 2000);
+  }
+
+  /* ── Copy to Clipboard ────────────────────────────────────────────────── */
+  async function copyText(text, label) {
+    try {
+      await navigator.clipboard.writeText(text);
+      showToast(label ? `Copied ${label}` : "Copied to clipboard");
+    } catch (_) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); showToast(label ? `Copied ${label}` : "Copied"); } catch (__) {}
+      document.body.removeChild(ta);
+    }
+  }
+
+  /* ── Global Command Palette (Ctrl/⌘ + K) ──────────────────────────────── */
+  function ensureCommandPalette() {
+    if (document.getElementById("cmdBackdrop")) return;
+    const wrap = document.createElement("div");
+    wrap.id = "cmdBackdrop";
+    wrap.className = "cmd-backdrop";
+    wrap.innerHTML = `
+      <div class="cmd-dialog" role="dialog" aria-modal="true" aria-label="Quick navigation">
+        <div class="cmd-input-row">
+          ${searchIcon(16)}
+          <input type="text" id="cmdInput" placeholder="Jump to ticker (NVDA, SPY, MU…), page, or action…" autocomplete="off" />
+          <span class="cmd-kbd">ESC</span>
+        </div>
+        <div class="cmd-list" id="cmdList"></div>
+      </div>
+    `;
+    document.body.appendChild(wrap);
+
+    wrap.addEventListener("click", e => {
+      if (e.target === wrap) closeCommandPalette();
+    });
+    const input = document.getElementById("cmdInput");
+    input.addEventListener("input", () => {
+      _cmdSelected = 0;
+      renderCmdItems(input.value);
+    });
+    input.addEventListener("keydown", e => {
+      const items = [...wrap.querySelectorAll(".cmd-item")];
+      if (!items.length) return;
+      if (e.key === "ArrowDown") {
+        e.preventDefault();
+        _cmdSelected = (_cmdSelected + 1) % items.length;
+        updateCmdSelection(items);
+      } else if (e.key === "ArrowUp") {
+        e.preventDefault();
+        _cmdSelected = (_cmdSelected - 1 + items.length) % items.length;
+        updateCmdSelection(items);
+      } else if (e.key === "Enter") {
+        e.preventDefault();
+        items[_cmdSelected]?.click();
+      }
+    });
+
+    document.addEventListener("keydown", e => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        _cmdOpen ? closeCommandPalette() : openCommandPalette();
+      } else if (e.key === "Escape" && _cmdOpen) {
+        closeCommandPalette();
+      }
+    });
+  }
+
+  function updateCmdSelection(items) {
+    items.forEach((el, i) => el.classList.toggle("selected", i === _cmdSelected));
+    items[_cmdSelected]?.scrollIntoView({ block: "nearest" });
+  }
+
+  function renderCmdItems(query) {
+    const q = String(query || "").trim().toLowerCase();
+    const listEl = document.getElementById("cmdList");
+    if (!listEl) return;
+
+    const pages = [
+      { group: "Pages", label: "News & Macro Calendar", meta: "index.html", action: () => location.href = "index.html" },
+      { group: "Pages", label: "Stock Analysis & 14-Ticker Screener", meta: "stocks.html", action: () => location.href = "stocks.html" },
+      { group: "Pages", label: "Interactive Charts & S/R Levels", meta: "ticker.html", action: () => location.href = "ticker.html" },
+      { group: "Pages", label: "Options Playbook & Volatility", meta: "options.html", action: () => location.href = "options.html" },
+      { group: "Sections", label: "Interactive 2027 Macro Calendar", meta: "Calendar", action: () => location.href = "index.html#macro-calendar" },
+      { group: "Sections", label: "Earnings Calendar", meta: "Earnings", action: () => location.href = "index.html#earnings-calendar" },
+      { group: "Sections", label: "Top Movers & Losers", meta: "Movers", action: () => location.href = "index.html#movers" },
+      { group: "Sections", label: "6-Month Targets & Wall St Chart", meta: "Targets", action: () => location.href = "stocks.html#targets" },
+      { group: "Sections", label: "High-Probability Stock Trades", meta: "Setups", action: () => location.href = "stocks.html#high-prob-trades" },
+      { group: "Sections", label: "SPY & QQQ OI Walls & Copy Orders", meta: "Options", action: () => location.href = "options.html#oiWallsWrap" },
+      { group: "Actions", label: getTheme() === "dark" ? "Switch to Light Theme" : "Switch to Dark Theme", meta: "Theme", action: () => { applyTheme(getTheme() === "dark" ? "light" : "dark"); closeCommandPalette(); } },
+      { group: "Actions", label: "Print / Save Current Page as PDF", meta: "Print", action: () => { closeCommandPalette(); setTimeout(() => window.print(), 80); } },
+    ];
+
+    const tickers = ((_cachedData && _cachedData.tickers) || []).map(t => {
+      const fav = isFavorite(t.symbol) ? "★ " : "";
+      const lv = getLevels(t);
+      const chg = Number.isFinite(lv.chgPct) ? ` (${lv.chgPct >= 0 ? "+" : ""}${lv.chgPct.toFixed(2)}%)` : "";
+      return {
+        group: "Tickers",
+        label: `${fav}${t.symbol} — ${t.name}`,
+        meta: `${t.price}${chg}`,
+        action: () => location.href = `ticker.html?s=${encodeURIComponent(t.symbol)}`,
+      };
+    });
+
+    const all = [...tickers, ...pages].filter(x =>
+      !q || x.label.toLowerCase().includes(q) || x.meta.toLowerCase().includes(q) || x.group.toLowerCase().includes(q)
+    );
+
+    if (!all.length) {
+      listEl.innerHTML = '<div style="padding:20px;text-align:center;color:var(--text-muted);font-size:13px;">No matching tickers, pages, or commands.</div>';
+      return;
+    }
+
+    const groups = ["Tickers", "Pages", "Sections", "Actions"];
+    let html = "";
+    const handlers = [];
+    groups.forEach(g => {
+      const items = all.filter(x => x.group === g);
+      if (!items.length) return;
+      html += `<div class="cmd-group-label">${g}</div>`;
+      items.forEach(item => {
+        const idx = handlers.push(item.action) - 1;
+        html += `<button type="button" class="cmd-item ${idx === 0 ? "selected" : ""}" data-cmd-idx="${idx}">
+          <span class="cmd-item-left">${escapeHtml(item.label)}</span>
+          <span class="cmd-item-meta">${escapeHtml(item.meta)}</span>
+        </button>`;
+      });
+    });
+    listEl.innerHTML = html;
+    listEl.querySelectorAll("[data-cmd-idx]").forEach(btn => {
+      btn.addEventListener("click", () => handlers[parseInt(btn.dataset.cmdIdx, 10)]());
+    });
+  }
+
+  function openCommandPalette() {
+    ensureCommandPalette();
+    _cmdOpen = true;
+    const wrap = document.getElementById("cmdBackdrop");
+    wrap.classList.add("open");
+    const input = document.getElementById("cmdInput");
+    input.value = "";
+    _cmdSelected = 0;
+    renderCmdItems("");
+    setTimeout(() => input.focus(), 20);
+  }
+
+  function closeCommandPalette() {
+    _cmdOpen = false;
+    document.getElementById("cmdBackdrop")?.classList.remove("open");
+  }
+
+  /* ── Ticker Tape Strip (flows cleanly below header; no overlap) ──────── */
+  function mountTickerTape(data) {
+    if (!data || !Array.isArray(data.tickers) || !data.tickers.length) return;
+    if (document.getElementById("tickerTape")) return;
+    const subnav = document.querySelector(".subnav");
+    const anchor = subnav || document.getElementById("topbar");
+    if (!anchor) return;
+
+    const items = data.tickers.map(t => {
+      const lv = getLevels(t);
+      const hasChg = Number.isFinite(lv.chgPct);
+      const chgCls = hasChg ? (lv.chgPct >= 0 ? "up" : "dn") : "";
+      const chgTxt = hasChg ? `${lv.chgPct >= 0 ? "+" : ""}${lv.chgPct.toFixed(2)}%` : "";
+      return `<a href="ticker.html?s=${encodeURIComponent(t.symbol)}" class="tape-item">
+        <span class="tape-sym">${escapeHtml(t.symbol)}</span>
+        <span class="tape-px">${escapeHtml(t.price)}</span>
+        ${chgTxt ? `<span class="tape-chg ${chgCls}">${chgTxt}</span>` : ""}
+      </a>`;
+    }).join("");
+
+    const tape = document.createElement("div");
+    tape.id = "tickerTape";
+    tape.className = "ticker-tape";
+    tape.setAttribute("aria-label", "Watchlist ticker tape");
+    tape.innerHTML = `<div class="tape-track">${items}${items}</div>`;
+    anchor.insertAdjacentElement("afterend", tape);
+  }
+
+  /* ── Mobile Bottom Navigation ─────────────────────────────────────────── */
+  function mountMobileNav(activePage) {
+    if (document.getElementById("mobileNav")) return;
+    const nav = document.createElement("nav");
+    nav.id = "mobileNav";
+    nav.className = "mobile-nav";
+    nav.setAttribute("aria-label", "Mobile navigation");
+    nav.innerHTML = `
+      <div class="mobile-nav-inner">
+        <a href="index.html" class="mobile-nav-btn ${activePage === "news" || activePage === "overview" ? "active" : ""}">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8M15 18h-5M10 6h8v4h-8V6Z"/></svg>
+          <span>Markets</span>
+        </a>
+        <a href="stocks.html" class="mobile-nav-btn ${activePage === "stocks" ? "active" : ""}">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+          <span>Equities</span>
+        </a>
+        <a href="ticker.html" class="mobile-nav-btn ${activePage === "ticker" ? "active" : ""}">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5v4M9 15v4M7 9h4v6H7zM17 3v6M17 17v4M15 9h4v8h-4z"/></svg>
+          <span>Charts</span>
+        </a>
+        <a href="options.html" class="mobile-nav-btn ${activePage === "options" ? "active" : ""}">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h6M7 16h4"/></svg>
+          <span>Options</span>
+        </a>
+        <button type="button" class="mobile-nav-btn" id="mobileSearchBtn">
+          ${searchIcon(17)}
+          <span>Search</span>
+        </button>
+      </div>
+    `;
+    document.body.appendChild(nav);
+    document.getElementById("mobileSearchBtn").addEventListener("click", openCommandPalette);
+  }
+
+  /* ── Desktop Left Icon Rail (Investly / Investment style) ─────────────── */
+  function mountSideRail(activePage) {
+    if (document.getElementById("sideRail")) return;
+    document.body.classList.add("has-rail");
+    const rail = document.createElement("aside");
+    rail.id = "sideRail";
+    rail.className = "side-rail";
+    rail.setAttribute("aria-label", "Side navigation");
+    rail.innerHTML = `
+      <div class="rail-group">
+        <a href="index.html" class="rail-logo" title="MarketLens Home" aria-label="MarketLens Home">${brandIcon()}</a>
+        <a href="index.html" class="rail-btn ${activePage === "news" || activePage === "overview" ? "active" : ""}" title="1. News & Macro Calendar" aria-label="News & Macro Calendar">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8M15 18h-5M10 6h8v4h-8V6Z"/></svg>
+        </a>
+        <a href="stocks.html" class="rail-btn ${activePage === "stocks" ? "active" : ""}" title="2. Stock Analysis & Screener" aria-label="Stock Analysis">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+        </a>
+        <a href="ticker.html" class="rail-btn ${activePage === "ticker" ? "active" : ""}" title="Interactive Charts & Levels" aria-label="Interactive Charts">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5v4M9 15v4M7 9h4v6H7zM17 3v6M17 17v4M15 9h4v8h-4z"/></svg>
+        </a>
+        <a href="options.html" class="rail-btn ${activePage === "options" ? "active" : ""}" title="3. Options Playbook & Calculators" aria-label="Options Playbook">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h6M7 16h4"/></svg>
+        </a>
+        <button type="button" class="rail-btn" id="railSearchBtn" title="Quick Search (Ctrl+K)" aria-label="Quick Search">
+          ${searchIcon(17)}
+        </button>
+      </div>
+      <div class="rail-group">
+        <button type="button" class="rail-btn" onclick="window.print()" title="Print / Save PDF" aria-label="Print">
+          ${printIcon()}
+        </button>
+        <button type="button" class="rail-btn" data-theme-toggle></button>
+      </div>
+    `;
+    document.body.prepend(rail);
+    document.getElementById("railSearchBtn").addEventListener("click", openCommandPalette);
+    rail.querySelector("[data-theme-toggle]").addEventListener("click", () => {
+      applyTheme(getTheme() === "dark" ? "light" : "dark");
+    });
+  }
+
+  /* ── Shared Sticky Navbar (single executive header — NO duplicate rail) ─ */
   function mountTopbar(activePage, meta) {
     const host = document.getElementById("topbar");
     if (!host) return;
-    const statusText = (meta && meta.statusLabel) || "Snapshot";
-    const statusCls = (meta && meta.statusBadgeClass) || "badge-amber";
+
+    // Detect stale snapshot (> 36h old) honestly
+    let statusText = (meta && meta.statusLabel) || "Snapshot";
+    let statusCls = "badge-muted";
+    if (meta && meta.updatedAtUtc) {
+      const updatedMs = Date.parse(meta.updatedAtUtc);
+      if (Number.isFinite(updatedMs)) {
+        const ageHours = (Date.now() - updatedMs) / 3600000;
+        const dStr = new Date(updatedMs).toLocaleDateString("en-US", { month: "short", day: "numeric" });
+        if (ageHours > 36) {
+          statusText = `Data as of ${dStr} (${Math.floor(ageHours / 24)}d ago)`;
+          statusCls = "badge-amber";
+        } else {
+          statusText = `Updated ${dStr}`;
+          statusCls = "badge-green";
+        }
+      }
+    }
 
     host.className = "topbar";
     host.innerHTML = `
       <div class="topbar-inner">
-        <a href="index.html" class="brand" aria-label="MarketLens Home">
+        <a href="index.html" class="brand" aria-label="MarketLens Research Home">
           <span class="brand-mark">${brandIcon()}</span>
           <span>MarketLens</span>
+          <span class="brand-sub">Research</span>
         </a>
         <nav class="nav-links" aria-label="Primary">
-          <a href="index.html" class="nav-link ${activePage === "news" || activePage === "overview" ? "active" : ""}">1. News</a>
-          <a href="stocks.html" class="nav-link ${activePage === "stocks" || activePage === "ticker" ? "active" : ""}">2. Stock Analysis</a>
-          <a href="options.html" class="nav-link ${activePage === "options" ? "active" : ""}">3. Options</a>
+          <a href="index.html" class="nav-link ${activePage === "news" || activePage === "overview" ? "active" : ""}">Markets</a>
+          <a href="stocks.html" class="nav-link ${activePage === "stocks" ? "active" : ""}">Equities</a>
+          <a href="ticker.html" class="nav-link ${activePage === "ticker" ? "active" : ""}">Charts</a>
+          <a href="options.html" class="nav-link ${activePage === "options" ? "active" : ""}">Options</a>
         </nav>
         <div class="nav-right">
-          <span class="badge ${statusCls}" id="navStatusBadge"><span class="badge-dot"></span><span>${escapeHtml(statusText)}</span></span>
+          <button type="button" class="cmd-trigger" id="cmdOpenBtn" aria-label="Quick search">
+            ${searchIcon(14)}
+            <span class="cmd-label">Search…</span>
+            <span class="cmd-kbd">⌘K</span>
+          </button>
+          <span class="badge ${statusCls}" id="navStatusBadge" title="${escapeHtml((meta && meta.snapshotDate) || "")}"><span class="badge-dot"></span><span>${escapeHtml(statusText)}</span></span>
           <button type="button" class="icon-btn" onclick="window.print()" title="Print / Save PDF" aria-label="Print or save PDF">${printIcon()}</button>
           <button type="button" class="icon-btn" data-theme-toggle></button>
         </div>
       </div>
     `;
+    document.body.classList.remove("has-rail");
+    document.getElementById("sideRail")?.remove();
+
     applyTheme(getTheme());
     host.querySelector("[data-theme-toggle]").addEventListener("click", () => {
       applyTheme(getTheme() === "dark" ? "light" : "dark");
     });
+    host.querySelector("#cmdOpenBtn").addEventListener("click", openCommandPalette);
+    ensureCommandPalette();
+    mountMobileNav(activePage);
+    mountFirmFooter(meta);
+    if (_cachedData) mountTickerTape(_cachedData);
+  }
+
+  /* ── Institutional Firm Footer ────────────────────────────────────────── */
+  function mountFirmFooter(meta) {
+    const existingFooter = document.querySelector("footer");
+    if (existingFooter) existingFooter.style.display = "none";
+    if (document.getElementById("firmFooter")) return;
+    const snap = (meta && meta.snapshotDate) || "—";
+    const f = document.createElement("footer");
+    f.id = "firmFooter";
+    f.className = "firm-footer";
+    f.innerHTML = `
+      <div class="firm-footer-inner">
+        <div>
+          <div class="brand" style="margin-bottom:10px;"><span class="brand-mark">${brandIcon()}</span><span>MarketLens</span><span class="brand-sub">Research</span></div>
+          <p>Independent 14-ticker equity, macro catalyst, technical level, and defined-risk options research portal.</p>
+        </div>
+        <div>
+          <h4>Platform</h4>
+          <a href="index.html">Markets &amp; Macro</a>
+          <a href="stocks.html">Equities &amp; Screener</a>
+          <a href="ticker.html">Interactive Charts</a>
+          <a href="options.html">Options Playbook</a>
+        </div>
+        <div>
+          <h4>Quick Links</h4>
+          <a href="index.html#macro-calendar">Economic Calendar</a>
+          <a href="index.html#earnings-calendar">Earnings Watch</a>
+          <a href="stocks.html#high-prob-trades">Trade Setups</a>
+          <a href="options.html#oiWallsWrap">OI Walls &amp; Max Pain</a>
+        </div>
+        <div>
+          <h4>Disclosure &amp; Data</h4>
+          <p>Last snapshot: <strong>${escapeHtml(snap)}</strong>. Daily OHLC refreshes run via GitHub Actions and deploy automatically on Vercel. Live option quotes &amp; IV Rank are marked Unavailable without a paid options feed.</p>
+        </div>
+      </div>
+      <div class="firm-footer-bottom">
+        <span>© 2026 MarketLens Research · Informational market analysis only — not financial advice.</span>
+        <span>Verify live quotes, Greeks, and earnings dates with your broker before trading.</span>
+      </div>
+    `;
+    document.body.appendChild(f);
   }
 
   /* ── Data Loading ─────────────────────────────────────────────────────── */
@@ -71,11 +505,7 @@
     let fallback = null;
     const embeddedEl = document.getElementById("embedded-data");
     if (embeddedEl) {
-      try {
-        fallback = JSON.parse(embeddedEl.textContent);
-      } catch (err) {
-        console.warn("Invalid embedded data:", err);
-      }
+      try { fallback = JSON.parse(embeddedEl.textContent); } catch (err) { console.warn("Invalid embedded data:", err); }
     }
 
     if (location.protocol.startsWith("http")) {
@@ -83,20 +513,38 @@
         const resp = await fetch(`./data.json?v=${Date.now()}`, { cache: "no-store" });
         if (resp.ok) {
           const json = await resp.json();
+          _cachedData = json;
           try { localStorage.setItem(CACHE_KEY, JSON.stringify(json)); } catch (_) {}
           return json;
         }
-      } catch (err) {
-        console.warn("Fetch data.json failed:", err);
-      }
+      } catch (err) { console.warn("Fetch data.json failed:", err); }
     }
 
-    if (fallback) return fallback;
+    if (fallback) {
+      _cachedData = fallback;
+      try { localStorage.setItem(CACHE_KEY, JSON.stringify(fallback)); } catch (_) {}
+      return fallback;
+    }
     try {
       const cached = localStorage.getItem(CACHE_KEY);
-      if (cached) return JSON.parse(cached);
+      if (cached) { _cachedData = JSON.parse(cached); return _cachedData; }
     } catch (_) {}
     return null;
+  }
+
+  /* ── Scroll-Spy Helper for Frozen Subnav ──────────────────────────────── */
+  function attachScrollSpy() {
+    const subLinks = [...document.querySelectorAll(".subnav-link")];
+    if (!subLinks.length) return;
+    const sections = subLinks.map(a => document.querySelector(a.getAttribute("href"))).filter(Boolean);
+    if (!sections.length) return;
+    const observer = new IntersectionObserver(entries => {
+      const vis = entries.filter(e => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+      if (!vis.length) return;
+      const id = "#" + vis[0].target.id;
+      subLinks.forEach(a => a.classList.toggle("active", a.getAttribute("href") === id));
+    }, { rootMargin: "-120px 0px -60% 0px", threshold: 0 });
+    sections.forEach(sec => observer.observe(sec));
   }
 
   /* ── Formatting & Numeric Parsing Helpers ─────────────────────────────── */
@@ -119,6 +567,23 @@
     if (!nums.length) return null;
     if (nums.length >= 2 && /[–-]/.test(s)) return (nums[0] + nums[1]) / 2;
     return nums[0];
+  }
+
+  function parsePct(str) {
+    const m = String(str || "").match(/([+−-]?\d+(?:\.\d+)?)\s*%/);
+    return m ? parseFloat(m[1].replace("−", "-")) : null;
+  }
+
+  function pctBarCell(str, isPosOverride) {
+    const pct = parsePct(str);
+    const isPos = isPosOverride !== undefined ? isPosOverride : (pct !== null ? pct >= 0 : true);
+    const width = pct !== null ? Math.max(8, Math.min(100, Math.abs(pct) * 7)) : 0;
+    return `
+      <div class="hbar-cell">
+        <span class="mono ${isPos ? "chg-pos" : "chg-neg"}" style="min-width:62px;white-space:nowrap;">${escapeHtml(str)}</span>
+        ${pct !== null ? `<div class="hbar-track"><div class="hbar-fill ${isPos ? "pos" : "neg"}" style="width:${width}%;"></div></div>` : ""}
+      </div>
+    `;
   }
 
   function fmtUsd(v) {
@@ -218,13 +683,12 @@
       </svg>`;
     }
 
-    // Fallback mini S2..R2 position track
     if (ticker.markerPct === null || ticker.markerPct === undefined) {
       return `<span class="badge badge-purple" style="font-size:10px;">Tracks QQQ</span>`;
     }
     const p = Math.max(4, Math.min(96, ticker.markerPct));
     return `
-      <div style="width:${width}px;" title="Spot relative to S2–R2 range (next Actions run loads 90d candles)">
+      <div style="width:${width}px;" title="Spot relative to S2–R2 range">
         <div style="position:relative;height:6px;border-radius:999px;background:linear-gradient(90deg,var(--green-border),var(--border-strong),var(--red-border));">
           <span style="position:absolute;top:50%;left:${p}%;width:9px;height:9px;border-radius:50%;background:var(--text);border:2px solid var(--surface);transform:translate(-50%,-50%);"></span>
         </div>
@@ -238,8 +702,8 @@
   /* ── Full Interactive SVG Stock Chart (with S/R lines + SMA overlays) ── */
   function renderInteractiveChart(stageEl, tooltipEl, ticker, opts) {
     const {
-      mode = "candle",      // "candle" | "line"
-      range = 90,           // 22 | 65 | 90
+      mode = "candle",
+      range = 90,
       showSR = true,
       showSMA20 = true,
       showSMA50 = true,
@@ -255,16 +719,9 @@
     }
 
     const bars = allHist.slice(-range);
-    const W = 980;
-    const H = 390;
-    const padL = 16;
-    const padR = 92; // room for right price axis & pill tags
-    const padT = 22;
-    const padB = 34;
-    const plotW = W - padL - padR;
-    const plotH = H - padT - padB;
+    const W = 980, H = 390, padL = 16, padR = 92, padT = 22, padB = 34;
+    const plotW = W - padL - padR, plotH = H - padT - padB;
 
-    // Collect Y values to determine tight readable domain
     const yVals = [];
     bars.forEach(b => {
       yVals.push(b.h, b.l);
@@ -278,19 +735,16 @@
     const rawMin = Math.min(...yVals);
     const rawMax = Math.max(...yVals);
     const padVal = Math.max((rawMax - rawMin) * 0.08, rawMax * 0.01);
-    const yMin = rawMin - padVal;
-    const yMax = rawMax + padVal;
+    const yMin = rawMin - padVal, yMax = rawMax + padVal;
     const ySpan = Math.max(yMax - yMin, 1e-6);
 
     const toY = v => padT + (1 - (v - yMin) / ySpan) * plotH;
     const stepX = bars.length > 1 ? plotW / (bars.length - 1) : plotW;
     const toX = i => padL + (bars.length > 1 ? i * stepX : plotW / 2);
 
-    // Horizontal gridlines & axis labels
-    const ticks = 6;
     let gridSvg = "";
-    for (let i = 0; i <= ticks; i++) {
-      const val = yMin + (i / ticks) * ySpan;
+    for (let i = 0; i <= 6; i++) {
+      const val = yMin + (i / 6) * ySpan;
       const y = toY(val);
       gridSvg += `
         <line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="var(--chart-grid)" stroke-width="1"/>
@@ -298,7 +752,6 @@
       `;
     }
 
-    // X-axis date labels (5 evenly spaced)
     let xAxisSvg = "";
     const labelIdx = [0, 0.25, 0.5, 0.75, 1].map(f => Math.round(f * (bars.length - 1)));
     [...new Set(labelIdx)].forEach(i => {
@@ -309,24 +762,21 @@
       xAxisSvg += `<text x="${x.toFixed(1)}" y="${H - 10}" text-anchor="${anchor}" fill="var(--text-faint)" font-size="11" font-family="var(--mono)">${escapeHtml(label)}</text>`;
     });
 
-    // Support / Resistance zone shading & dashed horizontal lines
     let srSvg = "";
     const srLevels = [
-      { key: "R2", val: lv.r2, color: "var(--red)", dash: "6 4", bg: "rgba(220,38,38,0.12)" },
-      { key: "R1", val: lv.r1, color: "var(--red)", dash: "4 3", bg: "rgba(220,38,38,0.10)" },
-      { key: "S1", val: lv.s1, color: "var(--green)", dash: "4 3", bg: "rgba(5,150,105,0.10)" },
-      { key: "S2", val: lv.s2, color: "var(--green)", dash: "6 4", bg: "rgba(5,150,105,0.12)" },
+      { key: "R2", val: lv.r2, color: "var(--red)", dash: "6 4" },
+      { key: "R1", val: lv.r1, color: "var(--red)", dash: "4 3" },
+      { key: "S1", val: lv.s1, color: "var(--green)", dash: "4 3" },
+      { key: "S2", val: lv.s2, color: "var(--green)", dash: "6 4" },
     ].filter(x => Number.isFinite(x.val));
 
     if (showSR) {
       if (Number.isFinite(lv.r1) && Number.isFinite(lv.r2)) {
-        const yTop = toY(Math.max(lv.r1, lv.r2));
-        const yBot = toY(Math.min(lv.r1, lv.r2));
+        const yTop = toY(Math.max(lv.r1, lv.r2)), yBot = toY(Math.min(lv.r1, lv.r2));
         srSvg += `<rect x="${padL}" y="${yTop.toFixed(1)}" width="${plotW}" height="${Math.max(2, yBot - yTop).toFixed(1)}" fill="rgba(220,38,38,0.06)"/>`;
       }
       if (Number.isFinite(lv.s1) && Number.isFinite(lv.s2)) {
-        const yTop = toY(Math.max(lv.s1, lv.s2));
-        const yBot = toY(Math.min(lv.s1, lv.s2));
+        const yTop = toY(Math.max(lv.s1, lv.s2)), yBot = toY(Math.min(lv.s1, lv.s2));
         srSvg += `<rect x="${padL}" y="${yTop.toFixed(1)}" width="${plotW}" height="${Math.max(2, yBot - yTop).toFixed(1)}" fill="rgba(5,150,105,0.06)"/>`;
       }
       srLevels.forEach(item => {
@@ -341,10 +791,8 @@
       });
     }
 
-    // SMA lines helper
     function smaPath(prop, color) {
-      let d = "";
-      let open = false;
+      let d = "", open = false;
       bars.forEach((b, i) => {
         if (!Number.isFinite(b[prop])) { open = false; return; }
         d += `${open ? "L" : "M"}${toX(i).toFixed(1)},${toY(b[prop]).toFixed(1)} `;
@@ -358,18 +806,13 @@
     if (showSMA50) smaSvg += smaPath("s50", "var(--sma50)");
     if (showSMA200) smaSvg += smaPath("s200", "var(--sma200)");
 
-    // Candles or Area Line
     let seriesSvg = "";
     if (mode === "candle") {
       const candleW = Math.max(3, Math.min(11, stepX * 0.62));
       bars.forEach((b, i) => {
         const x = toX(i);
-        const up = b.c >= b.o;
-        const color = up ? "var(--green)" : "var(--red)";
-        const yHigh = toY(b.h);
-        const yLow = toY(b.l);
-        const yOpen = toY(b.o);
-        const yClose = toY(b.c);
+        const color = b.c >= b.o ? "var(--green)" : "var(--red)";
+        const yHigh = toY(b.h), yLow = toY(b.l), yOpen = toY(b.o), yClose = toY(b.c);
         const bodyTop = Math.min(yOpen, yClose);
         const bodyH = Math.max(1.5, Math.abs(yClose - yOpen));
         seriesSvg += `
@@ -379,33 +822,20 @@
       });
     } else {
       const pts = bars.map((b, i) => `${toX(i).toFixed(1)},${toY(b.c).toFixed(1)}`).join(" ");
-      const lastUp = bars[bars.length - 1].c >= bars[0].c;
-      const stroke = lastUp ? "var(--green)" : "var(--red)";
+      const stroke = bars[bars.length - 1].c >= bars[0].c ? "var(--green)" : "var(--red)";
       const gradId = `area-${ticker.symbol}`;
       seriesSvg = `
-        <defs>
-          <linearGradient id="${gradId}" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="${stroke}" stop-opacity="0.22"/>
-            <stop offset="100%" stop-color="${stroke}" stop-opacity="0.01"/>
-          </linearGradient>
-        </defs>
+        <defs><linearGradient id="${gradId}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${stroke}" stop-opacity="0.22"/><stop offset="100%" stop-color="${stroke}" stop-opacity="0.01"/></linearGradient></defs>
         <polygon points="${padL},${padT + plotH} ${pts} ${toX(bars.length - 1).toFixed(1)},${padT + plotH}" fill="url(#${gradId})"/>
         <polyline points="${pts}" fill="none" stroke="${stroke}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
       `;
     }
 
-    // Current spot marker dot
     const lastBar = bars[bars.length - 1];
-    const lastX = toX(bars.length - 1);
-    const lastY = toY(lastBar.c);
-
     stageEl.innerHTML = `
       <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${escapeHtml(ticker.symbol)} stock chart with support and resistance lines">
-        ${gridSvg}
-        ${srSvg}
-        ${seriesSvg}
-        ${smaSvg}
-        <circle cx="${lastX.toFixed(1)}" cy="${lastY.toFixed(1)}" r="4" fill="var(--primary)" stroke="var(--surface)" stroke-width="2"/>
+        ${gridSvg}${srSvg}${seriesSvg}${smaSvg}
+        <circle cx="${toX(bars.length - 1).toFixed(1)}" cy="${toY(lastBar.c).toFixed(1)}" r="4" fill="var(--primary)" stroke="var(--surface)" stroke-width="2"/>
         <line id="xhairV" x1="0" y1="${padT}" x2="0" y2="${padT + plotH}" stroke="var(--text-muted)" stroke-width="1" stroke-dasharray="3 3" opacity="0"/>
         <line id="xhairH" x1="${padL}" y1="0" x2="${W - padR}" y2="0" stroke="var(--text-muted)" stroke-width="1" stroke-dasharray="3 3" opacity="0"/>
         <circle id="xhairDot" cx="0" cy="0" r="4.5" fill="var(--text)" stroke="var(--surface)" stroke-width="2" opacity="0"/>
@@ -414,7 +844,6 @@
       </svg>
     `;
 
-    // Interactive crosshair tooltip
     const svg = stageEl.querySelector("svg");
     const hit = stageEl.querySelector("#chartHit");
     const xv = stageEl.querySelector("#xhairV");
@@ -423,14 +852,9 @@
 
     function updateCrosshair(clientX) {
       const rect = svg.getBoundingClientRect();
-      const svgX = ((clientX - rect.left) / rect.width) * W;
-      const clamped = Math.max(padL, Math.min(W - padR, svgX));
-      const idx = bars.length > 1
-        ? Math.max(0, Math.min(bars.length - 1, Math.round((clamped - padL) / stepX)))
-        : 0;
-      const b = bars[idx];
-      const cx = toX(idx);
-      const cy = toY(b.c);
+      const svgX = Math.max(padL, Math.min(W - padR, ((clientX - rect.left) / rect.width) * W));
+      const idx = bars.length > 1 ? Math.max(0, Math.min(bars.length - 1, Math.round((svgX - padL) / stepX))) : 0;
+      const b = bars[idx], cx = toX(idx), cy = toY(b.c);
       xv.setAttribute("x1", cx); xv.setAttribute("x2", cx); xv.setAttribute("opacity", "0.75");
       xh.setAttribute("y1", cy); xh.setAttribute("y2", cy); xh.setAttribute("opacity", "0.55");
       xd.setAttribute("cx", cx); xd.setAttribute("cy", cy); xd.setAttribute("opacity", "1");
@@ -447,23 +871,18 @@
       const stageRect = stageEl.getBoundingClientRect();
       const tipW = tooltipEl.offsetWidth || 180;
       const relX = (cx / W) * stageRect.width;
-      const left = relX + 16 + tipW > stageRect.width ? Math.max(8, relX - tipW - 14) : relX + 14;
-      tooltipEl.style.left = `${left}px`;
+      tooltipEl.style.left = `${relX + 16 + tipW > stageRect.width ? Math.max(8, relX - tipW - 14) : relX + 14}px`;
       tooltipEl.style.top = "14px";
     }
 
     function hideCrosshair() {
-      xv.setAttribute("opacity", "0");
-      xh.setAttribute("opacity", "0");
-      xd.setAttribute("opacity", "0");
+      xv.setAttribute("opacity", "0"); xh.setAttribute("opacity", "0"); xd.setAttribute("opacity", "0");
       tooltipEl.style.opacity = "0";
     }
 
     hit.addEventListener("mousemove", e => updateCrosshair(e.clientX));
     hit.addEventListener("mouseleave", hideCrosshair);
-    hit.addEventListener("touchmove", e => {
-      if (e.touches && e.touches[0]) updateCrosshair(e.touches[0].clientX);
-    }, { passive: true });
+    hit.addEventListener("touchmove", e => { if (e.touches && e.touches[0]) updateCrosshair(e.touches[0].clientX); }, { passive: true });
     hit.addEventListener("touchend", hideCrosshair);
 
     return { hasHistory: true, barCount: bars.length };
@@ -483,80 +902,118 @@
 
     tooltipEl.style.opacity = "0";
     if (!items.length) {
-      stageEl.innerHTML = `
-        <div class="empty-state" style="margin:24px 0;">
-          <strong>No direct numeric price ladder for ${escapeHtml(ticker.symbol)}.</strong><br/>
-          ${ticker.symbol === "TQQQ" || ticker.symbol === "SQQQ"
-            ? 'This leveraged ETF resets daily — view <a href="ticker.html?s=QQQ" style="color:var(--primary);font-weight:600;text-decoration:underline;">QQQ Chart &amp; Levels →</a> for underlying support &amp; resistance.'
-            : 'Run the GitHub Actions workflow to populate 90-day daily price candles.'}
-        </div>
-      `;
+      stageEl.innerHTML = `<div class="empty-state" style="margin:24px 0;"><strong>No direct numeric price ladder for ${escapeHtml(ticker.symbol)}.</strong><br/>View <a href="ticker.html?s=QQQ" style="color:var(--primary);font-weight:600;text-decoration:underline;">QQQ Chart &amp; Levels →</a> for underlying support &amp; resistance.</div>`;
       return;
     }
 
-    const W = 980;
-    const H = 340;
-    const padL = 138;
-    const padR = 110;
-    const padT = 26;
-    const padB = 26;
-    const plotW = W - padL - padR;
-    const plotH = H - padT - padB;
+    const W = 980, H = 340, padL = 138, padR = 110, padT = 26, padB = 26;
+    const plotW = W - padL - padR, plotH = H - padT - padB;
     const vals = items.map(i => i.val);
-    const minV = Math.min(...vals);
-    const maxV = Math.max(...vals);
+    const minV = Math.min(...vals), maxV = Math.max(...vals);
     const padVal = Math.max((maxV - minV) * 0.14, maxV * 0.02);
-    const yMin = minV - padVal;
-    const yMax = maxV + padVal;
+    const yMin = minV - padVal, yMax = maxV + padVal;
     const toY = v => padT + (1 - (v - yMin) / Math.max(yMax - yMin, 1e-6)) * plotH;
 
-    // Zone shading
     let zones = "";
     if (Number.isFinite(lv.r1) && Number.isFinite(lv.r2)) {
-      const y1 = toY(Math.max(lv.r1, lv.r2));
-      const y2 = toY(Math.min(lv.r1, lv.r2));
-      zones += `<rect x="${padL}" y="${y1}" width="${plotW}" height="${Math.max(3, y2 - y1)}" rx="4" fill="rgba(220,38,38,0.08)"/>`;
+      zones += `<rect x="${padL}" y="${toY(Math.max(lv.r1, lv.r2))}" width="${plotW}" height="${Math.max(3, toY(Math.min(lv.r1, lv.r2)) - toY(Math.max(lv.r1, lv.r2)))}" rx="4" fill="rgba(220,38,38,0.08)"/>`;
     }
     if (Number.isFinite(lv.s1) && Number.isFinite(lv.s2)) {
-      const y1 = toY(Math.max(lv.s1, lv.s2));
-      const y2 = toY(Math.min(lv.s1, lv.s2));
-      zones += `<rect x="${padL}" y="${y1}" width="${plotW}" height="${Math.max(3, y2 - y1)}" rx="4" fill="rgba(5,150,105,0.08)"/>`;
+      zones += `<rect x="${padL}" y="${toY(Math.max(lv.s1, lv.s2))}" width="${plotW}" height="${Math.max(3, toY(Math.min(lv.s1, lv.s2)) - toY(Math.max(lv.s1, lv.s2)))}" rx="4" fill="rgba(5,150,105,0.08)"/>`;
     }
 
-    // Spread close labels slightly vertically to prevent overlap
     items.sort((a, b) => b.val - a.val);
     let lastLabelY = -999;
     const lines = items.map(item => {
-      const y = toY(item.val);
-      const labelY = Math.max(lastLabelY + 18, y);
-      lastLabelY = labelY;
+      const y = toY(item.val), labelY = Math.max(lastLabelY + 18, y); lastLabelY = labelY;
       const pct = Number.isFinite(lv.spot) && lv.spot > 0 && !item.solid
-        ? `${((item.val - lv.spot) / lv.spot * 100 >= 0 ? "+" : "")}${((item.val - lv.spot) / lv.spot * 100).toFixed(1)}%`
-        : "SPOT";
+        ? `${((item.val - lv.spot) / lv.spot * 100 >= 0 ? "+" : "")}${((item.val - lv.spot) / lv.spot * 100).toFixed(1)}%` : "SPOT";
       return `
         <line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="${item.color}" stroke-width="${item.solid ? 2.6 : 1.5}" ${item.dash ? `stroke-dasharray="${item.dash}"` : ""}/>
         <text x="${padL - 10}" y="${(labelY + 4).toFixed(1)}" text-anchor="end" fill="${item.color}" font-size="11.5" font-weight="${item.solid ? 700 : 600}">${escapeHtml(item.label)}</text>
         <g transform="translate(${W - padR + 8}, ${(labelY - 10).toFixed(1)})">
           <rect width="94" height="20" rx="5" fill="${item.solid ? "var(--primary)" : "var(--bg-subtle)"}" stroke="${item.color}" stroke-width="1"/>
           <text x="8" y="13.5" fill="${item.solid ? "#fff" : "var(--text)"}" font-size="10.5" font-weight="600" font-family="var(--mono)">${fmtUsd(item.val)} · ${pct}</text>
-        </g>
-      `;
+        </g>`;
     }).join("");
 
-    stageEl.innerHTML = `
-      <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${escapeHtml(ticker.symbol)} support and resistance price ladder">
-        <rect x="${padL}" y="${padT}" width="${plotW}" height="${plotH}" rx="8" fill="var(--bg-subtle)" opacity="0.45"/>
-        ${zones}
-        ${lines}
-      </svg>
+    stageEl.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${escapeHtml(ticker.symbol)} price ladder"><rect x="${padL}" y="${padT}" width="${plotW}" height="${plotH}" rx="8" fill="var(--bg-subtle)" opacity="0.45"/>${zones}${lines}</svg>`;
+  }
+
+  /* ── Investly-Style Gradient Risk / Momentum Meter ────────────────────── */
+  function renderRiskMeter(title, badgeText, badgeBg, badgeColor, pct) {
+    const clamped = Math.max(4, Math.min(96, Number.isFinite(pct) ? pct : 50));
+    return `
+      <div class="risk-meter-card">
+        <div class="risk-meter-top">
+          <span class="risk-meter-label">${escapeHtml(title)}</span>
+          <span class="risk-meter-pill" style="background:${badgeBg};color:${badgeColor};">${escapeHtml(badgeText)}</span>
+        </div>
+        <div class="risk-meter-bar"><span class="risk-meter-pin" style="left:${clamped}%;"></span></div>
+        <div class="risk-meter-scale"><span>Oversold / Low</span><span>Neutral</span><span>Overbought / High</span></div>
+      </div>
+    `;
+  }
+
+  /* ── Aethel / Investment SVG Bias Donut Chart ─────────────────────────── */
+  function renderBiasDonut(tickers) {
+    const total = Math.max(1, tickers.length);
+    const bull = tickers.filter(t => t.biasGroup === "Bullish").length;
+    const neut = tickers.filter(t => t.biasGroup === "Neutral").length;
+    const bear = tickers.filter(t => t.biasGroup === "Bearish").length;
+    const segs = [
+      { label: "Bullish", count: bull, color: "#10b981" },
+      { label: "Neutral / ±3x", count: neut, color: "#6366f1" },
+      { label: "Bearish", count: bear, color: "#f43f5e" },
+    ];
+    const r = 52, c = 2 * Math.PI * r;
+    let offset = 0;
+    const circles = segs.map(s => {
+      const len = (s.count / total) * c;
+      const svg = `<circle cx="70" cy="70" r="${r}" fill="none" stroke="${s.color}" stroke-width="16" stroke-dasharray="${len.toFixed(1)} ${(c - len).toFixed(1)}" stroke-dashoffset="${(-offset).toFixed(1)}" stroke-linecap="butt"/>`;
+      offset += len;
+      return svg;
+    }).join("");
+    const legend = segs.map(s => `
+      <div class="donut-legend-row">
+        <span class="donut-legend-left"><span class="donut-swatch" style="background:${s.color};"></span>${s.label}</span>
+        <span class="mono" style="font-weight:700;">${s.count} <span style="color:var(--text-faint);font-weight:500;">(${Math.round(s.count / total * 100)}%)</span></span>
+      </div>
+    `).join("");
+    return `
+      <div class="donut-wrap">
+        <svg width="140" height="140" viewBox="0 0 140 140" role="img" aria-label="Watchlist bias allocation donut chart" style="flex-shrink:0;">
+          <g transform="rotate(-90 70 70)">
+            <circle cx="70" cy="70" r="${r}" fill="none" stroke="var(--bg-subtle)" stroke-width="16"/>
+            ${circles}
+          </g>
+          <text x="70" y="66" text-anchor="middle" fill="var(--text)" font-size="24" font-weight="800" font-family="var(--font)">${tickers.length}</text>
+          <text x="70" y="83" text-anchor="middle" fill="var(--text-muted)" font-size="10.5" font-weight="600" letter-spacing="0.06em">TICKERS</text>
+        </svg>
+        <div class="donut-legend">${legend}</div>
+      </div>
     `;
   }
 
   window.MarketLens = {
     mountTopbar,
+    mountTickerTape,
+    attachScrollSpy,
+    openCommandPalette,
     loadDashboardData,
+    getFavorites,
+    isFavorite,
+    toggleFavorite,
+    showToast,
+    copyText,
     escapeHtml,
     parsePriceNum,
+    parsePct,
+    pctBarCell,
+    pctPill,
+    tickerAvatar,
+    renderRiskMeter,
+    renderBiasDonut,
     fmtUsd,
     getLevels,
     renderRsiGauge,
@@ -564,5 +1021,7 @@
     renderInteractiveChart,
     applyTheme,
     getTheme,
+    applyAccent,
+    getAccent,
   };
 })();

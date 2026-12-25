@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MarketLens — Stock Chart &amp; S/R Levels</title>
+  <title>MarketLens — Charts &amp; Levels</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
@@ -12,14 +12,10 @@
 <body>
   <header id="topbar"></header>
 
-  <main class="container">
-    <!-- Quick 14-Ticker Switcher -->
+  <main class="container" style="padding-top:16px;">
     <div class="switcher-strip" id="switcherStrip" aria-label="Switch ticker"></div>
-
-    <!-- Hero Summary -->
     <section class="detail-hero" id="detailHero"></section>
 
-    <!-- Full-Width Interactive Stock Chart -->
     <section class="chart-card">
       <div class="chart-toolbar">
         <div class="chart-title">
@@ -43,14 +39,10 @@
         </div>
       </div>
 
-      <div class="chart-stage" id="chartStage">
-        <div class="chart-tooltip" id="chartTooltip"></div>
-      </div>
-
+      <div class="chart-stage" id="chartStage"><div class="chart-tooltip" id="chartTooltip"></div></div>
       <div class="chart-note" id="chartNote"></div>
     </section>
 
-    <!-- Two-Column Deep Analysis -->
     <section class="analysis-grid">
       <div class="card">
         <h2 class="panel-title">Support &amp; Resistance Ladder</h2>
@@ -73,7 +65,29 @@
       </div>
     </section>
 
-    <!-- Prev / Next Ticker Navigation -->
+    <!-- Built-in Position Size & Risk/Reward Calculator -->
+    <section class="card" style="margin-top:16px;" id="riskCalcCard">
+      <div class="mini-kicker"><span>Position Size &amp; Risk / Reward Calculator</span><span class="mono" id="calcTickerLbl">—</span></div>
+      <div class="calc-grid">
+        <div class="calc-field"><label for="calcAcct">Account Size ($)</label><input type="number" id="calcAcct" value="25000" min="100" step="500" /></div>
+        <div class="calc-field"><label for="calcRiskPct">Max Risk (%)</label><input type="number" id="calcRiskPct" value="1.0" min="0.1" max="10" step="0.25" /></div>
+        <div class="calc-field"><label for="calcEntry">Entry Price ($)</label><input type="number" id="calcEntry" step="0.01" /></div>
+        <div class="calc-field"><label for="calcStop">Stop Price ($)</label><input type="number" id="calcStop" step="0.01" /></div>
+      </div>
+      <div class="calc-results">
+        <div class="calc-out"><div class="lbl">Max Risk ($)</div><div class="val" id="outRiskUsd" style="color:var(--red);">—</div></div>
+        <div class="calc-out"><div class="lbl">Position Shares</div><div class="val" id="outShares">—</div></div>
+        <div class="calc-out"><div class="lbl">Position Cost</div><div class="val" id="outCost">—</div></div>
+        <div class="calc-out"><div class="lbl">Est. R:R to R1 / R2</div><div class="val" id="outRR" style="color:var(--green);">—</div></div>
+      </div>
+    </section>
+
+    <div class="section-head" style="margin-top:26px;">
+      <h2>Explore More Watchlist Charts</h2>
+      <span>Jump directly to peer sparklines &amp; levels</span>
+    </div>
+    <section class="peers-grid" id="peersGrid"></section>
+
     <div class="prev-next-bar" id="prevNextBar"></div>
 
     <footer>
@@ -96,33 +110,15 @@
       const meta = data.meta || {};
       const tickers = data.tickers;
       ML.mountTopbar("ticker", meta);
+      ML.mountTickerTape(data);
 
       const params = new URLSearchParams(location.search);
       let activeSym = (params.get("s") || tickers[0].symbol).toUpperCase();
       if (!tickers.some(t => t.symbol === activeSym)) activeSym = tickers[0].symbol;
 
-      const chartOpts = {
-        mode: "candle",
-        range: 90,
-        showSR: true,
-        showSMA20: true,
-        showSMA50: true,
-        showSMA200: false,
-      };
-
+      const chartOpts = { mode: "candle", range: 90, showSR: true, showSMA20: true, showSMA50: true, showSMA200: false };
       const switcherStrip = document.getElementById("switcherStrip");
       const chartStage = document.getElementById("chartStage");
-
-      function renderTooltipEl() {
-        let el = document.getElementById("chartTooltip");
-        if (!el) {
-          el = document.createElement("div");
-          el.id = "chartTooltip";
-          el.className = "chart-tooltip";
-          chartStage.appendChild(el);
-        }
-        return el;
-      }
 
       function pctDiff(target, spot) {
         if (!Number.isFinite(target) || !Number.isFinite(spot) || spot <= 0) return "—";
@@ -131,7 +127,9 @@
       }
 
       function renderChartOnly(ticker) {
-        const tip = renderTooltipEl();
+        const tip = document.createElement("div");
+        tip.id = "chartTooltip";
+        tip.className = "chart-tooltip";
         const wrap = document.createElement("div");
         chartStage.innerHTML = "";
         chartStage.appendChild(wrap);
@@ -143,11 +141,36 @@
         if (res.hasHistory) {
           tag.className = "badge badge-green";
           tag.textContent = `${res.barCount} Daily Bars`;
-          note.innerHTML = `<span>Hover or drag over the chart to inspect exact daily O/H/L/C and SMAs. Red shaded zone = Resistance (R1–R2) · Green shaded zone = Support (S1–S2).</span><span class="mono">Updated: ${ML.escapeHtml(meta.snapshotDate || "—")}</span>`;
+          note.innerHTML = `<span>Hover or drag over chart for exact daily O/H/L/C &amp; SMAs. Red zone = Resistance (R1–R2) · Green zone = Support (S1–S2).</span><span class="mono">Updated: ${ML.escapeHtml(meta.snapshotDate || "—")}</span>`;
         } else {
           tag.className = "badge badge-amber";
           tag.textContent = "S/R Price Ladder";
-          note.innerHTML = `<span>Showing exact-scale Support/Resistance &amp; SMA ladder. Run GitHub Actions once with the updated script to load 90-day interactive OHLC candles.</span><span class="mono">Updated: ${ML.escapeHtml(meta.snapshotDate || "—")}</span>`;
+          note.innerHTML = `<span>Exact-scale Support/Resistance &amp; SMA ladder.</span><span class="mono">Updated: ${ML.escapeHtml(meta.snapshotDate || "—")}</span>`;
+        }
+      }
+
+      function updateCalc() {
+        const t = tickers.find(x => x.symbol === activeSym);
+        const lv = ML.getLevels(t);
+        const acct = parseFloat(document.getElementById("calcAcct").value) || 0;
+        const rPct = parseFloat(document.getElementById("calcRiskPct").value) || 0;
+        const entry = parseFloat(document.getElementById("calcEntry").value) || 0;
+        const stop = parseFloat(document.getElementById("calcStop").value) || 0;
+
+        const maxRisk = acct * (rPct / 100);
+        const perShare = Math.abs(entry - stop);
+        document.getElementById("outRiskUsd").textContent = maxRisk > 0 ? `$${maxRisk.toFixed(0)}` : "—";
+        if (perShare > 0 && entry > 0) {
+          const shares = Math.floor(maxRisk / perShare);
+          document.getElementById("outShares").textContent = `${shares.toLocaleString()} sh`;
+          document.getElementById("outCost").textContent = `$${Math.round(shares * entry).toLocaleString()}`;
+          const r1r = Number.isFinite(lv.r1) && lv.r1 > entry ? ((lv.r1 - entry) / perShare).toFixed(1) : "—";
+          const r2r = Number.isFinite(lv.r2) && lv.r2 > entry ? ((lv.r2 - entry) / perShare).toFixed(1) : "—";
+          document.getElementById("outRR").textContent = `${r1r} / ${r2r}R`;
+        } else {
+          document.getElementById("outShares").textContent = "—";
+          document.getElementById("outCost").textContent = "—";
+          document.getElementById("outRR").textContent = "—";
         }
       }
 
@@ -156,20 +179,18 @@
         const idx = tickers.findIndex(t => t.symbol === sym);
         const t = tickers[idx];
         const lv = ML.getLevels(t);
+        const fav = ML.isFavorite(t.symbol);
         const dte = meta.dteWindow || "60–90 DTE";
 
-        document.title = `${t.symbol} Chart & Analysis — MarketLens`;
+        document.title = `${t.symbol} — MarketLens`;
         history.replaceState(null, "", `?s=${encodeURIComponent(t.symbol)}`);
 
-        /* Switcher pills */
-        switcherStrip.innerHTML = tickers.map(item =>
-          `<button type="button" class="ticker-pill ${item.symbol === sym ? "active" : ""}" data-sym="${item.symbol}">${item.symbol}</button>`
-        ).join("");
-        switcherStrip.querySelectorAll("[data-sym]").forEach(btn => {
-          btn.addEventListener("click", () => renderPage(btn.dataset.sym));
-        });
+        switcherStrip.innerHTML = tickers.map(item => {
+          const f = ML.isFavorite(item.symbol) ? "★ " : "";
+          return `<button type="button" class="ticker-pill ${item.symbol === sym ? "active" : ""}" data-sym="${item.symbol}">${f}${item.symbol}</button>`;
+        }).join("");
+        switcherStrip.querySelectorAll("[data-sym]").forEach(btn => btn.addEventListener("click", () => renderPage(btn.dataset.sym)));
 
-        /* Hero */
         const chgLine = Number.isFinite(lv.chgPct)
           ? `<span style="color:${lv.chgPct >= 0 ? "var(--green)" : "var(--red)"};">${lv.chgPct >= 0 ? "+" : ""}${lv.chgPct.toFixed(2)}% 1D</span> · ${ML.escapeHtml(t.preMarket)}`
           : ML.escapeHtml(t.preMarket || "Pre-market: Unavailable");
@@ -177,7 +198,9 @@
         document.getElementById("detailHero").innerHTML = `
           <div class="dh-left">
             <h1>
+              ${ML.tickerAvatar(t.symbol, 42)}
               <span>${ML.escapeHtml(t.symbol)}</span>
+              <button type="button" class="star-btn ${fav ? "active" : ""}" data-fav-sym="${t.symbol}" title="Toggle watchlist">${fav ? "★" : "☆"}</button>
               <span class="badge ${t.badgeClass}">${ML.escapeHtml(t.biasLabel)}</span>
               <span class="badge badge-muted">${ML.escapeHtml(t.category)}</span>
             </h1>
@@ -188,15 +211,18 @@
             <div class="dh-chg num">${chgLine}</div>
           </div>
         `;
+        document.getElementById("detailHero").querySelector("[data-fav-sym]").addEventListener("click", () => {
+          ML.toggleFavorite(t.symbol);
+          renderPage(t.symbol);
+        });
 
-        document.getElementById("chartHeading").textContent = `${t.symbol} Stock Chart & Support / Resistance`;
+        document.getElementById("chartHeading").textContent = `${t.symbol} Stock Chart & S/R Lines`;
         renderChartOnly(t);
 
-        /* Levels Table */
         const rows = [
           { name: "Resistance R2", badge: "badge-red", text: t.r2, num: lv.r2 },
           { name: "Resistance R1", badge: "badge-red", text: t.r1, num: lv.r1 },
-          { name: "Current Spot / Range", badge: "badge-blue", text: t.price, num: lv.spot, isSpot: true },
+          { name: "Current Spot", badge: "badge-blue", text: t.price, num: lv.spot, isSpot: true },
           { name: "Support S1", badge: "badge-green", text: t.s1, num: lv.s1 },
           { name: "Support S2", badge: "badge-green", text: t.s2, num: lv.s2 },
         ];
@@ -208,56 +234,37 @@
           </tr>
         `).join("");
 
-        /* Momentum Panel */
-        function smaRow(label, color, text, num) {
+        const smaRow = (label, color, text, num) => {
           const vs = Number.isFinite(num) && Number.isFinite(lv.spot)
             ? `<span style="color:${lv.spot >= num ? "var(--green)" : "var(--red)"};font-weight:600;">${lv.spot >= num ? "Above" : "Below"} (${pctDiff(lv.spot, num)})</span>`
             : `<span style="color:var(--text-faint);">—</span>`;
-          return `
-            <tr>
-              <td><span class="swatch" style="background:${color};margin-right:6px;"></span>${label}</td>
-              <td class="mono">${ML.escapeHtml(text)}</td>
-              <td style="text-align:right;font-size:12px;">${vs}</td>
-            </tr>
-          `;
-        }
+          return `<tr><td><span class="swatch" style="background:${color};margin-right:6px;"></span>${label}</td><td class="mono">${ML.escapeHtml(text)}</td><td style="text-align:right;font-size:12px;">${vs}</td></tr>`;
+        };
+        const rsiVal = Number.isFinite(lv.rsi) ? lv.rsi : 50;
+        const rsiTag = rsiVal >= 70 ? "Overbought" : (rsiVal <= 30 ? "Oversold" : (rsiVal >= 58 ? "Strong" : (rsiVal <= 42 ? "Soft" : "Neutral")));
+        const rsiTagBg = rsiVal >= 70 ? "rgba(244,63,94,0.24)" : (rsiVal <= 30 ? "rgba(16,185,129,0.24)" : "rgba(56,189,248,0.22)");
+        const rsiTagCol = rsiVal >= 70 ? "#fda4af" : (rsiVal <= 30 ? "#6ee7b7" : "#7dd3fc");
         document.getElementById("momentumPanel").innerHTML = `
           <table class="levels-table" style="margin-bottom:14px;">
             ${smaRow("20-day SMA", "var(--sma20)", t.sma20, lv.sma20)}
             ${smaRow("50-day SMA", "var(--sma50)", t.sma50, lv.sma50)}
             ${smaRow("200-day SMA", "var(--sma200)", t.sma200, lv.sma200)}
           </table>
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;padding-top:6px;">
-            <div>
-              <div style="font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--text-muted);font-weight:600;margin-bottom:4px;">RSI(14) Gauge</div>
-              ${ML.renderRsiGauge(t.rsi, lv.rsi)}
-            </div>
-            <div style="flex:1;min-width:180px;">
-              <div style="font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--text-muted);font-weight:600;margin-bottom:4px;">MACD (12, 26, 9)</div>
-              <div class="mono" style="font-size:12.5px;color:var(--text);">${ML.escapeHtml(t.macd || "Unavailable")}</div>
-            </div>
+          ${ML.renderRiskMeter(`Overall Momentum · RSI(14): ${t.rsi}`, rsiTag, rsiTagBg, rsiTagCol, rsiVal)}
+          <div style="margin-top:10px;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;">
+            <span style="text-transform:uppercase;letter-spacing:.04em;color:var(--text-muted);font-weight:700;">MACD (12, 26, 9)</span>
+            <span class="mono" style="font-weight:600;">${ML.escapeHtml(t.macd || "Unavailable")}</span>
           </div>
         `;
 
-        /* Entry Playbook */
         document.getElementById("playbookPanel").innerHTML = `
-          <div class="play-box pullback">
-            <div class="play-label">Pullback Entry &amp; Invalidation</div>
-            <div style="font-size:13px;font-weight:500;">${ML.escapeHtml(t.pullback)}</div>
-          </div>
-          <div class="play-box breakout">
-            <div class="play-label">Breakout Entry &amp; Invalidation</div>
-            <div style="font-size:13px;font-weight:500;">${ML.escapeHtml(t.breakout)}</div>
-          </div>
+          <div class="play-box pullback"><div class="play-label">Pullback Entry &amp; Invalidation</div><div style="font-size:13px;font-weight:500;">${ML.escapeHtml(t.pullback)}</div></div>
+          <div class="play-box breakout"><div class="play-label">Breakout Entry &amp; Invalidation</div><div style="font-size:13px;font-weight:500;">${ML.escapeHtml(t.breakout)}</div></div>
         `;
 
-        /* Options Panel */
         document.getElementById("optionsPanel").innerHTML = `
           <div class="options-callout">
-            <div class="options-callout-head">
-              <span>${ML.escapeHtml(t.setupShort)}</span>
-              <span>${ML.escapeHtml(dte)}</span>
-            </div>
+            <div class="options-callout-head"><span>${ML.escapeHtml(t.setupShort)}</span><span>${ML.escapeHtml(dte)}</span></div>
             <p style="margin:0 0 10px;font-size:13px;color:var(--text);">${ML.escapeHtml(t.setupDetail)}</p>
             <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;color:var(--text-muted);">
               <span class="mono">IV30: ${ML.escapeHtml(t.iv30)} · IVR: ${ML.escapeHtml(t.ivRank)}</span>
@@ -266,12 +273,38 @@
           </div>
         `;
 
-        /* Prev / Next */
+        document.getElementById("calcTickerLbl").textContent = t.symbol;
+        document.getElementById("calcEntry").value = Number.isFinite(lv.spot) ? lv.spot.toFixed(2) : "";
+        document.getElementById("calcStop").value = Number.isFinite(lv.s1) ? lv.s1.toFixed(2) : "";
+        updateCalc();
+
+        /* Investly-style 4-card Peer Sparkline Strip */
+        const peers = [];
+        for (let off = 1; off <= 4; off++) peers.push(tickers[(idx + off) % tickers.length]);
+        document.getElementById("peersGrid").innerHTML = peers.map(p => {
+          const plv = ML.getLevels(p);
+          const chgBadge = Number.isFinite(plv.chgPct)
+            ? ML.pctPill(`${plv.chgPct >= 0 ? "+" : ""}${plv.chgPct.toFixed(2)}%`, plv.chgPct >= 0)
+            : `<span class="badge ${p.badgeClass}">${ML.escapeHtml(p.biasLabel)}</span>`;
+          return `
+            <a href="ticker.html?s=${encodeURIComponent(p.symbol)}" class="peer-card">
+              <div class="macro-top">
+                <div class="sym-with-avatar">${ML.tickerAvatar(p.symbol, 30)}<div><div class="cell-sym">${ML.escapeHtml(p.symbol)}</div><div class="cell-sub">${ML.escapeHtml(p.name)}</div></div></div>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+                <span class="num" style="font-weight:800;font-size:15px;">${ML.escapeHtml(p.price)}</span>
+                ${chgBadge}
+              </div>
+              <div>${ML.renderSparkline(p, 210, 40)}</div>
+            </a>
+          `;
+        }).join("");
+
         const prevT = tickers[(idx - 1 + tickers.length) % tickers.length];
         const nextT = tickers[(idx + 1) % tickers.length];
         document.getElementById("prevNextBar").innerHTML = `
           <a href="ticker.html?s=${encodeURIComponent(prevT.symbol)}" class="btn">← ${prevT.symbol}</a>
-          <a href="index.html" class="btn">Back to Overview</a>
+          <a href="stocks.html" class="btn">Back to Stocks</a>
           <a href="ticker.html?s=${encodeURIComponent(nextT.symbol)}" class="btn">${nextT.symbol} →</a>
         `;
 
@@ -279,31 +312,23 @@
           `Snapshot: ${meta.snapshotDate || "—"} · Auto-refreshed via GitHub Actions + Vercel`;
       }
 
-      /* Toolbar listeners */
-      document.querySelectorAll("[data-mode]").forEach(btn => {
-        btn.addEventListener("click", () => {
-          chartOpts.mode = btn.dataset.mode;
-          document.querySelectorAll("[data-mode]").forEach(b => b.classList.toggle("active", b === btn));
-          renderChartOnly(tickers.find(t => t.symbol === activeSym));
-        });
-      });
-
-      document.querySelectorAll("[data-range]").forEach(btn => {
-        btn.addEventListener("click", () => {
-          chartOpts.range = parseInt(btn.dataset.range, 10);
-          document.querySelectorAll("[data-range]").forEach(b => b.classList.toggle("active", b === btn));
-          renderChartOnly(tickers.find(t => t.symbol === activeSym));
-        });
-      });
-
-      document.querySelectorAll("[data-toggle]").forEach(btn => {
-        btn.addEventListener("click", () => {
-          const k = btn.dataset.toggle;
-          chartOpts[k] = !chartOpts[k];
-          btn.classList.toggle("on", chartOpts[k]);
-          renderChartOnly(tickers.find(t => t.symbol === activeSym));
-        });
-      });
+      ["calcAcct", "calcRiskPct", "calcEntry", "calcStop"].forEach(id => document.getElementById(id).addEventListener("input", updateCalc));
+      document.querySelectorAll("[data-mode]").forEach(btn => btn.addEventListener("click", () => {
+        chartOpts.mode = btn.dataset.mode;
+        document.querySelectorAll("[data-mode]").forEach(b => b.classList.toggle("active", b === btn));
+        renderChartOnly(tickers.find(t => t.symbol === activeSym));
+      }));
+      document.querySelectorAll("[data-range]").forEach(btn => btn.addEventListener("click", () => {
+        chartOpts.range = parseInt(btn.dataset.range, 10);
+        document.querySelectorAll("[data-range]").forEach(b => b.classList.toggle("active", b === btn));
+        renderChartOnly(tickers.find(t => t.symbol === activeSym));
+      }));
+      document.querySelectorAll("[data-toggle]").forEach(btn => btn.addEventListener("click", () => {
+        const k = btn.dataset.toggle;
+        chartOpts[k] = !chartOpts[k];
+        btn.classList.toggle("on", chartOpts[k]);
+        renderChartOnly(tickers.find(t => t.symbol === activeSym));
+      }));
 
       renderPage(activeSym);
     })();

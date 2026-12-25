@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MarketLens — 3. Options</title>
+  <title>MarketLens — Options Playbook</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
@@ -12,29 +12,47 @@
 <body>
   <header id="topbar"></header>
 
-  <main class="container" style="padding-top:16px;">
-    <p id="optSubtitle" style="display:none;"></p>
-    <div class="jump-strip" style="margin-top:0;margin-bottom:14px;" aria-label="Jump to section">
-      <a href="#volRegimeWrap" class="jump-pill">Vol Regime &amp; Skew ↓</a>
-      <a href="#expectedMoveWrap" class="jump-pill">Expected Moves ↓</a>
-      <a href="#oiWallsWrap" class="jump-pill">OI Walls &amp; Copy Orders ↓</a>
-      <a href="#highProbWrap" class="jump-pill">Multi-DTE Matrix ↓</a>
-      <a href="#groupedSections" class="jump-pill">14-Ticker Setups ↓</a>
+  <nav class="subnav" aria-label="Options sections">
+    <div class="subnav-inner">
+      <a href="#volRegimeWrap" class="subnav-link active">Vol Regime</a>
+      <a href="#expectedMoveWrap" class="subnav-link">Expected Moves</a>
+      <a href="#horizonWrap" class="subnav-link">Timeframes</a>
+      <a href="#highProbWrap" class="subnav-link">Multi-DTE Matrix</a>
+      <a href="#oiWallsWrap" class="subnav-link">OI Walls &amp; Orders</a>
+      <a href="#spreadCalc" class="subnav-link">Spread Calc</a>
+      <a href="#groupedSections" class="subnav-link">All 14 Setups</a>
     </div>
-    <!-- SPY / QQQ Volatility Regime -->
-    <div id="volRegimeWrap"></div>
+  </nav>
 
-    <!-- Expected Move Matrix -->
-    <div id="expectedMoveWrap"></div>
+  <main class="container" style="padding-top:18px;">
+    <section id="volRegimeWrap"></section>
+    <section id="expectedMoveWrap"></section>
+    <section id="horizonWrap"></section>
+    <section id="highProbWrap"></section>
+    <section id="oiWallsWrap"></section>
 
-    <!-- Horizon Strategy Comparison -->
-    <div id="horizonWrap"></div>
-
-    <!-- High-Probability SPY & QQQ Options Matrix (Multi-DTE) -->
-    <div id="highProbWrap"></div>
-
-    <!-- High-OI Strike Clusters, Call/Put Walls & Max Pain + Copy-Style Orders -->
-    <div id="oiWallsWrap"></div>
+    <!-- Built-in Vertical Spread Risk / Reward Calculator -->
+    <section class="card" id="spreadCalc" style="margin-top:20px;">
+      <div class="mini-kicker"><span>Vertical Spread Risk / Return Calculator</span><span>Live Payoff Check</span></div>
+      <div class="calc-grid">
+        <div class="calc-field">
+          <label for="spType">Spread Type</label>
+          <select id="spType">
+            <option value="credit">Credit Spread (Sell)</option>
+            <option value="debit">Debit Spread (Buy)</option>
+          </select>
+        </div>
+        <div class="calc-field"><label for="spWidth">Wing Width ($)</label><input type="number" id="spWidth" value="5" min="0.5" step="0.5" /></div>
+        <div class="calc-field"><label for="spPrem">Premium / Share ($)</label><input type="number" id="spPrem" value="1.50" min="0.05" step="0.05" /></div>
+        <div class="calc-field"><label for="spQty">Contracts</label><input type="number" id="spQty" value="1" min="1" step="1" /></div>
+      </div>
+      <div class="calc-results">
+        <div class="calc-out"><div class="lbl">Max Profit</div><div class="val" id="spMaxProf" style="color:var(--green);">—</div></div>
+        <div class="calc-out"><div class="lbl">Max Loss</div><div class="val" id="spMaxLoss" style="color:var(--red);">—</div></div>
+        <div class="calc-out"><div class="lbl">Return on Risk</div><div class="val" id="spRor">—</div></div>
+        <div class="calc-out"><div class="lbl">Est. Credit/Width</div><div class="val" id="spRatio">—</div></div>
+      </div>
+    </section>
 
     <!-- Strategy Guide -->
     <div class="section-head">
@@ -50,7 +68,7 @@
       <div class="card">
         <span class="badge badge-amber" style="margin-bottom:8px;">Elevated IV / Steep Skew</span>
         <h3 style="margin:4px 0 6px;font-size:15px;">Defined-Risk Credit / Vertical Spreads</h3>
-        <p style="margin:0;font-size:12.5px;color:var(--text-secondary);">When IV or put skew is elevated (like QQQ's +6.9–7.3 pt skew), selling an offsetting leg reduces vega exposure and lowers breakeven cost compared to naked long options.</p>
+        <p style="margin:0;font-size:12.5px;color:var(--text-secondary);">When IV or put skew is elevated, selling an offsetting leg reduces vega exposure and lowers breakeven cost compared to naked long options.</p>
       </div>
       <div class="card">
         <span class="badge badge-purple" style="margin-bottom:8px;">±3x Leveraged ETFs</span>
@@ -59,7 +77,12 @@
       </div>
     </div>
 
-    <div id="groupedSections"></div>
+    <section id="groupedSections"></section>
+
+    <div class="notice" style="margin-top:26px;margin-bottom:0;">
+      <span>⚠️</span>
+      <div><strong>Live option quotes, Greeks &amp; IV Rank disclaimer:</strong> Daily OHLC refreshes do not include live options chain pricing or live per-ticker IV Rank. Where unavailable, it is explicitly marked <strong>Unavailable</strong> — verify live bid/ask, IV, Greeks, and earnings dates in your broker before trading.</div>
+    </div>
 
     <footer>
       <span id="footerMeta">Snapshot Date: —</span>
@@ -80,14 +103,13 @@
       const meta = data.meta || {};
       const tickers = data.tickers;
       const bySym = Object.fromEntries(tickers.map(t => [t.symbol, t]));
-      const dte = meta.dteWindow || "60–90 DTE";
       ML.mountTopbar("options", meta);
-      document.getElementById("optSubtitle").textContent =
-        `Target expiration window: ${dte} · SPY & QQQ volatility regime, 1σ expected moves, and bias-grouped 60–90 DTE setups.`;
+      ML.mountTickerTape(data);
+      ML.attachScrollSpy();
+
       document.getElementById("footerMeta").textContent =
         `Snapshot: ${meta.snapshotDate || "—"} · Auto-refreshed via GitHub Actions + Vercel`;
 
-      /* Volatility Regime + Expected Moves + Horizon Playbook */
       const oi = data.optionsIntel;
       if (oi && Array.isArray(oi.volRegime) && oi.volRegime.length) {
         document.getElementById("volRegimeWrap").innerHTML = `
@@ -99,10 +121,7 @@
             ${oi.volRegime.map(v => `
               <div class="card">
                 <div class="macro-top" style="margin-bottom:8px;">
-                  <div>
-                    <span class="macro-sym">${ML.escapeHtml(v.symbol)}</span>
-                    <div class="cell-sub">${ML.escapeHtml(v.volIndex)}</div>
-                  </div>
+                  <div><span class="sym-with-avatar">${ML.tickerAvatar(v.symbol, 32)}<span><span class="macro-sym">${ML.escapeHtml(v.symbol)}</span><div class="cell-sub">${ML.escapeHtml(v.volIndex)}</div></span></span></div>
                   <span class="badge ${v.symbol === "QQQ" ? "badge-amber" : "badge-blue"}">IV30 ${ML.escapeHtml(v.iv30)}</span>
                 </div>
                 <table class="compact-table">
@@ -122,274 +141,148 @@
         const fmtEM = (spot, iv, dteDays) => {
           const frac = dteDays === 1 ? Math.sqrt(1 / 252) : Math.sqrt(dteDays / 365);
           const pct = iv * frac;
-          const usd = spot * pct;
-          return `±$${usd.toFixed(2)} <span style="color:var(--text-faint);">(±${(pct * 100).toFixed(1)}%)</span>`;
+          return `±$${(spot * pct).toFixed(2)} <span style="color:var(--text-faint);">(±${(pct * 100).toFixed(1)}%)</span>`;
         };
-        const horizonsDte = [
-          { label: "1-Day (Intraday)", days: 1 },
-          { label: "30 DTE", days: 30 },
-          { label: "60 DTE", days: 60 },
-          { label: "90 DTE", days: 90 },
-          { label: "180 DTE (6-Mo)", days: 180 },
-        ];
         const spyObj = oi.volRegime.find(x => x.symbol === "SPY");
         const qqqObj = oi.volRegime.find(x => x.symbol === "QQQ");
         const spySpot = (bySym.SPY && ML.getLevels(bySym.SPY).spot) || 727;
         const qqqSpot = (bySym.QQQ && ML.getLevels(bySym.QQQ).spot) || 677.90;
 
         if (spyObj && qqqObj) {
+          const dtes = [{ label: "1-Day", days: 1 }, { label: "30 DTE", days: 30 }, { label: "60 DTE", days: 60 }, { label: "90 DTE", days: 90 }, { label: "180 DTE", days: 180 }];
           document.getElementById("expectedMoveWrap").innerHTML = `
-            <div class="section-head">
-              <h2>1σ Implied Expected Move Matrix</h2>
-              <span>Auto-calculated from latest spot · Formula: Spot × IV × √(DTE/365) (1D uses √(1/252))</span>
-            </div>
+            <div class="section-head"><h2>1σ Implied Expected Move Matrix</h2><span>Formula: Spot × IV × √(DTE/365)</span></div>
             <div class="card table-scroll">
               <table class="compact-table">
-                <thead>
-                  <tr>
-                    <th>Horizon</th>
-                    <th>SPY (${ML.fmtUsd(spySpot)}) @ ${(spyObj.iv30Num * 100).toFixed(2)}% IV30</th>
-                    <th>SPY @ ${ML.escapeHtml(spyObj.altIvLabel)}</th>
-                    <th>QQQ (${ML.fmtUsd(qqqSpot)}) @ ${(qqqObj.iv30Num * 100).toFixed(1)}% IV</th>
-                    <th>QQQ @ ${ML.escapeHtml(qqqObj.altIvLabel)}</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  ${horizonsDte.map(h => `
-                    <tr>
-                      <td><strong>${h.label}</strong></td>
-                      <td class="mono">${fmtEM(spySpot, spyObj.iv30Num, h.days)}</td>
-                      <td class="mono">${fmtEM(spySpot, spyObj.altIvNum, h.days)}</td>
-                      <td class="mono">${fmtEM(qqqSpot, qqqObj.iv30Num, h.days)}</td>
-                      <td class="mono">${fmtEM(qqqSpot, qqqObj.altIvNum, h.days)}</td>
-                    </tr>
-                  `).join("")}
-                </tbody>
+                <thead><tr><th>Horizon</th><th>SPY (${ML.fmtUsd(spySpot)}) @ ${(spyObj.iv30Num * 100).toFixed(2)}%</th><th>SPY @ ${ML.escapeHtml(spyObj.altIvLabel)}</th><th>QQQ (${ML.fmtUsd(qqqSpot)}) @ ${(qqqObj.iv30Num * 100).toFixed(1)}%</th><th>QQQ @ ${ML.escapeHtml(qqqObj.altIvLabel)}</th></tr></thead>
+                <tbody>${dtes.map(h => `<tr><td><strong>${h.label}</strong></td><td class="mono">${fmtEM(spySpot, spyObj.iv30Num, h.days)}</td><td class="mono">${fmtEM(spySpot, spyObj.altIvNum, h.days)}</td><td class="mono">${fmtEM(qqqSpot, qqqObj.iv30Num, h.days)}</td><td class="mono">${fmtEM(qqqSpot, qqqObj.altIvNum, h.days)}</td></tr>`).join("")}</tbody>
               </table>
-            </div>
-          `;
+            </div>`;
         }
       }
 
       if (oi && Array.isArray(oi.horizons) && oi.horizons.length) {
         document.getElementById("horizonWrap").innerHTML = `
-          <div class="section-head">
-            <h2>Strategy Playbook by Timeframe (SPY &amp; QQQ)</h2>
-            <span>Target deltas, wing widths, management &amp; risk caps</span>
-          </div>
+          <div class="section-head"><h2>Strategy Playbook by Timeframe</h2><span>Target deltas, wing widths &amp; risk caps</span></div>
           <div class="card table-scroll">
             <table class="compact-table">
-              <thead>
-                <tr>
-                  <th>Horizon</th>
-                  <th>SPY Structure</th>
-                  <th>QQQ Structure</th>
-                  <th>Targets, Stops &amp; Management</th>
-                </tr>
-              </thead>
-              <tbody>
-                ${oi.horizons.map(h => `
-                  <tr>
-                    <td style="white-space:nowrap;"><strong>${ML.escapeHtml(h.horizon)}</strong></td>
-                    <td>${ML.escapeHtml(h.spy)}</td>
-                    <td>${ML.escapeHtml(h.qqq)}</td>
-                    <td>${ML.escapeHtml(h.rules)}</td>
-                  </tr>
-                `).join("")}
-              </tbody>
+              <thead><tr><th>Horizon</th><th>SPY Structure</th><th>QQQ Structure</th><th>Targets, Stops &amp; Management</th></tr></thead>
+              <tbody>${oi.horizons.map(h => `<tr><td style="white-space:nowrap;"><strong>${ML.escapeHtml(h.horizon)}</strong></td><td>${ML.escapeHtml(h.spy)}</td><td>${ML.escapeHtml(h.qqq)}</td><td>${ML.escapeHtml(h.rules)}</td></tr>`).join("")}</tbody>
             </table>
-          </div>
-        `;
+          </div>`;
       }
 
-      /* Interactive Filterable Multi-DTE High-Probability SPY & QQQ Matrix */
       if (oi && Array.isArray(oi.highProbSetups) && oi.highProbSetups.length) {
         const hpWrap = document.getElementById("highProbWrap");
         hpWrap.innerHTML = `
-          <div class="section-head">
-            <h2>High-Probability SPY &amp; QQQ Options Setups (${oi.highProbSetups.length})</h2>
-            <span>Filter by underlying &amp; DTE bucket</span>
-          </div>
+          <div class="section-head"><h2>High-Probability SPY &amp; QQQ Options Setups (${oi.highProbSetups.length})</h2><span>Filter by underlying &amp; DTE</span></div>
           <div class="controls-bar" style="margin-bottom:10px;">
             <div class="pills" id="hpSymPills">
-              <button type="button" class="pill active" data-hpsym="all">All (SPY &amp; QQQ)</button>
+              <button type="button" class="pill active" data-hpsym="all">All</button>
               <button type="button" class="pill" data-hpsym="SPY">SPY Only</button>
               <button type="button" class="pill" data-hpsym="QQQ">QQQ Only</button>
             </div>
             <div class="pills" id="hpDtePills">
               <button type="button" class="pill active" data-hpdte="all">All DTEs</button>
-              <button type="button" class="pill" data-hpdte="0-2">0–2 DTE</button>
-              <button type="button" class="pill" data-hpdte="7-14">7–14 DTE</button>
-              <button type="button" class="pill" data-hpdte="30-45">30–45 DTE</button>
-              <button type="button" class="pill" data-hpdte="60-90">60–90 DTE</button>
-              <button type="button" class="pill" data-hpdte="150-180">150–180 DTE</button>
+              <button type="button" class="pill" data-hpdte="0-2">0–2</button>
+              <button type="button" class="pill" data-hpdte="7-14">7–14</button>
+              <button type="button" class="pill" data-hpdte="30-45">30–45</button>
+              <button type="button" class="pill" data-hpdte="60-90">60–90</button>
+              <button type="button" class="pill" data-hpdte="150-180">150–180</button>
             </div>
           </div>
           <div class="card table-scroll">
             <table class="compact-table">
-              <thead>
-                <tr>
-                  <th>Ticker</th>
-                  <th>DTE</th>
-                  <th>Strategy &amp; Bias</th>
-                  <th>Target Strike Zone</th>
-                  <th>Est. PoP*</th>
-                  <th>Edge / Rationale</th>
-                  <th>Profit Target &amp; Stop Rule</th>
-                </tr>
-              </thead>
+              <thead><tr><th>Ticker</th><th>DTE</th><th>Strategy &amp; Bias</th><th>Strike Zone</th><th>Est. PoP*</th><th>Edge</th><th>Exit Rule</th></tr></thead>
               <tbody id="hpBody"></tbody>
             </table>
           </div>
-          <div class="cell-sub" style="margin-top:6px;">${ML.escapeHtml(oi.highProbNote || "")} *Diagonal/BWB PoP depends on live debit/credit pricing and roll path.</div>
-        `;
+          <div class="cell-sub" style="margin-top:6px;">${ML.escapeHtml(oi.highProbNote || "")}</div>`;
 
-        let hpSym = "all";
-        let hpDte = "all";
-        function renderHp() {
-          const rows = oi.highProbSetups.filter(r =>
-            (hpSym === "all" || r.symbol === hpSym) &&
-            (hpDte === "all" || r.dteBucket === hpDte)
-          );
+        let hpSym = "all", hpDte = "all";
+        const renderHp = () => {
+          const rows = oi.highProbSetups.filter(r => (hpSym === "all" || r.symbol === hpSym) && (hpDte === "all" || r.dteBucket === hpDte));
           document.getElementById("hpBody").innerHTML = rows.length
-            ? rows.map(r => `
-              <tr>
-                <td><strong>${ML.escapeHtml(r.symbol)}</strong></td>
-                <td class="mono" style="white-space:nowrap;">${ML.escapeHtml(r.dteLabel)}</td>
-                <td>
-                  <strong>${ML.escapeHtml(r.strategy)}</strong>
-                  <div style="margin-top:3px;"><span class="badge ${r.biasClass}">${ML.escapeHtml(r.bias)}</span></div>
-                </td>
-                <td class="mono" style="min-width:170px;">${ML.escapeHtml(r.strikes)}</td>
-                <td class="mono chg-pos" style="white-space:nowrap;">${ML.escapeHtml(r.estPop)}</td>
-                <td>${ML.escapeHtml(r.why)}</td>
-                <td>${ML.escapeHtml(r.exitRule)}</td>
-              </tr>
-            `).join("")
-            : `<tr><td colspan="7" style="text-align:center;color:var(--text-muted);padding:18px;">No setups match the selected filter.</td></tr>`;
-        }
-        hpWrap.querySelectorAll("[data-hpsym]").forEach(btn => btn.addEventListener("click", () => {
-          hpSym = btn.dataset.hpsym;
-          hpWrap.querySelectorAll("[data-hpsym]").forEach(b => b.classList.toggle("active", b === btn));
-          renderHp();
-        }));
-        hpWrap.querySelectorAll("[data-hpdte]").forEach(btn => btn.addEventListener("click", () => {
-          hpDte = btn.dataset.hpdte;
-          hpWrap.querySelectorAll("[data-hpdte]").forEach(b => b.classList.toggle("active", b === btn));
-          renderHp();
-        }));
+            ? rows.map(r => `<tr><td><strong>${ML.escapeHtml(r.symbol)}</strong></td><td class="mono" style="white-space:nowrap;">${ML.escapeHtml(r.dteLabel)}</td><td><strong>${ML.escapeHtml(r.strategy)}</strong><div style="margin-top:3px;"><span class="badge ${r.biasClass}">${ML.escapeHtml(r.bias)}</span></div></td><td class="mono" style="min-width:165px;">${ML.escapeHtml(r.strikes)}</td><td class="mono chg-pos" style="white-space:nowrap;">${ML.escapeHtml(r.estPop)}</td><td>${ML.escapeHtml(r.why)}</td><td>${ML.escapeHtml(r.exitRule)}</td></tr>`).join("")
+            : `<tr><td colspan="7" style="text-align:center;color:var(--text-muted);padding:18px;">No setups match this filter.</td></tr>`;
+        };
+        hpWrap.querySelectorAll("[data-hpsym]").forEach(btn => btn.addEventListener("click", () => { hpSym = btn.dataset.hpsym; hpWrap.querySelectorAll("[data-hpsym]").forEach(b => b.classList.toggle("active", b === btn)); renderHp(); }));
+        hpWrap.querySelectorAll("[data-hpdte]").forEach(btn => btn.addEventListener("click", () => { hpDte = btn.dataset.hpdte; hpWrap.querySelectorAll("[data-hpdte]").forEach(b => b.classList.toggle("active", b === btn)); renderHp(); }));
         renderHp();
       }
 
-      /* OI Walls, Max Pain & Copy-Style Order Examples */
       if (oi && ((oi.oiWalls && oi.oiWalls.length) || (oi.copyOrders && oi.copyOrders.length))) {
         document.getElementById("oiWallsWrap").innerHTML = `
-          <div class="section-head">
-            <h2>High-OI Walls, Max Pain &amp; Copy-Style Order Examples</h2>
-            <span>SPY &amp; QQQ nearest weekly &amp; monthly expirations</span>
-          </div>
+          <div class="section-head"><h2>High-OI Walls, Max Pain &amp; Copy-Ready Orders</h2><span>Tap Copy to grab order text</span></div>
           <div class="intel-grid">
             <div class="card table-scroll">
-              <div class="mini-kicker"><span>Key OI Walls &amp; Max Pain</span><span>Dec 18 close snapshot</span></div>
+              <div class="mini-kicker"><span>Key OI Walls &amp; Max Pain</span><span>SPY &amp; QQQ</span></div>
               <table class="compact-table">
-                <thead>
-                  <tr><th>Ticker</th><th>Expiry</th><th>Max Pain</th><th>Put Wall (Floor)</th><th>Call Wall (Ceiling)</th><th>Total OI</th></tr>
-                </thead>
-                <tbody>
-                  ${(oi.oiWalls || []).map(w => `
-                    <tr>
-                      <td><strong>${ML.escapeHtml(w.symbol)}</strong></td>
-                      <td style="white-space:nowrap;">${ML.escapeHtml(w.expiry)}</td>
-                      <td class="mono">${ML.escapeHtml(w.maxPain)}</td>
-                      <td class="mono chg-pos">${ML.escapeHtml(w.putWall)}</td>
-                      <td class="mono chg-neg">${ML.escapeHtml(w.callWall)}</td>
-                      <td class="cell-sub" style="white-space:nowrap;">${ML.escapeHtml(w.totalOi)}</td>
-                    </tr>
-                  `).join("")}
-                </tbody>
+                <thead><tr><th>Ticker</th><th>Expiry</th><th>Max Pain</th><th>Put Wall</th><th>Call Wall</th><th>Total OI</th></tr></thead>
+                <tbody>${(oi.oiWalls || []).map(w => `<tr><td><strong>${ML.escapeHtml(w.symbol)}</strong></td><td style="white-space:nowrap;">${ML.escapeHtml(w.expiry)}</td><td class="mono">${ML.escapeHtml(w.maxPain)}</td><td class="mono chg-pos">${ML.escapeHtml(w.putWall)}</td><td class="mono chg-neg">${ML.escapeHtml(w.callWall)}</td><td class="cell-sub" style="white-space:nowrap;">${ML.escapeHtml(w.totalOi)}</td></tr>`).join("")}</tbody>
               </table>
             </div>
-
             <div class="card table-scroll">
-              <div class="mini-kicker"><span>Example Order Format</span><span>Verify live chain first</span></div>
+              <div class="mini-kicker"><span>Order Examples</span><span>Verify live chain first</span></div>
               <table class="compact-table">
-                <thead>
-                  <tr><th>Order Example</th><th>Est. Prob</th><th>Why This Strike</th></tr>
-                </thead>
-                <tbody>
-                  ${(oi.copyOrders || []).map(o => `
-                    <tr>
-                      <td class="mono"><strong>${ML.escapeHtml(o.order)}</strong></td>
-                      <td><span class="badge ${o.typeClass}">${ML.escapeHtml(o.estProb)}</span></td>
-                      <td>${ML.escapeHtml(o.note)}</td>
-                    </tr>
-                  `).join("")}
-                </tbody>
+                <thead><tr><th>Order</th><th>Prob</th><th>Why</th><th></th></tr></thead>
+                <tbody>${(oi.copyOrders || []).map((o, idx) => `<tr><td class="mono"><strong>${ML.escapeHtml(o.order)}</strong></td><td><span class="badge ${o.typeClass}">${ML.escapeHtml(o.estProb)}</span></td><td>${ML.escapeHtml(o.note)}</td><td><button type="button" class="copy-btn" data-copy-idx="${idx}">Copy</button></td></tr>`).join("")}</tbody>
               </table>
             </div>
           </div>
-          <div class="cell-sub" style="margin-top:6px;">${ML.escapeHtml(oi.oiWallsNote || "")}</div>
-        `;
+          ${oi.oiWallsNote ? `<div class="cell-sub" style="margin-top:6px;">${ML.escapeHtml(oi.oiWallsNote)}</div>` : ""}`;
+
+        document.querySelectorAll("[data-copy-idx]").forEach(btn => btn.addEventListener("click", () => {
+          const ord = oi.copyOrders[parseInt(btn.dataset.copyIdx, 10)];
+          ML.copyText(ord.order, "order template");
+        }));
       }
 
-      const groups = [
-        {
-          title: "Bullish Setups",
-          sub: "Favor pullbacks to S1 / reclaimed SMAs or confirmed breakouts above R1",
-          items: tickers.filter(t => t.biasGroup === "Bullish"),
-        },
-        {
-          title: "Neutral / Range Setups",
-          sub: "Wait for directional break outside S1–R1 or use defined-risk index spreads",
-          items: tickers.filter(t => t.biasGroup === "Neutral" && !["TQQQ", "SQQQ"].includes(t.symbol)),
-        },
-        {
-          title: "Bearish Setups",
-          sub: "Watch rejection at overhead resistance / SMAs or breakdowns below S1",
-          items: tickers.filter(t => t.biasGroup === "Bearish"),
-        },
-        {
-          title: "±3x Leveraged ETF Hedges (TQQQ / SQQQ)",
-          sub: "Prefer QQQ 60–90 DTE verticals to avoid daily-reset compounding decay",
-          items: tickers.filter(t => ["TQQQ", "SQQQ"].includes(t.symbol)),
-        },
-      ];
+      /* Vertical Spread Calculator */
+      function calcSpread() {
+        const type = document.getElementById("spType").value;
+        const w = parseFloat(document.getElementById("spWidth").value) || 0;
+        const p = parseFloat(document.getElementById("spPrem").value) || 0;
+        const q = Math.max(1, parseInt(document.getElementById("spQty").value, 10) || 1);
+        if (w <= 0 || p <= 0 || p >= w) {
+          ["spMaxProf", "spMaxLoss", "spRor", "spRatio"].forEach(id => document.getElementById(id).textContent = "—");
+          return;
+        }
+        const maxProf = (type === "credit" ? p : (w - p)) * 100 * q;
+        const maxLoss = (type === "credit" ? (w - p) : p) * 100 * q;
+        document.getElementById("spMaxProf").textContent = `$${maxProf.toFixed(0)}`;
+        document.getElementById("spMaxLoss").textContent = `$${maxLoss.toFixed(0)}`;
+        document.getElementById("spRor").textContent = `${((maxProf / maxLoss) * 100).toFixed(1)}%`;
+        document.getElementById("spRatio").textContent = `${((p / w) * 100).toFixed(0)}% width`;
+      }
+      ["spType", "spWidth", "spPrem", "spQty"].forEach(id => document.getElementById(id).addEventListener("input", calcSpread));
+      calcSpread();
 
-      document.getElementById("groupedSections").innerHTML = groups
-        .filter(g => g.items.length)
-        .map(g => `
-          <div class="section-head">
-            <h2>${g.title} (${g.items.length})</h2>
-            <span>${g.sub}</span>
-          </div>
-          <div class="opt-group-grid">
-            ${g.items.map(t => `
-              <a href="ticker.html?s=${encodeURIComponent(t.symbol)}" class="opt-card">
-                <div class="macro-top">
-                  <div>
-                    <span class="macro-sym">${ML.escapeHtml(t.symbol)}</span>
-                    <div class="cell-sub">${ML.escapeHtml(t.name)}</div>
-                  </div>
-                  <span class="badge ${t.badgeClass}">${ML.escapeHtml(t.biasLabel)}</span>
-                </div>
-                <div style="display:flex;justify-content:space-between;align-items:baseline;">
-                  <span class="num" style="font-size:17px;font-weight:700;">${ML.escapeHtml(t.price)}</span>
-                  <span class="mono" style="font-size:11px;color:var(--text-muted);">IVR: ${ML.escapeHtml(t.ivRank)}</span>
-                </div>
-                <div style="font-size:12px;color:var(--text-muted);" class="num">
-                  <span style="color:var(--green);font-weight:600;">S1 ${ML.escapeHtml(t.s1)}</span> ·
-                  <span style="color:var(--red);font-weight:600;">R1 ${ML.escapeHtml(t.r1)}</span> ·
-                  IV30 ${ML.escapeHtml(t.iv30)}
-                </div>
-                <div class="setup-box" style="margin-top:0;">
-                  <div style="font-size:11px;font-weight:700;color:var(--primary);text-transform:uppercase;letter-spacing:.04em;margin-bottom:3px;">${ML.escapeHtml(t.setupShort)}</div>
-                  <div style="font-size:12.3px;color:var(--text-secondary);">${ML.escapeHtml(t.setupDetail)}</div>
-                </div>
-                <div class="setup-foot"><span>Open ${t.symbol} Chart</span><span>→</span></div>
-              </a>
-            `).join("")}
-          </div>
-        `).join("");
+      /* All 14 Ticker Bias-Grouped Cards */
+      const groups = [
+        { title: "Bullish Setups", sub: "Pullbacks to S1 / SMAs or breakouts above R1", items: tickers.filter(t => t.biasGroup === "Bullish") },
+        { title: "Neutral / Range Setups", sub: "Wait for directional break outside S1–R1", items: tickers.filter(t => t.biasGroup === "Neutral" && !["TQQQ", "SQQQ"].includes(t.symbol)) },
+        { title: "Bearish Setups", sub: "Rejection at overhead resistance or break below S1", items: tickers.filter(t => t.biasGroup === "Bearish") },
+        { title: "±3x Leveraged ETF Hedges (TQQQ / SQQQ)", sub: "Prefer QQQ 60–90 DTE verticals", items: tickers.filter(t => ["TQQQ", "SQQQ"].includes(t.symbol)) },
+      ];
+      document.getElementById("groupedSections").innerHTML = groups.filter(g => g.items.length).map(g => `
+        <div class="section-head"><h2>${g.title} (${g.items.length})</h2><span>${g.sub}</span></div>
+        <div class="opt-group-grid">
+          ${g.items.map(t => `
+            <a href="ticker.html?s=${encodeURIComponent(t.symbol)}" class="opt-card">
+              <div class="macro-top">
+                <div class="sym-with-avatar">${ML.tickerAvatar(t.symbol, 32)}<div><span class="macro-sym">${ML.escapeHtml(t.symbol)}</span><div class="cell-sub">${ML.escapeHtml(t.name)}</div></div></div>
+                <span class="badge ${t.badgeClass}">${ML.escapeHtml(t.biasLabel)}</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:baseline;">
+                <span class="num" style="font-size:17px;font-weight:700;">${ML.escapeHtml(t.price)}</span>
+                <span class="mono" style="font-size:11px;color:var(--text-muted);">IVR: ${ML.escapeHtml(t.ivRank)}</span>
+              </div>
+              <div style="font-size:12px;color:var(--text-muted);" class="num"><span style="color:var(--green);font-weight:600;">S1 ${ML.escapeHtml(t.s1)}</span> · <span style="color:var(--red);font-weight:600;">R1 ${ML.escapeHtml(t.r1)}</span> · IV30 ${ML.escapeHtml(t.iv30)}</div>
+              <div class="setup-box" style="margin-top:0;"><div style="font-size:11px;font-weight:700;color:var(--primary);text-transform:uppercase;letter-spacing:.04em;margin-bottom:3px;">${ML.escapeHtml(t.setupShort)}</div><div style="font-size:12.3px;color:var(--text-secondary);">${ML.escapeHtml(t.setupDetail)}</div></div>
+              <div class="setup-foot"><span>Open ${t.symbol} Chart</span><span>→</span></div>
+            </a>`).join("")}
+        </div>`).join("");
     })();
   </script>
 </body>

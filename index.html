@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MarketLens — 1. News &amp; Macro</title>
+  <title>MarketLens — News &amp; Macro</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
@@ -12,33 +12,19 @@
 <body>
   <header id="topbar"></header>
 
-  <main class="container">
-    <section class="page-hero">
-      <div>
-        <h1>Market News, Momentum &amp; Current-Week Calendar</h1>
-        <p id="newsSubtitle">Live macro pulse, breaking headlines, momentum context, and this week's Sun–Sat macro &amp; earnings schedule.</p>
-      </div>
-      <div class="hero-actions">
-        <a href="stocks.html" class="btn btn-primary">2. Stock Analysis →</a>
-        <a href="options.html" class="btn">3. Options →</a>
-        <button type="button" class="btn" onclick="window.print()">Print / PDF</button>
-      </div>
-    </section>
-
-    <div class="jump-strip" aria-label="Jump to section">
-      <a href="#pulse" class="jump-pill">Market Pulse ↓</a>
-      <a href="#headlines" class="jump-pill">Breaking News ↓</a>
-      <a href="#macro-calendar" class="jump-pill">This Week Macro (Sun–Sat) ↓</a>
-      <a href="#earnings-calendar" class="jump-pill">Earnings Calendar ↓</a>
-      <a href="#movers" class="jump-pill">Top Movers &amp; Losers ↓</a>
+  <nav class="subnav" aria-label="News sections">
+    <div class="subnav-inner">
+      <a href="#pulse" class="subnav-link active">Pulse</a>
+      <a href="#headlines" class="subnav-link">Breaking News</a>
+      <a href="#macro-calendar" class="subnav-link">Macro Calendar</a>
+      <a href="#earnings-calendar" class="subnav-link">Earnings</a>
+      <a href="#movers" class="subnav-link">Movers &amp; Losers</a>
+      <a href="stocks.html" class="subnav-link" style="margin-left:auto;color:var(--primary);">Equities →</a>
     </div>
+  </nav>
 
-    <div class="notice">
-      <span>ℹ️</span>
-      <div><strong>Informational market analysis only — not financial advice.</strong> <span id="sourceNote"></span></div>
-    </div>
-
-    <!-- Market Pulse KPI Strip -->
+  <main class="container" style="padding-top:18px;">
+    <!-- Market Pulse KPIs & Macro Backdrop Table -->
     <section id="pulse">
       <div class="kpi-strip" id="pulseKpis"></div>
       <div id="fedCard"></div>
@@ -47,18 +33,23 @@
     <!-- Breaking News & Geopolitics -->
     <section id="headlines"></section>
 
-    <!-- Current-Week Macro Calendar (Sunday = Day 1) -->
+    <!-- Interactive Monthly / H1 2027 Calendar + This Week Schedule + Rebalancing -->
     <section id="macro-calendar"></section>
 
-    <!-- Current-Week & Upcoming Watchlist Earnings -->
+    <!-- Earnings Calendar -->
     <section id="earnings-calendar"></section>
 
-    <!-- S&P 500 & Nasdaq Top Movers & Losers -->
+    <!-- Top Movers & Losers -->
     <section id="movers"></section>
+
+    <div class="notice" style="margin-top:26px;margin-bottom:0;">
+      <span>ℹ️</span>
+      <div><strong>Informational market analysis only — not financial advice.</strong> <span id="sourceNote"></span></div>
+    </div>
 
     <footer>
       <span id="footerMeta">Snapshot Date: —</span>
-      <span>Page 1 of 3 · <a href="stocks.html" style="color:var(--primary);font-weight:600;">2. Stock Analysis →</a> · <a href="options.html" style="color:var(--primary);font-weight:600;">3. Options →</a></span>
+      <span>Page 1 of 3 · <a href="stocks.html" style="color:var(--primary);font-weight:600;">2. Stocks →</a> · <a href="options.html" style="color:var(--primary);font-weight:600;">3. Options →</a></span>
     </footer>
   </main>
 
@@ -14467,42 +14458,50 @@
       const mi = data.macroIntel || {};
       const ic = mi.indexClose || {};
       const rb = mi.rebalancing || {};
-      const h1 = mi.h1_2027 || {};
+      const er = data.earnings;
       const chipHtml = (arr, cls) => (arr || []).map(x => `<span class="badge ${cls}">${ML.escapeHtml(x)}</span>`).join("");
 
       ML.mountTopbar("news", meta);
+      ML.mountTickerTape(data);
+      ML.attachScrollSpy();
+
       document.getElementById("sourceNote").textContent =
         `Briefing: ${meta.briefingUpdated || meta.snapshotDate || "—"} · OHLC data: ${meta.snapshotDate || "—"}`;
       document.getElementById("footerMeta").textContent =
         `Snapshot: ${meta.snapshotDate || "—"} · Auto-refreshed via GitHub Actions + Vercel`;
 
       /* Pulse KPI Strip */
-      const spy = bySym.SPY;
-      const qqq = bySym.QQQ;
+      const spy = bySym.SPY, qqq = bySym.QQQ;
       document.getElementById("pulseKpis").innerHTML = `
-        <div class="kpi"><div class="kpi-label">S&amp;P 500 Close</div><div class="kpi-value num" style="font-size:18px;">${ML.escapeHtml(ic.sp500 || "—")}</div><div class="kpi-sub">SPY ${ML.escapeHtml(spy ? spy.price : "—")}</div></div>
-        <div class="kpi"><div class="kpi-label">Nasdaq Close</div><div class="kpi-value num" style="font-size:18px;">${ML.escapeHtml(ic.nasdaq || "—")}</div><div class="kpi-sub">QQQ ${ML.escapeHtml(qqq ? qqq.price : "—")}</div></div>
-        <div class="kpi"><div class="kpi-label">VIX / VXN</div><div class="kpi-value num" style="font-size:18px;">${ML.escapeHtml(ic.vix || "—")}</div><div class="kpi-sub">VXN ${ML.escapeHtml(ic.vxn || "—")}</div></div>
-        <div class="kpi"><div class="kpi-label">Brent Crude</div><div class="kpi-value num" style="font-size:18px;color:var(--red);">${ML.escapeHtml(ic.brent || "—")}</div><div class="kpi-sub">Hormuz supply risk</div></div>
-        <div class="kpi"><div class="kpi-label">Spot Gold</div><div class="kpi-value num" style="font-size:18px;color:var(--amber);">${ML.escapeHtml(ic.goldSpot || "—")}</div><div class="kpi-sub">Futures: ${ML.escapeHtml(ic.futuresReopen || "—")}</div></div>
+        <a href="ticker.html?s=SPY" class="kpi" style="display:block;"><div class="kpi-label">S&amp;P 500 Close</div><div class="kpi-value num" style="font-size:17px;">${ML.escapeHtml(ic.sp500 || "—")}</div><div class="kpi-sub">SPY ${ML.escapeHtml(spy ? spy.price : "—")}</div></a>
+        <a href="ticker.html?s=QQQ" class="kpi" style="display:block;"><div class="kpi-label">Nasdaq Close</div><div class="kpi-value num" style="font-size:17px;">${ML.escapeHtml(ic.nasdaq || "—")}</div><div class="kpi-sub">QQQ ${ML.escapeHtml(qqq ? qqq.price : "—")}</div></a>
+        <div class="kpi"><div class="kpi-label">VIX / VXN</div><div class="kpi-value num" style="font-size:17px;">${ML.escapeHtml(ic.vix || "—")}</div><div class="kpi-sub">VXN ${ML.escapeHtml(ic.vxn || "—")}</div></div>
+        <div class="kpi"><div class="kpi-label">Brent Crude</div><div class="kpi-value num" style="font-size:17px;color:var(--red);">${ML.escapeHtml(ic.brent || "—")}</div><div class="kpi-sub">Energy risk watch</div></div>
+        <a href="ticker.html?s=GLD" class="kpi" style="display:block;"><div class="kpi-label">Spot Gold</div><div class="kpi-value num" style="font-size:17px;color:var(--amber);">${ML.escapeHtml(ic.goldSpot || "—")}</div><div class="kpi-sub">Futures: ${ML.escapeHtml(ic.futuresReopen || "—")}</div></a>
       `;
 
-      document.getElementById("fedCard").innerHTML = `
-        <div class="card">
-          <div class="mini-kicker">
-            <span>Overall Momentum &amp; Macro Backdrop</span>
-            <span class="mono">${ML.escapeHtml(ic.date || "")}</span>
-          </div>
-          <p style="margin:0;font-size:13px;color:var(--text-secondary);">${ML.escapeHtml(mi.fedContext || "")}</p>
+      /* Structured Fed & Macro Context Table */
+      document.getElementById("fedCard").innerHTML = mi.fedContext ? `
+        <div class="card table-scroll">
+          <div class="mini-kicker"><span>Macro &amp; Fed Policy Backdrop</span><span class="mono">${ML.escapeHtml(ic.date || "")}</span></div>
+          <table class="compact-table">
+            <thead><tr><th>Metric</th><th>Summary</th></tr></thead>
+            <tbody>
+              <tr>
+                <td style="white-space:nowrap;"><strong>Fed &amp; Inflation</strong></td>
+                <td>${ML.escapeHtml(mi.fedContext)}</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
-      `;
+      ` : "";
 
-      /* Breaking News */
+      /* Breaking News Cards */
       if (Array.isArray(data.news) && data.news.length) {
         document.getElementById("headlines").innerHTML = `
           <div class="section-head">
             <h2>Breaking Market News &amp; Catalysts</h2>
-            <span>What is driving SPY, QQQ, semis &amp; macro right now</span>
+            <span>${data.news.length} active drivers</span>
           </div>
           <div class="intel-grid">
             ${data.news.map(n => `
@@ -14518,15 +14517,93 @@
         `;
       }
 
-      /* Current-Week Macro Calendar (Sun = Day 1) */
+      /* Interactive Monthly & H1 2027 Calendar */
+      const MONTHS_MAP = { jan: 0, feb: 1, mar: 2, apr: 3, may: 4, jun: 5, jul: 6, aug: 7, sep: 8, oct: 9, nov: 10, dec: 11 };
+      const MONTH_NAMES = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+      const makeKey = (y, m, d) => `${y}-${String(m + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+
+      const evMap = {};
+      const addEv = (key, ev) => { (evMap[key] = evMap[key] || []).push(ev); };
+      function parseDateList(str, defaultYear, type, shortLabel, timeNote) {
+        const s = String(str || "");
+        const yrMatch = s.match(/(20\d{2})/);
+        const year = yrMatch ? parseInt(yrMatch[1], 10) : defaultYear;
+        const rc = s.match(/(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\s+(\d{1,2})\s*[–-]\s*(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\s+(\d{1,2})/i);
+        if (rc) {
+          let cur = new Date(year, MONTHS_MAP[rc[1].toLowerCase()], parseInt(rc[2], 10));
+          const end = new Date(year, MONTHS_MAP[rc[3].toLowerCase()], parseInt(rc[4], 10));
+          while (cur <= end) {
+            addEv(makeKey(cur.getFullYear(), cur.getMonth(), cur.getDate()), { type, short: shortLabel, title: s, time: timeNote });
+            cur.setDate(cur.getDate() + 1);
+          }
+          return;
+        }
+        const rs = s.match(/(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\s+(\d{1,2})(?:\s*[–-]\s*(\d{1,2}))?/i);
+        if (rs) {
+          const m = MONTHS_MAP[rs[1].toLowerCase()];
+          const d1 = parseInt(rs[2], 10);
+          const d2 = rs[3] ? parseInt(rs[3], 10) : d1;
+          for (let d = d1; d <= d2; d++) addEv(makeKey(year, m, d), { type, short: shortLabel, title: s, time: timeNote });
+        }
+      }
+
+      (mi.weekCalendar || []).forEach(r => {
+        const t = r.impact === "Holiday" ? "holiday" : "mkt";
+        const short = r.impact === "Holiday" ? "Closed" : (r.impact === "Critical" ? "PCE/GDP" : (r.impact === "High" ? "Rebal." : (r.impact === "Liquidity" ? "1PM Close" : "Macro")));
+        parseDateList(r.day, 2026, t, short, `${r.event} — ${r.note}`);
+      });
+      const h1 = mi.h1_2027 || {};
+      (h1.fomc || []).forEach(s => parseDateList(s, 2027, "fomc", s.includes("SEP") ? "FOMC+SEP" : "FOMC", "2:00 PM ET · Federal Reserve"));
+      (h1.cpi || []).forEach(s => parseDateList(s, 2027, "cpi", "CPI", "8:30 AM ET · BLS Inflation Report"));
+      (h1.nfp || []).forEach(s => parseDateList(s, 2027, "nfp", "Jobs NFP", "8:30 AM ET · Nonfarm Payrolls"));
+      if (er) {
+        (er.currentWeek || []).forEach(c => parseDateList(c.day, 2026, "earn", `${c.symbol} ER`, `${c.company} (${c.period}) — ${c.note}`));
+        (er.recent || []).forEach(r => parseDateList(r.date, 2026, "earn", `${r.symbol} ${r.reaction.split(" ")[0]}`, `${r.symbol} reported (${r.reaction}) — ${r.note}`));
+        (er.upcoming || []).forEach(u => parseDateList(u.window, 2027, "earn", `${u.symbol} ER`, `${u.company} (${u.status}) — ${u.window}`));
+      }
+
+      const CAL_MONTHS = [
+        { y: 2026, m: 11, label: "Dec '26" },
+        { y: 2027, m: 0, label: "Jan '27" },
+        { y: 2027, m: 1, label: "Feb '27" },
+        { y: 2027, m: 2, label: "Mar '27" },
+        { y: 2027, m: 3, label: "Apr '27" },
+        { y: 2027, m: 4, label: "May '27" },
+        { y: 2027, m: 5, label: "Jun '27" },
+        { y: 2027, m: 6, label: "Jul" },
+        { y: 2027, m: 8, label: "Sep" },
+        { y: 2027, m: 9, label: "Oct" },
+        { y: 2027, m: 10, label: "Nov" },
+      ];
+      const nowD = new Date();
+      const todayKey = makeKey(nowD.getFullYear(), nowD.getMonth(), nowD.getDate());
+      let calState = { mode: "month", y: 2026, m: 11, selectedKey: "2026-12-23" };
+      if (!evMap[calState.selectedKey]) calState.selectedKey = "2027-01-26";
+
       document.getElementById("macro-calendar").innerHTML = `
         <div class="section-head">
-          <h2>Weekly Macro Calendar (Sunday = Day 1)</h2>
+          <h2>Macro, FOMC &amp; Earnings Calendar</h2>
           <span>${ML.escapeHtml(mi.asOf || "")}</span>
         </div>
+
+        <div class="card" style="margin-bottom:14px;">
+          <div class="cal-toolbar">
+            <div class="cal-months" id="calTabs"></div>
+            <div class="cal-legend">
+              <span class="cal-legend-item"><span class="cal-dot fomc"></span>FOMC</span>
+              <span class="cal-legend-item"><span class="cal-dot cpi"></span>CPI</span>
+              <span class="cal-legend-item"><span class="cal-dot nfp"></span>Jobs/NFP</span>
+              <span class="cal-legend-item"><span class="cal-dot earn"></span>Earnings</span>
+              <span class="cal-legend-item"><span class="cal-dot mkt"></span>Market/Holiday</span>
+            </div>
+          </div>
+          <div id="calBody"></div>
+          <div id="calDetail"></div>
+        </div>
+
         <div class="intel-grid">
           <div class="card table-scroll">
-            <div class="mini-kicker"><span>Sun, Dec 20 – Sat, Dec 26, 2026</span><span>All times ET</span></div>
+            <div class="mini-kicker"><span>Current Week Schedule (Sun–Sat)</span><span>All times ET</span></div>
             <table class="compact-table">
               <thead><tr><th>Day</th><th>Impact</th><th>Event &amp; Trading Note</th></tr></thead>
               <tbody>
@@ -14534,81 +14611,137 @@
                   <tr>
                     <td style="white-space:nowrap;"><strong>${ML.escapeHtml(r.day)}</strong></td>
                     <td><span class="badge ${r.impactClass}">${ML.escapeHtml(r.impact)}</span></td>
-                    <td><strong>${ML.escapeHtml(r.event)}</strong><div class="cell-sub" style="margin-top:3px;">${ML.escapeHtml(r.note)}</div></td>
+                    <td><strong>${ML.escapeHtml(r.event)}</strong><div class="cell-sub" style="margin-top:2px;">${ML.escapeHtml(r.note)}</div></td>
                   </tr>
                 `).join("")}
               </tbody>
             </table>
           </div>
 
-          <div style="display:flex;flex-direction:column;gap:14px;">
-            <div class="card">
-              <div class="mini-kicker"><span>Monday Index Rebalancing</span><span>${ML.escapeHtml(rb.effective || "")}</span></div>
-              <div class="rebal-grid">
-                <div class="rebal-box">
-                  <div style="font-weight:700;color:var(--green);">S&amp;P 500 Adds</div>
-                  <div class="chip-list">${chipHtml(rb.sp500Adds, "badge-green")}</div>
-                  <div style="font-weight:700;color:var(--red);margin-top:8px;">S&amp;P 500 Deletes</div>
-                  <div class="chip-list">${chipHtml(rb.sp500Deletes, "badge-red")}</div>
-                </div>
-                <div class="rebal-box">
-                  <div style="font-weight:700;color:var(--green);">Nasdaq-100 Adds</div>
-                  <div class="chip-list">${chipHtml(rb.ndxAdds, "badge-green")}</div>
-                  <div style="font-weight:700;color:var(--red);margin-top:8px;">Nasdaq-100 Deletes</div>
-                  <div class="chip-list">${chipHtml(rb.ndxDeletes, "badge-red")}</div>
-                </div>
-              </div>
-            </div>
-
-            <div class="card">
-              <div class="mini-kicker"><span>2027 Macro Dates (Reference)</span><span>FOMC 2 PM · BLS 8:30 AM ET</span></div>
-              <div style="font-size:12.5px;display:flex;flex-direction:column;gap:8px;">
-                <div><strong>FOMC:</strong><div class="chip-list">${chipHtml(h1.fomc, "badge-purple")}</div></div>
-                <div><strong>H1 2027 CPI:</strong><div class="chip-list">${chipHtml(h1.cpi, "badge-amber")}</div></div>
-                <div><strong>H1 2027 Jobs (NFP):</strong><div class="chip-list">${chipHtml(h1.nfp, "badge-blue")}</div></div>
-              </div>
-            </div>
+          <div class="card table-scroll">
+            <div class="mini-kicker"><span>Index Rebalancing</span><span>${ML.escapeHtml(rb.effective || "")}</span></div>
+            <table class="compact-table">
+              <thead><tr><th>Index</th><th>Added</th><th>Deleted</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td><strong>S&amp;P 500</strong></td>
+                  <td><div class="chip-list" style="margin-top:0;">${chipHtml(rb.sp500Adds, "badge-green")}</div></td>
+                  <td><div class="chip-list" style="margin-top:0;">${chipHtml(rb.sp500Deletes, "badge-red")}</div></td>
+                </tr>
+                <tr>
+                  <td><strong>Nasdaq-100</strong></td>
+                  <td><div class="chip-list" style="margin-top:0;">${chipHtml(rb.ndxAdds, "badge-green")}</div></td>
+                  <td><div class="chip-list" style="margin-top:0;">${chipHtml(rb.ndxDeletes, "badge-red")}</div></td>
+                </tr>
+              </tbody>
+            </table>
           </div>
         </div>
       `;
 
-      /* Current-Week & Watchlist Earnings Calendar */
-      const er = data.earnings;
+      function renderCalTabs() {
+        const tabsEl = document.getElementById("calTabs");
+        tabsEl.innerHTML =
+          CAL_MONTHS.map(cm => `<button type="button" class="cal-tab ${calState.mode === "month" && calState.y === cm.y && calState.m === cm.m ? "active" : ""}" data-y="${cm.y}" data-m="${cm.m}">${cm.label}</button>`).join("") +
+          `<button type="button" class="cal-tab ${calState.mode === "h1" ? "active" : ""}" data-mode="h1">H1 2027 Grid</button>`;
+        tabsEl.querySelectorAll("[data-y]").forEach(btn => btn.addEventListener("click", () => {
+          calState.mode = "month"; calState.y = parseInt(btn.dataset.y, 10); calState.m = parseInt(btn.dataset.m, 10);
+          renderCalendar();
+        }));
+        tabsEl.querySelector("[data-mode='h1']").addEventListener("click", () => { calState.mode = "h1"; renderCalendar(); });
+      }
+
+      function renderCalDetail(key) {
+        const el = document.getElementById("calDetail");
+        const evs = evMap[key] || [];
+        if (!evs.length) { el.innerHTML = `<div class="cal-detail cell-sub">Click any highlighted day on the calendar to view event details.</div>`; return; }
+        const badgeFor = t => t === "fomc" ? "badge-purple" : t === "cpi" ? "badge-amber" : t === "nfp" ? "badge-blue" : t === "earn" ? "badge-green" : "badge-red";
+        const labelFor = t => t === "fomc" ? "FOMC" : t === "cpi" ? "CPI" : t === "nfp" ? "Jobs / NFP" : t === "earn" ? "Earnings" : (t === "holiday" ? "Holiday" : "Market");
+        el.innerHTML = `
+          <div class="cal-detail table-scroll">
+            <div class="mini-kicker"><span>Events on ${key}</span><span>${evs.length} scheduled</span></div>
+            <table class="compact-table">
+              <thead><tr><th>Type</th><th>Event</th><th>Details</th></tr></thead>
+              <tbody>${evs.map(e => `<tr><td><span class="badge ${badgeFor(e.type)}">${labelFor(e.type)}</span></td><td><strong>${ML.escapeHtml(e.title)}</strong></td><td>${ML.escapeHtml(e.time)}</td></tr>`).join("")}</tbody>
+            </table>
+          </div>
+        `;
+      }
+
+      function renderCalendar() {
+        renderCalTabs();
+        const body = document.getElementById("calBody");
+        if (calState.mode === "h1") {
+          const dows = ["S", "M", "T", "W", "T", "F", "S"];
+          body.innerHTML = `<div class="cal-multi-grid">${[0, 1, 2, 3, 4, 5].map(m => {
+            const sd = new Date(2027, m, 1).getDay(), dim = new Date(2027, m + 1, 0).getDate();
+            let days = "";
+            for (let i = 0; i < sd; i++) days += `<div class="cal-mini-day empty"></div>`;
+            for (let d = 1; d <= dim; d++) {
+              const key = makeKey(2027, m, d), evs = evMap[key] || [];
+              const dots = [...new Set(evs.map(e => e.type))].slice(0, 3).map(t => `<span class="cal-mini-dot ${t}"></span>`).join("");
+              days += `<div class="cal-mini-day ${evs.length ? "has-ev" : ""}" ${evs.length ? `data-day="${key}"` : ""} title="${evs.map(e => e.short).join(", ")}"><span>${d}</span>${dots ? `<div class="cal-mini-dots">${dots}</div>` : ""}</div>`;
+            }
+            return `<div class="cal-mini"><div class="cal-mini-title" data-open-month="${m}"><span>${MONTH_NAMES[m]} 2027</span><span style="font-size:11px;color:var(--primary);">Expand →</span></div><div class="cal-mini-grid">${dows.map(x => `<div class="cal-mini-dow">${x}</div>`).join("")}${days}</div></div>`;
+          }).join("")}</div>`;
+          body.querySelectorAll("[data-open-month]").forEach(el => el.addEventListener("click", () => {
+            calState.mode = "month"; calState.y = 2027; calState.m = parseInt(el.dataset.openMonth, 10); renderCalendar();
+          }));
+        } else {
+          const { y, m } = calState;
+          const sd = new Date(y, m, 1).getDay(), dim = new Date(y, m + 1, 0).getDate();
+          let cells = "";
+          for (let i = 0; i < sd; i++) cells += `<div class="cal-cell empty"></div>`;
+          for (let d = 1; d <= dim; d++) {
+            const key = makeKey(y, m, d), dow = (sd + d - 1) % 7, evs = evMap[key] || [];
+            const cls = ["cal-cell", (dow === 0 || dow === 6) ? "weekend" : "", evs.length ? "has-events" : "", key === todayKey ? "today" : "", key === calState.selectedKey ? "selected" : ""].filter(Boolean).join(" ");
+            cells += `<div class="${cls}" ${evs.length ? `data-day="${key}"` : ""}>
+              <div class="cal-day-num"><span>${d}</span>${key === todayKey ? '<span style="font-size:9px;font-family:var(--font);">TODAY</span>' : ""}</div>
+              ${evs.slice(0, 3).map(e => `<span class="cal-chip ${e.type}" title="${ML.escapeHtml(e.title)}">${ML.escapeHtml(e.short)}</span>`).join("")}
+              ${evs.length > 3 ? `<span class="cell-sub" style="font-size:9.5px;">+${evs.length - 3} more</span>` : ""}
+            </div>`;
+          }
+          body.innerHTML = `
+            <div class="cal-grid-header">
+              <div class="cal-month-title">${MONTH_NAMES[m]} ${y}</div>
+              <div style="display:flex;gap:6px;"><button type="button" class="cal-tab" id="calPrev">← Prev</button><button type="button" class="cal-tab" id="calNext">Next →</button></div>
+            </div>
+            <div class="cal-dow-row">${["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map(x => `<div class="cal-dow">${x}</div>`).join("")}</div>
+            <div class="cal-days-grid">${cells}</div>
+          `;
+          const curIdx = CAL_MONTHS.findIndex(cm => cm.y === y && cm.m === m);
+          document.getElementById("calPrev").addEventListener("click", () => { const ni = (curIdx - 1 + CAL_MONTHS.length) % CAL_MONTHS.length; calState.y = CAL_MONTHS[ni].y; calState.m = CAL_MONTHS[ni].m; renderCalendar(); });
+          document.getElementById("calNext").addEventListener("click", () => { const ni = (curIdx + 1) % CAL_MONTHS.length; calState.y = CAL_MONTHS[ni].y; calState.m = CAL_MONTHS[ni].m; renderCalendar(); });
+        }
+        body.querySelectorAll("[data-day]").forEach(cell => cell.addEventListener("click", () => {
+          calState.selectedKey = cell.dataset.day;
+          renderCalDetail(calState.selectedKey);
+          body.querySelectorAll(".cal-cell.selected").forEach(c => c.classList.remove("selected"));
+          cell.classList.add("selected");
+        }));
+        renderCalDetail(calState.selectedKey);
+      }
+      renderCalendar();
+
+      /* Earnings Calendar */
       if (er) {
         document.getElementById("earnings-calendar").innerHTML = `
           <div class="section-head">
-            <h2>Earnings Calendar (Current Week + Next Watchlist)</h2>
-            <span>Sun, Dec 20 – Sat, Dec 26, 2026</span>
+            <h2>Earnings Calendar</h2>
+            <span>${ML.escapeHtml(er.weekNote || "Current week + Early 2027 watchlist")}</span>
           </div>
           <div class="intel-grid">
             <div class="card table-scroll">
               <div class="mini-kicker"><span>This Week &amp; Recent Reactions</span><span>Dec 17–26, 2026</span></div>
-              <p style="margin:0 0 10px;font-size:12.5px;color:var(--text-secondary);">${ML.escapeHtml(er.weekNote || "")}</p>
-              <table class="compact-table" style="margin-bottom:12px;">
-                <thead><tr><th>When</th><th>Ticker</th><th>Company</th><th>Note</th></tr></thead>
-                <tbody>
-                  ${(er.currentWeek || []).map(c => `
-                    <tr>
-                      <td style="white-space:nowrap;"><strong>${ML.escapeHtml(c.day)}</strong></td>
-                      <td class="mono"><strong>${ML.escapeHtml(c.symbol)}</strong></td>
-                      <td>${ML.escapeHtml(c.company)} <span class="cell-sub">(${ML.escapeHtml(c.period)})</span></td>
-                      <td>${ML.escapeHtml(c.note)}</td>
-                    </tr>
-                  `).join("")}
-                </tbody>
-              </table>
-              <div class="mini-kicker" style="margin-top:6px;"><span>Just Reported</span><span>Dec 17</span></div>
+              ${(er.currentWeek && er.currentWeek.length) ? `
+                <table class="compact-table" style="margin-bottom:14px;">
+                  <thead><tr><th>When</th><th>Ticker</th><th>Company</th><th>Note</th></tr></thead>
+                  <tbody>${er.currentWeek.map(c => `<tr><td style="white-space:nowrap;"><strong>${ML.escapeHtml(c.day)}</strong></td><td class="mono"><strong>${ML.escapeHtml(c.symbol)}</strong></td><td>${ML.escapeHtml(c.company)} <span class="cell-sub">(${ML.escapeHtml(c.period)})</span></td><td>${ML.escapeHtml(c.note)}</td></tr>`).join("")}</tbody>
+                </table>` : ""}
+              <div class="mini-kicker"><span>Just Reported</span><span>Reaction</span></div>
               <table class="compact-table">
                 <thead><tr><th>Ticker</th><th>Reaction</th><th>Takeaway</th></tr></thead>
-                <tbody>
-                  ${(er.recent || []).map(r => `
-                    <tr>
-                      <td><strong>${ML.escapeHtml(r.symbol)}</strong></td>
-                      <td class="mono ${r.reactionClass}" style="white-space:nowrap;">${ML.escapeHtml(r.reaction)}</td>
-                      <td>${ML.escapeHtml(r.note)}</td>
-                    </tr>
-                  `).join("")}
-                </tbody>
+                <tbody>${(er.recent || []).map(r => `<tr><td><strong class="sym-with-avatar">${ML.tickerAvatar(r.symbol, 24)}<span>${ML.escapeHtml(r.symbol)}</span></strong></td><td>${ML.pctBarCell(r.reaction, r.reactionClass === "chg-pos")}</td><td>${ML.escapeHtml(r.note)}</td></tr>`).join("")}</tbody>
               </table>
             </div>
 
@@ -14616,33 +14749,23 @@
               <div class="mini-kicker"><span>Next Watchlist Earnings (Early 2027)</span><span>Verify before trading</span></div>
               <table class="compact-table">
                 <thead><tr><th>Ticker</th><th>Company</th><th>Expected Window</th><th>Status</th></tr></thead>
-                <tbody>
-                  ${(er.upcoming || []).map(u => `
-                    <tr>
-                      <td><strong><a href="ticker.html?s=${encodeURIComponent(u.symbol)}" style="color:var(--primary);">${ML.escapeHtml(u.symbol)}</a></strong></td>
-                      <td>${ML.escapeHtml(u.company)}</td>
-                      <td class="mono" style="white-space:nowrap;">${ML.escapeHtml(u.window)}</td>
-                      <td><span class="badge ${u.statusClass}">${ML.escapeHtml(u.status)}</span></td>
-                    </tr>
-                  `).join("")}
-                </tbody>
+                <tbody>${(er.upcoming || []).map(u => `<tr><td><strong><a href="ticker.html?s=${encodeURIComponent(u.symbol)}" class="sym-with-avatar" style="color:var(--primary);">${ML.tickerAvatar(u.symbol, 24)}<span>${ML.escapeHtml(u.symbol)}</span></a></strong></td><td>${ML.escapeHtml(u.company)}</td><td class="mono" style="white-space:nowrap;">${ML.escapeHtml(u.window)}</td><td><span class="badge ${u.statusClass}">${ML.escapeHtml(u.status)}</span></td></tr>`).join("")}</tbody>
               </table>
             </div>
           </div>
         `;
       }
 
-      /* Top Movers & Losers */
+      /* Top Movers & Losers with Magnitude Bars */
       const mv = data.movers;
       if (mv) {
         const row = (x, pos) => `
           <tr>
-            <td><strong>${ML.escapeHtml(x.symbol)}</strong></td>
+            <td><strong class="sym-with-avatar">${ML.tickerAvatar(x.symbol, 24)}<span>${ML.escapeHtml(x.symbol)}</span></strong></td>
             <td><span class="badge badge-muted">${ML.escapeHtml(x.group)}</span></td>
-            <td class="mono ${pos ? "chg-pos" : "chg-neg"}" style="white-space:nowrap;">${ML.escapeHtml(x.chg)}</td>
+            <td>${ML.pctBarCell(x.chg, pos)}</td>
             <td>${ML.escapeHtml(x.note)}</td>
-          </tr>
-        `;
+          </tr>`;
         document.getElementById("movers").innerHTML = `
           <div class="section-head">
             <h2>S&amp;P 500 &amp; Nasdaq Top Movers &amp; Losers</h2>
@@ -14651,20 +14774,14 @@
           <div class="intel-grid">
             <div class="card table-scroll">
               <div class="mini-kicker"><span style="color:var(--green);">Top Gainers</span><span>Index &amp; high-volume</span></div>
-              <table class="compact-table">
-                <thead><tr><th>Ticker</th><th>Group</th><th>1D Chg</th><th>Catalyst</th></tr></thead>
-                <tbody>${(mv.gainers || []).map(x => row(x, true)).join("")}</tbody>
-              </table>
+              <table class="compact-table"><thead><tr><th>Ticker</th><th>Group</th><th>1D Move</th><th>Catalyst</th></tr></thead><tbody>${(mv.gainers || []).map(x => row(x, true)).join("")}</tbody></table>
             </div>
             <div class="card table-scroll">
               <div class="mini-kicker"><span style="color:var(--red);">Top Losers</span><span>Index &amp; high-volume</span></div>
-              <table class="compact-table">
-                <thead><tr><th>Ticker</th><th>Group</th><th>1D Chg</th><th>Catalyst</th></tr></thead>
-                <tbody>${(mv.losers || []).map(x => row(x, false)).join("")}</tbody>
-              </table>
+              <table class="compact-table"><thead><tr><th>Ticker</th><th>Group</th><th>1D Move</th><th>Catalyst</th></tr></thead><tbody>${(mv.losers || []).map(x => row(x, false)).join("")}</tbody></table>
             </div>
           </div>
-          <div class="cell-sub" style="margin-top:6px;">${ML.escapeHtml(mv.note || "")}</div>
+          ${mv.note ? `<div class="cell-sub" style="margin-top:6px;">${ML.escapeHtml(mv.note)}</div>` : ""}
         `;
       }
     })();
