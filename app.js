@@ -863,7 +863,7 @@
       xd.setAttribute("cx", cx); xd.setAttribute("cy", cy); xd.setAttribute("opacity", "1");
 
       const dayChg = b.o ? ((b.c - b.o) / b.o * 100) : 0;
-      const chgColor = dayChg >= 0 ? "#34d399" : "#ff6b5b";
+      const chgColor = dayChg >= 0 ? "#25e9bf" : "#fb7185";
       tooltipEl.innerHTML = `
         <div style="font-weight:700;margin-bottom:3px;">${escapeHtml(b.d)} · ${escapeHtml(ticker.symbol)}</div>
         <div class="mono">O ${fmtUsd(b.o)} · H ${fmtUsd(b.h)}</div>
@@ -965,9 +965,9 @@
     const neut = tickers.filter(t => t.biasGroup === "Neutral").length;
     const bear = tickers.filter(t => t.biasGroup === "Bearish").length;
     const segs = [
-      { label: "Bullish", count: bull, color: "#059669" },
-      { label: "Neutral / ±3x", count: neut, color: "#f97316" },
-      { label: "Bearish", count: bear, color: "#ff6b5b" },
+      { label: "Bullish", count: bull, color: "#25e9bf" },
+      { label: "Neutral / ±3x", count: neut, color: "#3c94e7" },
+      { label: "Bearish", count: bear, color: "#c21f48" },
     ];
     const r = 52, c = 2 * Math.PI * r;
     let offset = 0;
