@@ -8,8 +8,8 @@
     "dteWindow": "Feb 23 \u2013 Mar 25, 2027",
     "sourceNote": "Automated refresh (14/14 tickers fetched on Dec 25, 2026 at 05:36 UTC). Daily OHLCV bars power 20/50/200-day SMAs, RSI(14), MACD, and pivot S/R levels. Live option quotes, Greeks, and IV Rank require a dedicated options feed and are explicitly marked Unavailable.",
     "updatedAtUtc": "2026-12-25T05:36:26Z",
-    "briefingUpdated": "Dec 25, 2026 05:36 UTC",
-    "newsUpdatedAtUtc": "2026-12-25T05:36:33Z",
+    "briefingUpdated": "Dec 25, 2026 12:44 UTC",
+    "newsUpdatedAtUtc": "2026-12-25T12:44:48Z",
     "newsSources": "CNBC, CNBC Markets, MarketWatch, Google News \u00b7 Markets, Google News \u00b7 Watchlist"
   },
   "macro": [
@@ -14287,84 +14287,84 @@
   },
   "news": [
     {
-      "tag": "Watchlist",
+      "tag": "Markets",
       "badgeClass": "badge-blue",
-      "title": "MSFT: Worm Exploits .NET Flaw to Hijack Windows Servers",
-      "body": "GuruFocus",
-      "source": "GuruFocus",
-      "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxObUhWYUVYTC1YUy1EUHdaNXZwVTNYb281LUlTcGdZT3h6WDl6WW82aklDalJMX1Fnc2JEa1NfZGtlWWZFZ25NUkRVUUI4SEZlVFVJWUtlZU8yMXQ5ZGdxVk14bTNqT2hqbEo4eFhtZDFKYTVVbHdDTUtjUWNuMDJGa1dvdllhMmdSSWZyMXhXcXpQZVZLN1Q4?oc=5",
-      "publishedAt": "2026-12-25T03:50:35Z",
-      "publishedLabel": "Dec 25 \u00b7 03:50 UTC"
+      "title": "QuinStreet (NASDAQ:QNST) Combines Strong Growth With a High-Quality Technical Setup",
+      "body": "ChartMill",
+      "source": "ChartMill",
+      "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPM1JZbUMyZllSYTVCSDZTaHE4cFRqUDRzNUlyMGdqeUZIbDY5bFVoVU1tNVR4RVRnd3dPd2FhaTFZNWVtRS1Rbkc4NEdBOXExMHg0TTg3aVFsMENMNDlhcDRWMzVuM1ZySmNCODlrbFkxWkdjdU9XaURFekZRdkg3MG1OWnBIQ2VpZ2NYOTk4MHlZS3E5TnljZVEwemlOdkpFLVlHQzZPdVh0Z0N4LW1xb19MSG5rYUlHRlFCS3pYVkVqX0dUZkNTb0NXQnY?oc=5",
+      "publishedAt": "2026-12-25T12:30:33Z",
+      "publishedLabel": "Dec 25 \u00b7 12:30 UTC"
     },
     {
       "tag": "Markets",
       "badgeClass": "badge-blue",
-      "title": "Market Clears Key Levels Before Holiday; 10 Stocks Near Buy Points",
-      "body": "Investor's Business Daily",
-      "source": "Investor's Business Daily",
-      "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxPQjRhYWE3bWFjTl85ZnpLX0hFNlByZHhhRmxCLTQ3c3BqaExFSEQzMDcxVDVfYmx5cENXZENTU05yQ2ZMVWJlX0JZWkdlTERYOVJRV3RpV05BVjFpb3JTR3JRSWJjX3daUWhaS2FNckhpOUtOVHlpS3NMZ2xOM1hLN0VUb0RsSzNDUnZwaDdLQ2hNM2NjcHMtU3Z4dkdDSjViM09EQUJDZ2pqZHJnOENUQVktU2ZqYzVWTGJZdTJPM25WR0pYX2pNVEdiWjdEVmttX1RpcXNR?oc=5",
-      "publishedAt": "2026-12-25T03:35:00Z",
-      "publishedLabel": "Dec 25 \u00b7 03:35 UTC"
-    },
-    {
-      "tag": "Watchlist",
-      "badgeClass": "badge-blue",
-      "title": "TSLA Jun 2027 435.000 call (TSLA270617C00435000) interactive stock chart",
-      "body": "Yahoo Finance Australia",
-      "source": "Yahoo Finance Australia",
-      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1XLUxaMENJcHdfclI2cGlTeUZtVEMtc2t0cGdHekdxYjUzbWk3NW5ZQ0Etc0w5MWU0ODl6eEdtVVQ0Nkt0TksxeWQ4al9icjBtcGFPVG0tbEl3SGlXVXAxYzFwQnhuNUs5Sjl6SHN3?oc=5",
-      "publishedAt": "2026-12-25T03:23:17Z",
-      "publishedLabel": "Dec 25 \u00b7 03:23 UTC"
-    },
-    {
-      "tag": "Chips / AI",
-      "badgeClass": "badge-purple",
-      "title": "MU Dec 2026 710.000 call (MU261230C00710000) Interactive Stock Chart - Yahoo Finance",
-      "body": "Yahoo! Finance Canada",
-      "source": "Yahoo! Finance Canada",
-      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBmWXVvVzRfV184Z3liMHVlUUVLSWNJbktoOWZNWkEyZ3RRUE8zNnNUQS1SNEgzRGhpdVRTTG1QZ2otVFJtLW5ZWVBTUk5nU1kycWZabUNWejBTbXhqZlFVLXlFSmdpTmxxdlBZ?oc=5",
-      "publishedAt": "2026-12-25T03:15:20Z",
-      "publishedLabel": "Dec 25 \u00b7 03:15 UTC"
-    },
-    {
-      "tag": "Chips / AI",
-      "badgeClass": "badge-purple",
-      "title": "NVDA Dec 2026 162.500 put (NVDA261228P00162500) Stock Price, News, Quote & History",
-      "body": "Yahoo! Finance Canada",
-      "source": "Yahoo! Finance Canada",
-      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9rRXRvM0IwTlRJd2JtRG5oMEFCZzdMOHVNaENWQzNfcHdHeHJUQ18xZDFpR0NmVUZmNmdFZFZYOWdES3ZoNUtGWVRHdy1Id3FGWlU1VW9naUV5MVdjVHVramI2OW9uZw?oc=5",
-      "publishedAt": "2026-12-25T03:11:49Z",
-      "publishedLabel": "Dec 25 \u00b7 03:11 UTC"
-    },
-    {
-      "tag": "Chips / AI",
-      "badgeClass": "badge-purple",
-      "title": "NVDA Dec 2026 150.000 put (NVDA261228P00150000) Stock Price, News, Quote & History",
-      "body": "Yahoo! Finance Canada",
-      "source": "Yahoo! Finance Canada",
-      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9YYkxubUI1eDdVUnM0ODJHbFZpeHVzMTB6U1dZaGFzNXZ5MXdqdDB0Q2dFbU1fRi1RQmpnMjlqdENCZHlWdUF0ZHp2LWFSVloxZUMwbkRVZTNBS0ZBNjdsVTNaeGN0QQ?oc=5",
-      "publishedAt": "2026-12-25T03:05:32Z",
-      "publishedLabel": "Dec 25 \u00b7 03:05 UTC"
+      "title": "I\u2019m the Secret Santa for an unpopular co-worker. Do I buy him a $25 copy of \u2018How to Win Friends and Influence People\u2019?",
+      "body": "\u201cAll he does is grunt and groan, and give people side-eye and the silent treatment.\u201d",
+      "source": "MarketWatch",
+      "url": "https://www.marketwatch.com/story/im-the-secret-santa-for-an-unpopular-coworker-do-i-buy-him-a-25-copy-of-how-to-win-friends-and-influence-people-dfbb0625?mod=mw_rss_topstories",
+      "publishedAt": "2026-12-25T12:30:00Z",
+      "publishedLabel": "Dec 25 \u00b7 12:30 UTC"
     },
     {
       "tag": "Markets",
       "badgeClass": "badge-blue",
-      "title": "Copper faces a $332 billion mining investment gap even as prices slide",
-      "body": "Copper hit a one-year low in mid-December. $332 billion in new mine investment is needed to close a projected supply gap by 2050.",
-      "source": "CNBC",
-      "url": "https://www.cnbc.com/2026/12/25/copper-prices-supply-mining.html",
-      "publishedAt": "2026-12-25T02:26:05Z",
-      "publishedLabel": "Dec 25 \u00b7 02:26 UTC"
+      "title": "Chime Financial (NASDAQ:CHYM): High Growth Momentum Meets a Breakout Setup",
+      "body": "ChartMill",
+      "source": "ChartMill",
+      "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNRzZBQU9FWnVBeDFTLVUyZmN5NUQ1RW82dzhULURHa05mNUhXanI0S1N0dHJQRWNrXzRKMWpoRU5YcHN1V3RaakxhV0Vjd1dyY2otNVRoVzRLb25xYTBwRU93ajcySmtWbnZhRFItbEk0aXNtUW9vWEJzTlFhQkROWDEyeUJpaC00elg4eUtsc01CNmtTUGQ1NW16Y1pzQWY1U0UxdHhjYVZKb01vVG1zMUpKMk11R2dxMkU1bk1xWQ?oc=5",
+      "publishedAt": "2026-12-25T12:20:37Z",
+      "publishedLabel": "Dec 25 \u00b7 12:20 UTC"
     },
     {
       "tag": "Markets",
       "badgeClass": "badge-blue",
-      "title": "Why Eos Energy Enterprises Stock Soared 17% Higher Today",
+      "title": "1 Unstoppable Cryptocurrency to Buy Before It Soars Even Higher",
       "body": "Nasdaq",
       "source": "Nasdaq",
-      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNczNsbTlpLU1DWnJuUE9YblZmMUprV192NzRjZVk4MFpBUDJFLXVUX3dPSGVZWi0wSGZIYWN5YkJ5ckJVQmJTQTBDUlpRQmlDaTRDa2NOOFJPMThJeFdQQ1ZUM2ZyZnZ2YTRRdkRNV1VDLUQ3ZVhVZGptajEzR3VpSzBOVDNSOHMtWjJLVmZPZmk?oc=5",
-      "publishedAt": "2026-12-25T02:24:00Z",
-      "publishedLabel": "Dec 25 \u00b7 02:24 UTC"
+      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQTnpRWGRGLXRkRWlOQTg2WmlUVVdkZTcwS0E3MjRnVDBTdmZDUzlmWkFWakRhMDNUdzU3VkRqdXN4S3BMcHRqLXZGT1Nvd0xwM3hyQXpMWnJNQklKS1pFaTFBRmFmZmQyQ21MXzRWeER1NTY1Y2djYTd1Tmt2WWR1bERrWUtNNHQxTEtGS1JR?oc=5",
+      "publishedAt": "2026-12-25T12:20:00Z",
+      "publishedLabel": "Dec 25 \u00b7 12:20 UTC"
+    },
+    {
+      "tag": "Watchlist",
+      "badgeClass": "badge-blue",
+      "title": "Tesla (TSLA) Stock May Look Overvalued After Record Delivery Forecast",
+      "body": "Simply Wall St",
+      "source": "Simply Wall St",
+      "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQRFlqenZTTFpGeUR0VUxYa2hwMHdtOXdZWk9GYWhPWmFrdmIwcmtsZXRORm5lNXRXc1IzX2lZS1ZFdmhpWXJCYUZOMF9zN2FvWng5c1pkV3BuUGlzWlBPTWd0c055eDIzbFRwSURZZjBEZ2NWZEYtWUY4WFFvSDZscWl4YzU0UU82alNZTjNqYWE5eXphd3Q4ekNCUWY4RjVRRkFYLW5rNTBzRWhjaEdNZHNmb1BxckdULWF1dzQ2bExTOHFZb1HSAcsBQVVfeXFMTXVaeWNNdGRNNGZWNGtHMExtZkQzLU1OR2xiWnlsUTBHb2RkdXB1T0c1Ykc3alYwTWk5cHd2aVNZQnNLOEFiUEZRRGhIY09DeXhnUXh6NHNxU2tpSmc1aERSYllZMHk4V3laVGpYT3ZHbHhFMzZnVTNHa094UDRZNUJRS3poeTRFeTgxcm1BUXRkNk56M3RJd3ZYUmxTYi1kSTJTamNTY2NVUGZDMVFMTGRRTjFWUTJYRkdEV29qRHpwM0x3NEdyQ29Wa1E?oc=5",
+      "publishedAt": "2026-12-25T12:12:02Z",
+      "publishedLabel": "Dec 25 \u00b7 12:12 UTC"
+    },
+    {
+      "tag": "Chips / AI",
+      "badgeClass": "badge-purple",
+      "title": "3 Stocks for 2027 With Moats AI Can't Copy",
+      "body": "Nasdaq",
+      "source": "Nasdaq",
+      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTFBNMXhKVEdEUS1KdFg3cnROdHFmZGlHbU9VMzZxRk9xWk01a0lVblZCV2VQeDk5ZXhfa2RsMTFLeDBtR0JSaXVYaDdEMk5obmZ0OXNFSUtPWl9RR2pNYnZLb0s0RFc2YjVqQzR6Rk9wSEROQQ?oc=5",
+      "publishedAt": "2026-12-25T12:05:00Z",
+      "publishedLabel": "Dec 25 \u00b7 12:05 UTC"
+    },
+    {
+      "tag": "Markets",
+      "badgeClass": "badge-blue",
+      "title": "Fastenal (NASDAQ:FAST) Eyes Breakout From Tight Consolidation With Strong Technical Setup",
+      "body": "ChartMill",
+      "source": "ChartMill",
+      "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxOb012bGFTNllwcHU3VnVIQ1hRMGZXamNmcnlOdnVodkUwa2paSkNwZFV6Z1NST0lfRXFrWEtVNmJvU1lqZ0h0ZGJ3Z3dvR0ZBWGF0eFJrdGkzQUpkWTRmdjlqTU5VYWppQkRjMmZFNERlUFRGRnROdTZ5X2E0elI0Z1BZZ3lmbmMtUEx5NnJZQ3pPdG1mclRvMGx1aFBSUU1nbDFKQlFXaWo0REJEN2J6RjY5RWFHX2oxZlYxYW1rTmhGQWgtSnozSTBVUXhsRHhvckZVbg?oc=5",
+      "publishedAt": "2026-12-25T12:00:53Z",
+      "publishedLabel": "Dec 25 \u00b7 12:00 UTC"
+    },
+    {
+      "tag": "Markets",
+      "badgeClass": "badge-blue",
+      "title": "The most popular Moneyist column of 2026 came from a man in his 70s working at Walmart",
+      "body": "Other popular letters concerned the future of Social Security and a marital dispute over an $8,000 trip to Italy.",
+      "source": "MarketWatch",
+      "url": "https://www.marketwatch.com/story/the-most-popular-moneyist-column-of-2026-came-from-a-man-in-his-70s-working-at-walmart-f471edcb?mod=mw_rss_topstories",
+      "publishedAt": "2026-12-25T11:30:00Z",
+      "publishedLabel": "Dec 25 \u00b7 11:30 UTC"
     }
   ],
   "playbook": {
