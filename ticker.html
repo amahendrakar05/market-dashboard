@@ -280,23 +280,37 @@
         const vItem = allVals.find(v => v.symbol === t.symbol);
         if (valSec && vItem) {
           const isUnder = vItem.status === "Undervalued";
+          const mCR = String(vItem.catalystRisk || "").match(/Catalyst:\s*([\s\S]*?)\s*Risk:\s*([\s\S]*)$/i);
+          const upColor = isUnder ? "var(--green)" : "var(--red)";
           valSec.hidden = false;
+          valSec.className = `val-stock-card ${isUnder ? "is-under" : "is-over"}`;
           valSec.innerHTML = `
-            <div class="mini-kicker" style="margin-bottom:10px;">
-              <span>Valuation &amp; Fundamental Breakdown (${ML.escapeHtml(data.valuations.asOf || "—")})</span>
-              <span style="display:flex;gap:6px;align-items:center;">
+            <div class="val-stock-head">
+              <div class="val-stock-title">
+                <strong style="font-size:15px;color:var(--text);">Valuation &amp; Fundamentals (${ML.escapeHtml(data.valuations.asOf || "—")})</strong>
                 <span class="badge badge-blue">${ML.escapeHtml(vItem.moat || "—")}</span>
                 <span class="badge ${isUnder ? "badge-green" : "badge-red"}">${ML.escapeHtml(vItem.status)}</span>
-              </span>
+              </div>
+              <div class="val-stock-kpis">
+                <div class="val-kpi"><div class="lbl">Price</div><div class="val">${ML.escapeHtml(vItem.priceShort)}</div></div>
+                <div class="val-kpi"><div class="lbl">Market Cap</div><div class="val">${ML.escapeHtml(vItem.capShort)}</div></div>
+                <div class="val-kpi"><div class="lbl">Implied Move</div><div class="val" style="color:${upColor};">${ML.escapeHtml(vItem.upsideShort)}</div></div>
+              </div>
             </div>
-            <ol style="margin:0;padding-left:18px;display:grid;gap:7px;font-size:13px;line-height:1.5;color:var(--text-secondary);">
-              <li><strong style="color:var(--text);">Price, Cap &amp; Catalyst:</strong> ${ML.escapeHtml(vItem.priceCapCatalyst)}</li>
-              <li><strong style="color:var(--text);">Fundamentals:</strong> ${ML.escapeHtml(vItem.fundamentals)}</li>
-              <li><strong style="color:var(--text);">Multiples:</strong> ${ML.escapeHtml(vItem.multiples)}</li>
-              <li><strong style="color:var(--text);">Fair Value:</strong> ${ML.escapeHtml(vItem.fairValue)}</li>
-              <li><strong style="color:var(--text);">Catalyst / Risk:</strong> ${ML.escapeHtml(vItem.catalystRisk)}</li>
-            </ol>
-            <div style="margin-top:10px;text-align:right;font-size:12px;">
+            <table class="val-kv-table">
+              <tbody>
+                <tr><th>Price, Cap &amp; Catalyst</th><td>${ML.escapeHtml(vItem.priceCapCatalyst)}</td></tr>
+                <tr><th>Fundamentals</th><td>${ML.escapeHtml(vItem.fundamentals)}</td></tr>
+                <tr><th>Multiples</th><td class="mono" style="font-size:12.2px;">${ML.escapeHtml(vItem.multiples)}</td></tr>
+                <tr><th>Fair Value</th><td>${ML.escapeHtml(vItem.fairValue)}</td></tr>
+                ${mCR
+                  ? `<tr><th><span class="badge badge-green">Catalyst</span></th><td>${ML.escapeHtml(mCR[1].trim())}</td></tr>
+                     <tr><th><span class="badge badge-red">Risk</span></th><td>${ML.escapeHtml(mCR[2].trim())}</td></tr>`
+                  : `<tr><th>Catalyst / Risk</th><td>${ML.escapeHtml(vItem.catalystRisk)}</td></tr>`
+                }
+              </tbody>
+            </table>
+            <div style="padding:9px 16px;text-align:right;font-size:12px;border-top:1px solid var(--border);background:var(--surface);">
               <a href="stocks.html#valuation-breakdowns" style="color:var(--accent-text);font-weight:600;">View all 14 Valuation Breakdowns →</a>
             </div>
           `;

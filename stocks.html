@@ -368,6 +368,7 @@
         const allVals = [...under, ...over];
         const watchSet = new Set((data.tickers || []).map(t => t.symbol));
         let valFilter = "all";
+        let valMode = "full";
 
         const valEl = document.getElementById("valuation-breakdowns");
         valEl.innerHTML = `
@@ -376,14 +377,20 @@
             <span>${under.length} Undervalued · ${over.length} Overvalued · As of ${ML.escapeHtml(val.asOf || "—")}</span>
           </div>
           <div class="controls-bar" style="margin-bottom:14px;">
-            <div class="cell-sub" style="font-size:12.5px;">${ML.escapeHtml(val.summaryNote || "")}</div>
-            <div class="pills" id="valFilterPills">
-              <button type="button" class="pill active" data-val-filter="all">All (${allVals.length})</button>
-              <button type="button" class="pill" data-val-filter="Undervalued">Undervalued (${under.length})</button>
-              <button type="button" class="pill" data-val-filter="Overvalued">Overvalued (${over.length})</button>
+            <div class="cell-sub" style="font-size:12.5px;">Click any summary row to jump straight to its detail table.</div>
+            <div class="controls-right">
+              <div class="pills" id="valFilterPills">
+                <button type="button" class="pill active" data-val-filter="all">All (${allVals.length})</button>
+                <button type="button" class="pill" data-val-filter="Undervalued">Undervalued (${under.length})</button>
+                <button type="button" class="pill" data-val-filter="Overvalued">Overvalued (${over.length})</button>
+              </div>
+              <div class="segmented" role="group" aria-label="Valuation view mode">
+                <button type="button" class="seg-btn active" data-val-mode="full">Tables</button>
+                <button type="button" class="seg-btn" data-val-mode="compact">Summary Only</button>
+              </div>
             </div>
           </div>
-          <div class="card table-scroll" style="margin-bottom:16px;">
+          <div class="card table-scroll" style="margin-bottom:18px;">
             <div class="mini-kicker"><span>Valuation Comparison Summary</span><span>Morningstar FVE vs. Street Target</span></div>
             <table class="compact-table">
               <thead>
@@ -412,29 +419,46 @@
           return `<strong>${esc}</strong>`;
         };
 
-        const renderValCard = (item) => {
+        const splitCatalystRisk = (raw) => {
+          const s = String(raw || "");
+          const m = s.match(/Catalyst:\s*([\s\S]*?)\s*Risk:\s*([\s\S]*)$/i);
+          if (m) return { catalyst: m[1].trim(), risk: m[2].trim() };
+          return { catalyst: s, risk: "" };
+        };
+
+        const renderValTableCard = (item) => {
           const isUnder = item.status === "Undervalued";
-          const bCls = isUnder ? "badge-green" : "badge-red";
+          const cr = splitCatalystRisk(item.catalystRisk);
+          const upColor = isUnder ? "var(--green)" : "var(--red)";
           return `
-            <div class="card" style="padding:18px;">
-              <div class="event-item-head" style="margin-bottom:10px;gap:10px;align-items:center;">
-                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-                  <span class="mono" style="font-size:12px;color:var(--text-muted);font-weight:700;">#${item.rank}</span>
-                  <strong style="font-size:15.5px;">${ML.escapeHtml(item.name)}</strong>
+            <div class="val-stock-card ${isUnder ? "is-under" : "is-over"}" id="val-${ML.escapeHtml(item.symbol)}">
+              <div class="val-stock-head">
+                <div class="val-stock-title">
+                  <span class="mono" style="font-size:11.5px;color:var(--text-muted);font-weight:700;">#${item.rank}</span>
+                  <strong style="font-size:15px;color:var(--text);">${ML.escapeHtml(item.name)}</strong>
                   <span class="badge badge-muted mono">${symMarkup(item.symbol)}</span>
-                </div>
-                <div style="display:flex;gap:6px;flex-wrap:wrap;">
                   <span class="badge badge-blue">${ML.escapeHtml(item.moat || "—")}</span>
-                  <span class="badge ${bCls}">${ML.escapeHtml(item.status)}</span>
+                  <span class="badge ${isUnder ? "badge-green" : "badge-red"}">${ML.escapeHtml(item.status)}</span>
+                </div>
+                <div class="val-stock-kpis">
+                  <div class="val-kpi"><div class="lbl">Price</div><div class="val">${ML.escapeHtml(item.priceShort)}</div></div>
+                  <div class="val-kpi"><div class="lbl">Market Cap</div><div class="val">${ML.escapeHtml(item.capShort)}</div></div>
+                  <div class="val-kpi"><div class="lbl">Implied Move</div><div class="val" style="color:${upColor};">${ML.escapeHtml(item.upsideShort)}</div></div>
                 </div>
               </div>
-              <ol style="margin:0;padding-left:18px;display:grid;gap:7px;font-size:13px;line-height:1.5;color:var(--text-secondary);">
-                <li><strong style="color:var(--text);">Price, Cap &amp; Catalyst:</strong> ${ML.escapeHtml(item.priceCapCatalyst)}</li>
-                <li><strong style="color:var(--text);">Fundamentals:</strong> ${ML.escapeHtml(item.fundamentals)}</li>
-                <li><strong style="color:var(--text);">Multiples:</strong> ${ML.escapeHtml(item.multiples)}</li>
-                <li><strong style="color:var(--text);">Fair Value:</strong> ${ML.escapeHtml(item.fairValue)}</li>
-                <li><strong style="color:var(--text);">Catalyst / Risk:</strong> ${ML.escapeHtml(item.catalystRisk)}</li>
-              </ol>
+              <table class="val-kv-table">
+                <tbody>
+                  <tr><th>Price, Cap &amp; Catalyst</th><td>${ML.escapeHtml(item.priceCapCatalyst)}</td></tr>
+                  <tr><th>Fundamentals</th><td>${ML.escapeHtml(item.fundamentals)}</td></tr>
+                  <tr><th>Multiples</th><td class="mono" style="font-size:12.2px;">${ML.escapeHtml(item.multiples)}</td></tr>
+                  <tr><th>Fair Value</th><td>${ML.escapeHtml(item.fairValue)}</td></tr>
+                  ${cr.risk
+                    ? `<tr><th><span class="badge badge-green">Catalyst</span></th><td>${ML.escapeHtml(cr.catalyst)}</td></tr>
+                       <tr><th><span class="badge badge-red">Risk</span></th><td>${ML.escapeHtml(cr.risk)}</td></tr>`
+                    : `<tr><th>Catalyst / Risk</th><td>${ML.escapeHtml(item.catalystRisk)}</td></tr>`
+                  }
+                </tbody>
+              </table>
             </div>
           `;
         };
@@ -444,7 +468,7 @@
           document.getElementById("valTableBody").innerHTML = filtered.map(x => {
             const isUnder = x.status === "Undervalued";
             return `
-              <tr>
+              <tr class="val-summary-row" data-jump="val-${ML.escapeHtml(x.symbol)}">
                 <td class="mono">${x.rank}</td>
                 <td style="white-space:nowrap;">${symMarkup(x.symbol)}<div class="cell-sub">${ML.escapeHtml(x.name)}</div></td>
                 <td><span class="badge ${isUnder ? "badge-green" : "badge-red"}">${ML.escapeHtml(x.status)}</span></td>
@@ -457,20 +481,38 @@
             `;
           }).join("");
 
+          document.querySelectorAll(".val-summary-row").forEach(row => {
+            row.addEventListener("click", (e) => {
+              if (e.target.closest("a")) return;
+              if (valMode !== "full") {
+                valMode = "full";
+                document.querySelectorAll("[data-val-mode]").forEach(b => b.classList.toggle("active", b.dataset.valMode === "full"));
+                renderValuations();
+              }
+              document.getElementById(row.dataset.jump)?.scrollIntoView({ behavior: "smooth", block: "start" });
+            });
+          });
+
+          const wrap = document.getElementById("valCardsWrap");
+          if (valMode === "compact") {
+            wrap.innerHTML = "";
+            return;
+          }
+
           const sections = [];
           if (valFilter === "all" || valFilter === "Undervalued") {
             sections.push(`
-              <div class="mini-kicker" style="margin:6px 0 10px;"><span>Undervalued Candidates</span><span class="badge badge-green">${under.length} stocks</span></div>
-              <div style="display:grid;gap:12px;margin-bottom:20px;">${under.map(renderValCard).join("")}</div>
+              <div class="mini-kicker" style="margin:6px 0 10px;"><span>Undervalued Candidates — Detailed Tables</span><span class="badge badge-green">${under.length} stocks</span></div>
+              <div style="display:grid;gap:14px;margin-bottom:22px;">${under.map(renderValTableCard).join("")}</div>
             `);
           }
           if (valFilter === "all" || valFilter === "Overvalued") {
             sections.push(`
-              <div class="mini-kicker" style="margin:6px 0 10px;"><span>Overvalued Candidates</span><span class="badge badge-red">${over.length} stocks</span></div>
-              <div style="display:grid;gap:12px;">${over.map(renderValCard).join("")}</div>
+              <div class="mini-kicker" style="margin:6px 0 10px;"><span>Overvalued Candidates — Detailed Tables</span><span class="badge badge-red">${over.length} stocks</span></div>
+              <div style="display:grid;gap:14px;">${over.map(renderValTableCard).join("")}</div>
             `);
           }
-          document.getElementById("valCardsWrap").innerHTML = sections.join("");
+          wrap.innerHTML = sections.join("");
         };
 
         renderValuations();
@@ -478,6 +520,13 @@
           btn.addEventListener("click", () => {
             valFilter = btn.dataset.valFilter;
             document.querySelectorAll("[data-val-filter]").forEach(b => b.classList.toggle("active", b === btn));
+            renderValuations();
+          });
+        });
+        document.querySelectorAll("[data-val-mode]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            valMode = btn.dataset.valMode;
+            document.querySelectorAll("[data-val-mode]").forEach(b => b.classList.toggle("active", b === btn));
             renderValuations();
           });
         });

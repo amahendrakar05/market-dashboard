@@ -3040,3 +3040,131 @@ body,
 .opt-card-title a {
   color: var(--accent-text);
 }
+
+/* ── Valuation Detail Table (Clean 2-Column Structured Layout) ────────── */
+.val-stock-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: var(--shadow-xs);
+  scroll-margin-top: 112px;
+}
+
+.val-stock-card.is-under {
+  border-left: 4px solid var(--green);
+}
+
+.val-stock-card.is-over {
+  border-left: 4px solid var(--red);
+}
+
+.val-stock-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 16px;
+  background: var(--highlight-soft);
+  border-bottom: 1px solid var(--border);
+}
+
+[data-theme="dark"] .val-stock-head {
+  background: rgba(232, 226, 192, 0.08);
+}
+
+.val-stock-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.val-stock-kpis {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.val-kpi {
+  text-align: right;
+  line-height: 1.2;
+}
+
+.val-kpi .lbl {
+  font-size: 9.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--text-muted);
+}
+
+.val-kpi .val {
+  font-size: 13px;
+  font-weight: 800;
+  font-family: var(--mono);
+  color: var(--text);
+}
+
+.val-kv-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.8px;
+  line-height: 1.5;
+}
+
+.val-kv-table tr + tr td,
+.val-kv-table tr + tr th {
+  border-top: 1px solid var(--border);
+}
+
+.val-kv-table tr:nth-child(even) {
+  background: var(--bg-subtle);
+}
+
+.val-kv-table th {
+  width: 148px;
+  padding: 10px 14px;
+  text-align: left;
+  vertical-align: top;
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.065em;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.val-kv-table td {
+  padding: 10px 16px;
+  color: var(--text-secondary);
+  vertical-align: top;
+}
+
+.val-summary-row {
+  cursor: pointer;
+  transition: background 0.12s ease;
+}
+
+.val-summary-row:hover {
+  background: var(--primary-soft) !important;
+}
+
+@media (max-width: 680px) {
+  .val-kpi { text-align: left; }
+  .val-kv-table th,
+  .val-kv-table td {
+    display: block;
+    width: 100%;
+    padding: 6px 14px;
+  }
+  .val-kv-table th {
+    padding-bottom: 2px;
+    border-top: 1px solid var(--border);
+  }
+  .val-kv-table tr:first-child th { border-top: none; }
+  .val-kv-table tr + tr td { border-top: none; }
+  .val-kv-table td { padding-top: 2px; padding-bottom: 10px; }
+}
