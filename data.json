@@ -8,8 +8,8 @@
     "dteWindow": "Feb 23 \u2013 Mar 25, 2027",
     "sourceNote": "Automated refresh (14/14 tickers fetched on Dec 25, 2026 at 05:36 UTC). Daily OHLCV bars power 20/50/200-day SMAs, RSI(14), MACD, and pivot S/R levels. Live option quotes, Greeks, and IV Rank require a dedicated options feed and are explicitly marked Unavailable.",
     "updatedAtUtc": "2026-12-25T05:36:26Z",
-    "briefingUpdated": "Dec 25, 2026 12:44 UTC",
-    "newsUpdatedAtUtc": "2026-12-25T12:44:48Z",
+    "briefingUpdated": "Dec 25, 2026 19:06 UTC",
+    "newsUpdatedAtUtc": "2026-12-25T19:06:36Z",
     "newsSources": "CNBC, CNBC Markets, MarketWatch, Google News \u00b7 Markets, Google News \u00b7 Watchlist"
   },
   "macro": [
@@ -14288,83 +14288,83 @@
   "news": [
     {
       "tag": "Markets",
-      "badgeClass": "badge-blue",
-      "title": "QuinStreet (NASDAQ:QNST) Combines Strong Growth With a High-Quality Technical Setup",
-      "body": "ChartMill",
-      "source": "ChartMill",
-      "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPM1JZbUMyZllSYTVCSDZTaHE4cFRqUDRzNUlyMGdqeUZIbDY5bFVoVU1tNVR4RVRnd3dPd2FhaTFZNWVtRS1Rbkc4NEdBOXExMHg0TTg3aVFsMENMNDlhcDRWMzVuM1ZySmNCODlrbFkxWkdjdU9XaURFekZRdkg3MG1OWnBIQ2VpZ2NYOTk4MHlZS3E5TnljZVEwemlOdkpFLVlHQzZPdVh0Z0N4LW1xb19MSG5rYUlHRlFCS3pYVkVqX0dUZkNTb0NXQnY?oc=5",
-      "publishedAt": "2026-12-25T12:30:33Z",
-      "publishedLabel": "Dec 25 \u00b7 12:30 UTC"
+      "badgeClass": "badge-purple",
+      "title": "S&P 500 Laggards: What Went Wrong For FICO, Coinbase, Intuit And Lululemon? - TalkMarkets",
+      "body": "Howl.link",
+      "source": "Howl.link",
+      "url": "https://news.google.com/rss/articles/CBMiO0FVX3lxTE9SSDlyVzJnVW81RlYwWWs4TlFiRFJiTmEyWlJtV0k3WWVsYU1nak9XQXhmX1p4NWRJcEJJ?oc=5",
+      "publishedAt": "2026-12-25T18:58:00Z",
+      "publishedLabel": "Dec 25 \u00b7 18:58 UTC"
     },
     {
       "tag": "Markets",
       "badgeClass": "badge-blue",
-      "title": "I\u2019m the Secret Santa for an unpopular co-worker. Do I buy him a $25 copy of \u2018How to Win Friends and Influence People\u2019?",
-      "body": "\u201cAll he does is grunt and groan, and give people side-eye and the silent treatment.\u201d",
-      "source": "MarketWatch",
-      "url": "https://www.marketwatch.com/story/im-the-secret-santa-for-an-unpopular-coworker-do-i-buy-him-a-25-copy-of-how-to-win-friends-and-influence-people-dfbb0625?mod=mw_rss_topstories",
-      "publishedAt": "2026-12-25T12:30:00Z",
-      "publishedLabel": "Dec 25 \u00b7 12:30 UTC"
-    },
-    {
-      "tag": "Markets",
-      "badgeClass": "badge-blue",
-      "title": "Chime Financial (NASDAQ:CHYM): High Growth Momentum Meets a Breakout Setup",
-      "body": "ChartMill",
-      "source": "ChartMill",
-      "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNRzZBQU9FWnVBeDFTLVUyZmN5NUQ1RW82dzhULURHa05mNUhXanI0S1N0dHJQRWNrXzRKMWpoRU5YcHN1V3RaakxhV0Vjd1dyY2otNVRoVzRLb25xYTBwRU93ajcySmtWbnZhRFItbEk0aXNtUW9vWEJzTlFhQkROWDEyeUJpaC00elg4eUtsc01CNmtTUGQ1NW16Y1pzQWY1U0UxdHhjYVZKb01vVG1zMUpKMk11R2dxMkU1bk1xWQ?oc=5",
-      "publishedAt": "2026-12-25T12:20:37Z",
-      "publishedLabel": "Dec 25 \u00b7 12:20 UTC"
-    },
-    {
-      "tag": "Markets",
-      "badgeClass": "badge-blue",
-      "title": "1 Unstoppable Cryptocurrency to Buy Before It Soars Even Higher",
+      "title": "The 3 Best Stocks to Buy Before the New Year",
       "body": "Nasdaq",
       "source": "Nasdaq",
-      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQTnpRWGRGLXRkRWlOQTg2WmlUVVdkZTcwS0E3MjRnVDBTdmZDUzlmWkFWakRhMDNUdzU3VkRqdXN4S3BMcHRqLXZGT1Nvd0xwM3hyQXpMWnJNQklKS1pFaTFBRmFmZmQyQ21MXzRWeER1NTY1Y2djYTd1Tmt2WWR1bERrWUtNNHQxTEtGS1JR?oc=5",
-      "publishedAt": "2026-12-25T12:20:00Z",
-      "publishedLabel": "Dec 25 \u00b7 12:20 UTC"
+      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9kYV9oWTQyVVBWclZObkR5Q0stQ012ZjNkOVY4SWRFY1dRc1FDeFZiMkUxM0lYSFE3VzBHMThIclhRYWl0aE1SYzFkYkpGY2tUVVo0c0ZuamtxWGp5OVdaNjFRWFNSVXRGUEE?oc=5",
+      "publishedAt": "2026-12-25T18:49:00Z",
+      "publishedLabel": "Dec 25 \u00b7 18:49 UTC"
     },
     {
-      "tag": "Watchlist",
+      "tag": "Markets",
       "badgeClass": "badge-blue",
-      "title": "Tesla (TSLA) Stock May Look Overvalued After Record Delivery Forecast",
-      "body": "Simply Wall St",
-      "source": "Simply Wall St",
-      "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQRFlqenZTTFpGeUR0VUxYa2hwMHdtOXdZWk9GYWhPWmFrdmIwcmtsZXRORm5lNXRXc1IzX2lZS1ZFdmhpWXJCYUZOMF9zN2FvWng5c1pkV3BuUGlzWlBPTWd0c055eDIzbFRwSURZZjBEZ2NWZEYtWUY4WFFvSDZscWl4YzU0UU82alNZTjNqYWE5eXphd3Q4ekNCUWY4RjVRRkFYLW5rNTBzRWhjaEdNZHNmb1BxckdULWF1dzQ2bExTOHFZb1HSAcsBQVVfeXFMTXVaeWNNdGRNNGZWNGtHMExtZkQzLU1OR2xiWnlsUTBHb2RkdXB1T0c1Ykc3alYwTWk5cHd2aVNZQnNLOEFiUEZRRGhIY09DeXhnUXh6NHNxU2tpSmc1aERSYllZMHk4V3laVGpYT3ZHbHhFMzZnVTNHa094UDRZNUJRS3poeTRFeTgxcm1BUXRkNk56M3RJd3ZYUmxTYi1kSTJTamNTY2NVUGZDMVFMTGRRTjFWUTJYRkdEV29qRHpwM0x3NEdyQ29Wa1E?oc=5",
-      "publishedAt": "2026-12-25T12:12:02Z",
-      "publishedLabel": "Dec 25 \u00b7 12:12 UTC"
+      "title": "Why Cleveland-Cliffs Stock Surged This Week",
+      "body": "Nasdaq",
+      "source": "Nasdaq",
+      "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE01ZllERnZuS2hhWnZjNTZSemMwTHBhN2MzZV9kWnQzQXdJYVBzNzRDS0p4ZUtETE9GQnNJVXdQNi00d3lpN2M5dHF3VlZhcTNTS3NtUEljZnVKd0VxclVfNnJLM1VJRTdaREVGczAybG5lVkxrYWZ6M3Jn?oc=5",
+      "publishedAt": "2026-12-25T18:40:00Z",
+      "publishedLabel": "Dec 25 \u00b7 18:40 UTC"
+    },
+    {
+      "tag": "Markets",
+      "badgeClass": "badge-blue",
+      "title": "Is it fair to ask a family member for a loan right before Christmas?",
+      "body": "\u201cI participate in a 12-step program and enabling is something we don\u2019t do.\u201d",
+      "source": "MarketWatch",
+      "url": "https://www.marketwatch.com/story/is-it-fair-to-ask-a-family-member-for-a-loan-right-before-christmas-4c069cfd?mod=mw_rss_topstories",
+      "publishedAt": "2026-12-25T18:33:00Z",
+      "publishedLabel": "Dec 25 \u00b7 18:33 UTC"
+    },
+    {
+      "tag": "Markets",
+      "badgeClass": "badge-purple",
+      "title": "Strategist Warns the S&P 500 Could Fall 15% Back to Its March Lows",
+      "body": "24/7 Wall St.",
+      "source": "24/7 Wall St.",
+      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQUFQzdHFJOXV0TXlId2d2ZmcwLTB1dHFmYnNSTnN4QjZxa3ZCOHFsR3dDM3l4WnFEZFZFSmxTUnhNV2xzZjJJWXVvZlhraER6cmV6ODQwZUV5R09HVUVHVTRrRXRkT2lxa0dIM0hGZjQxQUZCQ2VTLWc5cFZUMERiR0ttZDVhVDdkNFh3empGcWhoRERqZ0pvNEMzdkNiaEVMRFFRVlpVVVZMTDZN?oc=5",
+      "publishedAt": "2026-12-25T18:32:00Z",
+      "publishedLabel": "Dec 25 \u00b7 18:32 UTC"
     },
     {
       "tag": "Chips / AI",
       "badgeClass": "badge-purple",
-      "title": "3 Stocks for 2027 With Moats AI Can't Copy",
+      "title": "Selling AI Servers Beat Owning Nvidia in 2026: HPE, Dell and Cisco Crushed Nvidia",
+      "body": "24/7 Wall St.",
+      "source": "24/7 Wall St.",
+      "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNVEhnNUdRcXFPTW5uMTZ5VTJBTzJXYW41S0Y2VWJuYzJraUFNbS0yVTdoZldJX3pxa1NORjVqYl9EY3J0ZW0wUEFMWDVmUGRXa0haS0RrNUJVUnBLZUYxLXQ1dE0taEx1WTR1YklLbTZjMmxEVVdDRl8yV1RQZ2pGSnVWLVpiRUlPNmdpU2hrRjRzUjFrSnU1clV6a3o4em5TbnFCQ184TXRNYURRWE9NcjJsdWxIVnFxaWphcTcyb00?oc=5",
+      "publishedAt": "2026-12-25T18:17:00Z",
+      "publishedLabel": "Dec 25 \u00b7 18:17 UTC"
+    },
+    {
+      "tag": "Markets",
+      "badgeClass": "badge-purple",
+      "title": "Stock Market Today: Russell 2000 Outperforms the S&P 500 and Nasdaq in 2026",
+      "body": "CryptoRank",
+      "source": "CryptoRank",
+      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOQ3pMSENPczNRcVp4V1lkeTVFcWU4Tko4bGZnTkpEbmhRZkZHWXBzUUNzcU53REpMVlZFdTlQMVI5UzJ4UTBUSVRBVGFJbkl0UDZ4bGtaemowaVMyWWY3TkxDYlZsbTlLb2xhY0tBWnpDU1NjQVljYjdnX1hWdzFfVGRjQXZxUEMyUVBWN3hPNHNIdzhHX2NsX2gyVmktVi1abjI0bzY4bGJ5TGtEcFllUXZkZEp0SXc?oc=5",
+      "publishedAt": "2026-12-25T18:09:58Z",
+      "publishedLabel": "Dec 25 \u00b7 18:09 UTC"
+    },
+    {
+      "tag": "Chips / AI",
+      "badgeClass": "badge-purple",
+      "title": "The Best 4 Stocks to Own for 2027 That Aren't Nvidia",
       "body": "Nasdaq",
       "source": "Nasdaq",
-      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTFBNMXhKVEdEUS1KdFg3cnROdHFmZGlHbU9VMzZxRk9xWk01a0lVblZCV2VQeDk5ZXhfa2RsMTFLeDBtR0JSaXVYaDdEMk5obmZ0OXNFSUtPWl9RR2pNYnZLb0s0RFc2YjVqQzR6Rk9wSEROQQ?oc=5",
-      "publishedAt": "2026-12-25T12:05:00Z",
-      "publishedLabel": "Dec 25 \u00b7 12:05 UTC"
-    },
-    {
-      "tag": "Markets",
-      "badgeClass": "badge-blue",
-      "title": "Fastenal (NASDAQ:FAST) Eyes Breakout From Tight Consolidation With Strong Technical Setup",
-      "body": "ChartMill",
-      "source": "ChartMill",
-      "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxOb012bGFTNllwcHU3VnVIQ1hRMGZXamNmcnlOdnVodkUwa2paSkNwZFV6Z1NST0lfRXFrWEtVNmJvU1lqZ0h0ZGJ3Z3dvR0ZBWGF0eFJrdGkzQUpkWTRmdjlqTU5VYWppQkRjMmZFNERlUFRGRnROdTZ5X2E0elI0Z1BZZ3lmbmMtUEx5NnJZQ3pPdG1mclRvMGx1aFBSUU1nbDFKQlFXaWo0REJEN2J6RjY5RWFHX2oxZlYxYW1rTmhGQWgtSnozSTBVUXhsRHhvckZVbg?oc=5",
-      "publishedAt": "2026-12-25T12:00:53Z",
-      "publishedLabel": "Dec 25 \u00b7 12:00 UTC"
-    },
-    {
-      "tag": "Markets",
-      "badgeClass": "badge-blue",
-      "title": "The most popular Moneyist column of 2026 came from a man in his 70s working at Walmart",
-      "body": "Other popular letters concerned the future of Social Security and a marital dispute over an $8,000 trip to Italy.",
-      "source": "MarketWatch",
-      "url": "https://www.marketwatch.com/story/the-most-popular-moneyist-column-of-2026-came-from-a-man-in-his-70s-working-at-walmart-f471edcb?mod=mw_rss_topstories",
-      "publishedAt": "2026-12-25T11:30:00Z",
-      "publishedLabel": "Dec 25 \u00b7 11:30 UTC"
+      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1tcDJCeWJqMVA4Vm1nTHpPWThraURKY2xUNWt6SVprRm51Uk1COGhBNlBHdUhRZVM1VjlpZGY2RHc5UVpHUTdZN2xPa1E5aV9ObG9YYnFabG95N0lQZUhzTVBjQ3Axb0loRDl3SWdMMjJXaWNsZUE?oc=5",
+      "publishedAt": "2026-12-25T18:03:00Z",
+      "publishedLabel": "Dec 25 \u00b7 18:03 UTC"
     }
   ],
   "playbook": {
