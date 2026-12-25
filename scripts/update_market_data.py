@@ -720,6 +720,7 @@ def main() -> int:
         "traderFramework",
         "news",
         "playbook",
+        "valuations",
     ):
         if key in existing:
             new_data[key] = existing[key]

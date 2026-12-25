@@ -18,6 +18,7 @@
       <a href="#top3" class="subnav-link">Top 3</a>
       <a href="#screener" class="subnav-link">Screener (14)</a>
       <a href="#high-prob-trades" class="subnav-link">High-Prob Trades</a>
+      <a href="#valuation-breakdowns" class="subnav-link">Valuation (14)</a>
       <a href="#targets" class="subnav-link">6-Mo Targets</a>
       <a href="#ws-framework" class="subnav-link">WS Checklist</a>
       <a href="ticker.html?s=SPY" class="subnav-link" style="margin-left:auto;color:var(--primary-text);">Charts →</a>
@@ -89,6 +90,7 @@
     </section>
 
     <section id="high-prob-trades"></section>
+    <section id="valuation-breakdowns"></section>
     <section id="targets"></section>
     <section id="ws-framework"></section>
 
@@ -356,6 +358,129 @@
             </table>
           </div>
         `;
+      }
+
+      /* Per-Ticker Valuation & Fundamental Breakdowns (7 Undervalued + 7 Overvalued) */
+      const val = data.valuations;
+      if (val && (Array.isArray(val.undervalued) || Array.isArray(val.overvalued))) {
+        const under = val.undervalued || [];
+        const over = val.overvalued || [];
+        const allVals = [...under, ...over];
+        const watchSet = new Set((data.tickers || []).map(t => t.symbol));
+        let valFilter = "all";
+
+        const valEl = document.getElementById("valuation-breakdowns");
+        valEl.innerHTML = `
+          <div class="section-head">
+            <h2>${ML.escapeHtml(val.title || "Per-Ticker Valuation & Fundamental Breakdowns")}</h2>
+            <span>${under.length} Undervalued · ${over.length} Overvalued · As of ${ML.escapeHtml(val.asOf || "—")}</span>
+          </div>
+          <div class="controls-bar" style="margin-bottom:14px;">
+            <div class="cell-sub" style="font-size:12.5px;">${ML.escapeHtml(val.summaryNote || "")}</div>
+            <div class="pills" id="valFilterPills">
+              <button type="button" class="pill active" data-val-filter="all">All (${allVals.length})</button>
+              <button type="button" class="pill" data-val-filter="Undervalued">Undervalued (${under.length})</button>
+              <button type="button" class="pill" data-val-filter="Overvalued">Overvalued (${over.length})</button>
+            </div>
+          </div>
+          <div class="card table-scroll" style="margin-bottom:16px;">
+            <div class="mini-kicker"><span>Valuation Comparison Summary</span><span>Morningstar FVE vs. Street Target</span></div>
+            <table class="compact-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Ticker</th>
+                  <th>Status</th>
+                  <th>Price / Cap</th>
+                  <th>Moat</th>
+                  <th>Multiples</th>
+                  <th>Fair Value</th>
+                  <th>Implied Upside</th>
+                </tr>
+              </thead>
+              <tbody id="valTableBody"></tbody>
+            </table>
+          </div>
+          <div id="valCardsWrap"></div>
+        `;
+
+        const symMarkup = (sym) => {
+          const esc = ML.escapeHtml(sym);
+          if (watchSet.has(sym)) {
+            return `<a href="ticker.html?s=${encodeURIComponent(sym)}" class="ticker-link" style="font-weight:700;">${esc}</a>`;
+          }
+          return `<strong>${esc}</strong>`;
+        };
+
+        const renderValCard = (item) => {
+          const isUnder = item.status === "Undervalued";
+          const bCls = isUnder ? "badge-green" : "badge-red";
+          return `
+            <div class="card" style="padding:18px;">
+              <div class="event-item-head" style="margin-bottom:10px;gap:10px;align-items:center;">
+                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                  <span class="mono" style="font-size:12px;color:var(--text-muted);font-weight:700;">#${item.rank}</span>
+                  <strong style="font-size:15.5px;">${ML.escapeHtml(item.name)}</strong>
+                  <span class="badge badge-muted mono">${symMarkup(item.symbol)}</span>
+                </div>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                  <span class="badge badge-blue">${ML.escapeHtml(item.moat || "—")}</span>
+                  <span class="badge ${bCls}">${ML.escapeHtml(item.status)}</span>
+                </div>
+              </div>
+              <ol style="margin:0;padding-left:18px;display:grid;gap:7px;font-size:13px;line-height:1.5;color:var(--text-secondary);">
+                <li><strong style="color:var(--text);">Price, Cap &amp; Catalyst:</strong> ${ML.escapeHtml(item.priceCapCatalyst)}</li>
+                <li><strong style="color:var(--text);">Fundamentals:</strong> ${ML.escapeHtml(item.fundamentals)}</li>
+                <li><strong style="color:var(--text);">Multiples:</strong> ${ML.escapeHtml(item.multiples)}</li>
+                <li><strong style="color:var(--text);">Fair Value:</strong> ${ML.escapeHtml(item.fairValue)}</li>
+                <li><strong style="color:var(--text);">Catalyst / Risk:</strong> ${ML.escapeHtml(item.catalystRisk)}</li>
+              </ol>
+            </div>
+          `;
+        };
+
+        const renderValuations = () => {
+          const filtered = valFilter === "all" ? allVals : allVals.filter(x => x.status === valFilter);
+          document.getElementById("valTableBody").innerHTML = filtered.map(x => {
+            const isUnder = x.status === "Undervalued";
+            return `
+              <tr>
+                <td class="mono">${x.rank}</td>
+                <td style="white-space:nowrap;">${symMarkup(x.symbol)}<div class="cell-sub">${ML.escapeHtml(x.name)}</div></td>
+                <td><span class="badge ${isUnder ? "badge-green" : "badge-red"}">${ML.escapeHtml(x.status)}</span></td>
+                <td class="mono"><strong>${ML.escapeHtml(x.priceShort)}</strong><div class="cell-sub">${ML.escapeHtml(x.capShort)}</div></td>
+                <td style="white-space:nowrap;">${ML.escapeHtml(x.moat || "—")}</td>
+                <td class="mono" style="font-size:12px;">${ML.escapeHtml(x.peShort)}</td>
+                <td class="mono" style="font-size:12px;">${ML.escapeHtml(x.fveShort)}</td>
+                <td class="mono" style="font-size:12px;font-weight:700;color:${isUnder ? "var(--green)" : "var(--red)"};">${ML.escapeHtml(x.upsideShort)}</td>
+              </tr>
+            `;
+          }).join("");
+
+          const sections = [];
+          if (valFilter === "all" || valFilter === "Undervalued") {
+            sections.push(`
+              <div class="mini-kicker" style="margin:6px 0 10px;"><span>Undervalued Candidates</span><span class="badge badge-green">${under.length} stocks</span></div>
+              <div style="display:grid;gap:12px;margin-bottom:20px;">${under.map(renderValCard).join("")}</div>
+            `);
+          }
+          if (valFilter === "all" || valFilter === "Overvalued") {
+            sections.push(`
+              <div class="mini-kicker" style="margin:6px 0 10px;"><span>Overvalued Candidates</span><span class="badge badge-red">${over.length} stocks</span></div>
+              <div style="display:grid;gap:12px;">${over.map(renderValCard).join("")}</div>
+            `);
+          }
+          document.getElementById("valCardsWrap").innerHTML = sections.join("");
+        };
+
+        renderValuations();
+        document.querySelectorAll("[data-val-filter]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            valFilter = btn.dataset.valFilter;
+            document.querySelectorAll("[data-val-filter]").forEach(b => b.classList.toggle("active", b === btn));
+            renderValuations();
+          });
+        });
       }
 
       /* 6-Month Targets + Wall Street 2027 SPX Comparison Bar Chart */

@@ -65,6 +65,8 @@
       </div>
     </section>
 
+    <section id="valuationSection" class="card" style="margin-top:16px;" hidden></section>
+
     <!-- Built-in Position Size & Risk/Reward Calculator -->
     <section class="card" style="margin-top:16px;" id="riskCalcCard">
       <div class="mini-kicker"><span>Position Size &amp; Risk / Reward Calculator</span><span class="mono" id="calcTickerLbl">—</span></div>
@@ -272,6 +274,36 @@
             </div>
           </div>
         `;
+
+        const valSec = document.getElementById("valuationSection");
+        const allVals = [...((data.valuations && data.valuations.undervalued) || []), ...((data.valuations && data.valuations.overvalued) || [])];
+        const vItem = allVals.find(v => v.symbol === t.symbol);
+        if (valSec && vItem) {
+          const isUnder = vItem.status === "Undervalued";
+          valSec.hidden = false;
+          valSec.innerHTML = `
+            <div class="mini-kicker" style="margin-bottom:10px;">
+              <span>Valuation &amp; Fundamental Breakdown (${ML.escapeHtml(data.valuations.asOf || "—")})</span>
+              <span style="display:flex;gap:6px;align-items:center;">
+                <span class="badge badge-blue">${ML.escapeHtml(vItem.moat || "—")}</span>
+                <span class="badge ${isUnder ? "badge-green" : "badge-red"}">${ML.escapeHtml(vItem.status)}</span>
+              </span>
+            </div>
+            <ol style="margin:0;padding-left:18px;display:grid;gap:7px;font-size:13px;line-height:1.5;color:var(--text-secondary);">
+              <li><strong style="color:var(--text);">Price, Cap &amp; Catalyst:</strong> ${ML.escapeHtml(vItem.priceCapCatalyst)}</li>
+              <li><strong style="color:var(--text);">Fundamentals:</strong> ${ML.escapeHtml(vItem.fundamentals)}</li>
+              <li><strong style="color:var(--text);">Multiples:</strong> ${ML.escapeHtml(vItem.multiples)}</li>
+              <li><strong style="color:var(--text);">Fair Value:</strong> ${ML.escapeHtml(vItem.fairValue)}</li>
+              <li><strong style="color:var(--text);">Catalyst / Risk:</strong> ${ML.escapeHtml(vItem.catalystRisk)}</li>
+            </ol>
+            <div style="margin-top:10px;text-align:right;font-size:12px;">
+              <a href="stocks.html#valuation-breakdowns" style="color:var(--accent-text);font-weight:600;">View all 14 Valuation Breakdowns →</a>
+            </div>
+          `;
+        } else if (valSec) {
+          valSec.hidden = true;
+          valSec.innerHTML = "";
+        }
 
         document.getElementById("calcTickerLbl").textContent = t.symbol;
         document.getElementById("calcEntry").value = Number.isFinite(lv.spot) ? lv.spot.toFixed(2) : "";
