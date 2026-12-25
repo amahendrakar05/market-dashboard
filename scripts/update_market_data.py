@@ -683,21 +683,27 @@ def main() -> int:
     for t in updated_tickers:
         clean_tickers.append({k: v for k, v in t.items() if not k.startswith("_")})
 
+    prev_meta = existing.get("meta") or {}
+    new_meta = {
+        "title": "14-Ticker Market & Options Snapshot",
+        "subtitle": "Technical indicators, key support/resistance, entries, and 60–90 DTE options setups",
+        "statusLabel": f"Auto-Updated · {date_label} {time_label}",
+        "statusBadgeClass": "badge-green",
+        "snapshotDate": f"{date_label} ({time_label})",
+        "dteWindow": dte_window,
+        "sourceNote": (
+            f"Automated refresh ({live_count}/{len(UNIVERSE)} tickers fetched on {date_label} at {time_label}). "
+            "Daily OHLCV bars power 20/50/200-day SMAs, RSI(14), MACD, and pivot S/R levels. "
+            "Live option quotes, Greeks, and IV Rank require a dedicated options feed and are explicitly marked Unavailable."
+        ),
+        "updatedAtUtc": now_utc.strftime("%Y-%m-%dT%H:%M:%SZ"),
+    }
+    for mkey in ("briefingUpdated", "newsUpdatedAtUtc", "newsSources"):
+        if mkey in prev_meta:
+            new_meta[mkey] = prev_meta[mkey]
+
     new_data = {
-        "meta": {
-            "title": "14-Ticker Market & Options Snapshot",
-            "subtitle": "Technical indicators, key support/resistance, entries, and 60–90 DTE options setups",
-            "statusLabel": f"Auto-Updated · {date_label} {time_label}",
-            "statusBadgeClass": "badge-green",
-            "snapshotDate": f"{date_label} ({time_label})",
-            "dteWindow": dte_window,
-            "sourceNote": (
-                f"Automated refresh ({live_count}/{len(UNIVERSE)} tickers fetched on {date_label} at {time_label}). "
-                "Daily OHLCV bars power 20/50/200-day SMAs, RSI(14), MACD, and pivot S/R levels. "
-                "Live option quotes, Greeks, and IV Rank require a dedicated options feed and are explicitly marked Unavailable."
-            ),
-            "updatedAtUtc": now_utc.strftime("%Y-%m-%dT%H:%M:%SZ"),
-        },
+        "meta": new_meta,
         "macro": macro_cards,
         "top3": top3,
         "tickers": clean_tickers,

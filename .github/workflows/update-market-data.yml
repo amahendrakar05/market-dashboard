@@ -6,6 +6,10 @@ on:
     # Weekdays at 13:30 UTC (7:30 AM CST / 8:30 AM CDT — before US market open)
     - cron: '30 13 * * 1-5'
 
+concurrency:
+  group: dashboard-data
+  cancel-in-progress: false
+
 permissions:
   contents: write
 
@@ -26,6 +30,10 @@ jobs:
           TIINGO_API_KEY: ${{ secrets.TIINGO_API_KEY }}
           TWELVEDATA_API_KEY: ${{ secrets.TWELVEDATA_API_KEY }}
         run: python scripts/update_market_data.py
+
+      - name: Refresh latest financial news RSS feeds
+        continue-on-error: true
+        run: python scripts/update_news.py
 
       - name: Commit and push updated data (triggers Vercel auto-deploy)
         run: |
