@@ -2151,22 +2151,40 @@
     const svg = stageEl.querySelector("svg");
     if (!svg) { showToast("No chart SVG found."); return; }
 
-    // Clone SVG and inline all CSS variables so canvas rendering matches the live chart
+    // Clone SVG, strip hover crosshair, and resolve CSS variables directly on DOM attributes
+    // so XMLSerializer always emits valid XML (avoids breaking quotes in font-family="var(--mono)").
     const cs = getComputedStyle(document.documentElement);
-    const resolveVars = (str) => str.replace(/var\(\s*(--[a-zA-Z0-9-]+)\s*\)/g, (_, v) => {
-      const val = cs.getPropertyValue(v).trim();
-      return val || "#12211f";
+    const resolveVars = (str) => String(str).replace(/var\(\s*(--[a-zA-Z0-9-]+)\s*\)/g, (_, v) => {
+      const val = cs.getPropertyValue(v).trim().replace(/"/g, "'");
+      if (val) return val;
+      if (v === "--mono") return "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace";
+      if (v === "--font") return "Inter, Roboto, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
+      return "#12211f";
     });
     const clone = svg.cloneNode(true);
     clone.setAttribute("xmlns", "http://www.w3.org/2000/svg");
-    const vb = (svg.getAttribute("viewBox") || "0 0 960 360").split(/[\s,]+/).map(Number);
-    const svgW = vb[2] || 960, svgH = vb[3] || 360;
+    clone.setAttribute("xmlns:xlink", "http://www.w3.org/1999/xlink");
+    ["#xhairV", "#xhairH", "#xhairDot", "#chartHit"].forEach(sel => clone.querySelector(sel)?.remove());
+    clone.querySelectorAll("*").forEach(el => {
+      for (const attr of Array.from(el.attributes)) {
+        if (attr.value && attr.value.includes("var(")) {
+          el.setAttribute(attr.name, resolveVars(attr.value));
+        }
+      }
+    });
+    const vb = (svg.getAttribute("viewBox") || "0 0 1040 430").split(/[\s,]+/).map(Number);
+    const svgW = vb[2] || 1040, svgH = vb[3] || 430;
     clone.setAttribute("width", String(svgW));
     clone.setAttribute("height", String(svgH));
-    // Strip interactive crosshair overlay opacity so exported image stays crisp
-    const serialized = resolveVars(new XMLSerializer().serializeToString(clone));
-    const svgBlob = new Blob([serialized], { type: "image/svg+xml;charset=utf-8" });
-    const svgUrl = URL.createObjectURL(svgBlob);
+    // Add crisp white canvas backdrop inside the SVG itself
+    const bgRect = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+    bgRect.setAttribute("width", String(svgW));
+    bgRect.setAttribute("height", String(svgH));
+    bgRect.setAttribute("fill", cs.getPropertyValue("--surface").trim() || "#ffffff");
+    clone.insertBefore(bgRect, clone.firstChild);
+
+    const serialized = new XMLSerializer().serializeToString(clone);
+    const svgDataUrl = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(serialized);
 
     const img = new Image();
     img.onload = () => {
@@ -2223,7 +2241,6 @@
 
       // Draw live chart SVG
       ctx.drawImage(img, pad + 20, cardY + headH + 12, chartDrawW, chartDrawH);
-      URL.revokeObjectURL(svgUrl);
 
       // Bottom technical strip
       const sy = cardY + headH + chartDrawH + 24;
@@ -2257,10 +2274,9 @@
       triggerCanvasPng(canvas, `MarketLens-Chart-${ticker.symbol}.png`);
     };
     img.onerror = () => {
-      URL.revokeObjectURL(svgUrl);
       showToast("Could not render chart image.");
     };
-    img.src = svgUrl;
+    img.src = svgDataUrl;
   }
 
   window.MarketLens = {
