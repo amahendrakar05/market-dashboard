@@ -753,20 +753,20 @@
             <div style="padding:16px 20px 6px;">
               <p style="margin:0 0 10px;font-size:14.2px;color:var(--text);line-height:1.6;"><strong>Why It Is in Focus:</strong> ${ML.escapeHtml(sotd.whyFocus)}</p>
               <p style="margin:0 0 14px;font-size:13.6px;color:var(--text-secondary);"><strong>Dual-Engine Model:</strong> ${ML.escapeHtml(sotd.dualEngine)}</p>
-              <div class="intel-grid" style="margin-bottom:14px;">
-                <div class="card table-scroll" style="padding:14px;background:var(--bg-subtle);">
-                  <div class="mini-kicker"><span>FY2026 Financials &amp; Multiples</span><span>GAAP / Non-GAAP</span></div>
-                  <table class="compact-table">
+              <div class="intel-grid sotd-tables-grid" style="margin-bottom:14px;">
+                <div class="sotd-mini-card table-scroll">
+                  <div class="sotd-mini-head"><span>FY2026 Financials &amp; Multiples</span><span>GAAP / Non-GAAP</span></div>
+                  <table class="sotd-mini-table">
                     <tbody>
-                      ${(sotd.financials || []).map(f => `<tr><td style="white-space:nowrap;font-weight:700;">${ML.escapeHtml(f.label)}</td><td>${ML.escapeHtml(f.value)}</td></tr>`).join("")}
+                      ${(sotd.financials || []).map(f => `<tr><th>${ML.escapeHtml(f.label)}</th><td>${ML.escapeHtml(f.value)}</td></tr>`).join("")}
                     </tbody>
                   </table>
                 </div>
-                <div class="card table-scroll" style="padding:14px;background:var(--bg-subtle);">
-                  <div class="mini-kicker"><span>Technical Setup &amp; Key Levels</span><span>Dec 24 close</span></div>
-                  <table class="compact-table">
+                <div class="sotd-mini-card table-scroll">
+                  <div class="sotd-mini-head"><span>Technical Setup &amp; Key Levels</span><span>Dec 24 close</span></div>
+                  <table class="sotd-mini-table">
                     <tbody>
-                      ${(sotd.technicals || []).map(f => `<tr><td style="white-space:nowrap;font-weight:700;">${ML.escapeHtml(f.label)}</td><td>${ML.escapeHtml(f.value)}</td></tr>`).join("")}
+                      ${(sotd.technicals || []).map(f => `<tr><th>${ML.escapeHtml(f.label)}</th><td>${ML.escapeHtml(f.value)}</td></tr>`).join("")}
                     </tbody>
                   </table>
                 </div>

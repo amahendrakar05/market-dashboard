@@ -2623,25 +2623,61 @@
 
   function downloadStockOfTheDayPng(sotd, meta) {
     if (!sotd) { showToast("No Stock of the Day data."); return; }
-    const W = 1200, pad = 40, innerW = W - pad * 2;
+    const W = 1240, pad = 40, innerW = W - pad * 2;
     const uiFont = 'Inter, Roboto, -apple-system, "Segoe UI", sans-serif';
     const mCtx = document.createElement("canvas").getContext("2d");
 
-    mCtx.font = `500 16px ${uiFont}`;
-    const whyL = wrapCanvasLines(mCtx, sotd.whyFocus || "", innerW - 60);
-    mCtx.font = `500 15.5px ${uiFont}`;
-    const bullL = wrapCanvasLines(mCtx, sotd.bullCase || "", (innerW - 76) / 2 - 28);
-    const bearL = wrapCanvasLines(mCtx, sotd.bearCase || "", (innerW - 76) / 2 - 28);
-    mCtx.font = `600 15.5px ${uiFont}`;
-    const verdL = wrapCanvasLines(mCtx, sotd.verdictDetail || "", innerW - 60);
-
     const fins = sotd.financials || [];
     const techs = sotd.technicals || [];
-    const rowH = 38;
-    const tableH = Math.max(fins.length, techs.length) * rowH + 46;
+    const colGap = 22;
+    const innerPadX = 28;
+    const colW = (innerW - innerPadX * 2 - colGap) / 2;
+    const lblColW = 166;
+    const valOffsetX = lblColW + 22;
+    const valColW = colW - valOffsetX - 18;
+    const tblHeaderH = 44;
+    const lblFontPx = 13;
+    const valFontPx = 13.5;
+    const lineH = 20;
+    const rowPadY = 12;
+
+    const layoutRows = (rows) => rows.map(r => {
+      mCtx.font = `700 ${lblFontPx}px ${uiFont}`;
+      const lblL = wrapCanvasLines(mCtx, r.label || "", lblColW - 14);
+      mCtx.font = `600 ${valFontPx}px ${uiFont}`;
+      const valL = wrapCanvasLines(mCtx, r.value || "—", valColW);
+      const textH = Math.max(lblL.length, valL.length) * lineH;
+      return { ...r, lblL, valL, h: Math.max(46, textH + rowPadY * 2) };
+    });
+
+    const finLay = layoutRows(fins);
+    const techLay = layoutRows(techs);
+    const finBodyH = finLay.reduce((s, r) => s + r.h, 0);
+    const techBodyH = techLay.reduce((s, r) => s + r.h, 0);
+    const maxBodyH = Math.max(finBodyH, techBodyH);
+
+    // Distribute extra height evenly across rows so both tables balance seamlessly bottom-to-bottom
+    const equalizeHeights = (lay, bodyH) => {
+      if (!lay.length || bodyH >= maxBodyH) return lay;
+      const extra = (maxBodyH - bodyH) / lay.length;
+      return lay.map(r => ({ ...r, h: r.h + extra }));
+    };
+    const finRows = equalizeHeights(finLay, finBodyH);
+    const techRows = equalizeHeights(techLay, techBodyH);
+    const tableH = tblHeaderH + maxBodyH;
+
+    mCtx.font = `500 16px ${uiFont}`;
+    const whyL = wrapCanvasLines(mCtx, sotd.whyFocus || "", innerW - innerPadX * 2);
+    mCtx.font = `500 15.5px ${uiFont}`;
+    const bullL = wrapCanvasLines(mCtx, sotd.bullCase || "", colW - 34);
+    const bearL = wrapCanvasLines(mCtx, sotd.bearCase || "", colW - 34);
+    mCtx.font = `600 15.5px ${uiFont}`;
+    const verdL = wrapCanvasLines(mCtx, sotd.verdictDetail || "", innerW - innerPadX * 2 - 36);
+
     const caseH = Math.max(bullL.length, bearL.length) * 23 + 56;
+    const vBoxH = verdL.length * 23 + 32;
     const headBandH = 104;
-    const cardH = headBandH + 22 + whyL.length * 24 + 24 + tableH + 18 + caseH + 18 + verdL.length * 23 + 46;
+    const cardH = headBandH + 22 + whyL.length * 24 + 22 + tableH + 20 + caseH + 18 + vBoxH + 28;
     const topBarH = 68, footerH = 62;
     const H = topBarH + 24 + cardH + 24 + footerH;
 
@@ -2673,17 +2709,17 @@
 
     ctx.textBaseline = "top";
     ctx.fillStyle = "#12211f";
-    drawFitText(ctx, `${sotd.name} (${sotd.symbol})`, pad + 28, cardY + 20, 620, uiFont, 28, 20, 800);
-    drawPill(ctx, "STOCK OF THE DAY", pad + 28, cardY + 60, "#12211f", "#25e9bf", "#12211f", `700 11.5px ${uiFont}`);
-    drawPill(ctx, (sotd.moat || "WIDE MOAT").toUpperCase(), pad + 186, cardY + 60, "rgba(60,148,231,0.16)", "#1c6ec0", "rgba(60,148,231,0.36)", `700 11.5px ${uiFont}`);
-    drawPill(ctx, (sotd.verdict || "UNDERVALUED").toUpperCase(), pad + 298, cardY + 60, "rgba(10,122,96,0.14)", "#0a7a60", "rgba(10,122,96,0.32)", `700 11.5px ${uiFont}`);
+    drawFitText(ctx, `${sotd.name} (${sotd.symbol})`, pad + innerPadX, cardY + 20, 620, uiFont, 28, 20, 800);
+    drawPill(ctx, "STOCK OF THE DAY", pad + innerPadX, cardY + 60, "#12211f", "#25e9bf", "#12211f", `700 11.5px ${uiFont}`);
+    drawPill(ctx, (sotd.moat || "WIDE MOAT").toUpperCase(), pad + innerPadX + 158, cardY + 60, "rgba(60,148,231,0.16)", "#1c6ec0", "rgba(60,148,231,0.36)", `700 11.5px ${uiFont}`);
+    drawPill(ctx, (sotd.verdict || "UNDERVALUED").toUpperCase(), pad + innerPadX + 270, cardY + 60, "rgba(10,122,96,0.14)", "#0a7a60", "rgba(10,122,96,0.32)", `700 11.5px ${uiFont}`);
 
     const kCols = [
       { lbl: "CLOSE", val: sotd.price || "—", col: "#12211f" },
       { lbl: "M* FVE", val: sotd.fve || "—", col: "#0a7a60" },
       { lbl: "STREET", val: sotd.streetTarget || "—", col: "#0a7a60" },
     ];
-    let kx = W - pad - 28;
+    let kx = W - pad - innerPadX;
     for (let i = kCols.length - 1; i >= 0; i--) {
       const k = kCols[i];
       ctx.font = `800 18px ${uiFont}`;
@@ -2692,37 +2728,80 @@
       ctx.font = `700 10.5px ${uiFont}`;
       ctx.fillText(k.lbl, kx - vw, cardY + 26);
       ctx.fillStyle = k.col;
-      drawFitText(ctx, k.val, kx - vw, cardY + 46, vw, uiFont, 18, 12, 800);
+      drawFitText(ctx, k.val, kx - vw, cardY + 46, vw, uiFont, 18, 13, 800);
       kx -= vw + 26;
     }
 
     let y = cardY + headBandH + 22;
     ctx.fillStyle = "#2e4542";
     ctx.font = `500 16px ${uiFont}`;
-    whyL.forEach(ln => { ctx.fillText(ln, pad + 28, y); y += 24; });
+    whyL.forEach(ln => { ctx.fillText(ln, pad + innerPadX, y); y += 24; });
     y += 18;
 
-    const colW = (innerW - 76) / 2;
-    const drawMiniTable = (x, title, rows) => {
+    const drawMiniTable = (x, title, badgeTxt, rows) => {
+      ctx.save();
       roundRectPath(ctx, x, y, colW, tableH, 12);
-      ctx.fillStyle = "#f4fafa"; ctx.fill();
-      ctx.strokeStyle = "#d2e2e0"; ctx.lineWidth = 1.2; ctx.stroke();
+      ctx.fillStyle = "#ffffff";
+      ctx.fill();
+      ctx.clip();
+
+      // Tinted table header bar
+      ctx.fillStyle = "rgba(232,226,192,0.52)";
+      ctx.fillRect(x, y, colW, tblHeaderH);
       ctx.fillStyle = "#12211f";
       ctx.font = `800 12.5px ${uiFont}`;
-      ctx.fillText(title, x + 16, y + 14);
-      let ry = y + 40;
-      rows.forEach((r, idx) => {
-        if (idx > 0) { ctx.fillStyle = "#d2e2e0"; ctx.fillRect(x + 12, ry - 5, colW - 24, 1); }
+      ctx.textBaseline = "middle";
+      ctx.fillText(title, x + 16, y + tblHeaderH / 2);
+      if (badgeTxt) {
+        ctx.font = `700 11px ${uiFont}`;
         ctx.fillStyle = "#556e6b";
-        drawFitText(ctx, r.label, x + 16, ry + 4, 150, uiFont, 12.5, 10, 700);
+        const bw = ctx.measureText(badgeTxt).width;
+        ctx.fillText(badgeTxt, x + colW - 16 - bw, y + tblHeaderH / 2);
+      }
+      ctx.fillStyle = "#c9dad8";
+      ctx.fillRect(x, y + tblHeaderH - 1, colW, 1.5);
+
+      let ry = y + tblHeaderH;
+      rows.forEach((r, idx) => {
+        if (idx % 2 === 1) {
+          ctx.fillStyle = "#f2f8f7";
+          ctx.fillRect(x, ry, colW, r.h);
+        }
+        if (idx > 0) {
+          ctx.fillStyle = "#dce8e6";
+          ctx.fillRect(x, ry, colW, 1);
+        }
+        // Subtle vertical column rule separating Label | Value
+        ctx.fillStyle = "#e3eded";
+        ctx.fillRect(x + lblColW + 8, ry + 8, 1, Math.max(0, r.h - 16));
+
+        ctx.textBaseline = "top";
+        const lblBlockH = r.lblL.length * lineH;
+        const valBlockH = r.valL.length * lineH;
+        let ly = ry + (r.h - lblBlockH) / 2;
+        ctx.fillStyle = "#4d6764";
+        ctx.font = `700 ${lblFontPx}px ${uiFont}`;
+        r.lblL.forEach(ln => { ctx.fillText(ln, x + 16, ly); ly += lineH; });
+
+        let vy = ry + (r.h - valBlockH) / 2;
         ctx.fillStyle = "#12211f";
-        drawFitText(ctx, r.value, x + 172, ry + 4, colW - 188, uiFont, 12.5, 9.5, 600);
-        ry += rowH;
+        ctx.font = `600 ${valFontPx}px ${uiFont}`;
+        r.valL.forEach(ln => { ctx.fillText(ln, x + valOffsetX, vy); vy += lineH; });
+
+        ry += r.h;
       });
+      ctx.restore();
+
+      // Crisp outer table border
+      roundRectPath(ctx, x, y, colW, tableH, 12);
+      ctx.strokeStyle = "#cbdcd9";
+      ctx.lineWidth = 1.3;
+      ctx.stroke();
     };
-    drawMiniTable(pad + 28, "FY2026 FINANCIALS & MULTIPLES", fins);
-    drawMiniTable(pad + 48 + colW, "TECHNICAL SETUP & KEY LEVELS", techs);
-    y += tableH + 18;
+
+    drawMiniTable(pad + innerPadX, "FY2026 FINANCIALS & MULTIPLES", "GAAP / NON-GAAP", finRows);
+    drawMiniTable(pad + innerPadX + colW + colGap, "TECHNICAL SETUP & KEY LEVELS", "DEC 24 CLOSE", techRows);
+    y += tableH + 20;
 
     const drawCase = (x, title, lines, bg, bd, fg) => {
       roundRectPath(ctx, x, y, colW, caseH, 12);
@@ -2730,24 +2809,25 @@
       ctx.strokeStyle = bd; ctx.lineWidth = 1.3; ctx.stroke();
       ctx.fillStyle = fg;
       ctx.font = `800 12px ${uiFont}`;
+      ctx.textBaseline = "top";
       ctx.fillText(title, x + 16, y + 14);
       ctx.fillStyle = "#12211f";
       ctx.font = `500 15.5px ${uiFont}`;
       let cy = y + 38;
       lines.forEach(ln => { ctx.fillText(ln, x + 16, cy); cy += 23; });
     };
-    drawCase(pad + 28, "BULL CASE", bullL, "rgba(10,122,96,0.08)", "rgba(10,122,96,0.28)", "#0a7a60");
-    drawCase(pad + 48 + colW, "BEAR CASE", bearL, "rgba(194,31,72,0.07)", "rgba(194,31,72,0.26)", "#c21f48");
+    drawCase(pad + innerPadX, "BULL CASE", bullL, "rgba(10,122,96,0.08)", "rgba(10,122,96,0.28)", "#0a7a60");
+    drawCase(pad + innerPadX + colW + colGap, "BEAR CASE", bearL, "rgba(194,31,72,0.07)", "rgba(194,31,72,0.26)", "#c21f48");
     y += caseH + 18;
 
-    const vBoxH = verdL.length * 23 + 32;
-    roundRectPath(ctx, pad + 28, y, innerW - 56, vBoxH, 12);
+    roundRectPath(ctx, pad + innerPadX, y, innerW - innerPadX * 2, vBoxH, 12);
     ctx.fillStyle = "rgba(37,233,191,0.14)"; ctx.fill();
     ctx.strokeStyle = "rgba(10,122,96,0.28)"; ctx.lineWidth = 1.3; ctx.stroke();
     ctx.fillStyle = "#12211f";
     ctx.font = `600 15.5px ${uiFont}`;
+    ctx.textBaseline = "top";
     let vy = y + 15;
-    verdL.forEach(ln => { ctx.fillText(ln, pad + 44, vy); vy += 23; });
+    verdL.forEach(ln => { ctx.fillText(ln, pad + innerPadX + 18, vy); vy += 23; });
 
     triggerCanvasPng(canvas, `MarketLens-Stock-of-the-Day-${sotd.symbol}.png`);
   }
