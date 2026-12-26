@@ -3495,6 +3495,7 @@ body {
   border: 1px solid #12211f;
   background: #12211f;
   color: #25e9bf;
+  font-family: var(--font);
   font-size: 12.5px;
   font-weight: 700;
   cursor: pointer;
@@ -3509,4 +3510,186 @@ body {
 
 .export-png-btn svg {
   flex-shrink: 0;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   Global Brand Header / Footer Design & Consistent Inter/Roboto UI Polish
+   ══════════════════════════════════════════════════════════════════════════ */
+:root {
+  --font: "Inter", "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --mono: "Inter", "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --radius: 14px;
+  --radius-md: 11px;
+  --radius-sm: 8px;
+}
+
+/* Keep actual monospace strictly for keyboard shortcut keycap */
+.cmd-kbd {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+body, button, input, select, textarea, table, th, td, h1, h2, h3, h4, p, a, span {
+  font-family: var(--font);
+}
+
+.num, .mono, .kpi-value, .val, .dh-price, .tape-px, .tape-chg {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Accessible keyboard focus rings everywhere */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid #3c94e7;
+  outline-offset: 2px;
+}
+
+/* Consistent touch-friendly interactive sizing */
+.btn,
+.pill,
+.seg-btn,
+.chip-toggle,
+.export-png-btn {
+  min-height: 34px;
+}
+
+.card,
+.macro-card,
+.setup-card,
+.table-card,
+.chart-card,
+.detail-hero,
+.opt-card,
+.scenario-card,
+.target-chart-card,
+.val-stock-card,
+.analysis-hero {
+  border-radius: 14px;
+}
+
+.card {
+  padding: 20px;
+}
+
+.section-head {
+  margin: 30px 0 14px;
+}
+
+/* ── Signature Geometric Header (matches exported social PNG frame) ────── */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  height: 62px;
+  border-bottom: none;
+  background:
+    linear-gradient(110deg, transparent 0%, transparent 72%, rgba(18, 33, 31, 0.065) 72%, rgba(18, 33, 31, 0.065) 76%, transparent 76%, transparent 80%, rgba(18, 33, 31, 0.065) 80%, rgba(18, 33, 31, 0.065) 84%, transparent 84%, transparent 88%, rgba(60, 148, 231, 0.22) 88%, rgba(60, 148, 231, 0.22) 100%),
+    radial-gradient(circle, rgba(18, 33, 31, 0.16) 1.4px, transparent 1.5px) calc(100% - 260px) 50% / 12px 12px no-repeat,
+    linear-gradient(90deg, #25e9bf 0%, #25e9bf 68%, #38d6d0 100%);
+  box-shadow: 0 4px 16px rgba(18, 33, 31, 0.10);
+}
+
+.topbar::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #12211f 0%, #12211f 78%, #3c94e7 78%, #3c94e7 91%, #e8e2c0 91%, #e8e2c0 100%);
+  pointer-events: none;
+}
+
+.topbar-inner {
+  height: 62px;
+  max-width: 1400px;
+}
+
+.topbar .brand-mark {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: #12211f;
+  color: #25e9bf;
+}
+
+.topbar .brand {
+  font-size: 17.5px;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+}
+
+.topbar .nav-links {
+  height: 62px;
+}
+
+.topbar .nav-link {
+  height: 62px;
+  font-size: 14.5px;
+  font-weight: 600;
+  border-bottom-width: 3px;
+  padding: 0 15px;
+}
+
+.topbar .nav-link.active {
+  color: #12211f;
+  font-weight: 800;
+  border-bottom-color: #12211f;
+}
+
+.topbar .badge-green,
+.topbar .badge-amber,
+.topbar .badge-red {
+  background: #12211f;
+  color: #25e9bf;
+  border-color: #12211f;
+  font-weight: 700;
+  font-size: 12px;
+  padding: 5px 11px;
+}
+
+.topbar .badge-amber { color: #e8e2c0; }
+.topbar .badge-red { color: #ff859d; }
+
+.subnav {
+  top: 62px;
+}
+
+section[id] {
+  scroll-margin-top: 120px;
+}
+
+/* ── Signature Geometric Footer (matches exported social PNG frame) ────── */
+.firm-footer {
+  position: relative;
+  border-top: none;
+  background:
+    linear-gradient(110deg, transparent 0%, transparent 74%, rgba(18, 33, 31, 0.06) 74%, rgba(18, 33, 31, 0.06) 79%, transparent 79%, transparent 83%, rgba(18, 33, 31, 0.06) 83%, rgba(18, 33, 31, 0.06) 87%, transparent 87%, transparent 90%, rgba(60, 148, 231, 0.20) 90%, rgba(60, 148, 231, 0.20) 100%),
+    linear-gradient(90deg, #25e9bf 0%, #25e9bf 70%, #38d6d0 100%);
+  padding-top: 40px;
+}
+
+.firm-footer::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #e8e2c0 0%, #e8e2c0 12%, #3c94e7 12%, #3c94e7 22%, #12211f 22%, #12211f 100%);
+  pointer-events: none;
+}
+
+.firm-footer .brand-mark {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+}
+
+@media (max-width: 820px) {
+  .topbar, .topbar-inner, .topbar .nav-links, .topbar .nav-link { height: 56px; }
+  .subnav { top: 56px; }
+  .topbar .nav-link { padding: 0 9px; font-size: 13px; }
+  .card { padding: 15px; }
 }
