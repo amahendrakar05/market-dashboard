@@ -1348,10 +1348,6 @@
     ctx.textBaseline = "middle";
     ctx.font = "700 14.5px Inter, -apple-system, Segoe UI, sans-serif";
     ctx.fillText("Informational market analysis only — not financial advice.", pad, footY + footerH / 2);
-    const urlTxt = "mak-ashy.vercel.app";
-    ctx.font = "700 14.5px 'JetBrains Mono', ui-monospace, Menlo, monospace";
-    const uw = ctx.measureText(urlTxt).width;
-    ctx.fillText(urlTxt, W - pad - uw, footY + footerH / 2);
 
     triggerCanvasPng(canvas, `MarketLens-${item.symbol}-${item.status}.png`);
   }
@@ -1489,9 +1485,6 @@
     ctx.textBaseline = "middle";
     ctx.font = "700 14.5px Inter, -apple-system, Segoe UI, sans-serif";
     ctx.fillText("Informational market analysis only — not financial advice.", pad, footY + footerH / 2);
-    const urlTxt = "mak-ashy.vercel.app";
-    ctx.font = "700 14.5px 'JetBrains Mono', ui-monospace, Menlo, monospace";
-    ctx.fillText(urlTxt, W - pad - ctx.measureText(urlTxt).width, footY + footerH / 2);
 
     const dateTag = (ha.updatedAtUtc || new Date().toISOString()).slice(0, 13).replace("T", "-");
     triggerCanvasPng(canvas, `MarketLens-Analysis-${dateTag}Z.png`);
@@ -1639,9 +1632,6 @@
     ctx.textBaseline = "middle";
     ctx.font = "700 14.5px Inter, -apple-system, Segoe UI, sans-serif";
     ctx.fillText("Informational market analysis only — not financial advice.", pad, footY + footerH / 2);
-    const urlTxt = "mak-ashy.vercel.app";
-    ctx.font = "700 14.5px 'JetBrains Mono', ui-monospace, Menlo, monospace";
-    ctx.fillText(urlTxt, W - pad - ctx.measureText(urlTxt).width, footY + footerH / 2);
 
     triggerCanvasPng(canvas, "MarketLens-Week-Schedule.png");
   }
@@ -1797,9 +1787,6 @@
     ctx.textBaseline = "middle";
     ctx.font = "700 14.5px Inter, -apple-system, Segoe UI, sans-serif";
     ctx.fillText("Informational market analysis only — not financial advice.", pad, footY + footerH / 2);
-    const urlTxt = "mak-ashy.vercel.app";
-    ctx.font = "700 14.5px 'JetBrains Mono', ui-monospace, Menlo, monospace";
-    ctx.fillText(urlTxt, W - pad - ctx.measureText(urlTxt).width, footY + footerH / 2);
 
     triggerCanvasPng(canvas, "MarketLens-Index-Rebalancing.png");
   }
@@ -1836,9 +1823,6 @@
     ctx.textBaseline = "middle";
     ctx.font = "700 14.5px Inter, -apple-system, Segoe UI, sans-serif";
     ctx.fillText("Informational market analysis only — not financial advice.", pad, footY + footerH / 2);
-    const urlTxt = "mak-ashy.vercel.app";
-    ctx.font = "700 14.5px 'JetBrains Mono', ui-monospace, Menlo, monospace";
-    ctx.fillText(urlTxt, W - pad - ctx.measureText(urlTxt).width, footY + footerH / 2);
   }
 
   function downloadMacroFedPng(mi, meta, bySym) {
