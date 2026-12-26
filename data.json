@@ -8,10 +8,10 @@
     "dteWindow": "Feb 23 – Mar 25, 2027",
     "sourceNote": "Automated refresh (14/14 tickers fetched on Dec 25, 2026 at 2:40 PM CST). Daily OHLCV bars power 20/50/200-day SMAs, RSI(14), MACD, and pivot S/R levels. Live option quotes, Greeks, and IV Rank require a dedicated options feed and are explicitly marked Unavailable.",
     "updatedAtUtc": "2026-12-25T20:40:54Z",
-    "briefingUpdated": "Dec 26, 2026 · 10:41 AM CST",
-    "newsUpdatedAtUtc": "2026-12-26T16:41:56Z",
+    "briefingUpdated": "Dec 26, 2026 · 2:32 PM CST",
+    "newsUpdatedAtUtc": "2026-12-26T20:32:35Z",
     "newsSources": "CNBC, CNBC Markets, MarketWatch, Google News · Markets, Google News · Watchlist",
-    "analysisUpdatedAtUtc": "2026-12-26T16:41:56Z"
+    "analysisUpdatedAtUtc": "2026-12-26T20:32:35Z"
   },
   "macro": [
     {
@@ -14327,84 +14327,84 @@
   },
   "news": [
     {
-      "tag": "Markets",
-      "badgeClass": "badge-purple",
-      "title": "Will the S&P 500 Reach 8,500 or 9,000 in 2027? I Don't Care. These 3 Numbers Matter More.",
-      "body": "The Motley Fool",
-      "source": "The Motley Fool",
-      "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPU2dRSUdUaEd4MW1sX05ZalpwNmtDT3ZRREVqek9qaXlNUWJuem12SDJxQ1VOY1Y2ZV9vczVkaGhfQlFVazRvcm5QZUt3b2s3WHVpTl9MWTVEOVQ0TEJhUTZLYlVTZzljTjhlS05raTYxUFB5SUVmclNHSDFEZC1TcHRPdFNGQ3B3bXpjUDFMVXFmR0JSMENMR1lkTDN2aC1pUl9rc2Z0S1ZZeU9jZlpyOFhwRllzazZNNzVEdlU2c0hjY2piQmUwLUNQcWlYUQ?oc=5",
-      "publishedAt": "2026-12-26T16:30:02Z",
-      "publishedLabel": "Dec 26 · 10:30 AM CST"
-    },
-    {
-      "tag": "Markets",
+      "tag": "Watchlist",
       "badgeClass": "badge-blue",
-      "title": "The Calculator Company Is Beating Every Magnificent Seven Stock in 2026",
-      "body": "24/7 Wall St.",
-      "source": "24/7 Wall St.",
-      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQU2c4dE8zS0VzNlhySUQtSFBHSVluTkhBT0Eza19kb3JEZlpiX2YyV194NTVscldLendGTS15ZWRBd1RQVjVNbmUyWC1abTZPY2wyeVFDV3B6ZEV2ZVNmZDJFbWFqSmtWUUh3bW5WdHRHX00xYS1ZT2ZiWDNTTGR5Y1VndGkyTVV6ZE1GR29Kb3c4RWJwN2V5VGxfQTMwZnBtbGNiWXBZRC14ZkcwZElDbEZKcDlYUQ?oc=5",
-      "publishedAt": "2026-12-26T16:27:00Z",
-      "publishedLabel": "Dec 26 · 10:27 AM CST"
+      "title": "SpaceX Is Worth $2 Trillion but Isn't in the S&P 500. Here's What It Needs to Get In.",
+      "body": "AOL.com",
+      "source": "AOL.com",
+      "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTFBtVlByd0xab1JVNTdLQmhFUjB3Wm9tcnFsVUJCRktaVFAtWFRSdU9rOVZCM3NOUUt0SFFFMDVJeTJvNjJnSnRFdk15RXJ0bVhpTHpTX01CSzJxVnduNm5CYmhxdDQzSFBXWUVtOTRzVXoyVXl4SzJSVU5tQXg?oc=5",
+      "publishedAt": "2026-12-26T20:05:02Z",
+      "publishedLabel": "Dec 26 · 2:05 PM CST"
     },
     {
-      "tag": "Markets",
+      "tag": "Watchlist",
       "badgeClass": "badge-blue",
-      "title": "Is This the Most Undervalued Stock Heading Into 2027?",
-      "body": "The Globe and Mail",
-      "source": "The Globe and Mail",
-      "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQTkJDYW9Wc0ZRNzVuV2dTYXJsVzlrdUJTTFd3eEZCa0ZuMkFDeFBveWZtN1AtWi1xWnotUjBpUmlCV1M1MFNBanVBdVhBTGtaRi15Mml4WUYyekpsaWsxeUszMHo2azNObmF4UWpvZVN0MnRORm9zODJ3NG9iZG9CTlhPSUJzaUNkLVp0amlvNENtVUtxTjllb3BzamVocHNKWDQwRlZCbm0tR0pjLUxXaE1IRFJvdUVyQ3djQmVpX0xaYnhqTDhlRENsTjRaQUlB?oc=5",
-      "publishedAt": "2026-12-26T16:16:57Z",
-      "publishedLabel": "Dec 26 · 10:16 AM CST"
-    },
-    {
-      "tag": "Markets",
-      "badgeClass": "badge-blue",
-      "title": "Fed’s $1 Coin Stockpile Falls to 17-Year Low",
-      "body": "CoinNews",
-      "source": "CoinNews",
-      "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQaldmeEZWYlRPd1p2SlNOR2Q5ckVhbkZ2NnNEQktMODY1eWliX3FnS1pnN2hoSnRkd3V6LWZXazk1d0ZZT1lGMDJiaUlKT3UwZU56d3hQREgxRUhkdkVyblNNU3JtR0YxR1B3bkRsUnlEM1JuWlUyX3RqVlE1V2xlQ1FGMS10UQ?oc=5",
-      "publishedAt": "2026-12-26T16:10:41Z",
-      "publishedLabel": "Dec 26 · 10:10 AM CST"
-    },
-    {
-      "tag": "Chips / AI",
-      "badgeClass": "badge-purple",
-      "title": "Why Is Super Micro Computer (SMCI) Seeking 1.75 Billion Authorized Shares?",
-      "body": "Yahoo Finance",
-      "source": "Yahoo Finance",
-      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPbTR1VjRsYkhzUTdOU1ZwQjcyWlFzemtBRlYwMnRTNzVaUlVtVG4yZGswVTIyZTQ4UEpfcW5EY21ISGFxR1hLM0dmLXJLakh3dlNvY2xCd1hoMjNIZnpZUnZoRnV2eGo4MEpBc2k5bW5DSU4zNUtWd0dWZFJJYTMwQlB4ai1iR04tZ2xQd0JIZmhXZjVZeTZ2Yll3?oc=5",
-      "publishedAt": "2026-12-26T16:05:41Z",
-      "publishedLabel": "Dec 26 · 10:05 AM CST"
-    },
-    {
-      "tag": "Markets",
-      "badgeClass": "badge-purple",
-      "title": "Truist says Wall Street’s 24% S&P 500 target for 2027 is less stretched than it looks",
+      "title": "SpaceX, worth about $2 trillion, cannot join the S&P 500 before June 12, 2027",
       "body": "PrimeXBT",
       "source": "PrimeXBT",
-      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPUlNyRUJqdm9ESk1fUkRpZmlDWEVlajRQQ0NDX2RqUWxCNUJ6N01veHJJVndqeVVYWktIZUhLSEdwN1Z1b2RyOTBWR2lqTENUeGtkdEttMUlBY2J0S1NtazR5djExb011dWZJOS1VblNTdjdHaHU1MW52TnBZaEo4RzhScDRhanhBN091STRFODVrYWFJMUE2QU93MFppRkZGTEVMSHFXSHFHU1U?oc=5",
-      "publishedAt": "2026-12-26T16:02:08Z",
-      "publishedLabel": "Dec 26 · 10:02 AM CST"
-    },
-    {
-      "tag": "Chips / AI",
-      "badgeClass": "badge-purple",
-      "title": "Microsoft-Backed Chip CEO Challenges Space AI Cooling Naysayers - SpaceX (NASDAQ:SPCX)",
-      "body": "Benzinga",
-      "source": "Benzinga",
-      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPSjlXNHdhN0VKdkVNWUcwZDM5Q1EwTEV4YzVBQ3ptNUlBaC1IX1l0WUtmcWVsWHRoclBrYnFBTXMzNnQ4ODNaOEV6ZFE1bEpTVXMzcjlnbWZwZDhpc1UybmNTN0l6dXV4UWhVNi1uOVRLbXZmV3RkOE9GNkctSlhIMmdKZ3FDNXc3T19UV25HYzNmcG9GRnh0VjRHYUhEQms?oc=5",
-      "publishedAt": "2026-12-26T16:00:08Z",
-      "publishedLabel": "Dec 26 · 10:00 AM CST"
+      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOSUVnSWpTWGhHMGJDLXpENU5KSjdIX3BBeWQ2VUFCMUZLODV4R2JzNzZXOE52aGpVbGk5VnI5RVU2M0lVSDVLMXV4SDN2aDZXRU9zVE1nVnZwemFfdDQ5bmhEVUJubUVUeEY2dHJfUms5M1NnTXpmWVBpdG1obF94STgxRlpudTNycjVyVlk2ZWNhN1pZeVhodWliUDQ1Q3B4?oc=5",
+      "publishedAt": "2026-12-26T20:02:13Z",
+      "publishedLabel": "Dec 26 · 2:02 PM CST"
     },
     {
       "tag": "Markets",
       "badgeClass": "badge-blue",
-      "title": "This new $2,000 charitable tax deduction is another great reason to donate before Dec. 31",
-      "body": "The new deduction could help millions of people reap some tax savings when they donate money to charity. Here’s the simple way to use it.",
+      "title": "‘The house feels hostile as we age’: We spent $35,000 making our ‘forever’ home safe for our retirement",
+      "body": "Our home of 30 years isn’t meant for aging in place, but we can’t afford to leave it.",
       "source": "MarketWatch",
-      "url": "https://www.marketwatch.com/story/this-new-1-000-tax-break-is-another-great-reason-to-donate-on-giving-tuesday-and-beyond-b5491de2?mod=mw_rss_topstories",
-      "publishedAt": "2026-12-26T15:42:00Z",
-      "publishedLabel": "Dec 26 · 9:42 AM CST"
+      "url": "https://www.marketwatch.com/story/the-house-feels-hostile-as-we-age-we-spent-35-000-making-our-forever-home-safe-for-our-retirement-dc9fb13f?mod=mw_rss_topstories",
+      "publishedAt": "2026-12-26T19:58:00Z",
+      "publishedLabel": "Dec 26 · 1:58 PM CST"
+    },
+    {
+      "tag": "Markets",
+      "badgeClass": "badge-blue",
+      "title": "My daughter, 39, earns $115,000, lives rent-free — and has $30,000 for retirement. Is it too late to catch up?",
+      "body": "“Her employer does not offer any retirement plan.”",
+      "source": "MarketWatch",
+      "url": "https://www.marketwatch.com/story/she-has-no-plans-for-marriage-my-daughter-39-earns-115-000-lives-rent-free-but-only-has-30-000-for-retirement-what-should-she-do-923c358a?mod=mw_rss_topstories",
+      "publishedAt": "2026-12-26T19:30:00Z",
+      "publishedLabel": "Dec 26 · 1:30 PM CST"
+    },
+    {
+      "tag": "Markets",
+      "badgeClass": "badge-blue",
+      "title": "Why USA Rare Earth Stock Surged 19.7% This Week",
+      "body": "Nasdaq",
+      "source": "Nasdaq",
+      "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE9Ia1BfU015NHJrSWVOSHU2dVNoVC1XcGRvcndNa0FucVN5dmh2LW9hRWltbTB0V0gxbFh4OVBMYmlTVXhXa2N0T3RieWtCaU1WdUxSeFcwZG1SQThRajJRbWNrd3ZpVDNHbTFrSXVIa1NoNmZ5ZnI3ZUxBQ1Q?oc=5",
+      "publishedAt": "2026-12-26T19:28:00Z",
+      "publishedLabel": "Dec 26 · 1:28 PM CST"
+    },
+    {
+      "tag": "Markets",
+      "badgeClass": "badge-blue",
+      "title": "Growth Stocks vs. Value Stocks: Which Should You Buy in 2027?",
+      "body": "Nasdaq",
+      "source": "Nasdaq",
+      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOd0FORk85dDNDdGpXWE1HNk8wdDRZN3VsWjNiTEEtYkxJQWMwcDBhVzEyU2k5Sjl6eXNUMFlaY01GQlpnSTVrcVZkY2pvaml4MHZZc2NSTWxhRTJRVFZBM3NMWFhNekdNZFI3X3dBdTNtRmRocUpjNy1qeVFyaXRzQi1mZ0VkVUZnZl9GZEVwSmM?oc=5",
+      "publishedAt": "2026-12-26T19:20:00Z",
+      "publishedLabel": "Dec 26 · 1:20 PM CST"
+    },
+    {
+      "tag": "Markets",
+      "badgeClass": "badge-blue",
+      "title": "I retired at 45 with $5 million and no debt. Why can I only justify splurging on business-class travel?",
+      "body": "“I cannot get my head around spending.”",
+      "source": "MarketWatch",
+      "url": "https://www.marketwatch.com/story/i-cannot-get-my-head-around-spending-i-retired-at-45-with-5-million-and-no-kids-yet-i-only-splurge-on-business-class-flights-06fc8d3b?mod=mw_rss_topstories",
+      "publishedAt": "2026-12-26T19:15:00Z",
+      "publishedLabel": "Dec 26 · 1:15 PM CST"
+    },
+    {
+      "tag": "Markets",
+      "badgeClass": "badge-blue",
+      "title": "Caesartstone files Chapter 11; gets delisted from Nasdaq",
+      "body": "Woodworking Network",
+      "source": "Woodworking Network",
+      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOTGRDcEJWNWFGV25FVnNqREJCVXBMakptQzNMUDRJVFBxN2hPSl82ZF9LbUJqcWMwMklUQ2JVMHBsUkxtd2xFc0tQMUVKUGw3MDlrd0xlYTBqZ0p3dUN0QmdmeGwzNVRLd1czRlk1SW5KZjVmRm9mNnhXd0NGelVWcERzUUZyQkhNTFo4dFhnNFpQclh3RzBtWmg4TUo0ZXdDSmZIZnRZWkpSYVFPbnpVaTE3amcyTUE?oc=5",
+      "publishedAt": "2026-12-26T18:59:17Z",
+      "publishedLabel": "Dec 26 · 12:59 PM CST"
     }
   ],
   "playbook": {
@@ -14671,32 +14671,31 @@
     ]
   },
   "hourlyAnalysis": {
-    "updatedAtUtc": "2026-12-26T16:41:56Z",
+    "updatedAtUtc": "2026-12-26T20:32:35Z",
     "sentiment": "Mixed / Two-Way",
     "sentimentClass": "badge-amber",
     "sessionStatus": "Weekend · Markets Closed",
-    "headline": "Hourly Brief (10:41 AM CST): Will the S&P 500 Reach 8,500 or 9,000 in 2027? I Don't Care. These 3 Numbers Matter More.",
-    "summary": "As of Dec 26, 2026 · 10:41 AM CST, weekend · markets closed shows a mixed / two-way tone across 8 tracked headlines from CNBC, CNBC Markets, MarketWatch, Google News · Markets. On the 14-ticker watchlist, technical breadth sits at 6 Bullish / 3 Neutral / 5 Bearish (SPY $740.23, QQQ $680.84, GLD $332.44). Lead driver this hour: Will the S&P 500 Reach 8,500 or 9,000 in 2027? I Don't Care. These 3 Numbers Matter More..",
+    "headline": "Hourly Brief (2:32 PM CST): SpaceX Is Worth $2 Trillion but Isn't in the S&P 500. Here's What It Needs to Get In.",
+    "summary": "As of Dec 26, 2026 · 2:32 PM CST, weekend · markets closed shows a mixed / two-way tone across 8 tracked headlines from CNBC, CNBC Markets, MarketWatch, Google News · Markets. On the 14-ticker watchlist, technical breadth sits at 6 Bullish / 3 Neutral / 5 Bearish (SPY $740.23, QQQ $680.84, GLD $332.44). Lead driver this hour: SpaceX Is Worth $2 Trillion but Isn't in the S&P 500. Here's What It Needs to Get In..",
     "takeaways": [
-      "Top story (The Motley Fool): Will the S&P 500 Reach 8,500 or 9,000 in 2027? I Don't Care. These 3 Numbers Matter More.",
+      "Top story (AOL.com): SpaceX Is Worth $2 Trillion but Isn't in the S&P 500. Here's What It Needs to Get In.",
       "Watchlist technical split: 6 Bullish, 3 Neutral/±3x, 5 Bearish.",
-      "Index reference (Thu, Dec 24, 2026 (Holiday Fri, Dec 25)): S&P 500 7,430.93 (+0.71%) · Nasdaq 25,187.15 (+0.63%) · VIX 14.82 (−5.48%).",
-      "Most-mentioned watchlist tickers in this hour's news: SMCI, SPCX."
+      "Index reference (Thu, Dec 24, 2026 (Holiday Fri, Dec 25)): S&P 500 7,430.93 (+0.71%) · Nasdaq 25,187.15 (+0.63%) · VIX 14.82 (−5.48%)."
     ],
     "themes": [
       {
-        "name": "Markets",
-        "bias": "6 headlines",
-        "badgeClass": "badge-purple",
-        "detail": "Will the S&P 500 Reach 8,500 or 9,000 in 2027? I Don't Care. These 3 Numbers Matter More. — The Motley Fool",
-        "tickers": "SMCI, SPCX"
+        "name": "Watchlist",
+        "bias": "2 headlines",
+        "badgeClass": "badge-blue",
+        "detail": "SpaceX Is Worth $2 Trillion but Isn't in the S&P 500. Here's What It Needs to Get In. — AOL.com",
+        "tickers": "SPY, QQQ"
       },
       {
-        "name": "Chips / AI",
-        "bias": "2 headlines",
-        "badgeClass": "badge-purple",
-        "detail": "Why Is Super Micro Computer (SMCI) Seeking 1.75 Billion Authorized Shares? — Yahoo Finance",
-        "tickers": "SMCI, SPCX"
+        "name": "Markets",
+        "bias": "6 headlines",
+        "badgeClass": "badge-blue",
+        "detail": "‘The house feels hostile as we age’: We spent $35,000 making our ‘forever’ home safe for our retirement — Our home of 30 years isn’t meant for aging in place, but we can’t afford to leave it.",
+        "tickers": "SPY, QQQ"
       }
     ],
     "watchNext": [
