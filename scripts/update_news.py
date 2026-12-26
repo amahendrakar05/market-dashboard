@@ -348,15 +348,123 @@ def main() -> int:
 
     data["news"] = deduped
     meta = data.setdefault("meta", {})
-    stamp = now_utc.strftime("%b %d, %Y %H:%M UTC")
+    stamp = now_utc.strftime("%b %d, %Y · %H:%M UTC")
+    iso_now = now_utc.strftime("%Y-%m-%dT%H:%M:%SZ")
     meta["briefingUpdated"] = stamp
-    meta["newsUpdatedAtUtc"] = now_utc.strftime("%Y-%m-%dT%H:%M:%SZ")
+    meta["newsUpdatedAtUtc"] = iso_now
+    meta["analysisUpdatedAtUtc"] = iso_now
     meta["newsSources"] = ", ".join(active_sources)
 
+    data["hourlyAnalysis"] = build_hourly_analysis(data, deduped, now_utc, active_sources)
+
     DATA_PATH.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
-    print(f"[ok] Updated {DATA_PATH} with {len(deduped)} fresh headlines ({stamp})")
+    print(f"[ok] Updated {DATA_PATH} with {len(deduped)} headlines + hourlyAnalysis ({stamp})")
     sync_embedded_html(data)
     return 0
+
+
+def build_hourly_analysis(data: dict, news: list[dict], now_utc: dt.datetime, active_sources: list[str]) -> dict:
+    tickers = data.get("tickers") or []
+    by_sym = {t.get("symbol"): t for t in tickers if isinstance(t, dict)}
+    spy = by_sym.get("SPY") or {}
+    qqq = by_sym.get("QQQ") or {}
+    gld = by_sym.get("GLD") or {}
+    ic = (data.get("macroIntel") or {}).get("indexClose") or {}
+
+    bull_n = sum(1 for t in tickers if t.get("biasGroup") == "Bullish")
+    bear_n = sum(1 for t in tickers if t.get("biasGroup") == "Bearish")
+    neut_n = max(0, len(tickers) - bull_n - bear_n)
+
+    # Lightweight keyword sentiment from the latest headline batch
+    pos_words = ("rally", "gain", "gains", "surge", "surges", "jumps", "beat", "beats", "rebound", "bullish", "high", "upgrade", "truce", "cut", "rise", "rises")
+    neg_words = ("drop", "drops", "fall", "falls", "plunge", "selloff", "miss", "risk", "fear", "tariff", "restriction", "inflation", "hike", "downgrade", "cut guidance", "warning", "lawsuit")
+    pos_hits = 0
+    neg_hits = 0
+    tag_buckets: dict[str, list[dict]] = {}
+    mentioned_syms: set[str] = set()
+    for n in news:
+        blob = f"{n.get('title', '')} {n.get('body', '')}".lower()
+        pos_hits += sum(1 for w in pos_words if w in blob)
+        neg_hits += sum(1 for w in neg_words if w in blob)
+        tag = n.get("tag") or "Markets"
+        tag_buckets.setdefault(tag, []).append(n)
+        upper = blob.upper()
+        for sym in ("AVGO", "NVDA", "SNDK", "SMCI", "TSLA", "SPCX", "MU", "QQQ", "SPY", "MSFT", "UNH", "TQQQ", "SQQQ", "GLD"):
+            if re.search(rf"\b{sym}\b", upper):
+                mentioned_syms.add(sym)
+
+    if pos_hits >= neg_hits + 3 and bull_n >= bear_n:
+        sentiment, sent_cls = "Constructive / Risk-On", "badge-green"
+    elif neg_hits >= pos_hits + 3 or bear_n > bull_n + 2:
+        sentiment, sent_cls = "Cautious / Defensive", "badge-red"
+    else:
+        sentiment, sent_cls = "Mixed / Two-Way", "badge-amber"
+
+    # Market session label in UTC (approximate US equity hours: 14:30-21:00 UTC weekdays)
+    wd = now_utc.weekday()
+    hhmm = now_utc.hour * 60 + now_utc.minute
+    is_xmas = (now_utc.month == 12 and now_utc.day == 25)
+    if wd >= 5:
+        session = "Weekend · Markets Closed"
+    elif is_xmas:
+        session = "Holiday · U.S./EU Closed"
+    elif 14 * 60 + 30 <= hhmm <= 21 * 60:
+        session = "U.S. Regular Session"
+    elif 9 * 60 <= hhmm < 14 * 60 + 30:
+        session = "U.S. Pre-Market"
+    else:
+        session = "After-Hours / Global Trade"
+
+    top_title = news[0]["title"] if news else "Quiet tape across major equity benchmarks"
+    stamp = now_utc.strftime("%b %d, %Y · %H:%M UTC")
+    summary = (
+        f"As of {stamp}, {session.lower()} shows a {sentiment.lower()} tone across {len(news)} tracked headlines "
+        f"from {', '.join(active_sources[:4]) or 'live RSS feeds'}. "
+        f"On the 14-ticker watchlist, technical breadth sits at {bull_n} Bullish / {neut_n} Neutral / {bear_n} Bearish "
+        f"(SPY {spy.get('price', '—')}, QQQ {qqq.get('price', '—')}, GLD {gld.get('price', '—')}). "
+        f"Lead driver this hour: {top_title}."
+    )
+
+    themes = []
+    for tag, items in list(tag_buckets.items())[:5]:
+        first = items[0]
+        themes.append({
+            "name": tag,
+            "bias": f"{len(items)} headline{'s' if len(items) != 1 else ''}",
+            "badgeClass": first.get("badgeClass") or "badge-blue",
+            "detail": f"{first.get('title', '')} — {first.get('body', '')}"[:240],
+            "tickers": ", ".join(sorted(mentioned_syms)[:5]) if mentioned_syms else "SPY, QQQ",
+        })
+
+    takeaways = [
+        f"Top story ({news[0].get('source', 'RSS')}): {top_title}" if news else "No new RSS headlines returned this hour.",
+        f"Watchlist technical split: {bull_n} Bullish, {neut_n} Neutral/±3x, {bear_n} Bearish.",
+        f"Index reference ({ic.get('date', 'latest close')}): S&P 500 {ic.get('sp500', '—')} · Nasdaq {ic.get('nasdaq', '—')} · VIX {ic.get('vix', '—')}.",
+    ]
+    if mentioned_syms:
+        takeaways.append(f"Most-mentioned watchlist tickers in this hour's news: {', '.join(sorted(mentioned_syms))}.")
+
+    watch_next = [
+        "Monitor 10-year Treasury yield around the ~5% level for growth/tech multiple pressure.",
+        "Watch SPY & QQQ pivot S1/R1 levels on the Stocks and Charts tabs ahead of the next regular open.",
+        "Track U.S.–China semiconductor export headlines and energy/crude volatility for overnight gap risk.",
+        "Key macro calendar ahead: Jan 8 NFP jobs report, Jan 13 CPI, and Jan 26–27 FOMC rate decision.",
+    ]
+
+    return {
+        "updatedAtUtc": now_utc.strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "sentiment": sentiment,
+        "sentimentClass": sent_cls,
+        "sessionStatus": session,
+        "headline": f"Hourly Brief ({now_utc.strftime('%H:%M UTC')}): {top_title[:105]}",
+        "summary": summary,
+        "takeaways": takeaways,
+        "themes": themes,
+        "watchNext": watch_next,
+        "yield10y": ic.get("yield10y") or "5.02%–5.04%",
+        "brent": ic.get("brent") or "Unavailable",
+        "cryptoNote": (data.get("hourlyAnalysis") or {}).get("cryptoNote") or (f"GLD {gld.get('biasLabel', '—')}" if gld else "—"),
+    }
 
 
 if __name__ == "__main__":

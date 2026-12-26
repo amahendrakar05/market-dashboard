@@ -698,7 +698,7 @@ def main() -> int:
         ),
         "updatedAtUtc": now_utc.strftime("%Y-%m-%dT%H:%M:%SZ"),
     }
-    for mkey in ("briefingUpdated", "newsUpdatedAtUtc", "newsSources"):
+    for mkey in ("briefingUpdated", "newsUpdatedAtUtc", "newsSources", "analysisUpdatedAtUtc"):
         if mkey in prev_meta:
             new_meta[mkey] = prev_meta[mkey]
 
@@ -721,6 +721,7 @@ def main() -> int:
         "news",
         "playbook",
         "valuations",
+        "hourlyAnalysis",
     ):
         if key in existing:
             new_data[key] = existing[key]

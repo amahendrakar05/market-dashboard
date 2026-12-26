@@ -219,6 +219,7 @@
 
     const pages = [
       { group: "Pages", label: "News & Macro Calendar", meta: "index.html", action: () => location.href = "index.html" },
+      { group: "Pages", label: "Hourly Market Analysis", meta: "analysis.html", action: () => location.href = "analysis.html" },
       { group: "Pages", label: "Stock Analysis & 14-Ticker Screener", meta: "stocks.html", action: () => location.href = "stocks.html" },
       { group: "Pages", label: "Interactive Charts & S/R Levels", meta: "ticker.html", action: () => location.href = "ticker.html" },
       { group: "Pages", label: "Options Playbook & Volatility", meta: "options.html", action: () => location.href = "options.html" },
@@ -344,6 +345,10 @@
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h6M7 16h4"/></svg>
           <span>Options</span>
         </a>
+        <a href="analysis.html" class="mobile-nav-btn ${activePage === "analysis" ? "active" : ""}">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20V10M18 20V4M6 20v-4"/></svg>
+          <span>Analysis</span>
+        </a>
         <button type="button" class="mobile-nav-btn" id="mobileSearchBtn">
           ${searchIcon(17)}
           <span>Search</span>
@@ -395,28 +400,51 @@
     });
   }
 
+  /* ── UTC Timestamp Helpers ────────────────────────────────────────────── */
+  function formatUtcLabel(isoOrVal) {
+    if (!isoOrVal) return "";
+    const ms = typeof isoOrVal === "number" ? isoOrVal : Date.parse(isoOrVal);
+    if (!Number.isFinite(ms)) return String(isoOrVal);
+    const d = new Date(ms);
+    const datePart = d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
+    const hh = String(d.getUTCHours()).padStart(2, "0");
+    const mm = String(d.getUTCMinutes()).padStart(2, "0");
+    return `${datePart} · ${hh}:${mm} UTC`;
+  }
+
+  function getLatestUpdatedMs(meta) {
+    if (!meta) return NaN;
+    const candidates = [meta.analysisUpdatedAtUtc, meta.newsUpdatedAtUtc, meta.updatedAtUtc]
+      .map(v => Date.parse(v || ""))
+      .filter(Number.isFinite);
+    return candidates.length ? Math.max(...candidates) : NaN;
+  }
+
   /* ── Shared Sticky Navbar (single executive header — NO duplicate rail) ─ */
   function mountTopbar(activePage, meta) {
     const host = document.getElementById("topbar");
     if (!host) return;
 
-    // Detect stale snapshot (> 36h old) honestly
-    let statusText = (meta && meta.statusLabel) || "Snapshot";
+    // Show explicit latest UTC update timestamp (newest of market data, news, analysis)
+    let statusText = (meta && meta.statusLabel) || "Snapshot (UTC)";
     let statusCls = "badge-muted";
-    if (meta && meta.updatedAtUtc) {
-      const updatedMs = Date.parse(meta.updatedAtUtc);
-      if (Number.isFinite(updatedMs)) {
-        const ageHours = (Date.now() - updatedMs) / 3600000;
-        const dStr = new Date(updatedMs).toLocaleDateString("en-US", { month: "short", day: "numeric" });
-        if (ageHours > 36) {
-          statusText = `Data as of ${dStr} (${Math.floor(ageHours / 24)}d ago)`;
-          statusCls = "badge-amber";
-        } else {
-          statusText = `Updated ${dStr}`;
-          statusCls = "badge-green";
-        }
+    const latestMs = getLatestUpdatedMs(meta);
+    if (Number.isFinite(latestMs)) {
+      const ageHours = (Date.now() - latestMs) / 3600000;
+      const utcText = formatUtcLabel(latestMs);
+      if (ageHours > 36) {
+        statusText = `Updated ${utcText} (${Math.floor(ageHours / 24)}d ago)`;
+        statusCls = "badge-amber";
+      } else {
+        statusText = `Updated ${utcText}`;
+        statusCls = "badge-green";
       }
     }
+    const tipParts = [];
+    if (meta && meta.updatedAtUtc) tipParts.push(`Market Data: ${formatUtcLabel(meta.updatedAtUtc)}`);
+    if (meta && meta.newsUpdatedAtUtc) tipParts.push(`News RSS: ${formatUtcLabel(meta.newsUpdatedAtUtc)}`);
+    if (meta && meta.analysisUpdatedAtUtc) tipParts.push(`Hourly Analysis: ${formatUtcLabel(meta.analysisUpdatedAtUtc)}`);
+    const statusTip = tipParts.join(" | ") || (meta && meta.snapshotDate) || "";
 
     host.className = "topbar";
     host.innerHTML = `
@@ -431,14 +459,15 @@
           <a href="stocks.html" class="nav-link ${activePage === "stocks" ? "active" : ""}">Equities</a>
           <a href="ticker.html" class="nav-link ${activePage === "ticker" ? "active" : ""}">Charts</a>
           <a href="options.html" class="nav-link ${activePage === "options" ? "active" : ""}">Options</a>
+          <a href="analysis.html" class="nav-link ${activePage === "analysis" ? "active" : ""}">Analysis</a>
         </nav>
         <div class="nav-right">
           <button type="button" class="cmd-trigger" id="cmdOpenBtn" aria-label="Quick search">
-            ${searchIcon(14)}
+            ${searchIcon(15)}
             <span class="cmd-label">Search…</span>
             <span class="cmd-kbd">⌘K</span>
           </button>
-          <span class="badge ${statusCls}" id="navStatusBadge" title="${escapeHtml((meta && meta.snapshotDate) || "")}"><span class="badge-dot"></span><span>${escapeHtml(statusText)}</span></span>
+          <span class="badge ${statusCls}" id="navStatusBadge" title="${escapeHtml(statusTip)}"><span class="badge-dot"></span><span>${escapeHtml(statusText)}</span></span>
           <button type="button" class="icon-btn" onclick="window.print()" title="Print / Save PDF" aria-label="Print or save PDF">${printIcon()}</button>
           <button type="button" class="icon-btn" data-theme-toggle></button>
         </div>
@@ -463,7 +492,10 @@
     const existingFooter = document.querySelector("footer");
     if (existingFooter) existingFooter.style.display = "none";
     if (document.getElementById("firmFooter")) return;
-    const snap = (meta && meta.snapshotDate) || "—";
+    const latestMs = getLatestUpdatedMs(meta);
+    const snap = Number.isFinite(latestMs) ? formatUtcLabel(latestMs) : ((meta && meta.snapshotDate) || "—");
+    const dataUtc = (meta && meta.updatedAtUtc) ? formatUtcLabel(meta.updatedAtUtc) : "—";
+    const newsUtc = (meta && meta.newsUpdatedAtUtc) ? formatUtcLabel(meta.newsUpdatedAtUtc) : "—";
     const f = document.createElement("footer");
     f.id = "firmFooter";
     f.className = "firm-footer";
@@ -476,6 +508,7 @@
         <div>
           <h4>Platform</h4>
           <a href="index.html">Markets &amp; Macro</a>
+          <a href="analysis.html">Hourly Analysis</a>
           <a href="stocks.html">Equities &amp; Screener</a>
           <a href="ticker.html">Interactive Charts</a>
           <a href="options.html">Options Playbook</a>
@@ -484,12 +517,13 @@
           <h4>Quick Links</h4>
           <a href="index.html#macro-calendar">Economic Calendar</a>
           <a href="index.html#earnings-calendar">Earnings Watch</a>
+          <a href="stocks.html#valuation-breakdowns">Valuation (14)</a>
           <a href="stocks.html#high-prob-trades">Trade Setups</a>
           <a href="options.html#oiWallsWrap">OI Walls &amp; Max Pain</a>
         </div>
         <div>
-          <h4>Disclosure &amp; Data</h4>
-          <p>Last snapshot: <strong>${escapeHtml(snap)}</strong>. Daily OHLC refreshes run via GitHub Actions and deploy automatically on Vercel. Live option quotes &amp; IV Rank are marked Unavailable without a paid options feed.</p>
+          <h4>Disclosure &amp; UTC Timestamps</h4>
+          <p>Latest update: <strong>${escapeHtml(snap)}</strong><br/>Market data: <strong>${escapeHtml(dataUtc)}</strong><br/>News RSS: <strong>${escapeHtml(newsUtc)}</strong><br/>Auto-refreshed via GitHub Actions &amp; Vercel.</p>
         </div>
       </div>
       <div class="firm-footer-bottom">
@@ -1004,6 +1038,8 @@
     attachScrollSpy,
     openCommandPalette,
     loadDashboardData,
+    formatUtcLabel,
+    getLatestUpdatedMs,
     getFavorites,
     isFavorite,
     toggleFavorite,
