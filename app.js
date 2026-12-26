@@ -1032,6 +1032,421 @@
     `;
   }
 
+  /* ── Social Media PNG Card Exporter (Pure Canvas, 2x Retina, Offline) ── */
+  function roundRectPath(ctx, x, y, w, h, r) {
+    const rr = Math.min(r, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + rr, y);
+    ctx.arcTo(x + w, y, x + w, y + h, rr);
+    ctx.arcTo(x + w, y + h, x, y + h, rr);
+    ctx.arcTo(x, y + h, x, y, rr);
+    ctx.arcTo(x, y, x + w, y, rr);
+    ctx.closePath();
+  }
+
+  function wrapCanvasLines(ctx, text, maxW) {
+    const words = String(text || "").split(/\s+/).filter(Boolean);
+    const lines = [];
+    let line = "";
+    for (const word of words) {
+      const test = line ? `${line} ${word}` : word;
+      if (ctx.measureText(test).width <= maxW) {
+        line = test;
+      } else {
+        if (line) lines.push(line);
+        line = word;
+      }
+    }
+    if (line) lines.push(line);
+    return lines.length ? lines : [""];
+  }
+
+  function drawPill(ctx, text, x, y, bg, fg, border, font) {
+    ctx.font = font || "700 13px Inter, -apple-system, Segoe UI, sans-serif";
+    const padX = 12;
+    const h = 28;
+    const w = ctx.measureText(text).width + padX * 2;
+    roundRectPath(ctx, x, y, w, h, 14);
+    ctx.fillStyle = bg;
+    ctx.fill();
+    if (border) {
+      ctx.strokeStyle = border;
+      ctx.lineWidth = 1.25;
+      ctx.stroke();
+    }
+    ctx.fillStyle = fg;
+    ctx.textBaseline = "middle";
+    ctx.fillText(text, x + padX, y + h / 2 + 0.5);
+    return w;
+  }
+
+  function triggerCanvasPng(canvas, filename) {
+    canvas.toBlob((blob) => {
+      if (!blob) {
+        showToast("Could not export image.");
+        return;
+      }
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+      showToast(`Saved ${filename}`);
+    }, "image/png");
+  }
+
+  function downloadValuationCardPng(item, asOf) {
+    if (!item) return;
+    const isUnder = item.status === "Undervalued";
+    const W = 1200;
+    const pad = 40;
+    const innerW = W - pad * 2;
+    const labelColW = 200;
+    const textColW = innerW - labelColW - 44;
+    const bodyFont = "500 18px Inter, -apple-system, Segoe UI, sans-serif";
+    const monoFont = "600 16.5px 'JetBrains Mono', ui-monospace, Menlo, monospace";
+
+    const crMatch = String(item.catalystRisk || "").match(/Catalyst:\s*([\s\S]*?)\s*Risk:\s*([\s\S]*)$/i);
+    const rows = [
+      { label: "PRICE, CAP & CATALYST", text: item.priceCapCatalyst, font: bodyFont },
+      { label: "FUNDAMENTALS", text: item.fundamentals, font: bodyFont },
+      { label: "MULTIPLES", text: item.multiples, font: monoFont },
+      { label: "FAIR VALUE", text: item.fairValue, font: bodyFont },
+    ];
+    if (crMatch) {
+      rows.push({ label: "CATALYST", text: crMatch[1].trim(), pillBg: "rgba(37,233,191,0.22)", pillFg: "#0a7a60", pillBd: "rgba(10,122,96,0.34)", font: bodyFont });
+      rows.push({ label: "RISK", text: crMatch[2].trim(), pillBg: "rgba(194,31,72,0.10)", pillFg: "#c21f48", pillBd: "rgba(194,31,72,0.30)", font: bodyFont });
+    } else {
+      rows.push({ label: "CATALYST / RISK", text: item.catalystRisk, font: bodyFont });
+    }
+
+    // Measure height on scratch context
+    const mCanvas = document.createElement("canvas");
+    const mCtx = mCanvas.getContext("2d");
+    const rowLayouts = rows.map(r => {
+      mCtx.font = r.font;
+      const lines = wrapCanvasLines(mCtx, r.text, textColW);
+      const lineH = r.font === monoFont ? 25 : 27;
+      const h = Math.max(58, lines.length * lineH + 28);
+      return { ...r, lines, lineH, h };
+    });
+
+    const topBarH = 68;
+    const headStripH = 114;
+    const tableH = rowLayouts.reduce((s, r) => s + r.h, 0);
+    const footerH = 62;
+    const H = topBarH + 24 + headStripH + tableH + 24 + footerH;
+
+    const scale = 2;
+    const canvas = document.createElement("canvas");
+    canvas.width = W * scale;
+    canvas.height = H * scale;
+    const ctx = canvas.getContext("2d");
+    ctx.scale(scale, scale);
+
+    // Background (#f4fafa)
+    ctx.fillStyle = "#f4fafa";
+    ctx.fillRect(0, 0, W, H);
+
+    // Branded #25e9bf top header
+    ctx.fillStyle = "#25e9bf";
+    ctx.fillRect(0, 0, W, topBarH);
+    ctx.fillStyle = "rgba(18,33,31,0.14)";
+    ctx.fillRect(0, topBarH - 1, W, 1);
+
+    // Brand mark box
+    roundRectPath(ctx, pad, 17, 34, 34, 8);
+    ctx.fillStyle = "#12211f";
+    ctx.fill();
+    ctx.fillStyle = "#25e9bf";
+    ctx.font = "800 18px Inter, -apple-system, Segoe UI, sans-serif";
+    ctx.textBaseline = "middle";
+    ctx.fillText("M", pad + 9, 35);
+
+    ctx.fillStyle = "#12211f";
+    ctx.font = "800 21px Inter, -apple-system, Segoe UI, sans-serif";
+    ctx.fillText("MarketLens Research", pad + 46, 35);
+
+    const stampTxt = `As of ${asOf || "Dec 24, 2026"} · UTC`;
+    ctx.font = "600 14px 'JetBrains Mono', ui-monospace, Menlo, monospace";
+    const sw = ctx.measureText(stampTxt).width;
+    ctx.fillStyle = "rgba(18,33,31,0.82)";
+    ctx.fillText(stampTxt, W - pad - sw, 35);
+
+    // Main Card Container
+    const cardY = topBarH + 24;
+    const cardH = headStripH + tableH;
+    roundRectPath(ctx, pad, cardY, innerW, cardH, 16);
+    ctx.fillStyle = "#ffffff";
+    ctx.fill();
+    ctx.strokeStyle = "#d2e2e0";
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+
+    // Clip card corners cleanly
+    ctx.save();
+    roundRectPath(ctx, pad, cardY, innerW, cardH, 16);
+    ctx.clip();
+
+    // Warm #e8e2c0 tint header strip
+    ctx.fillStyle = "rgba(232,226,192,0.52)";
+    ctx.fillRect(pad, cardY, innerW, headStripH);
+    ctx.fillStyle = "#d2e2e0";
+    ctx.fillRect(pad, cardY + headStripH - 1, innerW, 1);
+
+    // Left accent bar
+    ctx.fillStyle = isUnder ? "#0a7a60" : "#c21f48";
+    ctx.fillRect(pad, cardY, 6, cardH);
+
+    // Rank + Company Name + Pills (row 1 left, KPIs row 1 right; guard against long text overlap)
+    const titleX = pad + 26;
+    ctx.fillStyle = "#556e6b";
+    ctx.font = "700 15px 'JetBrains Mono', ui-monospace, Menlo, monospace";
+    ctx.fillText(`#${item.rank}`, titleX, cardY + 36);
+
+    const kpis = [
+      { lbl: "IMPLIED MOVE", val: item.upsideShort || "—", col: isUnder ? "#0a7a60" : "#c21f48" },
+      { lbl: "MARKET CAP", val: item.capShort || "—", col: "#12211f" },
+      { lbl: "PRICE", val: item.priceShort || "—", col: "#12211f" },
+    ];
+    let rx = W - pad - 24;
+    const kpiPositions = [];
+    for (const k of kpis) {
+      ctx.font = "800 15.5px 'JetBrains Mono', ui-monospace, Menlo, monospace";
+      const vw = ctx.measureText(k.val).width;
+      ctx.font = "700 10.5px Inter, -apple-system, Segoe UI, sans-serif";
+      const lw = ctx.measureText(k.lbl).width;
+      const colW = Math.max(vw, lw);
+      kpiPositions.push({ ...k, rx, vw, lw });
+      rx -= colW + 24;
+    }
+    const maxTitleW = Math.max(240, rx - (titleX + 34) - 16);
+    ctx.fillStyle = "#12211f";
+    let titleSize = 27;
+    ctx.font = `800 ${titleSize}px Inter, -apple-system, Segoe UI, sans-serif`;
+    while (titleSize > 19 && ctx.measureText(item.name).width > maxTitleW) {
+      titleSize -= 1;
+      ctx.font = `800 ${titleSize}px Inter, -apple-system, Segoe UI, sans-serif`;
+    }
+    ctx.fillText(item.name, titleX + 34, cardY + 37);
+
+    let px = titleX;
+    const pillY = cardY + 66;
+    px += drawPill(ctx, item.symbol, px, pillY, "#e7f0ef", "#12211f", "#b6cbc8", "700 13.5px 'JetBrains Mono', ui-monospace, Menlo, monospace") + 10;
+    px += drawPill(ctx, item.moat || "Wide Moat", px, pillY, "rgba(60,148,231,0.14)", "#1c6ec0", "rgba(60,148,231,0.38)", "700 13px Inter, -apple-system, Segoe UI, sans-serif") + 10;
+    drawPill(
+      ctx,
+      item.status,
+      px,
+      pillY,
+      isUnder ? "rgba(37,233,191,0.22)" : "rgba(194,31,72,0.10)",
+      isUnder ? "#0a7a60" : "#c21f48",
+      isUnder ? "rgba(10,122,96,0.34)" : "rgba(194,31,72,0.30)",
+      "700 13px Inter, -apple-system, Segoe UI, sans-serif"
+    );
+
+    // Draw right-aligned KPI Trio cleanly
+    for (const k of kpiPositions) {
+      ctx.fillStyle = "#556e6b";
+      ctx.font = "700 10.5px Inter, -apple-system, Segoe UI, sans-serif";
+      ctx.fillText(k.lbl, k.rx - k.lw, cardY + 34);
+      ctx.fillStyle = k.col;
+      ctx.font = "800 15.5px 'JetBrains Mono', ui-monospace, Menlo, monospace";
+      ctx.fillText(k.val, k.rx - k.vw, cardY + 60);
+    }
+
+    // 2-Column Striped Detail Rows
+    let curY = cardY + headStripH;
+    rowLayouts.forEach((r, idx) => {
+      if (idx % 2 === 1) {
+        ctx.fillStyle = "#edf6f5";
+        ctx.fillRect(pad + 6, curY, innerW - 6, r.h);
+      }
+      if (idx > 0) {
+        ctx.fillStyle = "#d2e2e0";
+        ctx.fillRect(pad + 6, curY, innerW - 6, 1);
+      }
+      if (r.pillBg) {
+        drawPill(ctx, r.label, pad + 26, curY + 15, r.pillBg, r.pillFg, r.pillBd, "700 12.5px Inter, -apple-system, Segoe UI, sans-serif");
+      } else {
+        ctx.fillStyle = "#556e6b";
+        ctx.font = "700 12.5px Inter, -apple-system, Segoe UI, sans-serif";
+        ctx.textBaseline = "top";
+        const lblLines = wrapCanvasLines(ctx, r.label, labelColW - 24);
+        lblLines.forEach((ll, li) => ctx.fillText(ll, pad + 26, curY + 18 + li * 17));
+      }
+
+      ctx.fillStyle = "#2e4542";
+      ctx.font = r.font;
+      ctx.textBaseline = "top";
+      r.lines.forEach((ln, li) => {
+        ctx.fillText(ln, pad + labelColW + 24, curY + 15 + li * r.lineH);
+      });
+      curY += r.h;
+    });
+
+    ctx.restore();
+
+    // Branded #25e9bf footer bar
+    const footY = H - footerH;
+    ctx.fillStyle = "#25e9bf";
+    ctx.fillRect(0, footY, W, footerH);
+    ctx.fillStyle = "#12211f";
+    ctx.textBaseline = "middle";
+    ctx.font = "700 14.5px Inter, -apple-system, Segoe UI, sans-serif";
+    ctx.fillText("Informational market analysis only — not financial advice.", pad, footY + footerH / 2);
+    const urlTxt = "mak-ashy.vercel.app";
+    ctx.font = "700 14.5px 'JetBrains Mono', ui-monospace, Menlo, monospace";
+    const uw = ctx.measureText(urlTxt).width;
+    ctx.fillText(urlTxt, W - pad - uw, footY + footerH / 2);
+
+    triggerCanvasPng(canvas, `MarketLens-${item.symbol}-${item.status}.png`);
+  }
+
+  function downloadAnalysisCardPng(ha, meta, ic) {
+    if (!ha) return;
+    const W = 1200;
+    const pad = 44;
+    const innerW = W - pad * 2;
+
+    const mCanvas = document.createElement("canvas");
+    const mCtx = mCanvas.getContext("2d");
+
+    mCtx.font = "800 32px Inter, -apple-system, Segoe UI, sans-serif";
+    const headLines = wrapCanvasLines(mCtx, ha.headline || "Hourly Market Analysis", innerW - 56);
+
+    mCtx.font = "500 19px Inter, -apple-system, Segoe UI, sans-serif";
+    const sumLines = wrapCanvasLines(mCtx, ha.summary || "", innerW - 56);
+
+    const bullets = (ha.takeaways || []).slice(0, 5);
+    mCtx.font = "500 17.5px Inter, -apple-system, Segoe UI, sans-serif";
+    const bulletLayouts = bullets.map(b => wrapCanvasLines(mCtx, b, innerW - 84));
+
+    const utcLabel = formatUtcLabel(ha.updatedAtUtc || (meta && meta.analysisUpdatedAtUtc) || Date.now());
+    const topBarH = 68;
+    const kpiRowH = 92;
+    const footerH = 62;
+    const heroInnerH = 56 + headLines.length * 40 + 18 + sumLines.length * 29 + 26 + bulletLayouts.reduce((s, bl) => s + bl.length * 25 + 12, 0) + 22;
+    const H = topBarH + 28 + heroInnerH + 20 + kpiRowH + 28 + footerH;
+
+    const scale = 2;
+    const canvas = document.createElement("canvas");
+    canvas.width = W * scale;
+    canvas.height = H * scale;
+    const ctx = canvas.getContext("2d");
+    ctx.scale(scale, scale);
+
+    ctx.fillStyle = "#f4fafa";
+    ctx.fillRect(0, 0, W, H);
+
+    // Header
+    ctx.fillStyle = "#25e9bf";
+    ctx.fillRect(0, 0, W, topBarH);
+    roundRectPath(ctx, pad, 17, 34, 34, 8);
+    ctx.fillStyle = "#12211f";
+    ctx.fill();
+    ctx.fillStyle = "#25e9bf";
+    ctx.font = "800 18px Inter, -apple-system, Segoe UI, sans-serif";
+    ctx.textBaseline = "middle";
+    ctx.fillText("M", pad + 9, 35);
+    ctx.fillStyle = "#12211f";
+    ctx.font = "800 21px Inter, -apple-system, Segoe UI, sans-serif";
+    ctx.fillText("MarketLens · Hourly Analysis", pad + 46, 35);
+    ctx.font = "600 14px 'JetBrains Mono', ui-monospace, Menlo, monospace";
+    const uw1 = ctx.measureText(utcLabel).width;
+    ctx.fillText(utcLabel, W - pad - uw1, 35);
+
+    // Hero card
+    const cardY = topBarH + 28;
+    roundRectPath(ctx, pad, cardY, innerW, heroInnerH, 16);
+    ctx.fillStyle = "#ffffff";
+    ctx.fill();
+    ctx.strokeStyle = "#d2e2e0";
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+
+    ctx.save();
+    roundRectPath(ctx, pad, cardY, innerW, heroInnerH, 16);
+    ctx.clip();
+    ctx.fillStyle = "#25e9bf";
+    ctx.fillRect(pad, cardY, 7, heroInnerH);
+    ctx.restore();
+
+    let px = pad + 28;
+    px += drawPill(ctx, "HOURLY BRIEF", px, cardY + 20, "rgba(60,148,231,0.14)", "#1c6ec0", "rgba(60,148,231,0.36)", "700 12.5px Inter, -apple-system, Segoe UI, sans-serif") + 10;
+    px += drawPill(ctx, ha.sentiment || "Mixed", px, cardY + 20, "#e8e2c0", "#12211f", "rgba(182,169,108,0.5)", "700 12.5px Inter, -apple-system, Segoe UI, sans-serif") + 10;
+    drawPill(ctx, ha.sessionStatus || "Live", px, cardY + 20, "#e7f0ef", "#2e4542", "#d2e2e0", "700 12.5px Inter, -apple-system, Segoe UI, sans-serif");
+
+    let cy = cardY + 64;
+    ctx.fillStyle = "#12211f";
+    ctx.font = "800 32px Inter, -apple-system, Segoe UI, sans-serif";
+    ctx.textBaseline = "top";
+    headLines.forEach(ln => { ctx.fillText(ln, pad + 28, cy); cy += 40; });
+    cy += 12;
+
+    ctx.fillStyle = "#2e4542";
+    ctx.font = "500 19px Inter, -apple-system, Segoe UI, sans-serif";
+    sumLines.forEach(ln => { ctx.fillText(ln, pad + 28, cy); cy += 29; });
+    cy += 20;
+
+    ctx.fillStyle = "#556e6b";
+    ctx.font = "500 17.5px Inter, -apple-system, Segoe UI, sans-serif";
+    bulletLayouts.forEach(bl => {
+      ctx.fillStyle = "#0a7a60";
+      ctx.beginPath();
+      ctx.arc(pad + 36, cy + 10, 4, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = "#12211f";
+      bl.forEach(ln => { ctx.fillText(ln, pad + 52, cy); cy += 25; });
+      cy += 12;
+    });
+
+    // Bottom 4 KPI pills
+    const kpis = [
+      { lbl: "S&P 500", val: (ic && ic.sp500) || "—" },
+      { lbl: "NASDAQ", val: (ic && ic.nasdaq) || "—" },
+      { lbl: "10Y YIELD", val: ha.yield10y || (ic && ic.yield10y) || "—" },
+      { lbl: "VIX / BRENT", val: `${(ic && ic.vix) || "—"} · ${ha.brent || "—"}` },
+    ];
+    const gap = 14;
+    const kw = (innerW - gap * (kpis.length - 1)) / kpis.length;
+    const ky = cardY + heroInnerH + 20;
+    kpis.forEach((k, i) => {
+      const kx = pad + i * (kw + gap);
+      roundRectPath(ctx, kx, ky, kw, kpiRowH, 12);
+      ctx.fillStyle = "#ffffff";
+      ctx.fill();
+      ctx.strokeStyle = "#d2e2e0";
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+      ctx.fillStyle = "#556e6b";
+      ctx.font = "700 12px Inter, -apple-system, Segoe UI, sans-serif";
+      ctx.textBaseline = "top";
+      ctx.fillText(k.lbl, kx + 18, ky + 20);
+      ctx.fillStyle = "#12211f";
+      ctx.font = "800 19px 'JetBrains Mono', ui-monospace, Menlo, monospace";
+      ctx.fillText(k.val, kx + 18, ky + 46);
+    });
+
+    // Footer
+    const footY = H - footerH;
+    ctx.fillStyle = "#25e9bf";
+    ctx.fillRect(0, footY, W, footerH);
+    ctx.fillStyle = "#12211f";
+    ctx.textBaseline = "middle";
+    ctx.font = "700 14.5px Inter, -apple-system, Segoe UI, sans-serif";
+    ctx.fillText("Informational market analysis only — not financial advice.", pad, footY + footerH / 2);
+    const urlTxt = "mak-ashy.vercel.app";
+    ctx.font = "700 14.5px 'JetBrains Mono', ui-monospace, Menlo, monospace";
+    ctx.fillText(urlTxt, W - pad - ctx.measureText(urlTxt).width, footY + footerH / 2);
+
+    const dateTag = (ha.updatedAtUtc || new Date().toISOString()).slice(0, 13).replace("T", "-");
+    triggerCanvasPng(canvas, `MarketLens-Analysis-${dateTag}Z.png`);
+  }
+
   window.MarketLens = {
     mountTopbar,
     mountTickerTape,
@@ -1040,6 +1455,8 @@
     loadDashboardData,
     formatUtcLabel,
     getLatestUpdatedMs,
+    downloadValuationCardPng,
+    downloadAnalysisCardPng,
     getFavorites,
     isFavorite,
     toggleFavorite,

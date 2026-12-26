@@ -295,6 +295,10 @@
                 <div class="val-kpi"><div class="lbl">Price</div><div class="val">${ML.escapeHtml(vItem.priceShort)}</div></div>
                 <div class="val-kpi"><div class="lbl">Market Cap</div><div class="val">${ML.escapeHtml(vItem.capShort)}</div></div>
                 <div class="val-kpi"><div class="lbl">Implied Move</div><div class="val" style="color:${upColor};">${ML.escapeHtml(vItem.upsideShort)}</div></div>
+                <button type="button" class="export-png-btn" id="exportTickerValBtn" title="Download high-res PNG for social media">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                  <span>Save PNG</span>
+                </button>
               </div>
             </div>
             <table class="val-kv-table">
@@ -314,6 +318,9 @@
               <a href="stocks.html#valuation-breakdowns" style="color:var(--accent-text);font-weight:600;">View all 14 Valuation Breakdowns →</a>
             </div>
           `;
+          document.getElementById("exportTickerValBtn")?.addEventListener("click", () => {
+            ML.downloadValuationCardPng(vItem, data.valuations.asOf || "");
+          });
         } else if (valSec) {
           valSec.hidden = true;
           valSec.innerHTML = "";

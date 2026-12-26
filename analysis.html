@@ -95,9 +95,15 @@
               <span class="badge ${sentCls}">${ML.escapeHtml(sentimentLabel)}</span>
               <span class="badge badge-muted">${ML.escapeHtml(sessionStatus)}</span>
             </div>
-            <span class="mono" style="font-size:13px;font-weight:700;color:var(--text);">
-              Last Updated: ${ML.escapeHtml(updatedUtc)}
-            </span>
+            <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+              <span class="mono" style="font-size:13px;font-weight:700;color:var(--text);">
+                Last Updated: ${ML.escapeHtml(updatedUtc)}
+              </span>
+              <button type="button" class="export-png-btn" id="exportAnalysisPngBtn" title="Download high-res PNG for social media">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                <span>Save PNG</span>
+              </button>
+            </div>
           </div>
           <h1>${ML.escapeHtml(headline)}</h1>
           <p>${ML.escapeHtml(summary)}</p>
@@ -117,6 +123,10 @@
           </div>
         </div>
       `;
+
+      document.getElementById("exportAnalysisPngBtn")?.addEventListener("click", () => {
+        ML.downloadAnalysisCardPng(ha, meta, ic);
+      });
 
       /* 2. Market Pulse KPIs */
       const spy = bySym.SPY, qqq = bySym.QQQ, gld = bySym.GLD;
