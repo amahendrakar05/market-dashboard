@@ -1130,6 +1130,21 @@
     return w;
   }
 
+  function drawFitText(ctx, text, x, y, maxW, fontFamily, startPx, minPx, weight) {
+    let s = String(text || "—");
+    let fs = startPx;
+    ctx.font = `${weight || 800} ${fs}px ${fontFamily}`;
+    while (fs > minPx && ctx.measureText(s).width > maxW) {
+      fs -= 0.5;
+      ctx.font = `${weight || 800} ${fs}px ${fontFamily}`;
+    }
+    if (ctx.measureText(s).width > maxW) {
+      while (s.length > 1 && ctx.measureText(s + "…").width > maxW) s = s.slice(0, -1);
+      s += "…";
+    }
+    ctx.fillText(s, x, y);
+  }
+
   function triggerCanvasPng(canvas, filename) {
     canvas.toBlob((blob) => {
       if (!blob) {
@@ -1298,14 +1313,13 @@
       "700 13px Inter, -apple-system, Segoe UI, sans-serif"
     );
 
-    // Draw right-aligned KPI Trio cleanly
+    // Right-aligned KPI Trio cleanly (with auto-fit guard)
     for (const k of kpiPositions) {
       ctx.fillStyle = "#556e6b";
       ctx.font = "700 10.5px Inter, -apple-system, Segoe UI, sans-serif";
       ctx.fillText(k.lbl, k.rx - k.lw, cardY + 34);
       ctx.fillStyle = k.col;
-      ctx.font = "800 15.5px 'JetBrains Mono', ui-monospace, Menlo, monospace";
-      ctx.fillText(k.val, k.rx - k.vw, cardY + 60);
+      drawFitText(ctx, k.val, k.rx - k.vw, cardY + 60, Math.min(k.vw + 2, 340), "'JetBrains Mono', ui-monospace, Menlo, monospace", 15.5, 11, 800);
     }
 
     // 2-Column Striped Detail Rows
@@ -1450,14 +1464,15 @@
       cy += 12;
     });
 
-    // Bottom 4 KPI pills
+    // Bottom 5 crisp KPI cards (prevents VIX + Brent combining & overflowing)
     const kpis = [
       { lbl: "S&P 500", val: (ic && ic.sp500) || "—" },
       { lbl: "NASDAQ", val: (ic && ic.nasdaq) || "—" },
       { lbl: "10Y YIELD", val: ha.yield10y || (ic && ic.yield10y) || "—" },
-      { lbl: "VIX / BRENT", val: `${(ic && ic.vix) || "—"} · ${ha.brent || "—"}` },
+      { lbl: "VIX", val: (ic && ic.vix) || "—" },
+      { lbl: "BRENT CRUDE", val: ha.brent || (ic && ic.brent) || "—" },
     ];
-    const gap = 14;
+    const gap = 12;
     const kw = (innerW - gap * (kpis.length - 1)) / kpis.length;
     const ky = cardY + heroInnerH + 20;
     kpis.forEach((k, i) => {
@@ -1469,12 +1484,11 @@
       ctx.lineWidth = 1.5;
       ctx.stroke();
       ctx.fillStyle = "#556e6b";
-      ctx.font = "700 12px Inter, -apple-system, Segoe UI, sans-serif";
+      ctx.font = "700 11.5px Inter, -apple-system, Segoe UI, sans-serif";
       ctx.textBaseline = "top";
-      ctx.fillText(k.lbl, kx + 18, ky + 20);
+      ctx.fillText(k.lbl, kx + 15, ky + 20);
       ctx.fillStyle = "#12211f";
-      ctx.font = "800 19px 'JetBrains Mono', ui-monospace, Menlo, monospace";
-      ctx.fillText(k.val, kx + 18, ky + 46);
+      drawFitText(ctx, k.val, kx + 15, ky + 46, kw - 30, "'JetBrains Mono', ui-monospace, Menlo, monospace", 17.5, 11.5, 800);
     });
 
     // Footer
