@@ -463,7 +463,7 @@
                 <tbody>
                   <tr><th>Price, Cap &amp; Catalyst</th><td>${ML.escapeHtml(item.priceCapCatalyst)}</td></tr>
                   <tr><th>Fundamentals</th><td>${ML.escapeHtml(item.fundamentals)}</td></tr>
-                  <tr><th>Multiples</th><td class="mono" style="font-size:12.2px;">${ML.escapeHtml(item.multiples)}</td></tr>
+                  <tr><th>Multiples</th><td style="font-variant-numeric:tabular-nums;font-weight:500;">${ML.escapeHtml(item.multiples)}</td></tr>
                   <tr><th>Fair Value</th><td>${ML.escapeHtml(item.fairValue)}</td></tr>
                   ${cr.risk
                     ? `<tr><th><span class="badge badge-green">Catalyst</span></th><td>${ML.escapeHtml(cr.catalyst)}</td></tr>
@@ -476,20 +476,38 @@
           `;
         };
 
+        const formatStackedCell = (raw, sep) => {
+          const parts = String(raw || "—").split(sep).map(s => s.trim()).filter(Boolean);
+          if (parts.length <= 1) return `<div class="tbl-kv">${ML.escapeHtml(raw || "—")}</div>`;
+          return `<div class="tbl-stack">${parts.map(p => {
+            const m = p.match(/^(TTM|Fwd|Forward|M\*|Top St\.|Bull St\.|Street|St\.|EV\/EBITDA|Fwd EV\/Sales)\s+(.*)$/i);
+            if (m) {
+              return `<div class="tbl-kv"><span class="tbl-lbl">${ML.escapeHtml(m[1].toUpperCase())}</span><span>${ML.escapeHtml(m[2])}</span></div>`;
+            }
+            const m2 = p.match(/^([+\-−]?[\d.%–—\-]+(?:\s+to\s+[+\-−]?[\d.%]+)?)\s+(M\*|St\.)$/i);
+            if (m2) {
+              return `<div class="tbl-kv"><span class="tbl-lbl">${ML.escapeHtml(m2[2].toUpperCase())}</span><strong>${ML.escapeHtml(m2[1])}</strong></div>`;
+            }
+            return `<div class="tbl-kv">${ML.escapeHtml(p)}</div>`;
+          }).join("")}</div>`;
+        };
+
         const renderValuations = () => {
           const filtered = valFilter === "all" ? allVals : allVals.filter(x => x.status === valFilter);
-          document.getElementById("valTableBody").innerHTML = filtered.map(x => {
+          document.getElementById("valTableBody").innerHTML = filtered.map((x, idx) => {
             const isUnder = x.status === "Undervalued";
+            const isGroupStart = idx > 0 && filtered[idx - 1].status !== x.status;
+            const upCol = isUnder ? "var(--green)" : "var(--red)";
             return `
-              <tr class="val-summary-row" data-jump="val-${ML.escapeHtml(x.symbol)}">
-                <td class="mono">${x.rank}</td>
+              <tr class="val-summary-row${isGroupStart ? " val-group-break" : ""}" data-jump="val-${ML.escapeHtml(x.symbol)}">
+                <td style="font-weight:700;color:var(--text-muted);width:36px;">${x.rank}</td>
                 <td style="white-space:nowrap;">${symMarkup(x.symbol)}<div class="cell-sub">${ML.escapeHtml(x.name)}</div></td>
-                <td><span class="badge ${isUnder ? "badge-green" : "badge-red"}">${ML.escapeHtml(x.status)}</span></td>
-                <td class="mono"><strong>${ML.escapeHtml(x.priceShort)}</strong><div class="cell-sub">${ML.escapeHtml(x.capShort)}</div></td>
-                <td style="white-space:nowrap;">${ML.escapeHtml(x.moat || "—")}</td>
-                <td class="mono" style="font-size:12px;">${ML.escapeHtml(x.peShort)}</td>
-                <td class="mono" style="font-size:12px;">${ML.escapeHtml(x.fveShort)}</td>
-                <td class="mono" style="font-size:12px;font-weight:700;color:${isUnder ? "var(--green)" : "var(--red)"};">${ML.escapeHtml(x.upsideShort)}</td>
+                <td style="white-space:nowrap;"><span class="badge ${isUnder ? "badge-green" : "badge-red"}">${ML.escapeHtml(x.status)}</span></td>
+                <td style="white-space:nowrap;"><div style="font-weight:800;font-size:15px;color:var(--text);">${ML.escapeHtml(x.priceShort)}</div><div class="cell-sub">${ML.escapeHtml(x.capShort)}</div></td>
+                <td style="white-space:nowrap;font-weight:600;color:var(--text-secondary);">${ML.escapeHtml(x.moat || "—")}</td>
+                <td>${formatStackedCell(x.peShort, "·")}</td>
+                <td>${formatStackedCell(x.fveShort, "·")}</td>
+                <td style="color:${upCol};font-weight:700;">${formatStackedCell(x.upsideShort, "/").replace(/<div class="tbl-kv">/g, `<div class="tbl-kv" style="color:${upCol};font-weight:700;">`)}</td>
               </tr>
             `;
           }).join("");

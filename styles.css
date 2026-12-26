@@ -3273,28 +3273,83 @@ body {
 
 .compact-table,
 .data-table {
-  font-size: 14px;
+  font-family: var(--font);
+  font-size: 14.2px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.48;
 }
 
 .compact-table thead th,
 .data-table thead th {
+  font-family: var(--font);
   font-size: 12px;
-  padding: 11px 14px;
+  font-weight: 700;
+  letter-spacing: 0.055em;
+  padding: 12px 14px;
 }
 
 .compact-table td,
 .data-table td {
-  padding: 11px 14px;
-  line-height: 1.52;
+  padding: 13px 14px;
+  line-height: 1.48;
+  vertical-align: middle;
+}
+
+.compact-table tbody tr:nth-child(even),
+.data-table tbody tr:nth-child(even) {
+  background: rgba(231, 240, 239, 0.42);
+}
+
+[data-theme="dark"] .compact-table tbody tr:nth-child(even),
+[data-theme="dark"] .data-table tbody tr:nth-child(even) {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+/* Crisp 2-line labeled cells for high-density financial tables */
+.tbl-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.tbl-kv {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  white-space: nowrap;
+  font-size: 13.8px;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+}
+
+.tbl-lbl {
+  display: inline-block;
+  min-width: 30px;
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 1px 5px;
+  text-align: center;
+}
+
+.val-group-break td {
+  border-top: 2px solid var(--border-strong) !important;
 }
 
 .cell-sym {
-  font-size: 14.5px;
+  font-size: 15px;
+  font-weight: 800;
 }
 
 .cell-sub {
-  font-size: 12.5px;
-  line-height: 1.45;
+  font-family: var(--font);
+  font-size: 12.8px;
+  line-height: 1.42;
 }
 
 .val-kpi .lbl {

@@ -2337,19 +2337,18 @@
       { key: "up", title: "IMPLIED UPSIDE", x: pad + 1120, w: 184 },
     ];
 
+    const splitLines = (raw, sep) => String(raw || "—").split(sep).map(s => s.trim()).filter(Boolean);
+    const uiFont = "Inter, Roboto, -apple-system, Segoe UI, sans-serif";
+
     const layouts = rows.map(r => {
-      mCtx.font = "500 12.5px Inter, -apple-system, Segoe UI, sans-serif";
+      mCtx.font = `500 13px ${uiFont}`;
       const nameL = wrapCanvasLines(mCtx, r.name || "", cols[1].w - 10);
-      mCtx.font = "500 12.5px 'JetBrains Mono', ui-monospace, Menlo, monospace";
-      const capL = wrapCanvasLines(mCtx, r.capShort || "", cols[3].w - 10);
-      mCtx.font = "500 13px 'JetBrains Mono', ui-monospace, Menlo, monospace";
-      const peL = wrapCanvasLines(mCtx, r.peShort || "", cols[5].w - 10);
-      const fveL = wrapCanvasLines(mCtx, r.fveShort || "", cols[6].w - 10);
-      mCtx.font = "700 13px 'JetBrains Mono', ui-monospace, Menlo, monospace";
-      const upL = wrapCanvasLines(mCtx, r.upsideShort || "", cols[7].w - 10);
-      const maxLines = Math.max(1 + nameL.length, 1 + capL.length, peL.length, fveL.length, upL.length);
-      const h = Math.max(60, maxLines * 19 + 24);
-      return { ...r, nameL, capL, peL, fveL, upL, h };
+      const peL = splitLines(r.peShort, "·");
+      const fveL = splitLines(r.fveShort, "·");
+      const upL = splitLines(r.upsideShort, "/");
+      const maxLines = Math.max(1 + nameL.length, 2, peL.length, fveL.length, upL.length);
+      const h = Math.max(66, maxLines * 22 + 24);
+      return { ...r, nameL, peL, fveL, upL, h };
     });
 
     const topBarH = 68, cardHeadH = 62, tblHeadH = 44, footerH = 62;
@@ -2378,75 +2377,75 @@
     ctx.clip();
 
     ctx.fillStyle = "#12211f";
-    ctx.font = "800 20px Inter, -apple-system, Segoe UI, sans-serif";
+    ctx.font = `800 20px ${uiFont}`;
     ctx.textBaseline = "middle";
     ctx.fillText("VALUATION COMPARISON SUMMARY", pad + 20, cardY + cardHeadH / 2);
     const rightNote = "MORNINGSTAR FVE VS. STREET TARGET";
-    ctx.font = "700 12px 'JetBrains Mono', ui-monospace, Menlo, monospace";
+    ctx.font = `700 12px ${uiFont}`;
     ctx.fillStyle = "#556e6b";
     ctx.fillText(rightNote, W - pad - 20 - ctx.measureText(rightNote).width, cardY + cardHeadH / 2);
 
     const thY = cardY + cardHeadH;
-    ctx.fillStyle = "rgba(232,226,192,0.52)";
+    ctx.fillStyle = "rgba(232,226,192,0.55)";
     ctx.fillRect(pad, thY, innerW, tblHeadH);
     ctx.fillStyle = "#d2e2e0";
     ctx.fillRect(pad, thY, innerW, 1);
     ctx.fillRect(pad, thY + tblHeadH - 1, innerW, 1);
 
     ctx.fillStyle = "#12211f";
-    ctx.font = "700 11.5px Inter, -apple-system, Segoe UI, sans-serif";
+    ctx.font = `700 12px ${uiFont}`;
     ctx.textBaseline = "middle";
     cols.forEach(c => ctx.fillText(c.title, c.x, thY + tblHeadH / 2));
 
     let y = thY + tblHeadH;
     layouts.forEach((r, idx) => {
       const isUnder = r.status === "Undervalued";
-      if (idx % 2 === 1) { ctx.fillStyle = "#edf6f5"; ctx.fillRect(pad, y, innerW, r.h); }
-      if (idx > 0) { ctx.fillStyle = "#d2e2e0"; ctx.fillRect(pad, y, innerW, 1); }
+      const isGroupStart = idx > 0 && layouts[idx - 1].status !== r.status;
+      if (idx % 2 === 1) { ctx.fillStyle = "#f2f8f7"; ctx.fillRect(pad, y, innerW, r.h); }
+      if (idx > 0) {
+        ctx.fillStyle = isGroupStart ? "#b6cbc8" : "#d2e2e0";
+        ctx.fillRect(pad, y, innerW, isGroupStart ? 2 : 1);
+      }
 
       ctx.textBaseline = "top";
       ctx.fillStyle = "#556e6b";
-      ctx.font = "700 13.5px 'JetBrains Mono', ui-monospace, Menlo, monospace";
-      ctx.fillText(String(r.rank || ""), cols[0].x, y + 14);
+      ctx.font = `700 14px ${uiFont}`;
+      ctx.fillText(String(r.rank || ""), cols[0].x, y + 16);
 
       ctx.fillStyle = "#1c6ec0";
-      ctx.font = "800 14.5px 'JetBrains Mono', ui-monospace, Menlo, monospace";
-      ctx.fillText(r.symbol || "", cols[1].x, y + 13);
+      ctx.font = `800 15.5px ${uiFont}`;
+      ctx.fillText(r.symbol || "", cols[1].x, y + 14);
       ctx.fillStyle = "#556e6b";
-      ctx.font = "500 12.5px Inter, -apple-system, Segoe UI, sans-serif";
-      r.nameL.forEach((ln, li) => ctx.fillText(ln, cols[1].x, y + 32 + li * 17));
+      ctx.font = `500 13px ${uiFont}`;
+      r.nameL.forEach((ln, li) => ctx.fillText(ln, cols[1].x, y + 35 + li * 17));
 
       drawPill(
         ctx,
         r.status || "—",
         cols[2].x,
-        y + 12,
+        y + 14,
         isUnder ? "rgba(37,233,191,0.22)" : "rgba(194,31,72,0.10)",
         isUnder ? "#0a7a60" : "#c21f48",
         isUnder ? "rgba(10,122,96,0.34)" : "rgba(194,31,72,0.30)",
-        "700 12px Inter, -apple-system, Segoe UI, sans-serif"
+        `700 12.5px ${uiFont}`
       );
 
       ctx.fillStyle = "#12211f";
-      drawFitText(ctx, r.priceShort || "—", cols[3].x, y + 13, cols[3].w - 10, "'JetBrains Mono', ui-monospace, Menlo, monospace", 13.5, 11, 800);
+      drawFitText(ctx, r.priceShort || "—", cols[3].x, y + 14, cols[3].w - 10, uiFont, 15, 11.5, 800);
       ctx.fillStyle = "#556e6b";
-      ctx.font = "500 12.5px 'JetBrains Mono', ui-monospace, Menlo, monospace";
-      r.capL.forEach((ln, li) => ctx.fillText(ln, cols[3].x, y + 32 + li * 17));
+      drawFitText(ctx, r.capShort || "—", cols[3].x, y + 36, cols[3].w - 10, uiFont, 13, 11, 500);
 
       ctx.fillStyle = "#2e4542";
-      drawFitText(ctx, r.moat || "—", cols[4].x, y + 14, cols[4].w - 8, "Inter, -apple-system, Segoe UI, sans-serif", 13, 10.5, 600);
+      drawFitText(ctx, r.moat || "—", cols[4].x, y + 16, cols[4].w - 8, uiFont, 13.5, 11, 600);
 
       ctx.fillStyle = "#2e4542";
-      ctx.font = "500 13px 'JetBrains Mono', ui-monospace, Menlo, monospace";
-      r.peL.forEach((ln, li) => ctx.fillText(ln, cols[5].x, y + 13 + li * 18));
+      r.peL.forEach((ln, li) => drawFitText(ctx, ln, cols[5].x, y + 14 + li * 22, cols[5].w - 10, uiFont, 13.5, 11, 500));
 
       ctx.fillStyle = "#2e4542";
-      ctx.font = "500 13px 'JetBrains Mono', ui-monospace, Menlo, monospace";
-      r.fveL.forEach((ln, li) => ctx.fillText(ln, cols[6].x, y + 13 + li * 18));
+      r.fveL.forEach((ln, li) => drawFitText(ctx, ln, cols[6].x, y + 14 + li * 22, cols[6].w - 10, uiFont, 13.5, 11, 500));
 
       ctx.fillStyle = isUnder ? "#0a7a60" : "#c21f48";
-      ctx.font = "700 13px 'JetBrains Mono', ui-monospace, Menlo, monospace";
-      r.upL.forEach((ln, li) => ctx.fillText(ln, cols[7].x, y + 13 + li * 18));
+      r.upL.forEach((ln, li) => drawFitText(ctx, ln, cols[7].x, y + 14 + li * 22, cols[7].w - 10, uiFont, 13.5, 11, 700));
 
       y += r.h;
     });
