@@ -8,10 +8,10 @@
     "dteWindow": "Feb 23 \u2013 Mar 25, 2027",
     "sourceNote": "Automated refresh (14/14 tickers fetched on Dec 25, 2026 at 20:40 UTC). Daily OHLCV bars power 20/50/200-day SMAs, RSI(14), MACD, and pivot S/R levels. Live option quotes, Greeks, and IV Rank require a dedicated options feed and are explicitly marked Unavailable.",
     "updatedAtUtc": "2026-12-25T20:40:54Z",
-    "briefingUpdated": "Dec 26, 2026 \u00b7 10:41 UTC",
-    "newsUpdatedAtUtc": "2026-12-26T10:41:30Z",
+    "briefingUpdated": "Dec 26, 2026 \u00b7 16:41 UTC",
+    "newsUpdatedAtUtc": "2026-12-26T16:41:56Z",
     "newsSources": "CNBC, CNBC Markets, MarketWatch, Google News \u00b7 Markets, Google News \u00b7 Watchlist",
-    "analysisUpdatedAtUtc": "2026-12-26T10:41:30Z"
+    "analysisUpdatedAtUtc": "2026-12-26T16:41:56Z"
   },
   "macro": [
     {
@@ -14290,83 +14290,83 @@
   "news": [
     {
       "tag": "Markets",
-      "badgeClass": "badge-blue",
-      "title": "Ericsson: Correct Downgrade, Looking At 2027-2028E (NASDAQ:ERIC)",
-      "body": "Seeking Alpha",
-      "source": "Seeking Alpha",
-      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNSHFndGkteFNKRGhkU1NIUDBrUFpNZ3h1ME9yQWp3c29iaXhxbEdaazdaNFBSOU5zdThjMWk4ZjdQUnZTekQzeGlEUXpwa0hUV1JNMVZvN3M2Zm1seklRU1hLLVdlNDZhWElrWVhNdm9RcDFnQnJZLVBzb1N6clhMN0xVQ0Jncjc0XzRCY05TdjBzX2s3X3pjd1IzV210R0p5QUNSNDRjMDloRWhB?oc=5",
-      "publishedAt": "2026-12-26T10:21:01Z",
-      "publishedLabel": "Dec 26 \u00b7 10:21 UTC"
-    },
-    {
-      "tag": "Chips / AI",
       "badgeClass": "badge-purple",
-      "title": "Nvidia Stock: Wall Street Analysts Are Cutting Price Targets. Time to Sell?",
+      "title": "Will the S&P 500 Reach 8,500 or 9,000 in 2027? I Don't Care. These 3 Numbers Matter More.",
       "body": "The Motley Fool",
       "source": "The Motley Fool",
-      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOUS1xSjU5MGQ5U3c5Q1kwZGtXM3dHczNqUm1hY2xGOU5tVVBTdHl2clg0TnBORkp2bHRTcHhIcXlfc2FLdHFfTkxlYW1DVnc4eDlmSFprMWxZSVdfbE1oOEdsbnhRX0Y5WFg4NlFDbmh2NWJidi1HMzdFbHZxVnRGOWE3MzhJMnlyODN3UnZud1ZVOTlCN1NSc01nd1Rjc3lv?oc=5",
-      "publishedAt": "2026-12-26T10:12:01Z",
-      "publishedLabel": "Dec 26 \u00b7 10:12 UTC"
+      "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPU2dRSUdUaEd4MW1sX05ZalpwNmtDT3ZRREVqek9qaXlNUWJuem12SDJxQ1VOY1Y2ZV9vczVkaGhfQlFVazRvcm5QZUt3b2s3WHVpTl9MWTVEOVQ0TEJhUTZLYlVTZzljTjhlS05raTYxUFB5SUVmclNHSDFEZC1TcHRPdFNGQ3B3bXpjUDFMVXFmR0JSMENMR1lkTDN2aC1pUl9rc2Z0S1ZZeU9jZlpyOFhwRllzazZNNzVEdlU2c0hjY2piQmUwLUNQcWlYUQ?oc=5",
+      "publishedAt": "2026-12-26T16:30:02Z",
+      "publishedLabel": "Dec 26 \u00b7 16:30 UTC"
     },
     {
       "tag": "Markets",
       "badgeClass": "badge-blue",
-      "title": "NICE Ltd (NASDAQ:NICE): A Deeply Undervalued Value Stock With Decent Fundamentals",
-      "body": "ChartMill",
-      "source": "ChartMill",
-      "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQOFNHWlY0WHRtQ0h1UXN0OFhSUGxDb2hsMm5mWEprNC0zLWptR000S1JrYWFxSFlWaTM2dGhOLXIzdUxCX0REUURCWXpaWUtITmFLS0lnVWNLTVNhcjJVRFF2WXdNVVJ2T0ZYejNhVjVaMElROXJIaDBfRmpZaldTLV9HTllPcmpsY1FqbnVaZXVYZmJXTFhYRFg5SEdmT1pNcmRZdkxCdkR0cDdmZ3JDNENIblJ6ZHRsZE12MUE3MlFxbUNVVkVMcw?oc=5",
-      "publishedAt": "2026-12-26T10:10:39Z",
-      "publishedLabel": "Dec 26 \u00b7 10:10 UTC"
+      "title": "The Calculator Company Is Beating Every Magnificent Seven Stock in 2026",
+      "body": "24/7 Wall St.",
+      "source": "24/7 Wall St.",
+      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQU2c4dE8zS0VzNlhySUQtSFBHSVluTkhBT0Eza19kb3JEZlpiX2YyV194NTVscldLendGTS15ZWRBd1RQVjVNbmUyWC1abTZPY2wyeVFDV3B6ZEV2ZVNmZDJFbWFqSmtWUUh3bW5WdHRHX00xYS1ZT2ZiWDNTTGR5Y1VndGkyTVV6ZE1GR29Kb3c4RWJwN2V5VGxfQTMwZnBtbGNiWXBZRC14ZkcwZElDbEZKcDlYUQ?oc=5",
+      "publishedAt": "2026-12-26T16:27:00Z",
+      "publishedLabel": "Dec 26 \u00b7 16:27 UTC"
     },
     {
       "tag": "Markets",
       "badgeClass": "badge-blue",
-      "title": "The Stock Market Sounds an Alarm as Investors Get Bad News About President Trump\u2019s Economy",
+      "title": "Is This the Most Undervalued Stock Heading Into 2027?",
       "body": "The Globe and Mail",
       "source": "The Globe and Mail",
-      "url": "https://news.google.com/rss/articles/CBMihwJBVV95cUxPS1Bsa3NpZ0dDX01JMk1vUG5DbjhYQlcxNlpxNFZhWG51ejYyckdGTkV5WHlXUVp4MkM3bGhtV0pxdzlzUkZoQk9DZExsN3hraE9VNzJLWThGV19tREFfYktIam81ZFhQUzVTS1MzTWRSdlVfdGE2WHBZVFFaaU1FVUxEU3FfaW83YTlXWXZxR1hudFZwelVudnFqQlFCd1ZwMWR4MDZETjlOODhkS0dsNGhMd2p4dnh6Z0cwSkpEOFIzRDZVTlNTdFZsbUxMdEFlcUNMMDZQdWYxSTFBb19QTjZNUWdaVmtpZ2gyaG1EUGstQ0VObURkWXJYa0NTdXNHNGY5SDJoWQ?oc=5",
-      "publishedAt": "2026-12-26T10:08:34Z",
-      "publishedLabel": "Dec 26 \u00b7 10:08 UTC"
-    },
-    {
-      "tag": "Chips / AI",
-      "badgeClass": "badge-purple",
-      "title": "Should You Forget Nvidia and Buy This Other AI Semiconductor Stock Instead?",
-      "body": "The Motley Fool",
-      "source": "The Motley Fool",
-      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQSC10THp2cWJhMkxQcDB1ZXRYWEpxcm0zQnQzVmFTMGtUQ3RmMjgtVHg0a1hBTl9pSC0wUktLUm9aeGFzaHQ3dlFiUGh2WHc3RmUyek5TeERRc2RpV2I4NnNhZmtXbmZ0R3hyXzRvUUQ4ckZxMkZFcXhLckhiVEFXOW9VQkxGc2h2aWwyb1dHajJ2emtQa3p6M0UwQmxNX3pySG1kNVo0STRwaXdOUWY1aTVUak05ekprdVE?oc=5",
-      "publishedAt": "2026-12-26T10:02:01Z",
-      "publishedLabel": "Dec 26 \u00b7 10:02 UTC"
+      "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQTkJDYW9Wc0ZRNzVuV2dTYXJsVzlrdUJTTFd3eEZCa0ZuMkFDeFBveWZtN1AtWi1xWnotUjBpUmlCV1M1MFNBanVBdVhBTGtaRi15Mml4WUYyekpsaWsxeUszMHo2azNObmF4UWpvZVN0MnRORm9zODJ3NG9iZG9CTlhPSUJzaUNkLVp0amlvNENtVUtxTjllb3BzamVocHNKWDQwRlZCbm0tR0pjLUxXaE1IRFJvdUVyQ3djQmVpX0xaYnhqTDhlRENsTjRaQUlB?oc=5",
+      "publishedAt": "2026-12-26T16:16:57Z",
+      "publishedLabel": "Dec 26 \u00b7 16:16 UTC"
     },
     {
       "tag": "Markets",
       "badgeClass": "badge-blue",
-      "title": "GIGACLOUD TECHNOLOGY INC - A (NASDAQ:GCT) Clears Minervini Trend Template With High-Growth Momentum",
-      "body": "ChartMill",
-      "source": "ChartMill",
-      "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxNS0M5cXREQjRMeW1DQjNlUWJKWXFMOUZmck12Q3Jzbk1zN2x2SVFoamZ5VlY3VFZPYXdCRnBkLWJKT1M3RlJjZFVFZ2hqc0tIWnk5bmZlSnNHN3VqMTVyeExIaFgxX19QZTRBSjBaYWZSNjRqTE5jUGprOTVvUURUbWc4V0Z6TXRuaXJJaVo3enM1TWZnaVdRcW1ENnZ2OF9CbjNRNWVSUE0xYTBpLVVXbmgwVmNXZEM1VmFpaFExczdveHBKNjdoTVVPV1hKT1hyT3pLc1hnZEh5bWN1b1ZtRQ?oc=5",
-      "publishedAt": "2026-12-26T10:01:51Z",
-      "publishedLabel": "Dec 26 \u00b7 10:01 UTC"
-    },
-    {
-      "tag": "Markets",
-      "badgeClass": "badge-blue",
-      "title": "Anthropic: Expensive Isn't Enough Without A Catalyst To Break It (NASDAQ:ANT)",
-      "body": "Seeking Alpha",
-      "source": "Seeking Alpha",
-      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNWFdnVV9EOXBMczUzcXpEOTBwcjlhbXI4V0F4dEVaNm5oYm9Dalo1UWFIc3JHZnhWbGpWZmppWDVnbDRuX3RhSDdJWm1oUTEwdl9GZUhPTGVFYzFyejdfbnhSZ2tRM3VTWGdhU2RfbFI2WF85TTB4MS0tZnhkbm54NjRyR3ItcVc1T25Ha05xd3NiLVhDYkZGSTgybVN6SXpRTXlwcExR?oc=5",
-      "publishedAt": "2026-12-26T09:46:04Z",
-      "publishedLabel": "Dec 26 \u00b7 09:46 UTC"
+      "title": "Fed\u2019s $1 Coin Stockpile Falls to 17-Year Low",
+      "body": "CoinNews",
+      "source": "CoinNews",
+      "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQaldmeEZWYlRPd1p2SlNOR2Q5ckVhbkZ2NnNEQktMODY1eWliX3FnS1pnN2hoSnRkd3V6LWZXazk1d0ZZT1lGMDJiaUlKT3UwZU56d3hQREgxRUhkdkVyblNNU3JtR0YxR1B3bkRsUnlEM1JuWlUyX3RqVlE1V2xlQ1FGMS10UQ?oc=5",
+      "publishedAt": "2026-12-26T16:10:41Z",
+      "publishedLabel": "Dec 26 \u00b7 16:10 UTC"
     },
     {
       "tag": "Chips / AI",
       "badgeClass": "badge-purple",
-      "title": "3 reasons why Nvidia stock could rise 63.7% and beat the S&P 500 in 2027",
-      "body": "Yahoo Finance UK",
-      "source": "Yahoo Finance UK",
-      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOZzNVNlV1TUc0Sm5mSWRUbnVpQnpObnpZWnBWeTczVnhENldCZXZlM1I4Y250b2gxajFNVldYZUhCU2xITDB4VEhmV0ROUkZxWDRqaFV3VHdhclloWTBhMVdiMzZjdTBXVm9rR0FyQjFFTUNReFdJaHgxdExqMy1ZQw?oc=5",
-      "publishedAt": "2026-12-26T09:45:00Z",
-      "publishedLabel": "Dec 26 \u00b7 09:45 UTC"
+      "title": "Why Is Super Micro Computer (SMCI) Seeking 1.75 Billion Authorized Shares?",
+      "body": "Yahoo Finance",
+      "source": "Yahoo Finance",
+      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPbTR1VjRsYkhzUTdOU1ZwQjcyWlFzemtBRlYwMnRTNzVaUlVtVG4yZGswVTIyZTQ4UEpfcW5EY21ISGFxR1hLM0dmLXJLakh3dlNvY2xCd1hoMjNIZnpZUnZoRnV2eGo4MEpBc2k5bW5DSU4zNUtWd0dWZFJJYTMwQlB4ai1iR04tZ2xQd0JIZmhXZjVZeTZ2Yll3?oc=5",
+      "publishedAt": "2026-12-26T16:05:41Z",
+      "publishedLabel": "Dec 26 \u00b7 16:05 UTC"
+    },
+    {
+      "tag": "Markets",
+      "badgeClass": "badge-purple",
+      "title": "Truist says Wall Street\u2019s 24% S&P 500 target for 2027 is less stretched than it looks",
+      "body": "PrimeXBT",
+      "source": "PrimeXBT",
+      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPUlNyRUJqdm9ESk1fUkRpZmlDWEVlajRQQ0NDX2RqUWxCNUJ6N01veHJJVndqeVVYWktIZUhLSEdwN1Z1b2RyOTBWR2lqTENUeGtkdEttMUlBY2J0S1NtazR5djExb011dWZJOS1VblNTdjdHaHU1MW52TnBZaEo4RzhScDRhanhBN091STRFODVrYWFJMUE2QU93MFppRkZGTEVMSHFXSHFHU1U?oc=5",
+      "publishedAt": "2026-12-26T16:02:08Z",
+      "publishedLabel": "Dec 26 \u00b7 16:02 UTC"
+    },
+    {
+      "tag": "Chips / AI",
+      "badgeClass": "badge-purple",
+      "title": "Microsoft-Backed Chip CEO Challenges Space AI Cooling Naysayers - SpaceX (NASDAQ:SPCX)",
+      "body": "Benzinga",
+      "source": "Benzinga",
+      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPSjlXNHdhN0VKdkVNWUcwZDM5Q1EwTEV4YzVBQ3ptNUlBaC1IX1l0WUtmcWVsWHRoclBrYnFBTXMzNnQ4ODNaOEV6ZFE1bEpTVXMzcjlnbWZwZDhpc1UybmNTN0l6dXV4UWhVNi1uOVRLbXZmV3RkOE9GNkctSlhIMmdKZ3FDNXc3T19UV25HYzNmcG9GRnh0VjRHYUhEQms?oc=5",
+      "publishedAt": "2026-12-26T16:00:08Z",
+      "publishedLabel": "Dec 26 \u00b7 16:00 UTC"
+    },
+    {
+      "tag": "Markets",
+      "badgeClass": "badge-blue",
+      "title": "This new $2,000 charitable tax deduction is another great reason to donate before Dec. 31",
+      "body": "The new deduction could help millions of people reap some tax savings when they donate money to charity. Here\u2019s the simple way to use it.",
+      "source": "MarketWatch",
+      "url": "https://www.marketwatch.com/story/this-new-1-000-tax-break-is-another-great-reason-to-donate-on-giving-tuesday-and-beyond-b5491de2?mod=mw_rss_topstories",
+      "publishedAt": "2026-12-26T15:42:00Z",
+      "publishedLabel": "Dec 26 \u00b7 15:42 UTC"
     }
   ],
   "playbook": {
@@ -14633,31 +14633,32 @@
     ]
   },
   "hourlyAnalysis": {
-    "updatedAtUtc": "2026-12-26T10:41:30Z",
-    "sentiment": "Constructive / Risk-On",
-    "sentimentClass": "badge-green",
+    "updatedAtUtc": "2026-12-26T16:41:56Z",
+    "sentiment": "Mixed / Two-Way",
+    "sentimentClass": "badge-amber",
     "sessionStatus": "Weekend \u00b7 Markets Closed",
-    "headline": "Hourly Brief (10:41 UTC): Ericsson: Correct Downgrade, Looking At 2027-2028E (NASDAQ:ERIC)",
-    "summary": "As of Dec 26, 2026 \u00b7 10:41 UTC, weekend \u00b7 markets closed shows a constructive / risk-on tone across 8 tracked headlines from CNBC, CNBC Markets, MarketWatch, Google News \u00b7 Markets. On the 14-ticker watchlist, technical breadth sits at 6 Bullish / 3 Neutral / 5 Bearish (SPY $740.23, QQQ $680.84, GLD $332.44). Lead driver this hour: Ericsson: Correct Downgrade, Looking At 2027-2028E (NASDAQ:ERIC).",
+    "headline": "Hourly Brief (16:41 UTC): Will the S&P 500 Reach 8,500 or 9,000 in 2027? I Don't Care. These 3 Numbers Matter More.",
+    "summary": "As of Dec 26, 2026 \u00b7 16:41 UTC, weekend \u00b7 markets closed shows a mixed / two-way tone across 8 tracked headlines from CNBC, CNBC Markets, MarketWatch, Google News \u00b7 Markets. On the 14-ticker watchlist, technical breadth sits at 6 Bullish / 3 Neutral / 5 Bearish (SPY $740.23, QQQ $680.84, GLD $332.44). Lead driver this hour: Will the S&P 500 Reach 8,500 or 9,000 in 2027? I Don't Care. These 3 Numbers Matter More..",
     "takeaways": [
-      "Top story (Seeking Alpha): Ericsson: Correct Downgrade, Looking At 2027-2028E (NASDAQ:ERIC)",
+      "Top story (The Motley Fool): Will the S&P 500 Reach 8,500 or 9,000 in 2027? I Don't Care. These 3 Numbers Matter More.",
       "Watchlist technical split: 6 Bullish, 3 Neutral/\u00b13x, 5 Bearish.",
-      "Index reference (Thu, Dec 24, 2026 (Holiday Fri, Dec 25)): S&P 500 7,430.93 (+0.71%) \u00b7 Nasdaq 25,187.15 (+0.63%) \u00b7 VIX 14.82 (\u22125.48%)."
+      "Index reference (Thu, Dec 24, 2026 (Holiday Fri, Dec 25)): S&P 500 7,430.93 (+0.71%) \u00b7 Nasdaq 25,187.15 (+0.63%) \u00b7 VIX 14.82 (\u22125.48%).",
+      "Most-mentioned watchlist tickers in this hour's news: SMCI, SPCX."
     ],
     "themes": [
       {
         "name": "Markets",
-        "bias": "5 headlines",
-        "badgeClass": "badge-blue",
-        "detail": "Ericsson: Correct Downgrade, Looking At 2027-2028E (NASDAQ:ERIC) \u2014 Seeking Alpha",
-        "tickers": "SPY, QQQ"
+        "bias": "6 headlines",
+        "badgeClass": "badge-purple",
+        "detail": "Will the S&P 500 Reach 8,500 or 9,000 in 2027? I Don't Care. These 3 Numbers Matter More. \u2014 The Motley Fool",
+        "tickers": "SMCI, SPCX"
       },
       {
         "name": "Chips / AI",
-        "bias": "3 headlines",
+        "bias": "2 headlines",
         "badgeClass": "badge-purple",
-        "detail": "Nvidia Stock: Wall Street Analysts Are Cutting Price Targets. Time to Sell? \u2014 The Motley Fool",
-        "tickers": "SPY, QQQ"
+        "detail": "Why Is Super Micro Computer (SMCI) Seeking 1.75 Billion Authorized Shares? \u2014 Yahoo Finance",
+        "tickers": "SMCI, SPCX"
       }
     ],
     "watchNext": [
