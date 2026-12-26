@@ -3431,8 +3431,9 @@
     btn.type = "button";
     btn.className = "export-png-btn is-mini";
     btn.dataset.autoPng = "1";
-    btn.title = `Download ${label || "card"} as high-res PNG`;
-    btn.innerHTML = `${PNG_ICON_SVG}<span>PNG</span>`;
+    btn.title = `Download ${label || "card"}`;
+    btn.setAttribute("aria-label", `Download ${label || "card"}`);
+    btn.innerHTML = PNG_ICON_SVG;
     btn.addEventListener("click", (e) => {
       e.preventDefault();
       e.stopPropagation();

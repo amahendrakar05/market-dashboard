@@ -3881,22 +3881,35 @@ section[id] {
   color: #12211f;
 }
 
-/* ── Auto-injected Mini PNG Buttons on All Grids & Cards ───────────────── */
+/* ── Auto-injected Mini Download Icon Buttons on All Grids & Cards ─────── */
+.export-png-btn:not(.studio-dl-btn) {
+  width: 34px;
+  height: 34px;
+  min-height: 34px;
+  padding: 0;
+  justify-content: center;
+  border-radius: 8px;
+}
+
+.export-png-btn:not(.studio-dl-btn) svg {
+  width: 15px;
+  height: 15px;
+}
+
 .export-png-btn.is-mini {
-  min-height: 26px;
-  padding: 3px 9px;
-  font-size: 11px;
-  font-weight: 700;
+  width: 28px;
+  height: 28px;
+  min-height: 28px;
+  padding: 0;
   border-radius: 7px;
-  gap: 4px;
-  letter-spacing: 0.02em;
+  justify-content: center;
   vertical-align: middle;
   flex-shrink: 0;
 }
 
 .export-png-btn.is-mini svg {
-  width: 11px;
-  height: 11px;
+  width: 13px;
+  height: 13px;
 }
 
 .section-head-right {
