@@ -554,6 +554,7 @@
       </div>
     `;
     document.body.appendChild(f);
+    initAutoPngObserver();
   }
 
   /* ── Data Loading ─────────────────────────────────────────────────────── */
@@ -2843,6 +2844,685 @@
     triggerCanvasPng(canvas, `MarketLens-Stock-of-the-Day-${sotd.symbol}.png`);
   }
 
+  /* ── Universal Branded PNG Exporter (Pure Canvas, Zero CORS) ───────────── */
+  const PNG_ICON_SVG = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>`;
+
+  function badgePaletteFromEl(el) {
+    const cls = String(el.className || "");
+    if (/badge-green|pullback/.test(cls)) return { bg: "rgba(10,122,96,0.12)", fg: "#0a7a60", bd: "rgba(10,122,96,0.32)" };
+    if (/badge-red|breakout/.test(cls)) return { bg: "rgba(194,31,72,0.10)", fg: "#c21f48", bd: "rgba(194,31,72,0.28)" };
+    if (/badge-amber/.test(cls)) return { bg: "rgba(232,226,192,0.82)", fg: "#6e5c0e", bd: "rgba(182,169,108,0.52)" };
+    if (/badge-purple/.test(cls)) return { bg: "rgba(124,58,237,0.10)", fg: "#6d28d9", bd: "rgba(124,58,237,0.26)" };
+    if (/badge-blue/.test(cls)) return { bg: "rgba(60,148,231,0.14)", fg: "#1c6ec0", bd: "rgba(60,148,231,0.34)" };
+    return { bg: "#edf3f2", fg: "#4d6764", bd: "#cadad7" };
+  }
+
+  function cleanNodeText(el) {
+    if (!el) return "";
+    const clone = el.cloneNode(true);
+    clone.querySelectorAll(".export-png-btn, button, script, style").forEach(n => n.remove());
+    return String(clone.textContent || "").replace(/\s+/g, " ").trim();
+  }
+
+  function inferTextColor(el) {
+    if (!el) return "#12211f";
+    const cls = String(el.className || "");
+    if (/chg-pos/.test(cls)) return "#0a7a60";
+    if (/chg-neg/.test(cls)) return "#c21f48";
+    const st = el.style && el.style.color ? el.style.color : "";
+    if (/--green|0a7a60|059669|10b981/i.test(st)) return "#0a7a60";
+    if (/--red|c21f48|dc2626|f43f5e/i.test(st)) return "#c21f48";
+    if (/--amber|b45309|f59e0b/i.test(st)) return "#a0610a";
+    if (/--accent-text|--primary|3c94e7|1c6ec0/i.test(st)) return "#1c6ec0";
+    return "#12211f";
+  }
+
+  function extractExportBlocks(root) {
+    const blocks = [];
+    const seen = new Set();
+
+    const walk = (node) => {
+      if (!node || node.nodeType !== 1 || seen.has(node)) return;
+      if (node.hidden || node.classList.contains("export-png-btn") || node.classList.contains("controls-bar") || node.tagName === "BUTTON") return;
+      const cs = window.getComputedStyle(node);
+      if (cs.display === "none") return;
+
+      // Skip interactive inputs/forms cleanly (e.g. search bar)
+      if (node.classList.contains("search-wrap") || node.classList.contains("segmented") || node.classList.contains("pills")) return;
+
+      // 1. KPI strip
+      if (node.classList.contains("kpi-strip")) {
+        const items = [...node.querySelectorAll(":scope > .kpi")].map(k => ({
+          label: cleanNodeText(k.querySelector(".kpi-label")),
+          value: cleanNodeText(k.querySelector(".kpi-value")),
+          sub: cleanNodeText(k.querySelector(".kpi-sub")),
+          color: inferTextColor(k.querySelector(".kpi-value")),
+        })).filter(x => x.label || x.value);
+        if (items.length) {
+          seen.add(node);
+          blocks.push({ type: "kpis", items });
+        }
+        return;
+      }
+
+      // 2. Section header (only when exporting a full section)
+      if (node.classList.contains("section-head")) {
+        const h2 = node.querySelector("h2");
+        const sp = [...node.querySelectorAll("span")].find(s => !s.closest(".export-png-btn") && cleanNodeText(s));
+        const t = cleanNodeText(h2);
+        if (t) {
+          seen.add(node);
+          blocks.push({ type: "sectionHead", title: t, sub: cleanNodeText(sp) });
+        }
+        return;
+      }
+
+      // 3. Sector forward P/E bars
+      if (node.classList.contains("sector-bars")) {
+        const rows = [...node.querySelectorAll(".sector-bar-row")].map(r => {
+          const badgeEl = r.querySelector(".badge");
+          const strongs = r.querySelectorAll("strong");
+          const fill = r.querySelector(".sector-bar-fill");
+          const pctMatch = (fill && fill.getAttribute("style") || "").match(/width:\s*([\d.]+)%/);
+          return {
+            sector: cleanNodeText(strongs[0]),
+            badge: badgeEl ? cleanNodeText(badgeEl) : "",
+            badgePal: badgeEl ? badgePaletteFromEl(badgeEl) : null,
+            val: cleanNodeText(strongs[strongs.length - 1]),
+            pct: pctMatch ? parseFloat(pctMatch[1]) : 50,
+            color: inferTextColor(strongs[strongs.length - 1]),
+            note: cleanNodeText(r.querySelector(".cell-sub")),
+          };
+        });
+        if (rows.length) {
+          seen.add(node);
+          blocks.push({ type: "bars", rows });
+        }
+        return;
+      }
+
+      // 4. Mini table card header (mini-kicker / sotd-mini-head / panel-title)
+      if (node.classList.contains("mini-kicker") || node.classList.contains("sotd-mini-head") || node.classList.contains("panel-title")) {
+        const kids = [...node.children].filter(c => !c.classList.contains("export-png-btn"));
+        let left = "", right = "";
+        if (kids.length >= 2) {
+          left = cleanNodeText(kids[0]);
+          right = cleanNodeText(kids[1]);
+        } else {
+          left = cleanNodeText(node);
+        }
+        if (left) {
+          seen.add(node);
+          blocks.push({ type: "kicker", left, right });
+        }
+        return;
+      }
+
+      // 5. HTML table
+      if (node.tagName === "TABLE") {
+        const headCells = [...node.querySelectorAll("thead tr th")].map(th => cleanNodeText(th));
+        const bodyRows = [...node.querySelectorAll("tbody tr")].map(tr => {
+          return [...tr.querySelectorAll("th, td")].map(td => {
+            const badge = td.querySelector(".badge");
+            const txt = cleanNodeText(td);
+            const subEl = td.querySelector(".cell-sub");
+            const subTxt = subEl ? cleanNodeText(subEl) : "";
+            const mainTxt = badge ? cleanNodeText(badge) : (subTxt && txt.endsWith(subTxt) ? txt.slice(0, txt.length - subTxt.length).trim() : txt);
+            return {
+              text: mainTxt || txt,
+              sub: (!badge && subTxt && subTxt !== mainTxt) ? subTxt : "",
+              badge: badge ? cleanNodeText(badge) : "",
+              badgePal: badge ? badgePaletteFromEl(badge) : null,
+              color: inferTextColor(td.querySelector("strong") || td),
+              bold: td.tagName === "TH" || !!td.querySelector("strong"),
+            };
+          });
+        }).filter(r => r.length);
+        if (bodyRows.length) {
+          seen.add(node);
+          blocks.push({ type: "table", headers: headCells, rows: bodyRows });
+        }
+        return;
+      }
+
+      // 6. Bullet list
+      if (node.tagName === "UL" || node.tagName === "OL") {
+        const items = [...node.querySelectorAll(":scope > li")].map(li => cleanNodeText(li)).filter(Boolean);
+        if (items.length) {
+          seen.add(node);
+          blocks.push({ type: "list", items });
+        }
+        return;
+      }
+
+      // 7. Playbook / Notice / Digest Item
+      if (node.classList.contains("play-box")) {
+        const lbl = cleanNodeText(node.querySelector(".play-label"));
+        const body = cleanNodeText(node).replace(lbl, "").trim();
+        const isPull = node.classList.contains("pullback");
+        seen.add(node);
+        blocks.push({ type: "callout", label: lbl, body, tone: isPull ? "green" : "red" });
+        return;
+      }
+      if (node.classList.contains("notice")) {
+        const txt = cleanNodeText(node).replace(/^[ℹ️✓⚠]+\s*/, "");
+        if (txt) {
+          seen.add(node);
+          blocks.push({ type: "callout", label: "", body: txt, tone: "mint" });
+        }
+        return;
+      }
+      if (node.classList.contains("analysis-digest-item")) {
+        const badge = node.querySelector(".badge");
+        const titleEl = node.querySelector("a, strong");
+        const pEl = node.querySelector("p");
+        const metaEl = node.querySelector(".cell-sub");
+        seen.add(node);
+        blocks.push({
+          type: "noteCard",
+          title: cleanNodeText(titleEl),
+          badge: badge ? cleanNodeText(badge) : "",
+          badgePal: badge ? badgePaletteFromEl(badge) : null,
+          body: cleanNodeText(pEl),
+          meta: cleanNodeText(metaEl),
+        });
+        return;
+      }
+
+      // 8. Headings / paragraphs inside generic cards
+      if ((node.tagName === "H1" || node.tagName === "H2" || node.tagName === "H3") && !node.closest(".section-head")) {
+        const t = cleanNodeText(node);
+        if (t) {
+          seen.add(node);
+          blocks.push({ type: "subheading", text: t });
+        }
+        return;
+      }
+      if (node.tagName === "P") {
+        const t = cleanNodeText(node);
+        if (t) {
+          seen.add(node);
+          blocks.push({ type: "para", text: t });
+        }
+        return;
+      }
+
+      // 9. Simple event/news card with event-item-head or macro-top
+      if (node.classList.contains("card") && node.querySelector(".event-item-head, .macro-top") && !node.querySelector("table, .kpi-strip, .sector-bars, ul")) {
+        const hd = node.querySelector(".event-item-head, .macro-top");
+        const badge = hd.querySelector(".badge");
+        const titleText = cleanNodeText(hd.querySelector("strong, .macro-ticker, h3") || hd).replace(badge ? cleanNodeText(badge) : "", "").trim();
+        const bodyParts = [...node.querySelectorAll("p, .macro-body, .setup-thesis, .setup-action")].map(x => cleanNodeText(x)).filter(Boolean);
+        const metaEl = node.querySelector(".cell-sub");
+        if (titleText || bodyParts.length) {
+          seen.add(node);
+          blocks.push({
+            type: "noteCard",
+            title: titleText,
+            badge: badge ? cleanNodeText(badge) : "",
+            badgePal: badge ? badgePaletteFromEl(badge) : null,
+            body: bodyParts.join(" "),
+            meta: cleanNodeText(metaEl),
+          });
+          return;
+        }
+      }
+
+      // Recurse into children
+      [...node.children].forEach(walk);
+    };
+
+    walk(root);
+    return blocks;
+  }
+
+  function exportElementToPng(targetEl, rawTitle) {
+    if (!targetEl) { showToast("Nothing to export."); return; }
+    const titleText = String(rawTitle || "MarketLens Snapshot").replace(/\bHourly\s*/gi, "").replace(/\s+/g, " ").trim();
+    const blocks = extractExportBlocks(targetEl);
+    if (!blocks.length) {
+      // Fallback: grab plain visible text from card
+      const txt = cleanNodeText(targetEl);
+      if (!txt) { showToast("No content found in this card."); return; }
+      blocks.push({ type: "para", text: txt });
+    }
+
+    const W = 1240, pad = 40, innerW = W - pad * 2;
+    const contentPad = 24;
+    const contentW = innerW - contentPad * 2;
+    const uiFont = 'Inter, Roboto, -apple-system, "Segoe UI", sans-serif';
+    const mCtx = document.createElement("canvas").getContext("2d");
+
+    // Pre-measure every block accurately so canvas height matches pixel-for-pixel
+    const measured = blocks.map(b => {
+      if (b.type === "sectionHead") {
+        mCtx.font = `800 22px ${uiFont}`;
+        const lines = wrapCanvasLines(mCtx, b.title, contentW - 260);
+        return { ...b, lines, h: Math.max(40, lines.length * 28 + 12) };
+      }
+      if (b.type === "kicker") {
+        return { ...b, h: 40 };
+      }
+      if (b.type === "subheading") {
+        mCtx.font = `800 17px ${uiFont}`;
+        const lines = wrapCanvasLines(mCtx, b.text, contentW);
+        return { ...b, lines, h: lines.length * 24 + 8 };
+      }
+      if (b.type === "para") {
+        mCtx.font = `500 14.5px ${uiFont}`;
+        const lines = wrapCanvasLines(mCtx, b.text, contentW);
+        return { ...b, lines, h: lines.length * 22 + 12 };
+      }
+      if (b.type === "kpis") {
+        const cols = Math.min(b.items.length, 5);
+        const rows = Math.ceil(b.items.length / cols);
+        const kh = 92;
+        return { ...b, cols, rows, kh, h: rows * kh + (rows - 1) * 12 + 12 };
+      }
+      if (b.type === "bars") {
+        return { ...b, h: b.rows.length * 64 + 8 };
+      }
+      if (b.type === "list") {
+        mCtx.font = `500 14px ${uiFont}`;
+        const lay = b.items.map(it => wrapCanvasLines(mCtx, it, contentW - 32));
+        const h = lay.reduce((s, ls) => s + ls.length * 21 + 8, 6);
+        return { ...b, lay, h };
+      }
+      if (b.type === "callout") {
+        mCtx.font = `500 14px ${uiFont}`;
+        const lines = wrapCanvasLines(mCtx, b.body, contentW - 36);
+        const lblH = b.label ? 22 : 0;
+        return { ...b, lines, h: lblH + lines.length * 21 + 26 };
+      }
+      if (b.type === "noteCard") {
+        mCtx.font = `700 15px ${uiFont}`;
+        const tLines = wrapCanvasLines(mCtx, b.title || "", contentW - 180);
+        mCtx.font = `500 13.5px ${uiFont}`;
+        const bLines = b.body ? wrapCanvasLines(mCtx, b.body, contentW - 32) : [];
+        const mH = b.meta ? 20 : 0;
+        return { ...b, tLines, bLines, h: 16 + tLines.length * 21 + (bLines.length ? 6 + bLines.length * 20 : 0) + mH + 14 };
+      }
+      if (b.type === "table") {
+        const colCount = Math.max(b.headers.length, ...b.rows.map(r => r.length), 1);
+        // Compute smart proportional column widths
+        const weights = new Array(colCount).fill(1);
+        for (let c = 0; c < colCount; c++) {
+          let maxLen = (b.headers[c] || "").length;
+          b.rows.forEach(r => {
+            const cell = r[c];
+            if (!cell) return;
+            const len = Math.max((cell.text || "").length, (cell.badge || "").length + 4);
+            maxLen = Math.max(maxLen, Math.min(len, 68));
+          });
+          weights[c] = Math.max(10, maxLen);
+        }
+        const sumW = weights.reduce((a, c) => a + c, 0);
+        const colWidths = weights.map(w => (w / sumW) * contentW);
+        const headH = b.headers.length ? 36 : 0;
+        const rowLay = b.rows.map(r => {
+          let maxLinesH = 22;
+          const cellLay = [];
+          for (let c = 0; c < colCount; c++) {
+            const cell = r[c] || { text: "" };
+            const cw = Math.max(40, colWidths[c] - 20);
+            if (cell.badge) {
+              cellLay.push({ ...cell, lines: [], subLines: [] });
+              maxLinesH = Math.max(maxLinesH, 26);
+            } else {
+              mCtx.font = `${cell.bold ? 700 : 500} 13px ${uiFont}`;
+              const lines = wrapCanvasLines(mCtx, cell.text || "", cw);
+              mCtx.font = `500 11.5px ${uiFont}`;
+              const subLines = cell.sub ? wrapCanvasLines(mCtx, cell.sub, cw) : [];
+              const ch = lines.length * 19 + (subLines.length ? subLines.length * 16 + 2 : 0);
+              maxLinesH = Math.max(maxLinesH, ch);
+              cellLay.push({ ...cell, lines, subLines });
+            }
+          }
+          return { cells: cellLay, h: Math.max(40, maxLinesH + 18) };
+        });
+        const totalH = headH + rowLay.reduce((s, r) => s + r.h, 0) + 4;
+        return { ...b, colCount, colWidths, headH, rowLay, h: totalH };
+      }
+      return { ...b, h: 0 };
+    });
+
+    const gap = 12;
+    const bodyH = measured.reduce((s, b) => s + b.h + gap, 0) + contentPad * 2 - gap;
+    const topBarH = 68, footerH = 62;
+    const H = topBarH + 24 + bodyH + 24 + footerH;
+
+    const scale = 2, canvas = document.createElement("canvas");
+    canvas.width = W * scale; canvas.height = H * scale;
+    const ctx = canvas.getContext("2d");
+    ctx.scale(scale, scale);
+
+    ctx.fillStyle = "#f4fafa";
+    ctx.fillRect(0, 0, W, H);
+    const metaRef = (_cachedData && _cachedData.meta) || {};
+    drawBrandHeaderFooter(ctx, W, H, pad, `MarketLens · ${titleText}`, metaRef.analysisUpdatedAtUtc || metaRef.newsUpdatedAtUtc || metaRef.updatedAtUtc || Date.now());
+
+    const cardY = topBarH + 24;
+    roundRectPath(ctx, pad, cardY, innerW, bodyH, 16);
+    ctx.fillStyle = "#ffffff"; ctx.fill();
+    ctx.strokeStyle = "#d2e2e0"; ctx.lineWidth = 1.5; ctx.stroke();
+
+    // Accent strip along left border of main frame
+    ctx.save();
+    roundRectPath(ctx, pad, cardY, innerW, bodyH, 16);
+    ctx.clip();
+    ctx.fillStyle = "#25e9bf";
+    ctx.fillRect(pad, cardY, 5, bodyH);
+    ctx.restore();
+
+    let y = cardY + contentPad;
+    const x0 = pad + contentPad;
+
+    for (const b of measured) {
+      if (b.type === "sectionHead") {
+        ctx.fillStyle = "#12211f";
+        ctx.font = `800 22px ${uiFont}`;
+        ctx.textBaseline = "top";
+        let sy = y + 4;
+        b.lines.forEach(ln => { ctx.fillText(ln, x0, sy); sy += 28; });
+        if (b.sub) {
+          ctx.fillStyle = "#556e6b";
+          drawFitText(ctx, b.sub, x0 + contentW - 280, y + 10, 280, uiFont, 12.5, 10, 600);
+        }
+        ctx.fillStyle = "#dce8e6";
+        ctx.fillRect(x0, y + b.h - 4, contentW, 1.5);
+      } else if (b.type === "kicker") {
+        roundRectPath(ctx, x0, y, contentW, 34, 8);
+        ctx.fillStyle = "rgba(232,226,192,0.52)";
+        ctx.fill();
+        ctx.fillStyle = "#12211f";
+        ctx.font = `800 12px ${uiFont}`;
+        ctx.textBaseline = "middle";
+        ctx.fillText(b.left.toUpperCase(), x0 + 14, y + 17);
+        if (b.right) {
+          ctx.font = `700 11px ${uiFont}`;
+          ctx.fillStyle = "#556e6b";
+          const rw = ctx.measureText(b.right).width;
+          ctx.fillText(b.right.toUpperCase(), x0 + contentW - 14 - rw, y + 17);
+        }
+      } else if (b.type === "subheading") {
+        ctx.fillStyle = "#12211f";
+        ctx.font = `800 17px ${uiFont}`;
+        ctx.textBaseline = "top";
+        let sy = y;
+        b.lines.forEach(ln => { ctx.fillText(ln, x0, sy); sy += 24; });
+      } else if (b.type === "para") {
+        ctx.fillStyle = "#2e4542";
+        ctx.font = `500 14.5px ${uiFont}`;
+        ctx.textBaseline = "top";
+        let sy = y;
+        b.lines.forEach(ln => { ctx.fillText(ln, x0, sy); sy += 22; });
+      } else if (b.type === "kpis") {
+        const kgap = 12;
+        const kw = (contentW - kgap * (b.cols - 1)) / b.cols;
+        b.items.forEach((it, i) => {
+          const col = i % b.cols, row = Math.floor(i / b.cols);
+          const kx = x0 + col * (kw + kgap), ky = y + row * (b.kh + kgap);
+          roundRectPath(ctx, kx, ky, kw, b.kh, 11);
+          ctx.fillStyle = "#f4fafa"; ctx.fill();
+          ctx.strokeStyle = "#d2e2e0"; ctx.lineWidth = 1.2; ctx.stroke();
+          ctx.textBaseline = "top";
+          ctx.fillStyle = "#556e6b";
+          drawFitText(ctx, (it.label || "").toUpperCase(), kx + 14, ky + 14, kw - 28, uiFont, 11, 9, 700);
+          ctx.fillStyle = it.color || "#12211f";
+          drawFitText(ctx, it.value || "—", kx + 14, ky + 36, kw - 28, uiFont, 19, 12, 800);
+          if (it.sub) {
+            ctx.fillStyle = "#556e6b";
+            drawFitText(ctx, it.sub, kx + 14, ky + 66, kw - 28, uiFont, 11.5, 9.5, 500);
+          }
+        });
+      } else if (b.type === "bars") {
+        let by = y;
+        b.rows.forEach(r => {
+          ctx.textBaseline = "top";
+          ctx.fillStyle = "#12211f";
+          ctx.font = `700 14px ${uiFont}`;
+          ctx.fillText(r.sector, x0, by);
+          if (r.badge && r.badgePal) {
+            const tw = ctx.measureText(r.sector).width;
+            drawPill(ctx, r.badge.toUpperCase(), x0 + tw + 12, by - 2, r.badgePal.bg, r.badgePal.fg, r.badgePal.bd, `700 10.5px ${uiFont}`);
+          }
+          ctx.fillStyle = r.color || "#12211f";
+          ctx.font = `800 14.5px ${uiFont}`;
+          const vw = ctx.measureText(r.val).width;
+          ctx.fillText(r.val, x0 + contentW - vw, by);
+
+          roundRectPath(ctx, x0, by + 23, contentW, 11, 5.5);
+          ctx.fillStyle = "#ebf3f2"; ctx.fill();
+          ctx.strokeStyle = "#d2e2e0"; ctx.lineWidth = 1; ctx.stroke();
+          roundRectPath(ctx, x0, by + 23, Math.max(12, contentW * Math.min(1, r.pct / 100)), 11, 5.5);
+          ctx.fillStyle = r.color || "#3c94e7"; ctx.fill();
+
+          if (r.note) {
+            ctx.fillStyle = "#556e6b";
+            drawFitText(ctx, r.note, x0, by + 40, contentW, uiFont, 12, 10, 500);
+          }
+          by += 64;
+        });
+      } else if (b.type === "list") {
+        let ly = y + 2;
+        ctx.textBaseline = "top";
+        b.lay.forEach(lines => {
+          ctx.fillStyle = "#0a7a60";
+          ctx.beginPath();
+          ctx.arc(x0 + 8, ly + 8, 3.6, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = "#2e4542";
+          ctx.font = `500 14px ${uiFont}`;
+          lines.forEach(ln => { ctx.fillText(ln, x0 + 24, ly); ly += 21; });
+          ly += 8;
+        });
+      } else if (b.type === "callout") {
+        const bg = b.tone === "red" ? "rgba(194,31,72,0.07)" : (b.tone === "mint" ? "rgba(37,233,191,0.14)" : "rgba(10,122,96,0.08)");
+        const bd = b.tone === "red" ? "rgba(194,31,72,0.26)" : "rgba(10,122,96,0.28)";
+        const fg = b.tone === "red" ? "#c21f48" : "#0a7a60";
+        roundRectPath(ctx, x0, y, contentW, b.h, 11);
+        ctx.fillStyle = bg; ctx.fill();
+        ctx.strokeStyle = bd; ctx.lineWidth = 1.2; ctx.stroke();
+        ctx.textBaseline = "top";
+        let cy = y + 13;
+        if (b.label) {
+          ctx.fillStyle = fg;
+          ctx.font = `800 11.5px ${uiFont}`;
+          ctx.fillText(b.label.toUpperCase(), x0 + 16, cy);
+          cy += 22;
+        }
+        ctx.fillStyle = "#12211f";
+        ctx.font = `500 14px ${uiFont}`;
+        b.lines.forEach(ln => { ctx.fillText(ln, x0 + 16, cy); cy += 21; });
+      } else if (b.type === "noteCard") {
+        roundRectPath(ctx, x0, y, contentW, b.h, 11);
+        ctx.fillStyle = "#f9fcfc"; ctx.fill();
+        ctx.strokeStyle = "#d2e2e0"; ctx.lineWidth = 1.2; ctx.stroke();
+        ctx.textBaseline = "top";
+        let ny = y + 13;
+        ctx.fillStyle = "#12211f";
+        ctx.font = `700 15px ${uiFont}`;
+        b.tLines.forEach(ln => { ctx.fillText(ln, x0 + 16, ny); ny += 21; });
+        if (b.badge && b.badgePal) {
+          ctx.font = `700 11px ${uiFont}`;
+          const bw = ctx.measureText(b.badge.toUpperCase()).width + 22;
+          drawPill(ctx, b.badge.toUpperCase(), x0 + contentW - 16 - bw, y + 12, b.badgePal.bg, b.badgePal.fg, b.badgePal.bd, `700 11px ${uiFont}`);
+        }
+        if (b.bLines.length) {
+          ny += 4;
+          ctx.fillStyle = "#2e4542";
+          ctx.font = `500 13.5px ${uiFont}`;
+          b.bLines.forEach(ln => { ctx.fillText(ln, x0 + 16, ny); ny += 20; });
+        }
+        if (b.meta) {
+          ctx.fillStyle = "#6c8480";
+          ctx.font = `600 11px ${uiFont}`;
+          ctx.fillText(b.meta, x0 + 16, ny + 4);
+        }
+      } else if (b.type === "table") {
+        ctx.save();
+        roundRectPath(ctx, x0, y, contentW, b.h, 11);
+        ctx.fillStyle = "#ffffff"; ctx.fill();
+        ctx.clip();
+
+        let ty = y;
+        if (b.headH) {
+          ctx.fillStyle = "rgba(232,226,192,0.55)";
+          ctx.fillRect(x0, ty, contentW, b.headH);
+          let cx = x0;
+          ctx.textBaseline = "middle";
+          ctx.fillStyle = "#12211f";
+          for (let c = 0; c < b.colCount; c++) {
+            drawFitText(ctx, (b.headers[c] || "").toUpperCase(), cx + 10, ty + b.headH / 2 - 6, b.colWidths[c] - 20, uiFont, 11, 9, 800);
+            cx += b.colWidths[c];
+          }
+          ctx.fillStyle = "#c9dad8";
+          ctx.fillRect(x0, ty + b.headH - 1.5, contentW, 1.5);
+          ty += b.headH;
+        }
+
+        b.rowLay.forEach((r, rIdx) => {
+          if (rIdx % 2 === 1) {
+            ctx.fillStyle = "#f2f8f7";
+            ctx.fillRect(x0, ty, contentW, r.h);
+          }
+          if (rIdx > 0) {
+            ctx.fillStyle = "#dce8e6";
+            ctx.fillRect(x0, ty, contentW, 1);
+          }
+          let cx = x0;
+          r.cells.forEach((cell, cIdx) => {
+            const cw = b.colWidths[cIdx];
+            if (cell.badge && cell.badgePal) {
+              drawPill(ctx, cell.badge, cx + 10, ty + r.h / 2 - 12, cell.badgePal.bg, cell.badgePal.fg, cell.badgePal.bd, `700 11px ${uiFont}`);
+            } else {
+              const ch = cell.lines.length * 19 + (cell.subLines.length ? cell.subLines.length * 16 + 2 : 0);
+              let ly = ty + (r.h - ch) / 2;
+              ctx.textBaseline = "top";
+              ctx.fillStyle = cell.color || "#12211f";
+              ctx.font = `${cell.bold ? 700 : 500} 13px ${uiFont}`;
+              cell.lines.forEach(ln => { ctx.fillText(ln, cx + 10, ly); ly += 19; });
+              if (cell.subLines.length) {
+                ly += 2;
+                ctx.fillStyle = "#556e6b";
+                ctx.font = `500 11.5px ${uiFont}`;
+                cell.subLines.forEach(ln => { ctx.fillText(ln, cx + 10, ly); ly += 16; });
+              }
+            }
+            cx += cw;
+          });
+          ty += r.h;
+        });
+        ctx.restore();
+
+        roundRectPath(ctx, x0, y, contentW, b.h, 11);
+        ctx.strokeStyle = "#cbdcd9"; ctx.lineWidth = 1.2; ctx.stroke();
+      }
+
+      y += b.h + gap;
+    }
+
+    const slug = titleText.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 48) || "card";
+    triggerCanvasPng(canvas, `MarketLens-${slug}.png`);
+  }
+
+  function makeMiniPngBtn(onClick, label) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "export-png-btn is-mini";
+    btn.dataset.autoPng = "1";
+    btn.title = `Download ${label || "card"} as high-res PNG`;
+    btn.innerHTML = `${PNG_ICON_SVG}<span>PNG</span>`;
+    btn.addEventListener("click", (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      onClick();
+    });
+    return btn;
+  }
+
+  function attachAutoPngButtons() {
+    // Skip Image Studio (already a live PNG generator)
+    if (/(^|\/)studio\.html/i.test(location.pathname)) return;
+
+    // 1. Section headers → export full section (heading + KPI strip + all grids/tables)
+    document.querySelectorAll("section > .section-head").forEach(head => {
+      if (head.dataset.pngBound) return;
+      head.dataset.pngBound = "1";
+      if (head.querySelector(".export-png-btn")) return;
+      const section = head.closest("section");
+      if (!section) return;
+      const title = cleanNodeText(head.querySelector("h2")) || "Market Snapshot";
+      const btn = makeMiniPngBtn(() => exportElementToPng(section, title), title);
+      const rightSpan = [...head.querySelectorAll(":scope > span")].pop();
+      if (rightSpan) {
+        rightSpan.classList.add("section-head-right");
+        rightSpan.appendChild(btn);
+      } else {
+        head.appendChild(btn);
+      }
+    });
+
+    // 2. Individual cards & table cards across all pages
+    const selectors = [
+      ".card",
+      ".table-card",
+      ".macro-card",
+      ".setup-card",
+      ".opt-card",
+      ".scenario-card",
+      ".target-chart-card",
+      ".sotd-mini-card",
+    ].join(", ");
+
+    document.querySelectorAll(selectors).forEach(card => {
+      if (card.dataset.pngBound) return;
+      card.dataset.pngBound = "1";
+      // Skip cards hidden or containing studio editor or already having a direct bespoke export button
+      if (card.hidden || card.closest("#studioControls") || card.closest(".studio-grid")) return;
+      if (card.id === "riskCalcCard" || card.classList.contains("val-stock-card")) return;
+
+      const directHeader = card.querySelector(":scope > .mini-kicker, :scope > .sotd-mini-head, :scope > .panel-title, :scope > .macro-top, :scope > .event-item-head");
+      // Skip if this card's own header already has a bespoke Save PNG button
+      if (directHeader && directHeader.querySelector(".export-png-btn")) return;
+      if (!directHeader && [...card.children].some(c => c.classList.contains("export-png-btn"))) return;
+      // Avoid double button on wrapper cards that only hold other cards
+      const innerCardCount = card.querySelectorAll(".card, .sotd-mini-card").length;
+      if (innerCardCount > 0 && !directHeader) return;
+
+      const guessTitle =
+        cleanNodeText(directHeader ? (directHeader.querySelector("span, strong") || directHeader) : null) ||
+        cleanNodeText(card.querySelector("h2, h3, strong")) ||
+        cleanNodeText(card.closest("section")?.querySelector(".section-head h2")) ||
+        "Snapshot";
+
+      const btn = makeMiniPngBtn(() => exportElementToPng(card, guessTitle), guessTitle);
+
+      if (directHeader) {
+        directHeader.classList.add("has-auto-png");
+        directHeader.appendChild(btn);
+      } else {
+        card.classList.add("has-corner-png");
+        btn.classList.add("is-corner");
+        card.appendChild(btn);
+      }
+    });
+  }
+
+  let _autoPngTimer = null;
+  function initAutoPngObserver() {
+    if (/(^|\/)studio\.html/i.test(location.pathname)) return;
+    const schedule = () => {
+      clearTimeout(_autoPngTimer);
+      _autoPngTimer = setTimeout(attachAutoPngButtons, 180);
+    };
+    schedule();
+    if (typeof MutationObserver !== "undefined" && document.body) {
+      const obs = new MutationObserver(schedule);
+      obs.observe(document.body, { childList: true, subtree: true });
+    }
+  }
+
   window.MarketLens = {
     mountTopbar,
     mountTickerTape,
@@ -2857,6 +3537,8 @@
     downloadValuationCardPng,
     downloadValuationSummaryPng,
     downloadStockOfTheDayPng,
+    exportElementToPng,
+    attachAutoPngButtons,
     renderCustomSocialCard,
     downloadAnalysisCardPng,
     downloadWeekSchedulePng,

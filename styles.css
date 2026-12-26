@@ -3880,3 +3880,56 @@ section[id] {
   line-height: 1.45;
   color: #12211f;
 }
+
+/* ── Auto-injected Mini PNG Buttons on All Grids & Cards ───────────────── */
+.export-png-btn.is-mini {
+  min-height: 26px;
+  padding: 3px 9px;
+  font-size: 11px;
+  font-weight: 700;
+  border-radius: 7px;
+  gap: 4px;
+  letter-spacing: 0.02em;
+  vertical-align: middle;
+  flex-shrink: 0;
+}
+
+.export-png-btn.is-mini svg {
+  width: 11px;
+  height: 11px;
+}
+
+.section-head-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.has-auto-png {
+  display: flex !important;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.has-auto-png > span:nth-child(2) {
+  margin-left: auto;
+}
+
+.has-auto-png > .badge {
+  margin-left: auto;
+}
+
+.has-corner-png {
+  position: relative;
+  padding-top: 38px !important;
+}
+
+.export-png-btn.is-corner {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  z-index: 2;
+}
