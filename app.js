@@ -1236,7 +1236,7 @@
     ctx.scale(scale, scale);
 
     // Background (#f4fafa)
-    ctx.fillStyle = "#f4fafa";
+    ctx.fillStyle = "#f6f9fe";
     ctx.fillRect(0, 0, W, H);
 
     // Branded Header & Footer
@@ -1259,7 +1259,7 @@
     ctx.clip();
 
     // Warm #e8e2c0 tint header strip
-    ctx.fillStyle = "rgba(232,226,192,0.52)";
+    ctx.fillStyle = "rgba(219, 234, 254, 0.78)";
     ctx.fillRect(pad, cardY, innerW, headStripH);
     ctx.fillStyle = "#d2e2e0";
     ctx.fillRect(pad, cardY + headStripH - 1, innerW, 1);
@@ -1328,7 +1328,7 @@
     let curY = cardY + headStripH;
     rowLayouts.forEach((r, idx) => {
       if (idx % 2 === 1) {
-        ctx.fillStyle = "#edf6f5";
+        ctx.fillStyle = "#f1f6fd";
         ctx.fillRect(pad + 6, curY, innerW - 6, r.h);
       }
       if (idx > 0) {
@@ -1392,7 +1392,7 @@
     const ctx = canvas.getContext("2d");
     ctx.scale(scale, scale);
 
-    ctx.fillStyle = "#f4fafa";
+    ctx.fillStyle = "#f6f9fe";
     ctx.fillRect(0, 0, W, H);
 
     // Branded Header & Footer
@@ -1516,7 +1516,7 @@
     const ctx = canvas.getContext("2d");
     ctx.scale(scale, scale);
 
-    ctx.fillStyle = "#f4fafa";
+    ctx.fillStyle = "#f6f9fe";
     ctx.fillRect(0, 0, W, H);
 
     const dateTxt = formatUtcDateOnly((meta && (meta.analysisUpdatedAtUtc || meta.newsUpdatedAtUtc || meta.updatedAtUtc)) || Date.now());
@@ -1550,7 +1550,7 @@
 
     // Table header
     const thY = cardY + cardHeadH;
-    ctx.fillStyle = "rgba(232,226,192,0.52)";
+    ctx.fillStyle = "rgba(219, 234, 254, 0.78)";
     ctx.fillRect(pad, thY, innerW, tblHeadH);
     ctx.fillStyle = "#d2e2e0";
     ctx.fillRect(pad, thY, innerW, 1);
@@ -1565,7 +1565,7 @@
     let curY = thY + tblHeadH;
     layouts.forEach((r, idx) => {
       if (idx % 2 === 1) {
-        ctx.fillStyle = "#edf6f5";
+        ctx.fillStyle = "#f1f6fd";
         ctx.fillRect(pad, curY, innerW, r.h);
       }
       if (idx > 0) {
@@ -1650,7 +1650,7 @@
     const ctx = canvas.getContext("2d");
     ctx.scale(scale, scale);
 
-    ctx.fillStyle = "#f4fafa";
+    ctx.fillStyle = "#f6f9fe";
     ctx.fillRect(0, 0, W, H);
 
     const dateTxt = formatUtcDateOnly((meta && (meta.analysisUpdatedAtUtc || meta.newsUpdatedAtUtc || meta.updatedAtUtc)) || Date.now());
@@ -1680,7 +1680,7 @@
     ctx.fillText(effTxt, W - pad - 26 - ctx.measureText(effTxt).width, cardY + cardHeadH / 2);
 
     const thY = cardY + cardHeadH;
-    ctx.fillStyle = "rgba(232,226,192,0.52)";
+    ctx.fillStyle = "rgba(219, 234, 254, 0.78)";
     ctx.fillRect(pad, thY, innerW, tblHeadH);
     ctx.fillStyle = "#d2e2e0";
     ctx.fillRect(pad, thY, innerW, 1);
@@ -1697,7 +1697,7 @@
     let curY = thY + tblHeadH;
     rows.forEach((r, idx) => {
       if (idx % 2 === 1) {
-        ctx.fillStyle = "#edf6f5";
+        ctx.fillStyle = "#f1f6fd";
         ctx.fillRect(pad, curY, innerW, r.h);
       }
       if (idx > 0) {
@@ -1740,59 +1740,55 @@
     ctx.clip();
 
     const hGrad = ctx.createLinearGradient(0, 0, W, 0);
-    hGrad.addColorStop(0, "#25e9bf");
-    hGrad.addColorStop(0.68, "#25e9bf");
-    hGrad.addColorStop(1, "#38d6d0");
+    hGrad.addColorStop(0, "#ffffff");
+    hGrad.addColorStop(0.46, "#f4f9ff");
+    hGrad.addColorStop(0.55, "#e0efff");
+    hGrad.addColorStop(0.76, "#60a5fa");
+    hGrad.addColorStop(1, "#2563eb");
     ctx.fillStyle = hGrad;
     ctx.fillRect(0, 0, W, topBarH);
 
-    // Translucent diagonal architectural bands on right
-    ctx.fillStyle = "rgba(18, 33, 31, 0.065)";
-    for (const ox of [W - 340, W - 210, W - 90]) {
+    // Glossy specular top highlight sheen
+    const hGloss = ctx.createLinearGradient(0, 0, 0, topBarH);
+    hGloss.addColorStop(0, "rgba(255, 255, 255, 0.78)");
+    hGloss.addColorStop(0.45, "rgba(255, 255, 255, 0.16)");
+    hGloss.addColorStop(0.49, "rgba(255, 255, 255, 0.0)");
+    hGloss.addColorStop(1, "rgba(255, 255, 255, 0.20)");
+    ctx.fillStyle = hGloss;
+    ctx.fillRect(0, 0, W, topBarH);
+
+    // Translucent diagonal glass streaks on right
+    ctx.fillStyle = "rgba(255, 255, 255, 0.28)";
+    for (const ox of [W - 350, W - 210, W - 88]) {
       ctx.beginPath();
       ctx.moveTo(ox, 0);
-      ctx.lineTo(ox + 58, 0);
-      ctx.lineTo(ox + 22, topBarH);
+      ctx.lineTo(ox + 56, 0);
+      ctx.lineTo(ox + 20, topBarH);
       ctx.lineTo(ox - 36, topBarH);
       ctx.closePath();
       ctx.fill();
     }
-    // Delicate sky-blue corner triangle
-    ctx.fillStyle = "rgba(60, 148, 231, 0.24)";
-    ctx.beginPath();
-    ctx.moveTo(W - 140, 0);
-    ctx.lineTo(W, 0);
-    ctx.lineTo(W, topBarH);
-    ctx.closePath();
-    ctx.fill();
-
-    // Fine dot-grid accent
-    ctx.fillStyle = "rgba(18, 33, 31, 0.14)";
-    for (let dx = 0; dx < 5; dx++) {
-      for (let dy = 0; dy < 3; dy++) {
-        ctx.beginPath();
-        ctx.arc(W - 395 + dx * 12, 19 + dy * 14, 1.5, 0, Math.PI * 2);
-        ctx.fill();
-      }
-    }
     ctx.restore();
 
-    // Crisp bottom accent rule with colored segments
-    ctx.fillStyle = "#12211f";
+    // Crisp bottom bevel rule (#93c5fd -> #2563eb -> #0f2557)
+    ctx.fillStyle = "#93c5fd";
     ctx.fillRect(0, topBarH - 3, W, 3);
-    ctx.fillStyle = "#3c94e7";
-    ctx.fillRect(W - 220, topBarH - 3, 140, 3);
-    ctx.fillStyle = "#e8e2c0";
-    ctx.fillRect(W - 80, topBarH - 3, 80, 3);
+    ctx.fillStyle = "#2563eb";
+    ctx.fillRect(W * 0.56, topBarH - 3, W * 0.30, 3);
+    ctx.fillStyle = "#0f2557";
+    ctx.fillRect(W * 0.86, topBarH - 3, W * 0.14, 3);
 
-    // Custom MarketLens Lens + Sparkline vector emblem inside #12211f badge
+    // Custom MarketLens Lens + Sparkline vector emblem inside Navy->Royal badge
     roundRectPath(ctx, pad, 14, 38, 38, 10);
-    ctx.fillStyle = "#12211f";
+    const mGrad = ctx.createLinearGradient(pad, 14, pad + 38, 52);
+    mGrad.addColorStop(0, "#0f2557");
+    mGrad.addColorStop(1, "#2563eb");
+    ctx.fillStyle = mGrad;
     ctx.fill();
     ctx.save();
     ctx.translate(pad + 6, 20);
     ctx.scale(0.65, 0.65);
-    ctx.strokeStyle = "#25e9bf";
+    ctx.strokeStyle = "#ffffff";
     ctx.lineWidth = 3.6;
     ctx.lineCap = "round";
     ctx.lineJoin = "round";
@@ -1831,9 +1827,9 @@
         const bw = dw + 28;
         const bx = W - pad - bw;
         roundRectPath(ctx, bx, 18, bw, 30, 15);
-        ctx.fillStyle = "#12211f";
+        ctx.fillStyle = "#0f2557";
         ctx.fill();
-        ctx.fillStyle = "#25e9bf";
+        ctx.fillStyle = "#e0f2fe";
         ctx.fillText(dateStr, bx + 14, 33.5);
       }
     }
@@ -1846,13 +1842,23 @@
     ctx.clip();
 
     const fGrad = ctx.createLinearGradient(0, footY, W, footY);
-    fGrad.addColorStop(0, "#25e9bf");
-    fGrad.addColorStop(0.7, "#25e9bf");
-    fGrad.addColorStop(1, "#38d6d0");
+    fGrad.addColorStop(0, "#ffffff");
+    fGrad.addColorStop(0.50, "#f4f9ff");
+    fGrad.addColorStop(0.60, "#dbeafe");
+    fGrad.addColorStop(0.80, "#60a5fa");
+    fGrad.addColorStop(1, "#2563eb");
     ctx.fillStyle = fGrad;
     ctx.fillRect(0, footY, W, footerH);
 
-    ctx.fillStyle = "rgba(18, 33, 31, 0.065)";
+    const fGloss = ctx.createLinearGradient(0, footY, 0, H);
+    fGloss.addColorStop(0, "rgba(255, 255, 255, 0.72)");
+    fGloss.addColorStop(0.45, "rgba(255, 255, 255, 0.14)");
+    fGloss.addColorStop(0.49, "rgba(255, 255, 255, 0.0)");
+    fGloss.addColorStop(1, "rgba(255, 255, 255, 0.18)");
+    ctx.fillStyle = fGloss;
+    ctx.fillRect(0, footY, W, footerH);
+
+    ctx.fillStyle = "rgba(255, 255, 255, 0.26)";
     for (const ox of [W - 260, W - 150, W - 55]) {
       ctx.beginPath();
       ctx.moveTo(ox, footY);
@@ -1862,23 +1868,16 @@
       ctx.closePath();
       ctx.fill();
     }
-    ctx.fillStyle = "rgba(60, 148, 231, 0.22)";
-    ctx.beginPath();
-    ctx.moveTo(W - 95, footY);
-    ctx.lineTo(W, footY);
-    ctx.lineTo(W, H);
-    ctx.closePath();
-    ctx.fill();
     ctx.restore();
 
-    ctx.fillStyle = "#12211f";
+    ctx.fillStyle = "#93c5fd";
     ctx.fillRect(0, footY, W, 3);
-    ctx.fillStyle = "#e8e2c0";
-    ctx.fillRect(0, footY, 120, 3);
-    ctx.fillStyle = "#3c94e7";
-    ctx.fillRect(120, footY, 90, 3);
+    ctx.fillStyle = "#0f2557";
+    ctx.fillRect(0, footY, W * 0.18, 3);
+    ctx.fillStyle = "#2563eb";
+    ctx.fillRect(W * 0.18, footY, W * 0.34, 3);
 
-    ctx.fillStyle = "#12211f";
+    ctx.fillStyle = "#0b1c36";
     ctx.textBaseline = "middle";
     ctx.font = "700 14.5px Inter, Roboto, -apple-system, Segoe UI, sans-serif";
     ctx.fillText("Informational market analysis only — not financial advice.", pad, footY + footerH / 2 + 1);
@@ -1887,12 +1886,9 @@
     ctx.font = "700 12.5px Inter, Roboto, -apple-system, Segoe UI, sans-serif";
     const sw = ctx.measureText(sigTxt).width + 24;
     roundRectPath(ctx, W - pad - sw, footY + 18, sw, 26, 13);
-    ctx.fillStyle = "rgba(18, 33, 31, 0.12)";
+    ctx.fillStyle = "#0f2557";
     ctx.fill();
-    ctx.strokeStyle = "rgba(18, 33, 31, 0.22)";
-    ctx.lineWidth = 1;
-    ctx.stroke();
-    ctx.fillStyle = "#12211f";
+    ctx.fillStyle = "#e0f2fe";
     ctx.fillText(sigTxt, W - pad - sw + 12, footY + 31.5);
   }
 
@@ -1914,7 +1910,7 @@
     const ctx = canvas.getContext("2d");
     ctx.scale(scale, scale);
 
-    ctx.fillStyle = "#f4fafa";
+    ctx.fillStyle = "#f6f9fe";
     ctx.fillRect(0, 0, W, H);
     const utcTxt = formatUtcLabel((meta && (meta.analysisUpdatedAtUtc || meta.newsUpdatedAtUtc || meta.updatedAtUtc)) || Date.now());
     drawBrandHeaderFooter(ctx, W, H, pad, "MarketLens · Macro & Fed Backdrop", utcTxt);
@@ -1956,7 +1952,7 @@
     ctx.save();
     roundRectPath(ctx, pad, cy, innerW, cardH, 16);
     ctx.clip();
-    ctx.fillStyle = "rgba(232,226,192,0.55)";
+    ctx.fillStyle = "rgba(219, 234, 254, 0.78)";
     ctx.fillRect(pad, cy, innerW, 56);
     ctx.fillStyle = "#d2e2e0";
     ctx.fillRect(pad, cy + 55, innerW, 1);
@@ -2018,7 +2014,7 @@
     const ctx = canvas.getContext("2d");
     ctx.scale(scale, scale);
 
-    ctx.fillStyle = "#f4fafa";
+    ctx.fillStyle = "#f6f9fe";
     ctx.fillRect(0, 0, W, H);
     const utcTxt = formatUtcLabel((meta && (meta.analysisUpdatedAtUtc || meta.newsUpdatedAtUtc || meta.updatedAtUtc)) || Date.now());
     drawBrandHeaderFooter(ctx, W, H, pad, "MarketLens · Earnings Calendar", utcTxt);
@@ -2043,7 +2039,7 @@
 
     let y = cardY + cardPadTop;
     const drawSectionHeader = (title) => {
-      ctx.fillStyle = "rgba(232,226,192,0.52)";
+      ctx.fillStyle = "rgba(219, 234, 254, 0.78)";
       ctx.fillRect(pad, y, innerW, sectionHeadH);
       ctx.fillStyle = "#d2e2e0";
       ctx.fillRect(pad, y, innerW, 1);
@@ -2058,7 +2054,7 @@
     if (curLay.length) {
       drawSectionHeader("THIS WEEK'S REPORTS");
       curLay.forEach((c, idx) => {
-        if (idx % 2 === 1) { ctx.fillStyle = "#edf6f5"; ctx.fillRect(pad, y, innerW, c.h); }
+        if (idx % 2 === 1) { ctx.fillStyle = "#f1f6fd"; ctx.fillRect(pad, y, innerW, c.h); }
         if (idx > 0) { ctx.fillStyle = "#d2e2e0"; ctx.fillRect(pad, y, innerW, 1); }
         ctx.fillStyle = "#12211f"; ctx.textBaseline = "top";
         ctx.font = "700 15.5px Inter, -apple-system, Segoe UI, sans-serif";
@@ -2077,7 +2073,7 @@
     if (recLay.length) {
       drawSectionHeader("JUST REPORTED · REACTIONS");
       recLay.forEach((r, idx) => {
-        if (idx % 2 === 1) { ctx.fillStyle = "#edf6f5"; ctx.fillRect(pad, y, innerW, r.h); }
+        if (idx % 2 === 1) { ctx.fillStyle = "#f1f6fd"; ctx.fillRect(pad, y, innerW, r.h); }
         if (idx > 0) { ctx.fillStyle = "#d2e2e0"; ctx.fillRect(pad, y, innerW, 1); }
         ctx.fillStyle = "#12211f"; ctx.textBaseline = "top";
         ctx.font = "800 16px 'JetBrains Mono', ui-monospace, Menlo, monospace";
@@ -2096,7 +2092,7 @@
     if (up.length) {
       drawSectionHeader("UPCOMING WATCHLIST EARNINGS");
       up.forEach((u, idx) => {
-        if (idx % 2 === 1) { ctx.fillStyle = "#edf6f5"; ctx.fillRect(pad, y, innerW, upRowH); }
+        if (idx % 2 === 1) { ctx.fillStyle = "#f1f6fd"; ctx.fillRect(pad, y, innerW, upRowH); }
         if (idx > 0) { ctx.fillStyle = "#d2e2e0"; ctx.fillRect(pad, y, innerW, 1); }
         ctx.textBaseline = "middle";
         ctx.fillStyle = "#12211f";
@@ -2140,7 +2136,7 @@
     const ctx = canvas.getContext("2d");
     ctx.scale(scale, scale);
 
-    ctx.fillStyle = "#f4fafa";
+    ctx.fillStyle = "#f6f9fe";
     ctx.fillRect(0, 0, W, H);
     const utcTxt = formatUtcLabel((meta && (meta.analysisUpdatedAtUtc || meta.newsUpdatedAtUtc || meta.updatedAtUtc)) || Date.now());
     drawBrandHeaderFooter(ctx, W, H, pad, "MarketLens · Top Movers & Losers", utcTxt);
@@ -2178,7 +2174,7 @@
       y += sectionHeadH;
 
       list.forEach((x, idx) => {
-        if (idx % 2 === 1) { ctx.fillStyle = "#edf6f5"; ctx.fillRect(pad, y, innerW, x.h); }
+        if (idx % 2 === 1) { ctx.fillStyle = "#f1f6fd"; ctx.fillRect(pad, y, innerW, x.h); }
         if (idx > 0) { ctx.fillStyle = "#d2e2e0"; ctx.fillRect(pad, y, innerW, 1); }
         ctx.textBaseline = "top";
         ctx.fillStyle = "#12211f";
@@ -2255,7 +2251,7 @@
       const ctx = canvas.getContext("2d");
       ctx.scale(scale, scale);
 
-      ctx.fillStyle = "#f4fafa";
+      ctx.fillStyle = "#f6f9fe";
       ctx.fillRect(0, 0, W, H);
       const utcTxt = formatUtcLabel((meta && (meta.analysisUpdatedAtUtc || meta.newsUpdatedAtUtc || meta.updatedAtUtc)) || Date.now());
       drawBrandHeaderFooter(ctx, W, H, pad, `MarketLens · ${ticker.symbol} Chart`, utcTxt);
@@ -2268,7 +2264,7 @@
       ctx.save();
       roundRectPath(ctx, pad, cardY, innerW, cardH, 16);
       ctx.clip();
-      ctx.fillStyle = "rgba(232,226,192,0.52)";
+      ctx.fillStyle = "rgba(219, 234, 254, 0.78)";
       ctx.fillRect(pad, cardY, innerW, headH);
       ctx.fillStyle = "#d2e2e0";
       ctx.fillRect(pad, cardY + headH - 1, innerW, 1);
@@ -2299,7 +2295,7 @@
 
       // Bottom technical strip
       const sy = cardY + headH + chartDrawH + 24;
-      ctx.fillStyle = "#edf6f5";
+      ctx.fillStyle = "#f1f6fd";
       ctx.fillRect(pad + 1, sy, innerW - 2, stripH - 1);
       ctx.fillStyle = "#d2e2e0";
       ctx.fillRect(pad, sy, innerW, 1);
@@ -2376,7 +2372,7 @@
     const ctx = canvas.getContext("2d");
     ctx.scale(scale, scale);
 
-    ctx.fillStyle = "#f4fafa";
+    ctx.fillStyle = "#f6f9fe";
     ctx.fillRect(0, 0, W, H);
     const tag = filterLabel && filterLabel !== "all" ? filterLabel : `All ${rows.length}`;
     const utcTxt = formatUtcDateOnly(asOf || (meta && meta.updatedAtUtc) || Date.now());
@@ -2401,7 +2397,7 @@
     ctx.fillText(rightNote, W - pad - 20 - ctx.measureText(rightNote).width, cardY + cardHeadH / 2);
 
     const thY = cardY + cardHeadH;
-    ctx.fillStyle = "rgba(232,226,192,0.55)";
+    ctx.fillStyle = "rgba(219, 234, 254, 0.78)";
     ctx.fillRect(pad, thY, innerW, tblHeadH);
     ctx.fillStyle = "#d2e2e0";
     ctx.fillRect(pad, thY, innerW, 1);
@@ -2416,7 +2412,7 @@
     layouts.forEach((r, idx) => {
       const isUnder = r.status === "Undervalued";
       const isGroupStart = idx > 0 && layouts[idx - 1].status !== r.status;
-      if (idx % 2 === 1) { ctx.fillStyle = "#f2f8f7"; ctx.fillRect(pad, y, innerW, r.h); }
+      if (idx % 2 === 1) { ctx.fillStyle = "#f3f8ff"; ctx.fillRect(pad, y, innerW, r.h); }
       if (idx > 0) {
         ctx.fillStyle = isGroupStart ? "#b6cbc8" : "#d2e2e0";
         ctx.fillRect(pad, y, innerW, isGroupStart ? 2 : 1);
@@ -2526,7 +2522,7 @@
     const ctx = canvas.getContext("2d");
     ctx.scale(scale, scale);
 
-    ctx.fillStyle = "#f4fafa";
+    ctx.fillStyle = "#f6f9fe";
     ctx.fillRect(0, 0, W, H);
 
     const headerTitle = String(cfg.headerTitle || "MarketLens · Market Note").trim();
@@ -2698,7 +2694,7 @@
     const ctx = canvas.getContext("2d");
     ctx.scale(scale, scale);
 
-    ctx.fillStyle = "#f4fafa";
+    ctx.fillStyle = "#f6f9fe";
     ctx.fillRect(0, 0, W, H);
     drawBrandHeaderFooter(ctx, W, H, pad, `MarketLens · Stock of the Day (${sotd.symbol})`, formatUtcDateOnly((meta && meta.updatedAtUtc) || Date.now()));
 
@@ -2711,8 +2707,8 @@
     roundRectPath(ctx, pad, cardY, innerW, cardH, 16);
     ctx.clip();
     const hg = ctx.createLinearGradient(pad, 0, W - pad, 0);
-    hg.addColorStop(0, "rgba(232,226,192,0.75)");
-    hg.addColorStop(1, "rgba(37,233,191,0.18)");
+    hg.addColorStop(0, "#ffffff");
+    hg.addColorStop(1, "rgba(219,234,254,0.85)");
     ctx.fillStyle = hg;
     ctx.fillRect(pad, cardY, innerW, headBandH);
     ctx.fillStyle = "#0a7a60";
@@ -2722,7 +2718,7 @@
     ctx.textBaseline = "top";
     ctx.fillStyle = "#12211f";
     drawFitText(ctx, `${sotd.name} (${sotd.symbol})`, pad + innerPadX, cardY + 20, 620, uiFont, 28, 20, 800);
-    drawPill(ctx, "STOCK OF THE DAY", pad + innerPadX, cardY + 60, "#12211f", "#25e9bf", "#12211f", `700 11.5px ${uiFont}`);
+    drawPill(ctx, "STOCK OF THE DAY", pad + innerPadX, cardY + 60, "#0f2557", "#e0f2fe", "#0f2557", `700 11.5px ${uiFont}`);
     drawPill(ctx, (sotd.moat || "WIDE MOAT").toUpperCase(), pad + innerPadX + 158, cardY + 60, "rgba(60,148,231,0.16)", "#1c6ec0", "rgba(60,148,231,0.36)", `700 11.5px ${uiFont}`);
     drawPill(ctx, (sotd.verdict || "UNDERVALUED").toUpperCase(), pad + innerPadX + 270, cardY + 60, "rgba(10,122,96,0.14)", "#0a7a60", "rgba(10,122,96,0.32)", `700 11.5px ${uiFont}`);
 
@@ -2758,7 +2754,7 @@
       ctx.clip();
 
       // Tinted table header bar
-      ctx.fillStyle = "rgba(232,226,192,0.52)";
+      ctx.fillStyle = "rgba(219, 234, 254, 0.78)";
       ctx.fillRect(x, y, colW, tblHeaderH);
       ctx.fillStyle = "#12211f";
       ctx.font = `800 12.5px ${uiFont}`;
@@ -2776,7 +2772,7 @@
       let ry = y + tblHeaderH;
       rows.forEach((r, idx) => {
         if (idx % 2 === 1) {
-          ctx.fillStyle = "#f2f8f7";
+          ctx.fillStyle = "#f3f8ff";
           ctx.fillRect(x, ry, colW, r.h);
         }
         if (idx > 0) {
@@ -3196,7 +3192,7 @@
     const ctx = canvas.getContext("2d");
     ctx.scale(scale, scale);
 
-    ctx.fillStyle = "#f4fafa";
+    ctx.fillStyle = "#f6f9fe";
     ctx.fillRect(0, 0, W, H);
     const metaRef = (_cachedData && _cachedData.meta) || {};
     drawBrandHeaderFooter(ctx, W, H, pad, `MarketLens · ${titleText}`, metaRef.analysisUpdatedAtUtc || metaRef.newsUpdatedAtUtc || metaRef.updatedAtUtc || Date.now());
@@ -3210,7 +3206,7 @@
     ctx.save();
     roundRectPath(ctx, pad, cardY, innerW, bodyH, 16);
     ctx.clip();
-    ctx.fillStyle = "#25e9bf";
+    ctx.fillStyle = "#2563eb";
     ctx.fillRect(pad, cardY, 5, bodyH);
     ctx.restore();
 
@@ -3232,7 +3228,7 @@
         ctx.fillRect(x0, y + b.h - 4, contentW, 1.5);
       } else if (b.type === "kicker") {
         roundRectPath(ctx, x0, y, contentW, 34, 8);
-        ctx.fillStyle = "rgba(232,226,192,0.52)";
+        ctx.fillStyle = "rgba(219, 234, 254, 0.78)";
         ctx.fill();
         ctx.fillStyle = "#12211f";
         ctx.font = `800 12px ${uiFont}`;
@@ -3263,7 +3259,7 @@
           const col = i % b.cols, row = Math.floor(i / b.cols);
           const kx = x0 + col * (kw + kgap), ky = y + row * (b.kh + kgap);
           roundRectPath(ctx, kx, ky, kw, b.kh, 11);
-          ctx.fillStyle = "#f4fafa"; ctx.fill();
+          ctx.fillStyle = "#f6f9fe"; ctx.fill();
           ctx.strokeStyle = "#d2e2e0"; ctx.lineWidth = 1.2; ctx.stroke();
           ctx.textBaseline = "top";
           ctx.fillStyle = "#556e6b";
@@ -3367,7 +3363,7 @@
 
         let ty = y;
         if (b.headH) {
-          ctx.fillStyle = "rgba(232,226,192,0.55)";
+          ctx.fillStyle = "rgba(219, 234, 254, 0.78)";
           ctx.fillRect(x0, ty, contentW, b.headH);
           let cx = x0;
           ctx.textBaseline = "middle";
@@ -3383,7 +3379,7 @@
 
         b.rowLay.forEach((r, rIdx) => {
           if (rIdx % 2 === 1) {
-            ctx.fillStyle = "#f2f8f7";
+            ctx.fillStyle = "#f3f8ff";
             ctx.fillRect(x0, ty, contentW, r.h);
           }
           if (rIdx > 0) {

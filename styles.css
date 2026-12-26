@@ -3992,3 +3992,230 @@ section[id] {
   right: 12px;
   z-index: 2;
 }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   ACTIVE THEME: Half-White Shiny Glass Blue (Approved Option D)
+   Glossy white/ice left half -> diagonal specular sheen -> radiant blue right
+   ══════════════════════════════════════════════════════════════════════════ */
+:root {
+  --bg: #f6f9fe;
+  --bg-subtle: #f1f6fd;
+  --surface: #ffffff;
+  --surface-hover: #f3f8ff;
+  --nav-bg: rgba(248, 251, 255, 0.90);
+  --border: #cfe0f5;
+  --border-strong: #b6cde9;
+  --text: #0d1f3c;
+  --text-secondary: #3d5478;
+  --text-muted: #5f7699;
+  --text-faint: #849ab8;
+  --primary: #1d4ed8;
+  --primary-hover: #1e40af;
+  --primary-text: #1d4ed8;
+  --accent-text: #1d4ed8;
+  --primary-soft: rgba(37, 99, 235, 0.10);
+  --primary-border: rgba(37, 99, 235, 0.28);
+}
+
+body {
+  background: linear-gradient(180deg, #fafcff 0%, #f6f9fe 320px, #f2f7fd 100%);
+  color: #0d1f3c;
+}
+
+/* Glossy Half-White Shiny Header */
+.topbar {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.80) 0%, rgba(255, 255, 255, 0.16) 44%, rgba(255, 255, 255, 0.0) 48%, rgba(255, 255, 255, 0.22) 100%),
+    linear-gradient(110deg, transparent 0%, transparent 72%, rgba(255, 255, 255, 0.34) 72%, rgba(255, 255, 255, 0.34) 75.5%, transparent 75.5%, transparent 79.5%, rgba(255, 255, 255, 0.22) 79.5%, rgba(255, 255, 255, 0.22) 83%, transparent 83%),
+    linear-gradient(108deg, rgba(255, 255, 255, 0.98) 0%, rgba(244, 249, 255, 0.97) 52%, rgba(255, 255, 255, 0.62) 58%, rgba(186, 222, 255, 0.90) 65%, #60a5fa 82%, #2563eb 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.98),
+    inset 0 -1px 0 rgba(37, 99, 235, 0.18),
+    0 6px 22px rgba(37, 99, 235, 0.13);
+}
+
+.topbar::after {
+  background: linear-gradient(90deg, #93c5fd 0%, #93c5fd 56%, #2563eb 56%, #2563eb 86%, #0f2557 86%, #0f2557 100%);
+}
+
+.topbar .brand {
+  color: #0b1c36;
+}
+
+.topbar .brand-sub {
+  color: rgba(11, 28, 54, 0.68);
+}
+
+.topbar .brand-mark {
+  background: linear-gradient(135deg, #0f2557 0%, #2563eb 100%);
+  color: #ffffff;
+  box-shadow: 0 3px 10px rgba(37, 99, 235, 0.28);
+}
+
+.topbar .nav-link {
+  color: rgba(11, 28, 54, 0.72);
+}
+
+.topbar .nav-link:hover {
+  color: #0b1c36;
+}
+
+.topbar .nav-link.active {
+  color: #0f2557;
+  border-bottom-color: #1d4ed8;
+}
+
+.topbar .badge-green,
+.topbar .badge-amber,
+.topbar .badge-red {
+  background: #0f2557;
+  color: #e0f2fe;
+  border-color: rgba(255, 255, 255, 0.22);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 2px 8px rgba(15, 37, 87, 0.24);
+}
+
+.topbar .badge-amber { color: #fde68a; }
+.topbar .badge-red { color: #fecdd3; }
+
+.topbar .icon-btn,
+.topbar .cmd-trigger {
+  background: rgba(255, 255, 255, 0.86);
+  border-color: rgba(15, 37, 87, 0.16);
+  color: #0f2557;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.topbar .icon-btn:hover,
+.topbar .cmd-trigger:hover {
+  background: #ffffff;
+  border-color: #2563eb;
+}
+
+/* Subnav sticky rail */
+.subnav {
+  background: rgba(248, 251, 255, 0.92);
+  border-bottom: 1px solid #cfe0f5;
+  backdrop-filter: blur(12px);
+}
+
+/* Glossy Cards & KPIs */
+.card,
+.table-card,
+.chart-card,
+.macro-card,
+.setup-card,
+.opt-card,
+.scenario-card,
+.target-chart-card,
+.val-stock-card,
+.analysis-hero,
+.sotd-mini-card {
+  border-color: #cfe0f5;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.96),
+    0 6px 18px rgba(37, 99, 235, 0.06);
+}
+
+.kpi {
+  background: linear-gradient(180deg, #ffffff 0%, #f6faff 100%);
+  border-color: #cfe0f5;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    0 4px 12px rgba(37, 99, 235, 0.055);
+}
+
+/* Tinted Icy-Blue Table Headers & Zebra Rows */
+.compact-table thead th,
+.data-table thead th,
+.sotd-mini-head {
+  background: linear-gradient(90deg, #ffffff 0%, #eaf3ff 55%, #dbeafe 100%);
+  border-bottom-color: #c5d9ef;
+  color: #0d1f3c;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92);
+}
+
+.sotd-mini-table tr:nth-child(even) th,
+.sotd-mini-table tr:nth-child(even) td,
+.compact-table tbody tr:nth-child(even) {
+  background: #f3f8ff;
+}
+
+.sotd-mini-table th {
+  color: #3d5478;
+  border-right-color: #dbe8f8;
+}
+
+.sotd-mini-table tr + tr th,
+.sotd-mini-table tr + tr td {
+  border-top-color: #dce8f6;
+}
+
+.sotd-card .val-stock-head {
+  background: linear-gradient(90deg, #ffffff 0%, #eaf3ff 55%, #dbeafe 100%);
+  border-bottom: 1px solid #c5d9ef;
+}
+
+/* Active pills / segmented buttons */
+.pill.active,
+.cal-tab.active {
+  background: linear-gradient(135deg, #0f2557 0%, #2563eb 100%);
+  color: #ffffff;
+  border-color: #1d4ed8;
+}
+
+/* Transparent bold download icon in Navy/Blue */
+.export-png-btn:not(.studio-dl-btn),
+.export-png-btn.is-mini {
+  color: #0d1f3c;
+}
+
+.export-png-btn:not(.studio-dl-btn):hover,
+.export-png-btn.is-mini:hover {
+  background: rgba(37, 99, 235, 0.12);
+  color: #1d4ed8;
+}
+
+.studio-dl-btn {
+  background: linear-gradient(135deg, #0f2557 0%, #2563eb 100%);
+  border-color: #1d4ed8;
+  color: #ffffff;
+  box-shadow: 0 3px 10px rgba(37, 99, 235, 0.25);
+}
+
+/* Glossy Half-White Shiny Footer */
+.firm-footer {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.14) 44%, rgba(255, 255, 255, 0.0) 48%, rgba(255, 255, 255, 0.18) 100%),
+    linear-gradient(110deg, transparent 0%, transparent 74%, rgba(255, 255, 255, 0.30) 74%, rgba(255, 255, 255, 0.30) 78%, transparent 78%, transparent 82%, rgba(255, 255, 255, 0.20) 82%, rgba(255, 255, 255, 0.20) 86%, transparent 86%),
+    linear-gradient(108deg, rgba(255, 255, 255, 0.98) 0%, rgba(244, 249, 255, 0.97) 56%, rgba(255, 255, 255, 0.62) 62%, rgba(186, 222, 255, 0.90) 70%, #60a5fa 85%, #2563eb 100%);
+  color: #0b1c36;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 -4px 18px rgba(37, 99, 235, 0.08);
+}
+
+.firm-footer::before {
+  background: linear-gradient(90deg, #0f2557 0%, #0f2557 18%, #2563eb 18%, #2563eb 52%, #93c5fd 52%, #93c5fd 100%);
+}
+
+.firm-footer .brand-mark {
+  background: linear-gradient(135deg, #0f2557 0%, #2563eb 100%);
+  color: #ffffff;
+}
+
+.firm-footer h4,
+.firm-footer strong,
+.firm-footer a:hover {
+  color: #0b1c36;
+}
+
+.firm-footer p,
+.firm-footer a,
+.firm-footer-bottom {
+  color: rgba(11, 28, 54, 0.78);
+}
+
+.studio-canvas-frame {
+  background: #f6f9fe;
+  border-color: #cfe0f5;
+}
