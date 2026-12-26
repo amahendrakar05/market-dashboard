@@ -220,6 +220,7 @@
     const pages = [
       { group: "Pages", label: "News & Macro Calendar", meta: "index.html", action: () => location.href = "index.html" },
       { group: "Pages", label: "Hourly Market Analysis", meta: "analysis.html", action: () => location.href = "analysis.html" },
+      { group: "Pages", label: "Image Studio (Dynamic Card Generator)", meta: "studio.html", action: () => location.href = "studio.html" },
       { group: "Pages", label: "Stock Analysis & 14-Ticker Screener", meta: "stocks.html", action: () => location.href = "stocks.html" },
       { group: "Pages", label: "Interactive Charts & S/R Levels", meta: "ticker.html", action: () => location.href = "ticker.html" },
       { group: "Pages", label: "Options Playbook & Volatility", meta: "options.html", action: () => location.href = "options.html" },
@@ -468,6 +469,7 @@
           <a href="ticker.html" class="nav-link ${activePage === "ticker" ? "active" : ""}">Charts</a>
           <a href="options.html" class="nav-link ${activePage === "options" ? "active" : ""}">Options</a>
           <a href="analysis.html" class="nav-link ${activePage === "analysis" ? "active" : ""}">Analysis</a>
+          <a href="studio.html" class="nav-link ${activePage === "studio" ? "active" : ""}">Studio</a>
         </nav>
         <div class="nav-right">
           <button type="button" class="cmd-trigger" id="cmdOpenBtn" aria-label="Quick search">
@@ -517,6 +519,7 @@
           <h4>Platform</h4>
           <a href="index.html">Markets &amp; Macro</a>
           <a href="analysis.html">Hourly Analysis</a>
+          <a href="studio.html">Image Studio</a>
           <a href="stocks.html">Equities &amp; Screener</a>
           <a href="ticker.html">Interactive Charts</a>
           <a href="options.html">Options Playbook</a>
@@ -2455,6 +2458,169 @@
     triggerCanvasPng(canvas, `MarketLens-Valuation-Summary-${fileTag}.png`);
   }
 
+  function renderCustomSocialCard(canvas, cfg) {
+    if (!canvas) return;
+    const preset = cfg.preset || "auto";
+    const W = preset === "auto" ? 1200 : 1080;
+    const pad = 44;
+    const innerW = W - pad * 2;
+    const uiFont = "Inter, Roboto, -apple-system, Segoe UI, sans-serif";
+    const topBarH = 68;
+    const footerH = 62;
+
+    const mCtx = document.createElement("canvas").getContext("2d");
+
+    const headline = String(cfg.headline || "").trim();
+    const bodyRaw = String(cfg.body || "").replace(/\r\n/g, "\n");
+    const paragraphs = bodyRaw.split("\n");
+    const kpis = (cfg.kpis || []).filter(k => (k.lbl || "").trim() || (k.val || "").trim()).slice(0, 4);
+
+    const headPx = preset === "auto" ? 34 : 36;
+    const headLineH = headPx + 9;
+    mCtx.font = `800 ${headPx}px ${uiFont}`;
+    const headLines = headline ? wrapCanvasLines(mCtx, headline, innerW - 60) : [];
+
+    const bodyPx = preset === "auto" ? 19.5 : 21;
+    const bodyLineH = bodyPx + 10;
+    mCtx.font = `500 ${bodyPx}px ${uiFont}`;
+    const bodyBlocks = [];
+    for (const rawLine of paragraphs) {
+      const trimmed = rawLine.trim();
+      if (!trimmed) {
+        bodyBlocks.push({ type: "spacer", h: 12 });
+        continue;
+      }
+      const isBullet = /^([•\-*]\s+|\d+\.\s+)/.test(trimmed);
+      const clean = isBullet ? trimmed.replace(/^([•\-*]\s+|\d+\.\s+)/, "") : trimmed;
+      const lines = wrapCanvasLines(mCtx, clean, innerW - (isBullet ? 88 : 60));
+      bodyBlocks.push({ type: isBullet ? "bullet" : "text", lines, h: lines.length * bodyLineH + (isBullet ? 8 : 6) });
+    }
+
+    const tagText = String(cfg.tag || "").trim();
+    const pillRowH = tagText ? 46 : 12;
+    const headH = headLines.length ? headLines.length * headLineH + 14 : 0;
+    const bodyH = bodyBlocks.reduce((s, b) => s + b.h, 0);
+    const kpiH = kpis.length ? 96 : 0;
+    const cardPadTop = 26, cardPadBot = 28;
+    const contentH = cardPadTop + pillRowH + headH + bodyH + cardPadBot;
+    const minH = preset === "square" ? 1080 : (preset === "portrait" ? 1350 : 0);
+    const autoH = topBarH + 28 + contentH + (kpiH ? 18 + kpiH : 0) + 28 + footerH;
+    const H = Math.max(minH, autoH);
+    const cardH = kpiH ? Math.max(contentH, H - topBarH - footerH - 56 - kpiH - 18) : Math.max(contentH, H - topBarH - footerH - 56);
+
+    const scale = 2;
+    canvas.width = W * scale;
+    canvas.height = H * scale;
+    const ctx = canvas.getContext("2d");
+    ctx.scale(scale, scale);
+
+    ctx.fillStyle = "#f4fafa";
+    ctx.fillRect(0, 0, W, H);
+
+    const headerTitle = String(cfg.headerTitle || "MarketLens · Market Note").trim();
+    const dateTxt = formatUtcDateOnly(cfg.date || Date.now());
+    drawBrandHeaderFooter(ctx, W, H, pad, headerTitle, dateTxt);
+
+    // Override disclaimer text cleanly if customized
+    if (cfg.disclaimer !== undefined) {
+      const footY = H - footerH;
+      // Only redraw text area if different from default
+      const disc = String(cfg.disclaimer).trim();
+      if (disc !== "Informational market analysis only — not financial advice.") {
+        ctx.fillStyle = "#25e9bf";
+        ctx.fillRect(pad - 2, footY + 12, W - pad - 240, footerH - 22);
+        if (disc) {
+          ctx.fillStyle = "#12211f";
+          ctx.textBaseline = "middle";
+          drawFitText(ctx, disc, pad, footY + footerH / 2 + 1, W - pad - 260, uiFont, 14.5, 11, 700);
+        }
+      }
+    }
+
+    // Main Card
+    const cardY = topBarH + 28;
+    roundRectPath(ctx, pad, cardY, innerW, cardH, 16);
+    ctx.fillStyle = "#ffffff";
+    ctx.fill();
+    ctx.strokeStyle = "#d2e2e0";
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+
+    ctx.save();
+    roundRectPath(ctx, pad, cardY, innerW, cardH, 16);
+    ctx.clip();
+    const barColor = cfg.tagTone === "rose" ? "#c21f48" : (cfg.tagTone === "sky" ? "#3c94e7" : (cfg.tagTone === "cream" ? "#b6a34a" : (cfg.tagTone === "dark" ? "#12211f" : "#25e9bf")));
+    ctx.fillStyle = barColor;
+    ctx.fillRect(pad, cardY, 7, cardH);
+    ctx.restore();
+
+    let cy = cardY + cardPadTop;
+    if (tagText) {
+      const tones = {
+        mint: { bg: "rgba(37,233,191,0.22)", fg: "#0a7a60", bd: "rgba(10,122,96,0.34)" },
+        sky: { bg: "rgba(60,148,231,0.15)", fg: "#1c6ec0", bd: "rgba(60,148,231,0.38)" },
+        cream: { bg: "#e8e2c0", fg: "#12211f", bd: "rgba(182,169,108,0.52)" },
+        rose: { bg: "rgba(194,31,72,0.10)", fg: "#c21f48", bd: "rgba(194,31,72,0.30)" },
+        dark: { bg: "#12211f", fg: "#25e9bf", bd: "#12211f" },
+      };
+      const t = tones[cfg.tagTone] || tones.mint;
+      drawPill(ctx, tagText.toUpperCase(), pad + 30, cy, t.bg, t.fg, t.bd, `700 12.5px ${uiFont}`);
+      cy += 46;
+    }
+
+    if (headLines.length) {
+      ctx.fillStyle = "#12211f";
+      ctx.font = `800 ${headPx}px ${uiFont}`;
+      ctx.textBaseline = "top";
+      headLines.forEach(ln => { ctx.fillText(ln, pad + 30, cy); cy += headLineH; });
+      cy += 14;
+    }
+
+    // Center vertically only for empty short copy on fixed-ratio presets
+    for (const blk of bodyBlocks) {
+      if (blk.type === "spacer") {
+        cy += blk.h;
+        continue;
+      }
+      ctx.textBaseline = "top";
+      ctx.font = `500 ${bodyPx}px ${uiFont}`;
+      if (blk.type === "bullet") {
+        ctx.fillStyle = "#0a7a60";
+        ctx.beginPath();
+        ctx.arc(pad + 38, cy + bodyPx * 0.56, 4.2, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "#2e4542";
+        blk.lines.forEach(ln => { ctx.fillText(ln, pad + 56, cy); cy += bodyLineH; });
+        cy += 8;
+      } else {
+        ctx.fillStyle = "#2e4542";
+        blk.lines.forEach(ln => { ctx.fillText(ln, pad + 30, cy); cy += bodyLineH; });
+        cy += 6;
+      }
+    }
+
+    if (kpis.length) {
+      const gap = 12;
+      const kw = (innerW - gap * (kpis.length - 1)) / kpis.length;
+      const ky = cardY + cardH + 18;
+      kpis.forEach((k, i) => {
+        const kx = pad + i * (kw + gap);
+        roundRectPath(ctx, kx, ky, kw, kpiH, 12);
+        ctx.fillStyle = "#ffffff";
+        ctx.fill();
+        ctx.strokeStyle = "#d2e2e0";
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+        ctx.fillStyle = "#556e6b";
+        ctx.font = `700 11.5px ${uiFont}`;
+        ctx.textBaseline = "top";
+        drawFitText(ctx, (k.lbl || "").toUpperCase(), kx + 16, ky + 20, kw - 32, uiFont, 11.5, 9.5, 700);
+        ctx.fillStyle = "#12211f";
+        drawFitText(ctx, k.val || "—", kx + 16, ky + 46, kw - 32, uiFont, 21, 12, 800);
+      });
+    }
+  }
+
   window.MarketLens = {
     mountTopbar,
     mountTickerTape,
@@ -2462,9 +2628,11 @@
     openCommandPalette,
     loadDashboardData,
     formatUtcLabel,
+    formatUtcDateOnly,
     getLatestUpdatedMs,
     downloadValuationCardPng,
     downloadValuationSummaryPng,
+    renderCustomSocialCard,
     downloadAnalysisCardPng,
     downloadWeekSchedulePng,
     downloadRebalancingPng,

@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MarketLens — Image Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Roboto:wght@400;500;700;900&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header id="topbar"></header>
+
+  <main class="container" style="padding-top:22px;">
+    <div class="page-hero" style="margin-bottom:18px;">
+      <div>
+        <h1>Image Studio</h1>
+        <p>Type or paste any text below to generate a branded, 2× Retina PNG card ready for X, LinkedIn, Instagram, Discord, or WhatsApp.</p>
+      </div>
+      <div class="hero-actions">
+        <button type="button" class="btn" data-tpl="note">Market Note</button>
+        <button type="button" class="btn" data-tpl="thesis">Stock Thesis</button>
+        <button type="button" class="btn" data-tpl="alert">Breaking Alert</button>
+        <button type="button" class="btn" data-tpl="blank">Blank</button>
+      </div>
+    </div>
+
+    <div class="studio-grid">
+      <!-- Left: Open Text Editor -->
+      <section class="card" style="display:grid;gap:14px;">
+        <div class="studio-row-2">
+          <div class="studio-field">
+            <label for="stHeader">Header Title</label>
+            <input id="stHeader" type="text" value="MarketLens · Market Note" />
+          </div>
+          <div class="studio-field">
+            <label for="stDate">Date (Shown on Right)</label>
+            <input id="stDate" type="text" placeholder="Dec 26, 2026" />
+          </div>
+        </div>
+
+        <div class="studio-row-2">
+          <div class="studio-field">
+            <label for="stTag">Tag Pill</label>
+            <input id="stTag" type="text" value="MARKET BRIEF" placeholder="Optional pill label" />
+          </div>
+          <div class="studio-field">
+            <label for="stTone">Pill Color</label>
+            <select id="stTone">
+              <option value="mint">Mint / Bullish</option>
+              <option value="sky" selected>Sky / Info</option>
+              <option value="cream">Cream / Neutral</option>
+              <option value="rose">Rose / Risk</option>
+              <option value="dark">Obsidian / Bold</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="studio-field">
+          <label for="stHeadline">Headline</label>
+          <input id="stHeadline" type="text" value="Key Levels & Catalysts to Watch Heading Into Monday" />
+        </div>
+
+        <div class="studio-field">
+          <label for="stBody">Open Text Box (paragraphs or start lines with <code>-</code> for bullets)</label>
+          <textarea id="stBody" placeholder="Write or paste anything here...&#10;&#10;- Bullet point one&#10;- Bullet point two">U.S. equities enter the final week of 2026 with VIX back below 15 and resilient breadth across major sectors.
+
+- S&amp;P 500 closed at 7,430.93 (+0.71%) with Dow holding above 50,500
+- 10-year Treasury yield near 5.02%–5.04% remains the key valuation watchpoint
+- Watch AVGO, NVDA, TSLA, and QQQ key support/resistance pivots at Monday's open</textarea>
+        </div>
+
+        <div class="mini-kicker" style="margin-bottom:-6px;"><span>Optional KPI Strip (up to 4)</span><span>Leave blank to hide</span></div>
+        <div class="studio-row-2">
+          <div class="studio-field"><input id="k1l" type="text" value="S&amp;P 500" placeholder="Label 1" /><input id="k1v" type="text" value="7,430.93" placeholder="Value 1" /></div>
+          <div class="studio-field"><input id="k2l" type="text" value="NASDAQ" placeholder="Label 2" /><input id="k2v" type="text" value="25,187.15" placeholder="Value 2" /></div>
+          <div class="studio-field"><input id="k3l" type="text" value="VIX" placeholder="Label 3" /><input id="k3v" type="text" value="14.82" placeholder="Value 3" /></div>
+          <div class="studio-field"><input id="k4l" type="text" value="10Y YIELD" placeholder="Label 4" /><input id="k4v" type="text" value="5.04%" placeholder="Value 4" /></div>
+        </div>
+
+        <div class="studio-row-2">
+          <div class="studio-field">
+            <label for="stPreset">Image Size Preset</label>
+            <select id="stPreset">
+              <option value="auto" selected>Auto Landscape (1200w · X / LinkedIn)</option>
+              <option value="square">Square (1080×1080 · Instagram / Threads)</option>
+              <option value="portrait">Portrait (1080×1350 · Carousel / Mobile)</option>
+            </select>
+          </div>
+          <div class="studio-field">
+            <label for="stFile">Filename</label>
+            <input id="stFile" type="text" value="MarketLens-Custom-Card.png" />
+          </div>
+        </div>
+
+        <div class="studio-field">
+          <label for="stDisc">Footer Note</label>
+          <input id="stDisc" type="text" value="Informational market analysis only — not financial advice." />
+        </div>
+      </section>
+
+      <!-- Right: Live Canvas Preview & Export -->
+      <section class="studio-preview-wrap">
+        <div class="card" style="padding:16px;">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;">
+            <strong style="font-size:14.5px;">Live Preview (2× Retina PNG)</strong>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn" id="stCopyBtn">Copy Image</button>
+              <button type="button" class="export-png-btn" id="stDownloadBtn">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                <span>Download PNG</span>
+              </button>
+            </div>
+          </div>
+          <div class="studio-canvas-frame">
+            <canvas id="studioCanvas"></canvas>
+          </div>
+          <div class="cell-sub" id="stDims" style="margin-top:8px;text-align:right;">—</div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+  <script>
+    (async function () {
+      const ML = window.MarketLens;
+      const data = await ML.loadDashboardData();
+      const meta = (data && data.meta) || {};
+      ML.mountTopbar("studio", meta);
+
+      const $ = (id) => document.getElementById(id);
+      $("stDate").value = ML.formatUtcDateOnly(meta.analysisUpdatedAtUtc || meta.newsUpdatedAtUtc || meta.updatedAtUtc || Date.now());
+
+      const canvas = $("studioCanvas");
+      function draw() {
+        const cfg = {
+          headerTitle: $("stHeader").value,
+          date: $("stDate").value,
+          tag: $("stTag").value,
+          tagTone: $("stTone").value,
+          headline: $("stHeadline").value,
+          body: $("stBody").value,
+          preset: $("stPreset").value,
+          disclaimer: $("stDisc").value,
+          kpis: [
+            { lbl: $("k1l").value, val: $("k1v").value },
+            { lbl: $("k2l").value, val: $("k2v").value },
+            { lbl: $("k3l").value, val: $("k3v").value },
+            { lbl: $("k4l").value, val: $("k4v").value },
+          ],
+        };
+        ML.renderCustomSocialCard(canvas, cfg);
+        $("stDims").textContent = `Output: ${canvas.width} × ${canvas.height} px (2× PNG)`;
+      }
+
+      const TEMPLATES = {
+        note: {
+          header: "MarketLens · Market Note", tag: "MARKET BRIEF", tone: "sky",
+          headline: "Key Levels & Catalysts to Watch Heading Into Monday",
+          body: "U.S. equities enter the final week of 2026 with VIX back below 15 and resilient breadth across major sectors.\n\n- S&P 500 closed at 7,430.93 (+0.71%) with Dow holding above 50,500\n- 10-year Treasury yield near 5.02%–5.04% remains the key valuation watchpoint\n- Watch AVGO, NVDA, TSLA, and QQQ key support/resistance pivots at Monday's open",
+          kpis: [["S&P 500", "7,430.93"], ["NASDAQ", "25,187.15"], ["VIX", "14.82"], ["10Y YIELD", "5.04%"]],
+          file: "MarketLens-Market-Note.png",
+        },
+        thesis: {
+          header: "MarketLens · Equity Thesis", tag: "UNDERVALUED", tone: "mint",
+          headline: "Broadcom (AVGO) — Custom AI Silicon & Cash Conversion",
+          body: "Wide-moat semiconductor and infrastructure software leader benefiting from hyperscaler custom XPU ramps.\n\n- Q4 FY26 revenue jumped +97% YoY to $35.44B; non-GAAP EPS $3.91\n- Morningstar FVE $625.00 vs. Street consensus ~$500–$502\n- Key risk: hyperscaler AI CapEx digestion or export controls",
+          kpis: [["PRICE", "$400.96"], ["MARKET CAP", "~$1.88T"], ["M* FVE", "$625.00"], ["UPSIDE", "+55.9%"]],
+          file: "MarketLens-AVGO-Thesis.png",
+        },
+        alert: {
+          header: "MarketLens · Market Alert", tag: "KEY WATCH", tone: "rose",
+          headline: "10-Year Yield Near 5% Keeps Valuation Pressure on Growth",
+          body: "Sticky inflation prints and elevated rates remain the primary macro headwind heading into Q1 2027.\n\n- Verify live prices, options IV, and event dates before placing trades\n- Watch SPY / QQQ support zones on pullbacks rather than chasing gaps",
+          kpis: [["10Y YIELD", "5.04%"], ["FED RATE", "4.00–4.25%"], ["CORE PCE", "3.4% YoY"], ["NEXT FOMC", "Jan 26–27"]],
+          file: "MarketLens-Alert.png",
+        },
+        blank: {
+          header: "MarketLens · Research", tag: "", tone: "mint",
+          headline: "", body: "",
+          kpis: [["", ""], ["", ""], ["", ""], ["", ""]],
+          file: "MarketLens-Custom-Card.png",
+        },
+      };
+
+      document.querySelectorAll("[data-tpl]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const t = TEMPLATES[btn.dataset.tpl];
+          if (!t) return;
+          $("stHeader").value = t.header;
+          $("stTag").value = t.tag;
+          $("stTone").value = t.tone;
+          $("stHeadline").value = t.headline;
+          $("stBody").value = t.body;
+          $("stFile").value = t.file;
+          t.kpis.forEach(([l, v], i) => { $(`k${i + 1}l`).value = l; $(`k${i + 1}v`).value = v; });
+          draw();
+        });
+      });
+
+      document.querySelectorAll("input, textarea, select").forEach(el => {
+        el.addEventListener("input", draw);
+        el.addEventListener("change", draw);
+      });
+
+      $("stDownloadBtn").addEventListener("click", () => {
+        draw();
+        let name = ($("stFile").value || "MarketLens-Custom-Card.png").trim();
+        if (!name.toLowerCase().endsWith(".png")) name += ".png";
+        canvas.toBlob(blob => {
+          if (!blob) { ML.showToast("Could not export image."); return; }
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url; a.download = name;
+          document.body.appendChild(a); a.click(); a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 1500);
+          ML.showToast(`Saved ${name}`);
+        }, "image/png");
+      });
+
+      $("stCopyBtn").addEventListener("click", async () => {
+        draw();
+        try {
+          const blob = await new Promise(res => canvas.toBlob(res, "image/png"));
+          if (!blob || !window.ClipboardItem) throw new Error("unsupported");
+          await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
+          ML.showToast("Image copied to clipboard!");
+        } catch (_) {
+          ML.showToast("Copy blocked in this browser — use Download PNG.");
+        }
+      });
+
+      draw();
+    })();
+  </script>
+</body>
+</html>
