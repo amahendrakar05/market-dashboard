@@ -8,10 +8,10 @@
     "dteWindow": "Feb 23 \u2013 Mar 25, 2027",
     "sourceNote": "Automated refresh (14/14 tickers fetched on Dec 25, 2026 at 20:40 UTC). Daily OHLCV bars power 20/50/200-day SMAs, RSI(14), MACD, and pivot S/R levels. Live option quotes, Greeks, and IV Rank require a dedicated options feed and are explicitly marked Unavailable.",
     "updatedAtUtc": "2026-12-25T20:40:54Z",
-    "briefingUpdated": "Dec 26, 2026 \u00b7 03:36 UTC",
-    "newsUpdatedAtUtc": "2026-12-26T03:36:18Z",
+    "briefingUpdated": "Dec 26, 2026 \u00b7 10:41 UTC",
+    "newsUpdatedAtUtc": "2026-12-26T10:41:30Z",
     "newsSources": "CNBC, CNBC Markets, MarketWatch, Google News \u00b7 Markets, Google News \u00b7 Watchlist",
-    "analysisUpdatedAtUtc": "2026-12-26T03:36:18Z"
+    "analysisUpdatedAtUtc": "2026-12-26T10:41:30Z"
   },
   "macro": [
     {
@@ -14291,82 +14291,82 @@
     {
       "tag": "Markets",
       "badgeClass": "badge-blue",
-      "title": "N-able Stock: 3 Key Takeaways Investors Should Know",
-      "body": "Nasdaq",
-      "source": "Nasdaq",
-      "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOWUZxcUZFT05jNWJlMDJjanh4cjgyOGExZ1dGMW52ZXJwWGd6VEJtR1NKNlJhY1M4bHFZU2xRTmJHcWdqYkZ5MEl3X0tEWU5GT0F5aENLQnZBUjlkdDlDcDQ5VFU0alljc3pXQWNaRjJHSFNQUUFFUUxGcnpSbkRZXzZOOFE0QWFGM0E?oc=5",
-      "publishedAt": "2026-12-26T02:00:00Z",
-      "publishedLabel": "Dec 26 \u00b7 02:00 UTC"
-    },
-    {
-      "tag": "Markets",
-      "badgeClass": "badge-purple",
-      "title": "Kobeissi Letter: S&P 500 Overnight Returns Reach 14.2%, While Daytime Trading Loses 6.1%",
-      "body": "TradingView",
-      "source": "TradingView",
-      "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxQYWFXYW0wZEZNem1VaUFGM2Z3TTUtdnRyblZ4QllSVDA1TGZVRzZsRF9ibzl2MEJET0M5akZFNVAyVEtpMTM5NGRXTzVHQUF3aG5Ja3Jpc0Vfa2xuYlBzMlNRYnRRR1BmQ2tlTTFQLUpReHB0cmdlVEo4RWlTcE0zYnRfT1c2RnR0WTBUeWFjTlF6cmt4UG5peHlUTjBaS0UtWGh6Z0lwWHdmb01uZjA5d1BJSGFtZXE3LThkbEppNVo1aFhUMTZrbnJYREJiMmtlRVFHUnl6OXZYY0VYRWZoYw?oc=5",
-      "publishedAt": "2026-12-26T01:20:00Z",
-      "publishedLabel": "Dec 26 \u00b7 01:20 UTC"
-    },
-    {
-      "tag": "Markets",
-      "badgeClass": "badge-purple",
-      "title": "S&P 500 Opens Santa Claus Rally Window Higher After Three Straight Misses",
-      "body": "Startup Fortune",
-      "source": "Startup Fortune",
-      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOVDJVNzh4TU51V1FfUFIzOEpJeEZ4TmZJU2wtNHhUdktaQjZ0NFlEWnlsRF9zT1YtdzV5S2tDd3dQWmRWUGNkemsyYzFSenBxa0tRZHRFdEZCQ3J1bFQzSzY1S3k2OVo4QUVLRXhNVkgxVFRXa1EyelFSdHl1Q0xuN255djhkeUxydlpmX1ZTY21zSFBkTWoxMnIxZTAzVU5MOHc?oc=5",
-      "publishedAt": "2026-12-26T00:46:50Z",
-      "publishedLabel": "Dec 26 \u00b7 00:46 UTC"
-    },
-    {
-      "tag": "Markets",
-      "badgeClass": "badge-purple",
-      "title": "Trading the S&P 500",
-      "body": "Forex.com",
-      "source": "Forex.com",
-      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5vZ1ZZLTM5Y3l2N3RNNEZTMzRGTVFQVXJFRkZPc3VmNWk4dkx0ZEZyVzZMU09MQXBJU3Z5U1RROVYwUGtSa3E0NE1ueUZQNzBHb0VOYUNwZUhZMS1sb0FSYUU2TDJvWkpIX2FKRg?oc=5",
-      "publishedAt": "2026-12-26T00:23:45Z",
-      "publishedLabel": "Dec 26 \u00b7 00:23 UTC"
-    },
-    {
-      "tag": "Markets",
-      "badgeClass": "badge-purple",
-      "title": "This Equal-Weight S&P 500 ETF Received $16.5 Billion of New Investor Money in 2026. Should You Buy It in 2027?",
-      "body": "The Motley Fool",
-      "source": "The Motley Fool",
-      "url": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxNVXpFXzlpeHFjTUxEVC1RMS1VZ2U0TzZJZjlnTHRJX3h0eGZRZEh3TFI3b1NqRXJBUmN6T1RhcnpBTEh3MUVYZ3liYjRvVDJjcVNSaWFhdnRfQ3ZWeERXOVlZTEVqbW1ZTmRhM2JnT1ctLVBxUWJYYU1xdjVLQU84bnM3UE16MzdEQWxNT1Z3NG9LM3pIeWtzdHpfXzlURTU3aWN3NEM5bXpSbm9KWHB2S1REVDdZektyVUdlUHZRU0hLQmZsZTJPLURLRHRrandrejZQbTFNX3FHSFZRU3g4dzZkWEo1WGxjdGZHU0Vn?oc=5",
-      "publishedAt": "2026-12-25T23:30:01Z",
-      "publishedLabel": "Dec 25 \u00b7 23:30 UTC"
-    },
-    {
-      "tag": "Markets",
-      "badgeClass": "badge-blue",
-      "title": "Nasdaq EMEA Food, Beverage and (^NQEMEA4510N) Options Chain - Yahoo Finance",
-      "body": "Yahoo! Finance Canada",
-      "source": "Yahoo! Finance Canada",
-      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9VRm53UFdkSE5RWEhSaDkzbUIxOW5HM2JWRk1SMENaUkMteWRFVzRGYUtocGZqZkUtbmRoc25ZY2tYbllqT0pVcVprN2Q5XzRUNXRmeVhOdm9GeGVTMU5SdzQ5TFl0TElIWkE?oc=5",
-      "publishedAt": "2026-12-25T23:15:09Z",
-      "publishedLabel": "Dec 25 \u00b7 23:15 UTC"
+      "title": "Ericsson: Correct Downgrade, Looking At 2027-2028E (NASDAQ:ERIC)",
+      "body": "Seeking Alpha",
+      "source": "Seeking Alpha",
+      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNSHFndGkteFNKRGhkU1NIUDBrUFpNZ3h1ME9yQWp3c29iaXhxbEdaazdaNFBSOU5zdThjMWk4ZjdQUnZTekQzeGlEUXpwa0hUV1JNMVZvN3M2Zm1seklRU1hLLVdlNDZhWElrWVhNdm9RcDFnQnJZLVBzb1N6clhMN0xVQ0Jncjc0XzRCY05TdjBzX2s3X3pjd1IzV210R0p5QUNSNDRjMDloRWhB?oc=5",
+      "publishedAt": "2026-12-26T10:21:01Z",
+      "publishedLabel": "Dec 26 \u00b7 10:21 UTC"
     },
     {
       "tag": "Chips / AI",
       "badgeClass": "badge-purple",
-      "title": "How Investors Are Reacting To Broadcom (AVGO) AI Chip Growth",
-      "body": "Yahoo Finance",
-      "source": "Yahoo Finance",
-      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNM3lRQ0U4SFlrRWUzOU5KaGlDUG8tUHRiYkRuakRWNlhmLXd6eXhWNHh3emtUVl95QlhyT214ZFlybG5Jd2dPdXB1Z1JvQkx0Wm8zZDhYenlWZWhWQlJQdGR3T2Z0RzZ4UVVjcEhsWjhyNk9aV1pEMXVBSUp3WldZeUlreFd1Vm4zOU5zYlJ2S0dadjBqUy1iNmpQeGJYMWpo?oc=5",
-      "publishedAt": "2026-12-25T23:09:04Z",
-      "publishedLabel": "Dec 25 \u00b7 23:09 UTC"
+      "title": "Nvidia Stock: Wall Street Analysts Are Cutting Price Targets. Time to Sell?",
+      "body": "The Motley Fool",
+      "source": "The Motley Fool",
+      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOUS1xSjU5MGQ5U3c5Q1kwZGtXM3dHczNqUm1hY2xGOU5tVVBTdHl2clg0TnBORkp2bHRTcHhIcXlfc2FLdHFfTkxlYW1DVnc4eDlmSFprMWxZSVdfbE1oOEdsbnhRX0Y5WFg4NlFDbmh2NWJidi1HMzdFbHZxVnRGOWE3MzhJMnlyODN3UnZud1ZVOTlCN1NSc01nd1Rjc3lv?oc=5",
+      "publishedAt": "2026-12-26T10:12:01Z",
+      "publishedLabel": "Dec 26 \u00b7 10:12 UTC"
     },
     {
       "tag": "Markets",
       "badgeClass": "badge-blue",
-      "title": "Kaplan Fox Encourages Freedom Holding Corp. (NASDAQ: FRHC) Investors to Learn More About Their Legal Rights",
-      "body": "InsuranceNewsNet",
-      "source": "InsuranceNewsNet",
-      "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQTzNpdXhIbUZxZElpcVZrLVhfUVU3RFBEUWxRek5RLUt1bmZXMFRBellmb2RMNDkxWXRIMXdDOE5VUWhNSHItNlpLdTZtUUVQME1DV3U5UEFLY2tmZlV3anp2VENKaVpldjhVVWFPX1pqd18zcTAxYzhiN01keG8zY0w5YUw4MUN3QzMyU2lORkdsYzktbS1ZNm5Tek9rWnJsUHZRWHlKMjZRUkhsbllfNTZENHNUYU5feHZRTy1QQ1prNHhMVWxRVWhYSDlSX2RjUVlQZ3VGNno?oc=5",
-      "publishedAt": "2026-12-25T22:43:59Z",
-      "publishedLabel": "Dec 25 \u00b7 22:43 UTC"
+      "title": "NICE Ltd (NASDAQ:NICE): A Deeply Undervalued Value Stock With Decent Fundamentals",
+      "body": "ChartMill",
+      "source": "ChartMill",
+      "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQOFNHWlY0WHRtQ0h1UXN0OFhSUGxDb2hsMm5mWEprNC0zLWptR000S1JrYWFxSFlWaTM2dGhOLXIzdUxCX0REUURCWXpaWUtITmFLS0lnVWNLTVNhcjJVRFF2WXdNVVJ2T0ZYejNhVjVaMElROXJIaDBfRmpZaldTLV9HTllPcmpsY1FqbnVaZXVYZmJXTFhYRFg5SEdmT1pNcmRZdkxCdkR0cDdmZ3JDNENIblJ6ZHRsZE12MUE3MlFxbUNVVkVMcw?oc=5",
+      "publishedAt": "2026-12-26T10:10:39Z",
+      "publishedLabel": "Dec 26 \u00b7 10:10 UTC"
+    },
+    {
+      "tag": "Markets",
+      "badgeClass": "badge-blue",
+      "title": "The Stock Market Sounds an Alarm as Investors Get Bad News About President Trump\u2019s Economy",
+      "body": "The Globe and Mail",
+      "source": "The Globe and Mail",
+      "url": "https://news.google.com/rss/articles/CBMihwJBVV95cUxPS1Bsa3NpZ0dDX01JMk1vUG5DbjhYQlcxNlpxNFZhWG51ejYyckdGTkV5WHlXUVp4MkM3bGhtV0pxdzlzUkZoQk9DZExsN3hraE9VNzJLWThGV19tREFfYktIam81ZFhQUzVTS1MzTWRSdlVfdGE2WHBZVFFaaU1FVUxEU3FfaW83YTlXWXZxR1hudFZwelVudnFqQlFCd1ZwMWR4MDZETjlOODhkS0dsNGhMd2p4dnh6Z0cwSkpEOFIzRDZVTlNTdFZsbUxMdEFlcUNMMDZQdWYxSTFBb19QTjZNUWdaVmtpZ2gyaG1EUGstQ0VObURkWXJYa0NTdXNHNGY5SDJoWQ?oc=5",
+      "publishedAt": "2026-12-26T10:08:34Z",
+      "publishedLabel": "Dec 26 \u00b7 10:08 UTC"
+    },
+    {
+      "tag": "Chips / AI",
+      "badgeClass": "badge-purple",
+      "title": "Should You Forget Nvidia and Buy This Other AI Semiconductor Stock Instead?",
+      "body": "The Motley Fool",
+      "source": "The Motley Fool",
+      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQSC10THp2cWJhMkxQcDB1ZXRYWEpxcm0zQnQzVmFTMGtUQ3RmMjgtVHg0a1hBTl9pSC0wUktLUm9aeGFzaHQ3dlFiUGh2WHc3RmUyek5TeERRc2RpV2I4NnNhZmtXbmZ0R3hyXzRvUUQ4ckZxMkZFcXhLckhiVEFXOW9VQkxGc2h2aWwyb1dHajJ2emtQa3p6M0UwQmxNX3pySG1kNVo0STRwaXdOUWY1aTVUak05ekprdVE?oc=5",
+      "publishedAt": "2026-12-26T10:02:01Z",
+      "publishedLabel": "Dec 26 \u00b7 10:02 UTC"
+    },
+    {
+      "tag": "Markets",
+      "badgeClass": "badge-blue",
+      "title": "GIGACLOUD TECHNOLOGY INC - A (NASDAQ:GCT) Clears Minervini Trend Template With High-Growth Momentum",
+      "body": "ChartMill",
+      "source": "ChartMill",
+      "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxNS0M5cXREQjRMeW1DQjNlUWJKWXFMOUZmck12Q3Jzbk1zN2x2SVFoamZ5VlY3VFZPYXdCRnBkLWJKT1M3RlJjZFVFZ2hqc0tIWnk5bmZlSnNHN3VqMTVyeExIaFgxX19QZTRBSjBaYWZSNjRqTE5jUGprOTVvUURUbWc4V0Z6TXRuaXJJaVo3enM1TWZnaVdRcW1ENnZ2OF9CbjNRNWVSUE0xYTBpLVVXbmgwVmNXZEM1VmFpaFExczdveHBKNjdoTVVPV1hKT1hyT3pLc1hnZEh5bWN1b1ZtRQ?oc=5",
+      "publishedAt": "2026-12-26T10:01:51Z",
+      "publishedLabel": "Dec 26 \u00b7 10:01 UTC"
+    },
+    {
+      "tag": "Markets",
+      "badgeClass": "badge-blue",
+      "title": "Anthropic: Expensive Isn't Enough Without A Catalyst To Break It (NASDAQ:ANT)",
+      "body": "Seeking Alpha",
+      "source": "Seeking Alpha",
+      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNWFdnVV9EOXBMczUzcXpEOTBwcjlhbXI4V0F4dEVaNm5oYm9Dalo1UWFIc3JHZnhWbGpWZmppWDVnbDRuX3RhSDdJWm1oUTEwdl9GZUhPTGVFYzFyejdfbnhSZ2tRM3VTWGdhU2RfbFI2WF85TTB4MS0tZnhkbm54NjRyR3ItcVc1T25Ha05xd3NiLVhDYkZGSTgybVN6SXpRTXlwcExR?oc=5",
+      "publishedAt": "2026-12-26T09:46:04Z",
+      "publishedLabel": "Dec 26 \u00b7 09:46 UTC"
+    },
+    {
+      "tag": "Chips / AI",
+      "badgeClass": "badge-purple",
+      "title": "3 reasons why Nvidia stock could rise 63.7% and beat the S&P 500 in 2027",
+      "body": "Yahoo Finance UK",
+      "source": "Yahoo Finance UK",
+      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOZzNVNlV1TUc0Sm5mSWRUbnVpQnpObnpZWnBWeTczVnhENldCZXZlM1I4Y250b2gxajFNVldYZUhCU2xITDB4VEhmV0ROUkZxWDRqaFV3VHdhclloWTBhMVdiMzZjdTBXVm9rR0FyQjFFTUNReFdJaHgxdExqMy1ZQw?oc=5",
+      "publishedAt": "2026-12-26T09:45:00Z",
+      "publishedLabel": "Dec 26 \u00b7 09:45 UTC"
     }
   ],
   "playbook": {
@@ -14633,32 +14633,31 @@
     ]
   },
   "hourlyAnalysis": {
-    "updatedAtUtc": "2026-12-26T03:36:18Z",
-    "sentiment": "Mixed / Two-Way",
-    "sentimentClass": "badge-amber",
+    "updatedAtUtc": "2026-12-26T10:41:30Z",
+    "sentiment": "Constructive / Risk-On",
+    "sentimentClass": "badge-green",
     "sessionStatus": "Weekend \u00b7 Markets Closed",
-    "headline": "Hourly Brief (03:36 UTC): N-able Stock: 3 Key Takeaways Investors Should Know",
-    "summary": "As of Dec 26, 2026 \u00b7 03:36 UTC, weekend \u00b7 markets closed shows a mixed / two-way tone across 8 tracked headlines from CNBC, CNBC Markets, MarketWatch, Google News \u00b7 Markets. On the 14-ticker watchlist, technical breadth sits at 6 Bullish / 3 Neutral / 5 Bearish (SPY $740.23, QQQ $680.84, GLD $332.44). Lead driver this hour: N-able Stock: 3 Key Takeaways Investors Should Know.",
+    "headline": "Hourly Brief (10:41 UTC): Ericsson: Correct Downgrade, Looking At 2027-2028E (NASDAQ:ERIC)",
+    "summary": "As of Dec 26, 2026 \u00b7 10:41 UTC, weekend \u00b7 markets closed shows a constructive / risk-on tone across 8 tracked headlines from CNBC, CNBC Markets, MarketWatch, Google News \u00b7 Markets. On the 14-ticker watchlist, technical breadth sits at 6 Bullish / 3 Neutral / 5 Bearish (SPY $740.23, QQQ $680.84, GLD $332.44). Lead driver this hour: Ericsson: Correct Downgrade, Looking At 2027-2028E (NASDAQ:ERIC).",
     "takeaways": [
-      "Top story (Nasdaq): N-able Stock: 3 Key Takeaways Investors Should Know",
+      "Top story (Seeking Alpha): Ericsson: Correct Downgrade, Looking At 2027-2028E (NASDAQ:ERIC)",
       "Watchlist technical split: 6 Bullish, 3 Neutral/\u00b13x, 5 Bearish.",
-      "Index reference (Thu, Dec 24, 2026 (Holiday Fri, Dec 25)): S&P 500 7,430.93 (+0.71%) \u00b7 Nasdaq 25,187.15 (+0.63%) \u00b7 VIX 14.82 (\u22125.48%).",
-      "Most-mentioned watchlist tickers in this hour's news: AVGO."
+      "Index reference (Thu, Dec 24, 2026 (Holiday Fri, Dec 25)): S&P 500 7,430.93 (+0.71%) \u00b7 Nasdaq 25,187.15 (+0.63%) \u00b7 VIX 14.82 (\u22125.48%)."
     ],
     "themes": [
       {
         "name": "Markets",
-        "bias": "7 headlines",
+        "bias": "5 headlines",
         "badgeClass": "badge-blue",
-        "detail": "N-able Stock: 3 Key Takeaways Investors Should Know \u2014 Nasdaq",
-        "tickers": "AVGO"
+        "detail": "Ericsson: Correct Downgrade, Looking At 2027-2028E (NASDAQ:ERIC) \u2014 Seeking Alpha",
+        "tickers": "SPY, QQQ"
       },
       {
         "name": "Chips / AI",
-        "bias": "1 headline",
+        "bias": "3 headlines",
         "badgeClass": "badge-purple",
-        "detail": "How Investors Are Reacting To Broadcom (AVGO) AI Chip Growth \u2014 Yahoo Finance",
-        "tickers": "AVGO"
+        "detail": "Nvidia Stock: Wall Street Analysts Are Cutting Price Targets. Time to Sell? \u2014 The Motley Fool",
+        "tickers": "SPY, QQQ"
       }
     ],
     "watchNext": [
