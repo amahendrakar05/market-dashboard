@@ -280,8 +280,12 @@
         `;
 
         const valSec = document.getElementById("valuationSection");
-        const allVals = [...((data.valuations && data.valuations.undervalued) || []), ...((data.valuations && data.valuations.overvalued) || [])];
-        const vItem = allVals.find(v => v.symbol === t.symbol);
+        const scrVals = [...((data.sp500Screener && data.sp500Screener.undervalued) || []), ...((data.sp500Screener && data.sp500Screener.overvalued) || [])];
+        const oldVals = [...((data.valuations && data.valuations.undervalued) || []), ...((data.valuations && data.valuations.overvalued) || [])];
+        const vItem = scrVals.find(v => v.symbol === t.symbol) || oldVals.find(v => v.symbol === t.symbol);
+        const vAsOf = scrVals.some(v => v.symbol === t.symbol)
+          ? ((data.sp500Screener && data.sp500Screener.asOf) || "Dec 24, 2026")
+          : ((data.valuations && data.valuations.asOf) || "—");
         if (valSec && vItem) {
           const isUnder = vItem.status === "Undervalued";
           const mCR = String(vItem.catalystRisk || "").match(/Catalyst:\s*([\s\S]*?)\s*Risk:\s*([\s\S]*)$/i);
@@ -291,13 +295,13 @@
           valSec.innerHTML = `
             <div class="val-stock-head">
               <div class="val-stock-title">
-                <strong style="font-size:15px;color:var(--text);">Valuation &amp; Fundamentals (${ML.escapeHtml(data.valuations.asOf || "—")})</strong>
+                <strong style="font-size:15px;color:var(--text);">Valuation &amp; Fundamentals (${ML.escapeHtml(vAsOf)})</strong>
                 <span class="badge badge-blue">${ML.escapeHtml(vItem.moat || "—")}</span>
                 <span class="badge ${isUnder ? "badge-green" : "badge-red"}">${ML.escapeHtml(vItem.status)}</span>
               </div>
               <div class="val-stock-kpis">
                 <div class="val-kpi"><div class="lbl">Price</div><div class="val">${ML.escapeHtml(vItem.priceShort)}</div></div>
-                <div class="val-kpi"><div class="lbl">Market Cap</div><div class="val">${ML.escapeHtml(vItem.capShort)}</div></div>
+                ${vItem.range52w ? `<div class="val-kpi"><div class="lbl">52W Range</div><div class="val" style="font-size:12.5px;">${ML.escapeHtml(vItem.range52w)}</div></div>` : `<div class="val-kpi"><div class="lbl">Market Cap</div><div class="val">${ML.escapeHtml(vItem.capShort)}</div></div>`}
                 <div class="val-kpi"><div class="lbl">Implied Move</div><div class="val" style="color:${upColor};">${ML.escapeHtml(vItem.upsideShort)}</div></div>
                 <button type="button" class="export-png-btn" id="exportTickerValBtn" title="Download high-res PNG for social media">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
@@ -309,21 +313,23 @@
               <tbody>
                 <tr><th>Price, Cap &amp; Catalyst</th><td>${ML.escapeHtml(vItem.priceCapCatalyst)}</td></tr>
                 <tr><th>Fundamentals</th><td>${ML.escapeHtml(vItem.fundamentals)}</td></tr>
-                <tr><th>Multiples</th><td class="mono" style="font-size:12.2px;">${ML.escapeHtml(vItem.multiples)}</td></tr>
+                <tr><th>Multiples</th><td style="font-variant-numeric:tabular-nums;font-weight:500;">${ML.escapeHtml(vItem.multiples)}</td></tr>
                 <tr><th>Fair Value</th><td>${ML.escapeHtml(vItem.fairValue)}</td></tr>
                 ${mCR
                   ? `<tr><th><span class="badge badge-green">Catalyst</span></th><td>${ML.escapeHtml(mCR[1].trim())}</td></tr>
                      <tr><th><span class="badge badge-red">Risk</span></th><td>${ML.escapeHtml(mCR[2].trim())}</td></tr>`
                   : `<tr><th>Catalyst / Risk</th><td>${ML.escapeHtml(vItem.catalystRisk)}</td></tr>`
                 }
+                ${vItem.reconciliation ? `<tr><th>Reconciliation</th><td style="color:var(--text-secondary);">${ML.escapeHtml(vItem.reconciliation)}</td></tr>` : ""}
+                ${vItem.sourceAsOf ? `<tr><th>Source / As-Of</th><td class="cell-sub" style="font-weight:600;">${ML.escapeHtml(vItem.sourceAsOf)}</td></tr>` : ""}
               </tbody>
             </table>
             <div style="padding:9px 16px;text-align:right;font-size:12px;border-top:1px solid var(--border);background:var(--surface);">
-              <a href="stocks.html#valuation-breakdowns" style="color:var(--accent-text);font-weight:600;">View all 14 Valuation Breakdowns →</a>
+              <a href="stocks.html#valuation-breakdowns" style="color:var(--accent-text);font-weight:600;">View Full Valuation Screener →</a>
             </div>
           `;
           document.getElementById("exportTickerValBtn")?.addEventListener("click", () => {
-            ML.downloadValuationCardPng(vItem, data.valuations.asOf || "");
+            ML.downloadValuationCardPng(vItem, vAsOf);
           });
         } else if (valSec) {
           valSec.hidden = true;

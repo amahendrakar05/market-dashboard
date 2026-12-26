@@ -722,6 +722,11 @@ def main() -> int:
         "playbook",
         "valuations",
         "hourlyAnalysis",
+        "marketPulseDec26",
+        "valuationLandscape",
+        "sp500Screener",
+        "stockOfTheDay",
+        "factCheckAudit",
     ):
         if key in existing:
             new_data[key] = existing[key]

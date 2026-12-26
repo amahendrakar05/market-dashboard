@@ -16,10 +16,11 @@
     <div class="subnav-inner">
       <a href="#hourly-summary" class="subnav-link active">Hourly Summary</a>
       <a href="#market-pulse" class="subnav-link">Pulse KPIs</a>
+      <a href="#breadth-sectors" class="subnav-link">Breadth &amp; Policy</a>
       <a href="#key-themes" class="subnav-link">Key Themes</a>
       <a href="#watchlist-read" class="subnav-link">Watchlist Readout</a>
       <a href="#headline-digest" class="subnav-link">Headline Digest</a>
-      <a href="#watch-next" class="subnav-link">What to Watch</a>
+      <a href="#watch-next" class="subnav-link">Next Week &amp; Watch</a>
       <a href="stocks.html" class="subnav-link" style="margin-left:auto;color:var(--accent-text);">Equities →</a>
     </div>
   </nav>
@@ -27,6 +28,7 @@
   <main class="container" style="padding-top:20px;">
     <section id="hourly-summary"></section>
     <section id="market-pulse"></section>
+    <section id="breadth-sectors"></section>
     <section id="key-themes"></section>
     <section id="watchlist-read"></section>
     <section id="headline-digest"></section>
@@ -164,6 +166,73 @@
         </div>
       `;
 
+      /* 2b. Market Breadth, Sectors, Policy & Recent Corporate Flow (Dec 26 Snapshot) */
+      const mp = data.marketPulseDec26;
+      if (mp) {
+        const bTone = t => t === "green" ? "var(--green)" : (t === "blue" ? "var(--accent-text)" : "var(--amber)");
+        document.getElementById("breadth-sectors").innerHTML = `
+          <div class="section-head">
+            <h2>Market Breadth, Sector Moves &amp; Policy Catalysts</h2>
+            <span>${ML.escapeHtml(mp.sessionAnchor || mp.asOf || "")}</span>
+          </div>
+          <div class="kpi-strip" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-bottom:14px;">
+            ${(mp.breadthStats || []).map(b => `
+              <div class="kpi">
+                <div class="kpi-label">${ML.escapeHtml(b.label)}</div>
+                <div class="kpi-value num" style="font-size:17px;color:${bTone(b.tone)};">${ML.escapeHtml(b.value)}</div>
+              </div>
+            `).join("")}
+          </div>
+          <div class="intel-grid" style="margin-bottom:14px;">
+            <div class="card table-scroll">
+              <div class="mini-kicker"><span>Dec 24 Sector Performance</span><span>11 / 11 sectors positive</span></div>
+              <table class="compact-table">
+                <thead><tr><th>Sector</th><th>1D Chg</th><th>Driver</th></tr></thead>
+                <tbody>
+                  ${(mp.sectorMovesDec24 || []).map(s => `
+                    <tr>
+                      <td style="white-space:nowrap;"><strong>${ML.escapeHtml(s.sector)}</strong></td>
+                      <td class="num" style="color:var(--green);font-weight:800;white-space:nowrap;">${ML.escapeHtml(s.chg)}</td>
+                      <td>${ML.escapeHtml(s.note)}</td>
+                    </tr>
+                  `).join("")}
+                </tbody>
+              </table>
+            </div>
+            <div class="card table-scroll">
+              <div class="mini-kicker"><span>Recent Earnings &amp; Corporate Flow</span><span>Dec 16–24, 2026</span></div>
+              <table class="compact-table">
+                <thead><tr><th>Company</th><th>Event</th><th>Key Takeaway</th></tr></thead>
+                <tbody>
+                  ${(mp.recentEarningsFlow || []).map(e => `
+                    <tr>
+                      <td style="white-space:nowrap;"><strong>${ML.escapeHtml(e.entity)}</strong></td>
+                      <td style="white-space:nowrap;"><span class="badge ${e.badgeClass}">${ML.escapeHtml(e.type)}</span></td>
+                      <td>${ML.escapeHtml(e.detail)}</td>
+                    </tr>
+                  `).join("")}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="card table-scroll">
+            <div class="mini-kicker"><span>Macro &amp; Central Bank Headlines</span><span>Dec 9–24, 2026</span></div>
+            <table class="compact-table">
+              <thead><tr><th>Topic</th><th>Type</th><th>Details</th></tr></thead>
+              <tbody>
+                ${(mp.macroPolicy || []).map(p => `
+                  <tr>
+                    <td style="white-space:nowrap;"><strong>${ML.escapeHtml(p.topic)}</strong></td>
+                    <td style="white-space:nowrap;"><span class="badge ${p.badgeClass}">${ML.escapeHtml(p.badge)}</span></td>
+                    <td>${ML.escapeHtml(p.detail)}</td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        `;
+      }
+
       /* 3. Key Themes Table */
       const themes = Array.isArray(ha.themes) ? ha.themes : [];
       if (themes.length) {
@@ -280,19 +349,40 @@
         `;
       }
 
-      /* 6. What to Watch Next */
+      /* 6. What to Watch Next & Next Week Catalysts (Dec 28 – Jan 1, 2027) */
       const watchNext = Array.isArray(ha.watchNext) ? ha.watchNext : [];
-      if (watchNext.length) {
+      const nextWeek = Array.isArray(mi.nextWeekCalendar) ? mi.nextWeekCalendar : [];
+      if (watchNext.length || nextWeek.length) {
         document.getElementById("watch-next").innerHTML = `
           <div class="section-head">
-            <h2>What to Watch Next</h2>
-            <span>Upcoming catalysts &amp; key risk levels</span>
+            <h2>Upcoming Catalysts (Week of Dec 28) &amp; What to Watch</h2>
+            <span>Next regular session: Mon, Dec 28, 2026 · Next FactSet: Jan 8, 2027</span>
           </div>
-          <div class="card">
-            <ul class="analysis-checklist">
-              ${watchNext.map(item => `<li>${ML.escapeHtml(item)}</li>`).join("")}
-            </ul>
-          </div>
+          ${nextWeek.length ? `
+            <div class="card table-scroll" style="margin-bottom:14px;">
+              <div class="mini-kicker"><span>Week of Dec 28, 2026 – Jan 1, 2027 Economic Schedule</span><span>All times ET</span></div>
+              <table class="compact-table">
+                <thead><tr><th>Day</th><th>Impact</th><th>Event &amp; Trading Note</th></tr></thead>
+                <tbody>
+                  ${nextWeek.map(r => `
+                    <tr>
+                      <td style="white-space:nowrap;"><strong>${ML.escapeHtml(r.day)}</strong></td>
+                      <td style="white-space:nowrap;"><span class="badge ${r.impactClass}">${ML.escapeHtml(r.impact)}</span></td>
+                      <td><strong>${ML.escapeHtml(r.event)}</strong><div class="cell-sub" style="margin-top:2px;">${ML.escapeHtml(r.note)}</div></td>
+                    </tr>
+                  `).join("")}
+                </tbody>
+              </table>
+            </div>
+          ` : ""}
+          ${watchNext.length ? `
+            <div class="card">
+              <div class="mini-kicker"><span>Key Risk &amp; Level Checklist</span><span>Hourly Focus</span></div>
+              <ul class="analysis-checklist" style="margin-top:8px;">
+                ${watchNext.map(item => `<li>${ML.escapeHtml(item)}</li>`).join("")}
+              </ul>
+            </div>
+          ` : ""}
         `;
       }
     })();

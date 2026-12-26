@@ -2621,6 +2621,137 @@
     }
   }
 
+  function downloadStockOfTheDayPng(sotd, meta) {
+    if (!sotd) { showToast("No Stock of the Day data."); return; }
+    const W = 1200, pad = 40, innerW = W - pad * 2;
+    const uiFont = 'Inter, Roboto, -apple-system, "Segoe UI", sans-serif';
+    const mCtx = document.createElement("canvas").getContext("2d");
+
+    mCtx.font = `500 16px ${uiFont}`;
+    const whyL = wrapCanvasLines(mCtx, sotd.whyFocus || "", innerW - 60);
+    mCtx.font = `500 15.5px ${uiFont}`;
+    const bullL = wrapCanvasLines(mCtx, sotd.bullCase || "", (innerW - 76) / 2 - 28);
+    const bearL = wrapCanvasLines(mCtx, sotd.bearCase || "", (innerW - 76) / 2 - 28);
+    mCtx.font = `600 15.5px ${uiFont}`;
+    const verdL = wrapCanvasLines(mCtx, sotd.verdictDetail || "", innerW - 60);
+
+    const fins = sotd.financials || [];
+    const techs = sotd.technicals || [];
+    const rowH = 38;
+    const tableH = Math.max(fins.length, techs.length) * rowH + 46;
+    const caseH = Math.max(bullL.length, bearL.length) * 23 + 56;
+    const headBandH = 104;
+    const cardH = headBandH + 22 + whyL.length * 24 + 24 + tableH + 18 + caseH + 18 + verdL.length * 23 + 46;
+    const topBarH = 68, footerH = 62;
+    const H = topBarH + 24 + cardH + 24 + footerH;
+
+    const scale = 2, canvas = document.createElement("canvas");
+    canvas.width = W * scale; canvas.height = H * scale;
+    const ctx = canvas.getContext("2d");
+    ctx.scale(scale, scale);
+
+    ctx.fillStyle = "#f4fafa";
+    ctx.fillRect(0, 0, W, H);
+    drawBrandHeaderFooter(ctx, W, H, pad, `MarketLens · Stock of the Day (${sotd.symbol})`, formatUtcDateOnly((meta && meta.updatedAtUtc) || Date.now()));
+
+    const cardY = topBarH + 24;
+    roundRectPath(ctx, pad, cardY, innerW, cardH, 16);
+    ctx.fillStyle = "#ffffff"; ctx.fill();
+    ctx.strokeStyle = "#d2e2e0"; ctx.lineWidth = 1.5; ctx.stroke();
+
+    ctx.save();
+    roundRectPath(ctx, pad, cardY, innerW, cardH, 16);
+    ctx.clip();
+    const hg = ctx.createLinearGradient(pad, 0, W - pad, 0);
+    hg.addColorStop(0, "rgba(232,226,192,0.75)");
+    hg.addColorStop(1, "rgba(37,233,191,0.18)");
+    ctx.fillStyle = hg;
+    ctx.fillRect(pad, cardY, innerW, headBandH);
+    ctx.fillStyle = "#0a7a60";
+    ctx.fillRect(pad, cardY, 7, cardH);
+    ctx.restore();
+
+    ctx.textBaseline = "top";
+    ctx.fillStyle = "#12211f";
+    drawFitText(ctx, `${sotd.name} (${sotd.symbol})`, pad + 28, cardY + 20, 620, uiFont, 28, 20, 800);
+    drawPill(ctx, "STOCK OF THE DAY", pad + 28, cardY + 60, "#12211f", "#25e9bf", "#12211f", `700 11.5px ${uiFont}`);
+    drawPill(ctx, (sotd.moat || "WIDE MOAT").toUpperCase(), pad + 186, cardY + 60, "rgba(60,148,231,0.16)", "#1c6ec0", "rgba(60,148,231,0.36)", `700 11.5px ${uiFont}`);
+    drawPill(ctx, (sotd.verdict || "UNDERVALUED").toUpperCase(), pad + 298, cardY + 60, "rgba(10,122,96,0.14)", "#0a7a60", "rgba(10,122,96,0.32)", `700 11.5px ${uiFont}`);
+
+    const kCols = [
+      { lbl: "CLOSE", val: sotd.price || "—", col: "#12211f" },
+      { lbl: "M* FVE", val: sotd.fve || "—", col: "#0a7a60" },
+      { lbl: "STREET", val: sotd.streetTarget || "—", col: "#0a7a60" },
+    ];
+    let kx = W - pad - 28;
+    for (let i = kCols.length - 1; i >= 0; i--) {
+      const k = kCols[i];
+      ctx.font = `800 18px ${uiFont}`;
+      const vw = Math.min(200, Math.max(ctx.measureText(k.val).width, 90));
+      ctx.fillStyle = "#556e6b";
+      ctx.font = `700 10.5px ${uiFont}`;
+      ctx.fillText(k.lbl, kx - vw, cardY + 26);
+      ctx.fillStyle = k.col;
+      drawFitText(ctx, k.val, kx - vw, cardY + 46, vw, uiFont, 18, 12, 800);
+      kx -= vw + 26;
+    }
+
+    let y = cardY + headBandH + 22;
+    ctx.fillStyle = "#2e4542";
+    ctx.font = `500 16px ${uiFont}`;
+    whyL.forEach(ln => { ctx.fillText(ln, pad + 28, y); y += 24; });
+    y += 18;
+
+    const colW = (innerW - 76) / 2;
+    const drawMiniTable = (x, title, rows) => {
+      roundRectPath(ctx, x, y, colW, tableH, 12);
+      ctx.fillStyle = "#f4fafa"; ctx.fill();
+      ctx.strokeStyle = "#d2e2e0"; ctx.lineWidth = 1.2; ctx.stroke();
+      ctx.fillStyle = "#12211f";
+      ctx.font = `800 12.5px ${uiFont}`;
+      ctx.fillText(title, x + 16, y + 14);
+      let ry = y + 40;
+      rows.forEach((r, idx) => {
+        if (idx > 0) { ctx.fillStyle = "#d2e2e0"; ctx.fillRect(x + 12, ry - 5, colW - 24, 1); }
+        ctx.fillStyle = "#556e6b";
+        drawFitText(ctx, r.label, x + 16, ry + 4, 150, uiFont, 12.5, 10, 700);
+        ctx.fillStyle = "#12211f";
+        drawFitText(ctx, r.value, x + 172, ry + 4, colW - 188, uiFont, 12.5, 9.5, 600);
+        ry += rowH;
+      });
+    };
+    drawMiniTable(pad + 28, "FY2026 FINANCIALS & MULTIPLES", fins);
+    drawMiniTable(pad + 48 + colW, "TECHNICAL SETUP & KEY LEVELS", techs);
+    y += tableH + 18;
+
+    const drawCase = (x, title, lines, bg, bd, fg) => {
+      roundRectPath(ctx, x, y, colW, caseH, 12);
+      ctx.fillStyle = bg; ctx.fill();
+      ctx.strokeStyle = bd; ctx.lineWidth = 1.3; ctx.stroke();
+      ctx.fillStyle = fg;
+      ctx.font = `800 12px ${uiFont}`;
+      ctx.fillText(title, x + 16, y + 14);
+      ctx.fillStyle = "#12211f";
+      ctx.font = `500 15.5px ${uiFont}`;
+      let cy = y + 38;
+      lines.forEach(ln => { ctx.fillText(ln, x + 16, cy); cy += 23; });
+    };
+    drawCase(pad + 28, "BULL CASE", bullL, "rgba(10,122,96,0.08)", "rgba(10,122,96,0.28)", "#0a7a60");
+    drawCase(pad + 48 + colW, "BEAR CASE", bearL, "rgba(194,31,72,0.07)", "rgba(194,31,72,0.26)", "#c21f48");
+    y += caseH + 18;
+
+    const vBoxH = verdL.length * 23 + 32;
+    roundRectPath(ctx, pad + 28, y, innerW - 56, vBoxH, 12);
+    ctx.fillStyle = "rgba(37,233,191,0.14)"; ctx.fill();
+    ctx.strokeStyle = "rgba(10,122,96,0.28)"; ctx.lineWidth = 1.3; ctx.stroke();
+    ctx.fillStyle = "#12211f";
+    ctx.font = `600 15.5px ${uiFont}`;
+    let vy = y + 15;
+    verdL.forEach(ln => { ctx.fillText(ln, pad + 44, vy); vy += 23; });
+
+    triggerCanvasPng(canvas, `MarketLens-Stock-of-the-Day-${sotd.symbol}.png`);
+  }
+
   window.MarketLens = {
     mountTopbar,
     mountTickerTape,
@@ -2632,6 +2763,7 @@
     getLatestUpdatedMs,
     downloadValuationCardPng,
     downloadValuationSummaryPng,
+    downloadStockOfTheDayPng,
     renderCustomSocialCard,
     downloadAnalysisCardPng,
     downloadWeekSchedulePng,

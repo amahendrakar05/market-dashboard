@@ -3772,3 +3772,38 @@ section[id] {
   .studio-grid { grid-template-columns: 1fr; }
   .studio-preview-wrap { position: static; }
 }
+
+/* ── S&P 500 Sector Forward P/E Bars & Stock of the Day ───────────────── */
+.sector-bars {
+  display: grid;
+  gap: 13px;
+  margin-top: 6px;
+}
+
+.sector-bar-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 5px;
+  font-size: 14px;
+}
+
+.sector-bar-track {
+  width: 100%;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.sector-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.3s ease;
+}
+
+.sotd-card .val-stock-head {
+  background: linear-gradient(90deg, rgba(232, 226, 192, 0.58) 0%, rgba(37, 233, 191, 0.14) 100%);
+}
