@@ -142,18 +142,18 @@
         <div class="kpi-strip">
           <div class="kpi">
             <div class="kpi-label">S&amp;P 500</div>
-            <div class="kpi-value num">${ML.escapeHtml(ic.sp500 || (spy ? spy.price : "—"))}</div>
+            <div class="kpi-value num">${ML.renderKpiPriceDelta(ic.sp500 || (spy ? spy.price : "—"))}</div>
             <div class="kpi-sub">SPY ${ML.escapeHtml(spy ? `${spy.price} (${spy.biasLabel})` : "—")}</div>
           </div>
           <div class="kpi">
             <div class="kpi-label">Nasdaq Composite</div>
-            <div class="kpi-value num">${ML.escapeHtml(ic.nasdaq || (qqq ? qqq.price : "—"))}</div>
+            <div class="kpi-value num">${ML.renderKpiPriceDelta(ic.nasdaq || (qqq ? qqq.price : "—"))}</div>
             <div class="kpi-sub">QQQ ${ML.escapeHtml(qqq ? `${qqq.price} (${qqq.biasLabel})` : "—")}</div>
           </div>
           <div class="kpi">
             <div class="kpi-label">10Y Treasury / VIX</div>
-            <div class="kpi-value num">${ML.escapeHtml(ha.yield10y || ic.yield10y || "5.02%–5.04%")}</div>
-            <div class="kpi-sub">VIX ${ML.escapeHtml(ic.vix || "—")}</div>
+            <div class="kpi-value num">${ML.renderKpiPriceDelta(ha.yield10y || ic.yield10y || "5.02%–5.04%")}</div>
+            <div class="kpi-sub">VIX ${ML.formatSignedHtml(ic.vix || "—")}</div>
           </div>
           <div class="kpi">
             <div class="kpi-label">Crude Oil (Brent)</div>
@@ -162,8 +162,8 @@
           </div>
           <div class="kpi">
             <div class="kpi-label">Gold / Crypto</div>
-            <div class="kpi-value num">${ML.escapeHtml(gld ? gld.price : (ic.goldSpot || "—"))}</div>
-            <div class="kpi-sub">${ML.escapeHtml(ha.cryptoNote || (gld ? `GLD ${gld.biasLabel}` : "—"))}</div>
+            <div class="kpi-value num">${ML.renderKpiPriceDelta(gld ? gld.price : (ic.goldSpot || "—"))}</div>
+            <div class="kpi-sub">${ML.formatSignedHtml(ha.cryptoNote || (gld ? `GLD ${gld.biasLabel}` : "—"))}</div>
           </div>
         </div>
       `;

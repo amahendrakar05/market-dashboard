@@ -13313,7 +13313,7 @@
     }
   ],
   "macroIntel": {
-    "asOf": "Current Week: Sun, Dec 20 – Sat, Dec 26, 2026 (Day 1 = Sunday)",
+    "asOf": "Current Week: Sun, Dec 20 – Sat, Dec 26, 2026",
     "fedContext": "Higher-for-longer macro backdrop: 10-year U.S. Treasury yield is holding near 5.02%–5.03%, keeping valuation pressure on growth equities. Earlier in December, the Federal Reserve raised rates 25 bps to 4.00%–4.25% and signaled potential additional tightening after Core PCE ticked up to 3.4% YoY. Rate futures price roughly 85% odds of another 25 bps hike as early as January 2027, even as markets weigh political pushback against hawkish policy.",
     "indexClose": {
       "date": "Thu, Dec 24, 2026 close (Weekend · Markets Closed Dec 26)",
@@ -13329,49 +13329,49 @@
     },
     "weekCalendar": [
       {
-        "day": "Sun, Dec 20 (Day 1)",
+        "day": "Sun, Dec 20",
         "impact": "Futures",
         "impactClass": "badge-amber",
         "event": "6:00 PM ET (5:00 PM CST): CME ES / NQ Futures Reopen",
         "note": "First live read on Strait of Hormuz tanker fires, Brent ~$90/bbl, and BoJ 1.50% rate hike."
       },
       {
-        "day": "Mon, Dec 21 (Day 2)",
+        "day": "Mon, Dec 21",
         "impact": "High",
         "impactClass": "badge-red",
         "event": "S&P 500 & Nasdaq-100 Rebalancing (pre-open) · Chicago Fed Activity Index · China LPR Watch",
         "note": "Heavy passive open/close flow (ANT fast-entry into QQQ; LNG/ROIV into S&P 500). Let first 15–30 min Opening Range settle."
       },
       {
-        "day": "Tue, Dec 22 (Day 3)",
+        "day": "Tue, Dec 22",
         "impact": "Medium",
         "impactClass": "badge-amber",
         "event": "CB Consumer Confidence (Dec) · Richmond Fed Mfg (Dec) · 20Y Treasury Auction",
         "note": "Watch 20Y auction tail (long-end yield spike = QQQ duration drag). Also hosts the week's 2 main earnings (PAYX & KBH)."
       },
       {
-        "day": "Wed, Dec 23 (Day 4)",
+        "day": "Wed, Dec 23",
         "impact": "Critical",
         "impactClass": "badge-red",
         "event": "8:30 AM ET Cluster: Nov Core PCE (est. +0.2% MoM), Headline PCE, Personal Income/Spending, Q3 Final GDP, Nov Durable Goods",
         "note": "Biggest macro day of the week into thinning holiday liquidity. Avoid unhedged short-dated options into 8:30 AM ET."
       },
       {
-        "day": "Thu, Dec 24 (Day 5)",
+        "day": "Thu, Dec 24",
         "impact": "Liquidity",
         "impactClass": "badge-purple",
         "event": "Initial Jobless Claims · Early Market Close 1:00 PM ET",
         "note": "Sharp liquidity drop after 10:30 AM ET; close intraday options well before 12:30 PM ET."
       },
       {
-        "day": "Fri, Dec 25 (Day 6)",
+        "day": "Fri, Dec 25",
         "impact": "Holiday",
         "impactClass": "badge-muted",
         "event": "Christmas Day — U.S., UK & European Markets Closed",
         "note": "Full equity and bond market closure."
       },
       {
-        "day": "Sat, Dec 26 (Day 7)",
+        "day": "Sat, Dec 26",
         "impact": "Closed",
         "impactClass": "badge-muted",
         "event": "Weekend — Markets Closed",

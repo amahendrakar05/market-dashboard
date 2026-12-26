@@ -3511,11 +3511,61 @@
   }
 
   let _autoPngTimer = null;
+  /* ── Sign-Based Color Coding for % / $ / Point Changes ────────────────── */
+  const SIGNED_CHANGE_RE = /(^|[\s(\/])((?:[+\-−]\$?[\d,]+(?:\.\d+)?%)|(?:[+\-−]\$[\d,]+(?:\.\d+)?)|(?:\+[\d,]+(?:\.\d+)?)|(?:[\-−][\d,]+\.\d+))(?=$|[\s)\/,;·])/g;
+
+  function formatSignedHtml(raw) {
+    const escaped = escapeHtml(raw == null ? "" : String(raw));
+    return escaped.replace(SIGNED_CHANGE_RE, (_, lead, tok) => {
+      const isNeg = tok.startsWith("-") || tok.startsWith("−");
+      return `${lead}<span class="${isNeg ? "chg-neg" : "chg-pos"}">${tok}</span>`;
+    });
+  }
+
+  function renderKpiPriceDelta(raw) {
+    const s = String(raw == null ? "—" : raw).trim();
+    const m = s.match(/^(.+?)\s*\(([^()]*[+\-−][^()]*)\)\s*$/);
+    if (!m) return formatSignedHtml(s);
+    const main = escapeHtml(m[1].trim());
+    const delta = formatSignedHtml(m[2].trim());
+    return `<span class="kpi-main-num">${main}</span><span class="kpi-delta-line">${delta}</span>`;
+  }
+
+  function colorizeSignedDom() {
+    if (/(^|\/)studio\.html/i.test(location.pathname)) return;
+    const targets = document.querySelectorAll(".kpi-value, .kpi-sub, .val-kpi .val, .dh-chg");
+    targets.forEach(el => {
+      if (el.dataset.signedCoded) return;
+      el.dataset.signedCoded = "1";
+      const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null);
+      const nodes = [];
+      let n;
+      while ((n = walker.nextNode())) {
+        const p = n.parentElement;
+        if (!p || p.closest(".chg-pos, .chg-neg, .badge, button, script, style, .kpi-delta-line")) continue;
+        if (!SIGNED_CHANGE_RE.test(n.nodeValue)) {
+          SIGNED_CHANGE_RE.lastIndex = 0;
+          continue;
+        }
+        SIGNED_CHANGE_RE.lastIndex = 0;
+        nodes.push(n);
+      }
+      nodes.forEach(tn => {
+        const span = document.createElement("span");
+        span.innerHTML = formatSignedHtml(tn.nodeValue);
+        tn.replaceWith(...span.childNodes);
+      });
+    });
+  }
+
   function initAutoPngObserver() {
     if (/(^|\/)studio\.html/i.test(location.pathname)) return;
     const schedule = () => {
       clearTimeout(_autoPngTimer);
-      _autoPngTimer = setTimeout(attachAutoPngButtons, 180);
+      _autoPngTimer = setTimeout(() => {
+        colorizeSignedDom();
+        attachAutoPngButtons();
+      }, 180);
     };
     schedule();
     if (typeof MutationObserver !== "undefined" && document.body) {
@@ -3534,6 +3584,9 @@
     formatCstLabel: formatUtcLabel,
     formatCstShort,
     formatUtcDateOnly,
+    formatSignedHtml,
+    renderKpiPriceDelta,
+    colorizeSignedDom,
     getLatestUpdatedMs,
     downloadValuationCardPng,
     downloadValuationSummaryPng,

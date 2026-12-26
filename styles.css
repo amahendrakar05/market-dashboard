@@ -3935,6 +3935,36 @@ section[id] {
   margin-left: auto;
 }
 
+/* ── Clean KPI Price + Color-Coded Signed Delta Line ───────────────────── */
+.kpi-main-num {
+  display: block;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.kpi-delta-line {
+  display: inline-block;
+  margin-top: 3px;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.kpi-value .chg-pos,
+.kpi-sub .chg-pos,
+.val-kpi .chg-pos {
+  color: var(--green);
+  font-weight: 700;
+}
+
+.kpi-value .chg-neg,
+.kpi-sub .chg-neg,
+.val-kpi .chg-neg {
+  color: var(--red);
+  font-weight: 700;
+}
+
 .has-corner-png {
   position: relative;
   padding-top: 38px !important;
