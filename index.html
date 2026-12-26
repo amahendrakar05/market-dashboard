@@ -14923,7 +14923,7 @@
 
         <div class="intel-grid">
           <div class="card table-scroll">
-            <div class="mini-kicker"><span>Current Week Schedule (Sun–Sat)</span><span>All times ET</span></div>
+            <div class="mini-kicker" style="align-items:center;gap:8px;flex-wrap:wrap;"><span>Current Week Schedule (Sun–Sat)</span><span style="display:flex;align-items:center;gap:10px;"><span>All times ET</span><button type="button" class="export-png-btn" id="exportWeekSchedBtn" title="Download high-res PNG for social media"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span>Save PNG</span></button></span></div>
             <table class="compact-table">
               <thead><tr><th>Day</th><th>Impact</th><th>Event &amp; Trading Note</th></tr></thead>
               <tbody>
@@ -14939,7 +14939,7 @@
           </div>
 
           <div class="card table-scroll">
-            <div class="mini-kicker"><span>Index Rebalancing</span><span>${ML.escapeHtml(rb.effective || "")}</span></div>
+            <div class="mini-kicker" style="align-items:center;gap:8px;flex-wrap:wrap;"><span>Index Rebalancing</span><span style="display:flex;align-items:center;gap:10px;"><span>${ML.escapeHtml(rb.effective || "")}</span><button type="button" class="export-png-btn" id="exportRebalBtn" title="Download high-res PNG for social media"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span>Save PNG</span></button></span></div>
             <table class="compact-table">
               <thead><tr><th>Index</th><th>Added</th><th>Deleted</th></tr></thead>
               <tbody>
@@ -14958,6 +14958,13 @@
           </div>
         </div>
       `;
+
+      document.getElementById("exportWeekSchedBtn")?.addEventListener("click", () => {
+        ML.downloadWeekSchedulePng(mi.weekCalendar || [], "CURRENT WEEK SCHEDULE (SUN–SAT)", meta);
+      });
+      document.getElementById("exportRebalBtn")?.addEventListener("click", () => {
+        ML.downloadRebalancingPng(rb, meta);
+      });
 
       function renderCalTabs() {
         const tabsEl = document.getElementById("calTabs");

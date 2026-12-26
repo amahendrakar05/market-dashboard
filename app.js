@@ -1447,6 +1447,313 @@
     triggerCanvasPng(canvas, `MarketLens-Analysis-${dateTag}Z.png`);
   }
 
+  function badgeColorsForClass(cls) {
+    if (cls === "badge-red") return { bg: "rgba(194,31,72,0.10)", fg: "#c21f48", bd: "rgba(194,31,72,0.30)" };
+    if (cls === "badge-green") return { bg: "rgba(37,233,191,0.22)", fg: "#0a7a60", bd: "rgba(10,122,96,0.34)" };
+    if (cls === "badge-purple" || cls === "badge-blue") return { bg: "rgba(60,148,231,0.14)", fg: "#1c6ec0", bd: "rgba(60,148,231,0.36)" };
+    if (cls === "badge-amber") return { bg: "#e8e2c0", fg: "#12211f", bd: "rgba(182,169,108,0.50)" };
+    return { bg: "#e7f0ef", fg: "#556e6b", bd: "#c5d6d4" };
+  }
+
+  function downloadWeekSchedulePng(weekCalendar, asOfLabel, meta) {
+    const rows = Array.isArray(weekCalendar) ? weekCalendar : [];
+    if (!rows.length) { showToast("No schedule rows available."); return; }
+    const W = 1200;
+    const pad = 40;
+    const innerW = W - pad * 2;
+    const dayColW = 225;
+    const impactColW = 140;
+    const eventColW = innerW - dayColW - impactColW - 44;
+
+    const mCtx = document.createElement("canvas").getContext("2d");
+    const layouts = rows.map(r => {
+      mCtx.font = "700 17.5px Inter, -apple-system, Segoe UI, sans-serif";
+      const evLines = wrapCanvasLines(mCtx, r.event || "", eventColW);
+      mCtx.font = "500 15.5px Inter, -apple-system, Segoe UI, sans-serif";
+      const noteLines = r.note ? wrapCanvasLines(mCtx, r.note, eventColW) : [];
+      const h = Math.max(66, evLines.length * 24 + (noteLines.length ? 6 + noteLines.length * 22 : 0) + 28);
+      return { ...r, evLines, noteLines, h };
+    });
+
+    const topBarH = 68;
+    const cardHeadH = 62;
+    const tblHeadH = 44;
+    const bodyH = layouts.reduce((s, r) => s + r.h, 0);
+    const footerH = 62;
+    const H = topBarH + 24 + cardHeadH + tblHeadH + bodyH + 24 + footerH;
+
+    const scale = 2;
+    const canvas = document.createElement("canvas");
+    canvas.width = W * scale;
+    canvas.height = H * scale;
+    const ctx = canvas.getContext("2d");
+    ctx.scale(scale, scale);
+
+    ctx.fillStyle = "#f4fafa";
+    ctx.fillRect(0, 0, W, H);
+
+    // Header
+    ctx.fillStyle = "#25e9bf";
+    ctx.fillRect(0, 0, W, topBarH);
+    roundRectPath(ctx, pad, 17, 34, 34, 8);
+    ctx.fillStyle = "#12211f";
+    ctx.fill();
+    ctx.fillStyle = "#25e9bf";
+    ctx.font = "800 18px Inter, -apple-system, Segoe UI, sans-serif";
+    ctx.textBaseline = "middle";
+    ctx.fillText("M", pad + 9, 35);
+    ctx.fillStyle = "#12211f";
+    ctx.font = "800 21px Inter, -apple-system, Segoe UI, sans-serif";
+    ctx.fillText("MarketLens · Weekly Market Schedule", pad + 46, 35);
+    const utcTxt = formatUtcLabel((meta && (meta.analysisUpdatedAtUtc || meta.newsUpdatedAtUtc || meta.updatedAtUtc)) || Date.now());
+    ctx.font = "600 13.5px 'JetBrains Mono', ui-monospace, Menlo, monospace";
+    ctx.fillText(utcTxt, W - pad - ctx.measureText(utcTxt).width, 35);
+
+    // Card container
+    const cardY = topBarH + 24;
+    const cardH = cardHeadH + tblHeadH + bodyH;
+    roundRectPath(ctx, pad, cardY, innerW, cardH, 16);
+    ctx.fillStyle = "#ffffff";
+    ctx.fill();
+    ctx.strokeStyle = "#d2e2e0";
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+
+    ctx.save();
+    roundRectPath(ctx, pad, cardY, innerW, cardH, 16);
+    ctx.clip();
+
+    // Card title row
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(pad, cardY, innerW, cardHeadH);
+    ctx.fillStyle = "#12211f";
+    ctx.font = "800 20px Inter, -apple-system, Segoe UI, sans-serif";
+    ctx.textBaseline = "middle";
+    ctx.fillText(asOfLabel || "CURRENT WEEK SCHEDULE (SUN–SAT)", pad + 24, cardY + cardHeadH / 2);
+    const etTxt = "ALL TIMES ET";
+    ctx.font = "700 12.5px 'JetBrains Mono', ui-monospace, Menlo, monospace";
+    ctx.fillStyle = "#556e6b";
+    ctx.fillText(etTxt, W - pad - 24 - ctx.measureText(etTxt).width, cardY + cardHeadH / 2);
+
+    // Table header
+    const thY = cardY + cardHeadH;
+    ctx.fillStyle = "rgba(232,226,192,0.52)";
+    ctx.fillRect(pad, thY, innerW, tblHeadH);
+    ctx.fillStyle = "#d2e2e0";
+    ctx.fillRect(pad, thY, innerW, 1);
+    ctx.fillRect(pad, thY + tblHeadH - 1, innerW, 1);
+    ctx.fillStyle = "#12211f";
+    ctx.font = "700 12.5px Inter, -apple-system, Segoe UI, sans-serif";
+    ctx.fillText("DAY", pad + 24, thY + tblHeadH / 2);
+    ctx.fillText("IMPACT", pad + dayColW + 12, thY + tblHeadH / 2);
+    ctx.fillText("EVENT & TRADING NOTE", pad + dayColW + impactColW + 22, thY + tblHeadH / 2);
+
+    // Rows
+    let curY = thY + tblHeadH;
+    layouts.forEach((r, idx) => {
+      if (idx % 2 === 1) {
+        ctx.fillStyle = "#edf6f5";
+        ctx.fillRect(pad, curY, innerW, r.h);
+      }
+      if (idx > 0) {
+        ctx.fillStyle = "#d2e2e0";
+        ctx.fillRect(pad, curY, innerW, 1);
+      }
+      ctx.fillStyle = "#12211f";
+      ctx.font = "700 16px Inter, -apple-system, Segoe UI, sans-serif";
+      ctx.textBaseline = "top";
+      ctx.fillText(r.day || "", pad + 24, curY + 18);
+
+      const bc = badgeColorsForClass(r.impactClass);
+      drawPill(ctx, r.impact || "Macro", pad + dayColW + 12, curY + 14, bc.bg, bc.fg, bc.bd, "700 12.5px Inter, -apple-system, Segoe UI, sans-serif");
+
+      let ty = curY + 15;
+      ctx.fillStyle = "#12211f";
+      ctx.font = "700 17.5px Inter, -apple-system, Segoe UI, sans-serif";
+      r.evLines.forEach(ln => { ctx.fillText(ln, pad + dayColW + impactColW + 22, ty); ty += 24; });
+      if (r.noteLines.length) {
+        ty += 4;
+        ctx.fillStyle = "#556e6b";
+        ctx.font = "500 15.5px Inter, -apple-system, Segoe UI, sans-serif";
+        r.noteLines.forEach(ln => { ctx.fillText(ln, pad + dayColW + impactColW + 22, ty); ty += 22; });
+      }
+      curY += r.h;
+    });
+    ctx.restore();
+
+    // Footer
+    const footY = H - footerH;
+    ctx.fillStyle = "#25e9bf";
+    ctx.fillRect(0, footY, W, footerH);
+    ctx.fillStyle = "#12211f";
+    ctx.textBaseline = "middle";
+    ctx.font = "700 14.5px Inter, -apple-system, Segoe UI, sans-serif";
+    ctx.fillText("Informational market analysis only — not financial advice.", pad, footY + footerH / 2);
+    const urlTxt = "mak-ashy.vercel.app";
+    ctx.font = "700 14.5px 'JetBrains Mono', ui-monospace, Menlo, monospace";
+    ctx.fillText(urlTxt, W - pad - ctx.measureText(urlTxt).width, footY + footerH / 2);
+
+    triggerCanvasPng(canvas, "MarketLens-Week-Schedule.png");
+  }
+
+  function layoutChipRows(ctx, items, maxW, font, gapX, gapY) {
+    ctx.font = font;
+    const rows = [];
+    let cur = [];
+    let x = 0;
+    for (const label of (items || [])) {
+      const w = ctx.measureText(label).width + 26;
+      if (cur.length && x + w > maxW) {
+        rows.push(cur);
+        cur = [];
+        x = 0;
+      }
+      cur.push({ label, w });
+      x += w + gapX;
+    }
+    if (cur.length) rows.push(cur);
+    return { rows, height: Math.max(30, rows.length * 30 + Math.max(0, rows.length - 1) * gapY) };
+  }
+
+  function downloadRebalancingPng(rb, meta) {
+    if (!rb) { showToast("No rebalancing data available."); return; }
+    const W = 1200;
+    const pad = 40;
+    const innerW = W - pad * 2;
+    const idxColW = 190;
+    const chipColW = (innerW - idxColW - 60) / 2;
+    const chipFont = "700 13.5px Inter, -apple-system, Segoe UI, sans-serif";
+    const mCtx = document.createElement("canvas").getContext("2d");
+
+    const rows = [
+      { index: "S&P 500", adds: rb.sp500Adds || [], dels: rb.sp500Deletes || [] },
+      { index: "Nasdaq-100", adds: rb.ndxAdds || [], dels: rb.ndxDeletes || [] },
+    ].map(r => {
+      const addLay = layoutChipRows(mCtx, r.adds, chipColW, chipFont, 10, 10);
+      const delLay = layoutChipRows(mCtx, r.dels, chipColW, chipFont, 10, 10);
+      const h = Math.max(addLay.height, delLay.height) + 44;
+      return { ...r, addLay, delLay, h };
+    });
+
+    const topBarH = 68;
+    const cardHeadH = 68;
+    const tblHeadH = 46;
+    const bodyH = rows.reduce((s, r) => s + r.h, 0);
+    const footerH = 62;
+    const H = topBarH + 24 + cardHeadH + tblHeadH + bodyH + 24 + footerH;
+
+    const scale = 2;
+    const canvas = document.createElement("canvas");
+    canvas.width = W * scale;
+    canvas.height = H * scale;
+    const ctx = canvas.getContext("2d");
+    ctx.scale(scale, scale);
+
+    ctx.fillStyle = "#f4fafa";
+    ctx.fillRect(0, 0, W, H);
+
+    // Header
+    ctx.fillStyle = "#25e9bf";
+    ctx.fillRect(0, 0, W, topBarH);
+    roundRectPath(ctx, pad, 17, 34, 34, 8);
+    ctx.fillStyle = "#12211f";
+    ctx.fill();
+    ctx.fillStyle = "#25e9bf";
+    ctx.font = "800 18px Inter, -apple-system, Segoe UI, sans-serif";
+    ctx.textBaseline = "middle";
+    ctx.fillText("M", pad + 9, 35);
+    ctx.fillStyle = "#12211f";
+    ctx.font = "800 21px Inter, -apple-system, Segoe UI, sans-serif";
+    ctx.fillText("MarketLens · Index Rebalancing", pad + 46, 35);
+    const utcTxt = formatUtcLabel((meta && (meta.analysisUpdatedAtUtc || meta.newsUpdatedAtUtc || meta.updatedAtUtc)) || Date.now());
+    ctx.font = "600 13.5px 'JetBrains Mono', ui-monospace, Menlo, monospace";
+    ctx.fillText(utcTxt, W - pad - ctx.measureText(utcTxt).width, 35);
+
+    // Card
+    const cardY = topBarH + 24;
+    const cardH = cardHeadH + tblHeadH + bodyH;
+    roundRectPath(ctx, pad, cardY, innerW, cardH, 16);
+    ctx.fillStyle = "#ffffff";
+    ctx.fill();
+    ctx.strokeStyle = "#d2e2e0";
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+
+    ctx.save();
+    roundRectPath(ctx, pad, cardY, innerW, cardH, 16);
+    ctx.clip();
+
+    ctx.fillStyle = "#12211f";
+    ctx.font = "800 22px Inter, -apple-system, Segoe UI, sans-serif";
+    ctx.textBaseline = "middle";
+    ctx.fillText("INDEX REBALANCING", pad + 26, cardY + cardHeadH / 2);
+    const effTxt = (rb.effective || "").toUpperCase();
+    ctx.font = "700 13px 'JetBrains Mono', ui-monospace, Menlo, monospace";
+    ctx.fillStyle = "#556e6b";
+    ctx.fillText(effTxt, W - pad - 26 - ctx.measureText(effTxt).width, cardY + cardHeadH / 2);
+
+    const thY = cardY + cardHeadH;
+    ctx.fillStyle = "rgba(232,226,192,0.52)";
+    ctx.fillRect(pad, thY, innerW, tblHeadH);
+    ctx.fillStyle = "#d2e2e0";
+    ctx.fillRect(pad, thY, innerW, 1);
+    ctx.fillRect(pad, thY + tblHeadH - 1, innerW, 1);
+
+    const addX = pad + idxColW + 16;
+    const delX = addX + chipColW + 24;
+    ctx.fillStyle = "#12211f";
+    ctx.font = "700 12.5px Inter, -apple-system, Segoe UI, sans-serif";
+    ctx.fillText("INDEX", pad + 26, thY + tblHeadH / 2);
+    ctx.fillText("ADDED", addX, thY + tblHeadH / 2);
+    ctx.fillText("DELETED", delX, thY + tblHeadH / 2);
+
+    let curY = thY + tblHeadH;
+    rows.forEach((r, idx) => {
+      if (idx % 2 === 1) {
+        ctx.fillStyle = "#edf6f5";
+        ctx.fillRect(pad, curY, innerW, r.h);
+      }
+      if (idx > 0) {
+        ctx.fillStyle = "#d2e2e0";
+        ctx.fillRect(pad, curY, innerW, 1);
+      }
+      ctx.fillStyle = "#12211f";
+      ctx.font = "800 19px Inter, -apple-system, Segoe UI, sans-serif";
+      ctx.textBaseline = "top";
+      ctx.fillText(r.index, pad + 26, curY + 24);
+
+      const drawChipGrid = (lay, startX, bg, fg, bd) => {
+        let cy = curY + 22;
+        for (const crow of lay.rows) {
+          let cx = startX;
+          for (const chip of crow) {
+            drawPill(ctx, chip.label, cx, cy, bg, fg, bd, chipFont);
+            cx += chip.w + 10;
+          }
+          cy += 40;
+        }
+      };
+      drawChipGrid(r.addLay, addX, "rgba(37,233,191,0.22)", "#0a7a60", "rgba(10,122,96,0.34)");
+      drawChipGrid(r.delLay, delX, "rgba(194,31,72,0.10)", "#c21f48", "rgba(194,31,72,0.30)");
+      curY += r.h;
+    });
+    ctx.restore();
+
+    // Footer
+    const footY = H - footerH;
+    ctx.fillStyle = "#25e9bf";
+    ctx.fillRect(0, footY, W, footerH);
+    ctx.fillStyle = "#12211f";
+    ctx.textBaseline = "middle";
+    ctx.font = "700 14.5px Inter, -apple-system, Segoe UI, sans-serif";
+    ctx.fillText("Informational market analysis only — not financial advice.", pad, footY + footerH / 2);
+    const urlTxt = "mak-ashy.vercel.app";
+    ctx.font = "700 14.5px 'JetBrains Mono', ui-monospace, Menlo, monospace";
+    ctx.fillText(urlTxt, W - pad - ctx.measureText(urlTxt).width, footY + footerH / 2);
+
+    triggerCanvasPng(canvas, "MarketLens-Index-Rebalancing.png");
+  }
+
   window.MarketLens = {
     mountTopbar,
     mountTickerTape,
@@ -1457,6 +1764,8 @@
     getLatestUpdatedMs,
     downloadValuationCardPng,
     downloadAnalysisCardPng,
+    downloadWeekSchedulePng,
+    downloadRebalancingPng,
     getFavorites,
     isFavorite,
     toggleFavorite,
