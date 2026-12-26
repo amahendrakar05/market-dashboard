@@ -391,7 +391,16 @@
             </div>
           </div>
           <div class="card table-scroll" style="margin-bottom:18px;">
-            <div class="mini-kicker"><span>Valuation Comparison Summary</span><span>Morningstar FVE vs. Street Target</span></div>
+            <div class="mini-kicker" style="align-items:center;gap:8px;flex-wrap:wrap;">
+              <span>Valuation Comparison Summary</span>
+              <span style="display:flex;align-items:center;gap:10px;">
+                <span>Morningstar FVE vs. Street Target</span>
+                <button type="button" class="export-png-btn" id="exportValSummaryBtn" title="Download summary table as high-res PNG">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                  <span>Save PNG</span>
+                </button>
+              </span>
+            </div>
             <table class="compact-table">
               <thead>
                 <tr>
@@ -526,6 +535,10 @@
         };
 
         renderValuations();
+        document.getElementById("exportValSummaryBtn")?.addEventListener("click", () => {
+          const filtered = valFilter === "all" ? allVals : allVals.filter(x => x.status === valFilter);
+          ML.downloadValuationSummaryPng(filtered, valFilter, val.asOf || "", meta);
+        });
         document.querySelectorAll("[data-val-filter]").forEach(btn => {
           btn.addEventListener("click", () => {
             valFilter = btn.dataset.valFilter;

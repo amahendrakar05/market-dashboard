@@ -2277,6 +2277,143 @@
     img.src = svgDataUrl;
   }
 
+  function downloadValuationSummaryPng(items, filterLabel, asOf, meta) {
+    const rows = Array.isArray(items) ? items : [];
+    if (!rows.length) { showToast("No valuation rows to export."); return; }
+    const W = 1400, pad = 40, innerW = W - pad * 2;
+    const mCtx = document.createElement("canvas").getContext("2d");
+
+    // Generous column widths summing cleanly to innerW (1320px)
+    const cols = [
+      { key: "rank", title: "#", x: pad + 18, w: 38 },
+      { key: "ticker", title: "TICKER", x: pad + 56, w: 184 },
+      { key: "status", title: "STATUS", x: pad + 244, w: 132 },
+      { key: "price", title: "PRICE / CAP", x: pad + 382, w: 158 },
+      { key: "moat", title: "MOAT", x: pad + 544, w: 120 },
+      { key: "pe", title: "MULTIPLES", x: pad + 668, w: 230 },
+      { key: "fve", title: "FAIR VALUE", x: pad + 908, w: 204 },
+      { key: "up", title: "IMPLIED UPSIDE", x: pad + 1120, w: 184 },
+    ];
+
+    const layouts = rows.map(r => {
+      mCtx.font = "500 12.5px Inter, -apple-system, Segoe UI, sans-serif";
+      const nameL = wrapCanvasLines(mCtx, r.name || "", cols[1].w - 10);
+      mCtx.font = "500 12.5px 'JetBrains Mono', ui-monospace, Menlo, monospace";
+      const capL = wrapCanvasLines(mCtx, r.capShort || "", cols[3].w - 10);
+      mCtx.font = "500 13px 'JetBrains Mono', ui-monospace, Menlo, monospace";
+      const peL = wrapCanvasLines(mCtx, r.peShort || "", cols[5].w - 10);
+      const fveL = wrapCanvasLines(mCtx, r.fveShort || "", cols[6].w - 10);
+      mCtx.font = "700 13px 'JetBrains Mono', ui-monospace, Menlo, monospace";
+      const upL = wrapCanvasLines(mCtx, r.upsideShort || "", cols[7].w - 10);
+      const maxLines = Math.max(1 + nameL.length, 1 + capL.length, peL.length, fveL.length, upL.length);
+      const h = Math.max(60, maxLines * 19 + 24);
+      return { ...r, nameL, capL, peL, fveL, upL, h };
+    });
+
+    const topBarH = 68, cardHeadH = 62, tblHeadH = 44, footerH = 62;
+    const bodyH = layouts.reduce((s, r) => s + r.h, 0);
+    const cardH = cardHeadH + tblHeadH + bodyH;
+    const H = topBarH + 24 + cardH + 24 + footerH;
+
+    const scale = 2, canvas = document.createElement("canvas");
+    canvas.width = W * scale; canvas.height = H * scale;
+    const ctx = canvas.getContext("2d");
+    ctx.scale(scale, scale);
+
+    ctx.fillStyle = "#f4fafa";
+    ctx.fillRect(0, 0, W, H);
+    const tag = filterLabel && filterLabel !== "all" ? filterLabel : `All ${rows.length}`;
+    const utcTxt = `As of ${asOf || formatUtcLabel((meta && meta.updatedAtUtc) || Date.now())}`;
+    drawBrandHeaderFooter(ctx, W, H, pad, `MarketLens · Valuation Comparison (${tag})`, utcTxt);
+
+    const cardY = topBarH + 24;
+    roundRectPath(ctx, pad, cardY, innerW, cardH, 16);
+    ctx.fillStyle = "#ffffff"; ctx.fill();
+    ctx.strokeStyle = "#d2e2e0"; ctx.lineWidth = 1.5; ctx.stroke();
+
+    ctx.save();
+    roundRectPath(ctx, pad, cardY, innerW, cardH, 16);
+    ctx.clip();
+
+    ctx.fillStyle = "#12211f";
+    ctx.font = "800 20px Inter, -apple-system, Segoe UI, sans-serif";
+    ctx.textBaseline = "middle";
+    ctx.fillText("VALUATION COMPARISON SUMMARY", pad + 20, cardY + cardHeadH / 2);
+    const rightNote = "MORNINGSTAR FVE VS. STREET TARGET";
+    ctx.font = "700 12px 'JetBrains Mono', ui-monospace, Menlo, monospace";
+    ctx.fillStyle = "#556e6b";
+    ctx.fillText(rightNote, W - pad - 20 - ctx.measureText(rightNote).width, cardY + cardHeadH / 2);
+
+    const thY = cardY + cardHeadH;
+    ctx.fillStyle = "rgba(232,226,192,0.52)";
+    ctx.fillRect(pad, thY, innerW, tblHeadH);
+    ctx.fillStyle = "#d2e2e0";
+    ctx.fillRect(pad, thY, innerW, 1);
+    ctx.fillRect(pad, thY + tblHeadH - 1, innerW, 1);
+
+    ctx.fillStyle = "#12211f";
+    ctx.font = "700 11.5px Inter, -apple-system, Segoe UI, sans-serif";
+    ctx.textBaseline = "middle";
+    cols.forEach(c => ctx.fillText(c.title, c.x, thY + tblHeadH / 2));
+
+    let y = thY + tblHeadH;
+    layouts.forEach((r, idx) => {
+      const isUnder = r.status === "Undervalued";
+      if (idx % 2 === 1) { ctx.fillStyle = "#edf6f5"; ctx.fillRect(pad, y, innerW, r.h); }
+      if (idx > 0) { ctx.fillStyle = "#d2e2e0"; ctx.fillRect(pad, y, innerW, 1); }
+
+      ctx.textBaseline = "top";
+      ctx.fillStyle = "#556e6b";
+      ctx.font = "700 13.5px 'JetBrains Mono', ui-monospace, Menlo, monospace";
+      ctx.fillText(String(r.rank || ""), cols[0].x, y + 14);
+
+      ctx.fillStyle = "#1c6ec0";
+      ctx.font = "800 14.5px 'JetBrains Mono', ui-monospace, Menlo, monospace";
+      ctx.fillText(r.symbol || "", cols[1].x, y + 13);
+      ctx.fillStyle = "#556e6b";
+      ctx.font = "500 12.5px Inter, -apple-system, Segoe UI, sans-serif";
+      r.nameL.forEach((ln, li) => ctx.fillText(ln, cols[1].x, y + 32 + li * 17));
+
+      drawPill(
+        ctx,
+        r.status || "—",
+        cols[2].x,
+        y + 12,
+        isUnder ? "rgba(37,233,191,0.22)" : "rgba(194,31,72,0.10)",
+        isUnder ? "#0a7a60" : "#c21f48",
+        isUnder ? "rgba(10,122,96,0.34)" : "rgba(194,31,72,0.30)",
+        "700 12px Inter, -apple-system, Segoe UI, sans-serif"
+      );
+
+      ctx.fillStyle = "#12211f";
+      drawFitText(ctx, r.priceShort || "—", cols[3].x, y + 13, cols[3].w - 10, "'JetBrains Mono', ui-monospace, Menlo, monospace", 13.5, 11, 800);
+      ctx.fillStyle = "#556e6b";
+      ctx.font = "500 12.5px 'JetBrains Mono', ui-monospace, Menlo, monospace";
+      r.capL.forEach((ln, li) => ctx.fillText(ln, cols[3].x, y + 32 + li * 17));
+
+      ctx.fillStyle = "#2e4542";
+      drawFitText(ctx, r.moat || "—", cols[4].x, y + 14, cols[4].w - 8, "Inter, -apple-system, Segoe UI, sans-serif", 13, 10.5, 600);
+
+      ctx.fillStyle = "#2e4542";
+      ctx.font = "500 13px 'JetBrains Mono', ui-monospace, Menlo, monospace";
+      r.peL.forEach((ln, li) => ctx.fillText(ln, cols[5].x, y + 13 + li * 18));
+
+      ctx.fillStyle = "#2e4542";
+      ctx.font = "500 13px 'JetBrains Mono', ui-monospace, Menlo, monospace";
+      r.fveL.forEach((ln, li) => ctx.fillText(ln, cols[6].x, y + 13 + li * 18));
+
+      ctx.fillStyle = isUnder ? "#0a7a60" : "#c21f48";
+      ctx.font = "700 13px 'JetBrains Mono', ui-monospace, Menlo, monospace";
+      r.upL.forEach((ln, li) => ctx.fillText(ln, cols[7].x, y + 13 + li * 18));
+
+      y += r.h;
+    });
+
+    ctx.restore();
+    const fileTag = filterLabel && filterLabel !== "all" ? filterLabel : "All";
+    triggerCanvasPng(canvas, `MarketLens-Valuation-Summary-${fileTag}.png`);
+  }
+
   window.MarketLens = {
     mountTopbar,
     mountTickerTape,
@@ -2286,6 +2423,7 @@
     formatUtcLabel,
     getLatestUpdatedMs,
     downloadValuationCardPng,
+    downloadValuationSummaryPng,
     downloadAnalysisCardPng,
     downloadWeekSchedulePng,
     downloadRebalancingPng,
