@@ -756,8 +756,10 @@
     }
 
     const bars = allHist.slice(-range);
-    const W = 980, H = 390, padL = 16, padR = 92, padT = 22, padB = 34;
+    const W = 1040, H = 430, padL = 18, padR = 122, padT = 30, padB = 42;
+    const rightSpace = 72; // generous empty breathing room after the latest candle
     const plotW = W - padL - padR, plotH = H - padT - padB;
+    const dataW = Math.max(120, plotW - rightSpace);
 
     const yVals = [];
     bars.forEach(b => {
@@ -771,23 +773,66 @@
     }
     const rawMin = Math.min(...yVals);
     const rawMax = Math.max(...yVals);
-    const padVal = Math.max((rawMax - rawMin) * 0.08, rawMax * 0.01);
+    const padVal = Math.max((rawMax - rawMin) * 0.10, rawMax * 0.014);
     const yMin = rawMin - padVal, yMax = rawMax + padVal;
     const ySpan = Math.max(yMax - yMin, 1e-6);
 
     const toY = v => padT + (1 - (v - yMin) / ySpan) * plotH;
-    const stepX = bars.length > 1 ? plotW / (bars.length - 1) : plotW;
-    const toX = i => padL + (bars.length > 1 ? i * stepX : plotW / 2);
+    const stepX = bars.length > 1 ? dataW / (bars.length - 1) : dataW;
+    const toX = i => padL + (bars.length > 1 ? i * stepX : dataW / 2);
+    const axisX = W - padR;
+
+    const lastBar = bars[bars.length - 1];
+    const srLevels = [
+      { key: "R2", val: lv.r2, color: "#c21f48", textCol: "#ffffff", dash: "6 4" },
+      { key: "R1", val: lv.r1, color: "#c21f48", textCol: "#ffffff", dash: "4 3" },
+      { key: "S1", val: lv.s1, color: "#0a7a60", textCol: "#ffffff", dash: "4 3" },
+      { key: "S2", val: lv.s2, color: "#0a7a60", textCol: "#ffffff", dash: "6 4" },
+    ].filter(x => Number.isFinite(x.val));
+
+    // Build de-overlapped right-axis badges (R2/R1/S1/S2 + LAST price pill)
+    const badgeDefs = [];
+    if (showSR) {
+      srLevels.forEach(item => badgeDefs.push({ ...item, trueY: toY(item.val), label: `${item.key} ${item.val.toFixed(2)}` }));
+    }
+    badgeDefs.push({
+      key: "LAST",
+      val: lastBar.c,
+      color: "#12211f",
+      textCol: "#25e9bf",
+      trueY: toY(lastBar.c),
+      label: `$${lastBar.c.toFixed(2)}`,
+      isLast: true,
+    });
+    badgeDefs.sort((a, b) => a.trueY - b.trueY);
+    const minBadgeGap = 24;
+    const minY = padT + 11;
+    const maxY = padT + plotH - 11;
+    badgeDefs.forEach((b, i) => {
+      b.drawY = Math.max(minY, Math.min(maxY, b.trueY));
+      if (i > 0 && b.drawY - badgeDefs[i - 1].drawY < minBadgeGap) {
+        b.drawY = badgeDefs[i - 1].drawY + minBadgeGap;
+      }
+    });
+    for (let i = badgeDefs.length - 1; i >= 0; i--) {
+      if (badgeDefs[i].drawY > maxY) badgeDefs[i].drawY = maxY;
+      if (i < badgeDefs.length - 1 && badgeDefs[i + 1].drawY - badgeDefs[i].drawY < minBadgeGap) {
+        badgeDefs[i].drawY = Math.max(minY, badgeDefs[i + 1].drawY - minBadgeGap);
+      }
+    }
 
     let gridSvg = "";
-    for (let i = 0; i <= 6; i++) {
-      const val = yMin + (i / 6) * ySpan;
+    for (let i = 0; i <= 5; i++) {
+      const val = yMin + (i / 5) * ySpan;
       const y = toY(val);
-      gridSvg += `
-        <line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="var(--chart-grid)" stroke-width="1"/>
-        <text x="${W - padR + 8}" y="${(y + 4).toFixed(1)}" fill="var(--text-faint)" font-size="11" font-family="var(--mono)">${fmtUsd(val)}</text>
-      `;
+      const collides = badgeDefs.some(b => Math.abs(b.drawY - y) < 17);
+      gridSvg += `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${axisX}" y2="${y.toFixed(1)}" stroke="var(--chart-grid)" stroke-width="1"/>`;
+      if (!collides) {
+        gridSvg += `<text x="${axisX + 12}" y="${(y + 4).toFixed(1)}" fill="var(--text-muted)" font-size="11.5" font-weight="500" font-family="var(--mono)">${fmtUsd(val)}</text>`;
+      }
     }
+    // Right-axis separator line
+    gridSvg += `<line x1="${axisX}" y1="${padT}" x2="${axisX}" y2="${padT + plotH}" stroke="var(--border-strong)" stroke-width="1" opacity="0.65"/>`;
 
     let xAxisSvg = "";
     const labelIdx = [0, 0.25, 0.5, 0.75, 1].map(f => Math.round(f * (bars.length - 1)));
@@ -795,38 +840,43 @@
       const d = bars[i].d || "";
       const label = d.length >= 10 ? d.slice(5) : d;
       const x = toX(i);
-      const anchor = i === 0 ? "start" : (i === bars.length - 1 ? "end" : "middle");
-      xAxisSvg += `<text x="${x.toFixed(1)}" y="${H - 10}" text-anchor="${anchor}" fill="var(--text-faint)" font-size="11" font-family="var(--mono)">${escapeHtml(label)}</text>`;
+      const anchor = i === 0 ? "start" : "middle";
+      gridSvg += `<line x1="${x.toFixed(1)}" y1="${padT}" x2="${x.toFixed(1)}" y2="${padT + plotH}" stroke="var(--chart-grid)" stroke-width="1" stroke-dasharray="2 4" opacity="0.6"/>`;
+      xAxisSvg += `<text x="${x.toFixed(1)}" y="${H - 14}" text-anchor="${anchor}" fill="var(--text-muted)" font-size="12" font-weight="600" font-family="var(--mono)">${escapeHtml(label)}</text>`;
     });
 
     let srSvg = "";
-    const srLevels = [
-      { key: "R2", val: lv.r2, color: "var(--red)", dash: "6 4" },
-      { key: "R1", val: lv.r1, color: "var(--red)", dash: "4 3" },
-      { key: "S1", val: lv.s1, color: "var(--green)", dash: "4 3" },
-      { key: "S2", val: lv.s2, color: "var(--green)", dash: "6 4" },
-    ].filter(x => Number.isFinite(x.val));
-
     if (showSR) {
       if (Number.isFinite(lv.r1) && Number.isFinite(lv.r2)) {
         const yTop = toY(Math.max(lv.r1, lv.r2)), yBot = toY(Math.min(lv.r1, lv.r2));
-        srSvg += `<rect x="${padL}" y="${yTop.toFixed(1)}" width="${plotW}" height="${Math.max(2, yBot - yTop).toFixed(1)}" fill="rgba(220,38,38,0.06)"/>`;
+        srSvg += `<rect x="${padL}" y="${yTop.toFixed(1)}" width="${plotW}" height="${Math.max(2, yBot - yTop).toFixed(1)}" fill="rgba(194,31,72,0.06)"/>`;
       }
       if (Number.isFinite(lv.s1) && Number.isFinite(lv.s2)) {
         const yTop = toY(Math.max(lv.s1, lv.s2)), yBot = toY(Math.min(lv.s1, lv.s2));
-        srSvg += `<rect x="${padL}" y="${yTop.toFixed(1)}" width="${plotW}" height="${Math.max(2, yBot - yTop).toFixed(1)}" fill="rgba(5,150,105,0.06)"/>`;
+        srSvg += `<rect x="${padL}" y="${yTop.toFixed(1)}" width="${plotW}" height="${Math.max(2, yBot - yTop).toFixed(1)}" fill="rgba(10,122,96,0.06)"/>`;
       }
       srLevels.forEach(item => {
         const y = toY(item.val);
-        srSvg += `
-          <line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="${item.color}" stroke-width="1.3" stroke-dasharray="${item.dash}" opacity="0.88"/>
-          <g transform="translate(${W - padR + 4}, ${(y - 9).toFixed(1)})">
-            <rect width="82" height="18" rx="4" fill="${item.color}"/>
-            <text x="5" y="12.5" fill="#fff" font-size="10" font-weight="700" font-family="var(--mono)">${item.key} ${item.val.toFixed(2)}</text>
-          </g>
-        `;
+        srSvg += `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${axisX}" y2="${y.toFixed(1)}" stroke="${item.color}" stroke-width="1.35" stroke-dasharray="${item.dash}" opacity="0.85"/>`;
       });
     }
+
+    // Spot price reference line extending cleanly through the future margin
+    srSvg += `<line x1="${toX(bars.length - 1).toFixed(1)}" y1="${toY(lastBar.c).toFixed(1)}" x2="${axisX}" y2="${toY(lastBar.c).toFixed(1)}" stroke="#12211f" stroke-width="1.2" stroke-dasharray="3 3" opacity="0.55"/>`;
+
+    // Right-axis pills with subtle leader ticks when nudged
+    let badgesSvg = "";
+    badgeDefs.forEach(b => {
+      if (Math.abs(b.drawY - b.trueY) > 1.5) {
+        badgesSvg += `<line x1="${axisX}" y1="${b.trueY.toFixed(1)}" x2="${axisX + 8}" y2="${b.drawY.toFixed(1)}" stroke="${b.color}" stroke-width="1.2" opacity="0.7"/>`;
+      }
+      badgesSvg += `
+        <g transform="translate(${axisX + 8}, ${(b.drawY - 10.5).toFixed(1)})">
+          <rect width="106" height="21" rx="5" fill="${b.color}"/>
+          <text x="8" y="14.2" fill="${b.textCol}" font-size="11" font-weight="700" font-family="var(--mono)">${escapeHtml(b.label)}</text>
+        </g>
+      `;
+    });
 
     function smaPath(prop, color) {
       let d = "", open = false;
@@ -835,7 +885,7 @@
         d += `${open ? "L" : "M"}${toX(i).toFixed(1)},${toY(b[prop]).toFixed(1)} `;
         open = true;
       });
-      return d ? `<path d="${d}" fill="none" stroke="${color}" stroke-width="1.7" stroke-linejoin="round" opacity="0.92"/>` : "";
+      return d ? `<path d="${d}" fill="none" stroke="${color}" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round" opacity="0.94"/>` : "";
     }
 
     let smaSvg = "";
@@ -845,16 +895,16 @@
 
     let seriesSvg = "";
     if (mode === "candle") {
-      const candleW = Math.max(3, Math.min(11, stepX * 0.62));
+      const candleW = Math.max(3.5, Math.min(10.5, stepX * 0.60));
       bars.forEach((b, i) => {
         const x = toX(i);
         const color = b.c >= b.o ? "var(--green)" : "var(--red)";
         const yHigh = toY(b.h), yLow = toY(b.l), yOpen = toY(b.o), yClose = toY(b.c);
         const bodyTop = Math.min(yOpen, yClose);
-        const bodyH = Math.max(1.5, Math.abs(yClose - yOpen));
+        const bodyH = Math.max(1.8, Math.abs(yClose - yOpen));
         seriesSvg += `
-          <line x1="${x.toFixed(1)}" y1="${yHigh.toFixed(1)}" x2="${x.toFixed(1)}" y2="${yLow.toFixed(1)}" stroke="${color}" stroke-width="1.3"/>
-          <rect x="${(x - candleW / 2).toFixed(1)}" y="${bodyTop.toFixed(1)}" width="${candleW.toFixed(1)}" height="${bodyH.toFixed(1)}" rx="1" fill="${color}"/>
+          <line x1="${x.toFixed(1)}" y1="${yHigh.toFixed(1)}" x2="${x.toFixed(1)}" y2="${yLow.toFixed(1)}" stroke="${color}" stroke-width="1.4"/>
+          <rect x="${(x - candleW / 2).toFixed(1)}" y="${bodyTop.toFixed(1)}" width="${candleW.toFixed(1)}" height="${bodyH.toFixed(1)}" rx="1.2" fill="${color}"/>
         `;
       });
     } else {
@@ -864,17 +914,17 @@
       seriesSvg = `
         <defs><linearGradient id="${gradId}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${stroke}" stop-opacity="0.22"/><stop offset="100%" stop-color="${stroke}" stop-opacity="0.01"/></linearGradient></defs>
         <polygon points="${padL},${padT + plotH} ${pts} ${toX(bars.length - 1).toFixed(1)},${padT + plotH}" fill="url(#${gradId})"/>
-        <polyline points="${pts}" fill="none" stroke="${stroke}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+        <polyline points="${pts}" fill="none" stroke="${stroke}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
       `;
     }
 
-    const lastBar = bars[bars.length - 1];
     stageEl.innerHTML = `
       <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${escapeHtml(ticker.symbol)} stock chart with support and resistance lines">
         ${gridSvg}${srSvg}${seriesSvg}${smaSvg}
-        <circle cx="${toX(bars.length - 1).toFixed(1)}" cy="${toY(lastBar.c).toFixed(1)}" r="4" fill="var(--primary)" stroke="var(--surface)" stroke-width="2"/>
+        <circle cx="${toX(bars.length - 1).toFixed(1)}" cy="${toY(lastBar.c).toFixed(1)}" r="4.8" fill="#25e9bf" stroke="#12211f" stroke-width="2.2"/>
+        ${badgesSvg}
         <line id="xhairV" x1="0" y1="${padT}" x2="0" y2="${padT + plotH}" stroke="var(--text-muted)" stroke-width="1" stroke-dasharray="3 3" opacity="0"/>
-        <line id="xhairH" x1="${padL}" y1="0" x2="${W - padR}" y2="0" stroke="var(--text-muted)" stroke-width="1" stroke-dasharray="3 3" opacity="0"/>
+        <line id="xhairH" x1="${padL}" y1="0" x2="${axisX}" y2="0" stroke="var(--text-muted)" stroke-width="1" stroke-dasharray="3 3" opacity="0"/>
         <circle id="xhairDot" cx="0" cy="0" r="4.5" fill="var(--text)" stroke="var(--surface)" stroke-width="2" opacity="0"/>
         ${xAxisSvg}
         <rect id="chartHit" x="${padL}" y="${padT}" width="${plotW}" height="${plotH}" fill="transparent" style="cursor:crosshair;"/>
@@ -889,7 +939,7 @@
 
     function updateCrosshair(clientX) {
       const rect = svg.getBoundingClientRect();
-      const svgX = Math.max(padL, Math.min(W - padR, ((clientX - rect.left) / rect.width) * W));
+      const svgX = Math.max(padL, Math.min(padL + dataW, ((clientX - rect.left) / rect.width) * W));
       const idx = bars.length > 1 ? Math.max(0, Math.min(bars.length - 1, Math.round((svgX - padL) / stepX))) : 0;
       const b = bars[idx], cx = toX(idx), cy = toY(b.c);
       xv.setAttribute("x1", cx); xv.setAttribute("x2", cx); xv.setAttribute("opacity", "0.75");
