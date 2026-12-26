@@ -3883,17 +3883,29 @@ section[id] {
 
 /* ── Auto-injected Mini Download Icon Buttons on All Grids & Cards ─────── */
 .export-png-btn:not(.studio-dl-btn) {
-  width: 34px;
-  height: 34px;
-  min-height: 34px;
+  width: 32px;
+  height: 32px;
+  min-height: 32px;
   padding: 0;
   justify-content: center;
   border-radius: 8px;
+  background: transparent;
+  border: 1px solid transparent;
+  color: #12211f;
+  transition: background 0.14s ease, color 0.14s ease, transform 0.12s ease;
+}
+
+.export-png-btn:not(.studio-dl-btn):hover {
+  background: rgba(37, 233, 191, 0.22);
+  color: #0a7a60;
+  transform: translateY(-1px);
+  opacity: 1;
 }
 
 .export-png-btn:not(.studio-dl-btn) svg {
-  width: 15px;
-  height: 15px;
+  width: 18px;
+  height: 18px;
+  stroke-width: 2.8;
 }
 
 .export-png-btn.is-mini {
@@ -3905,11 +3917,15 @@ section[id] {
   justify-content: center;
   vertical-align: middle;
   flex-shrink: 0;
+  background: transparent;
+  border: 1px solid transparent;
+  color: #12211f;
 }
 
 .export-png-btn.is-mini svg {
-  width: 13px;
-  height: 13px;
+  width: 16px;
+  height: 16px;
+  stroke-width: 2.8;
 }
 
 .section-head-right {
