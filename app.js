@@ -401,24 +401,35 @@
     });
   }
 
-  /* ── UTC Timestamp Helpers ────────────────────────────────────────────── */
+  /* ── Central Time (CST/CDT) Timestamp Helpers ─────────────────────────── */
+  const CST_TZ = "America/Chicago";
+
   function formatUtcLabel(isoOrVal) {
     if (!isoOrVal) return "";
     const ms = typeof isoOrVal === "number" ? isoOrVal : Date.parse(isoOrVal);
     if (!Number.isFinite(ms)) return String(isoOrVal);
     const d = new Date(ms);
-    const datePart = d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
-    const hh = String(d.getUTCHours()).padStart(2, "0");
-    const mm = String(d.getUTCMinutes()).padStart(2, "0");
-    return `${datePart} · ${hh}:${mm} UTC`;
+    const datePart = d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: CST_TZ });
+    const timePart = d.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", hour12: true, timeZone: CST_TZ, timeZoneName: "short" });
+    return `${datePart} · ${timePart}`;
+  }
+
+  function formatCstShort(isoOrVal) {
+    if (!isoOrVal) return "";
+    const ms = typeof isoOrVal === "number" ? isoOrVal : Date.parse(isoOrVal);
+    if (!Number.isFinite(ms)) return String(isoOrVal);
+    const d = new Date(ms);
+    const datePart = d.toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: CST_TZ });
+    const timePart = d.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", hour12: true, timeZone: CST_TZ, timeZoneName: "short" });
+    return `${datePart} · ${timePart}`;
   }
 
   function formatUtcDateOnly(isoOrVal) {
     if (!isoOrVal) return "";
     const ms = typeof isoOrVal === "number" ? isoOrVal : Date.parse(isoOrVal);
-    if (!Number.isFinite(ms)) return String(isoOrVal).replace(/\s*[·•-]?\s*\d{1,2}:\d{2}(\s*UTC)?/i, "").replace(/\s*UTC$/i, "").trim();
+    if (!Number.isFinite(ms)) return String(isoOrVal).replace(/\s*[·•-]?\s*\d{1,2}:\d{2}(\s*(AM|PM))?(\s*(UTC|CST|CDT))?/i, "").replace(/\s*(UTC|CST|CDT)$/i, "").trim();
     const d = new Date(ms);
-    return d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
+    return d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: CST_TZ });
   }
 
   function getLatestUpdatedMs(meta) {
@@ -434,18 +445,18 @@
     const host = document.getElementById("topbar");
     if (!host) return;
 
-    // Show explicit latest UTC update timestamp (newest of market data, news, analysis)
-    let statusText = (meta && meta.statusLabel) || "Snapshot (UTC)";
+    // Show explicit latest CST/CDT update timestamp (newest of market data, news, analysis)
+    let statusText = (meta && meta.statusLabel) || "Snapshot (CST)";
     let statusCls = "badge-muted";
     const latestMs = getLatestUpdatedMs(meta);
     if (Number.isFinite(latestMs)) {
       const ageHours = (Date.now() - latestMs) / 3600000;
-      const utcText = formatUtcLabel(latestMs);
+      const cstText = formatUtcLabel(latestMs);
       if (ageHours > 36) {
-        statusText = `Updated ${utcText} (${Math.floor(ageHours / 24)}d ago)`;
+        statusText = `Updated ${cstText} (${Math.floor(ageHours / 24)}d ago)`;
         statusCls = "badge-amber";
       } else {
-        statusText = `Updated ${utcText}`;
+        statusText = `Updated ${cstText}`;
         statusCls = "badge-green";
       }
     }
@@ -533,7 +544,7 @@
           <a href="options.html#oiWallsWrap">OI Walls &amp; Max Pain</a>
         </div>
         <div>
-          <h4>Disclosure &amp; UTC Timestamps</h4>
+          <h4>Disclosure &amp; CST Timestamps</h4>
           <p>Latest update: <strong>${escapeHtml(snap)}</strong><br/>Market data: <strong>${escapeHtml(dataUtc)}</strong><br/>News RSS: <strong>${escapeHtml(newsUtc)}</strong><br/>Auto-refreshed via GitHub Actions &amp; Vercel.</p>
         </div>
       </div>
@@ -1531,7 +1542,7 @@
     ctx.font = "800 20px Inter, -apple-system, Segoe UI, sans-serif";
     ctx.textBaseline = "middle";
     ctx.fillText(asOfLabel || "CURRENT WEEK SCHEDULE (SUN–SAT)", pad + 24, cardY + cardHeadH / 2);
-    const etTxt = "ALL TIMES ET";
+    const etTxt = "CST = ET − 1 HR";
     ctx.font = "700 12.5px 'JetBrains Mono', ui-monospace, Menlo, monospace";
     ctx.fillStyle = "#556e6b";
     ctx.fillText(etTxt, W - pad - 24 - ctx.measureText(etTxt).width, cardY + cardHeadH / 2);
@@ -2839,6 +2850,8 @@
     openCommandPalette,
     loadDashboardData,
     formatUtcLabel,
+    formatCstLabel: formatUtcLabel,
+    formatCstShort,
     formatUtcDateOnly,
     getLatestUpdatedMs,
     downloadValuationCardPng,

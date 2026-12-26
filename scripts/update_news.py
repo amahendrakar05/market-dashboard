@@ -182,10 +182,32 @@ def classify_story(title: str, body: str) -> tuple[str, str, int]:
     return "Markets", "badge-blue", 0
 
 
+def get_cst_tz() -> dt.tzinfo:
+    try:
+        from zoneinfo import ZoneInfo
+        return ZoneInfo("America/Chicago")
+    except Exception:
+        return dt.timezone(dt.timedelta(hours=-6), name="CST")
+
+
+def format_cst_full(ts: dt.datetime) -> str:
+    local = ts.astimezone(get_cst_tz())
+    hour = local.strftime("%I").lstrip("0") or "12"
+    return f"{local.strftime('%b %d, %Y')} · {hour}:{local.strftime('%M %p %Z')}"
+
+
+def format_cst_time(ts: dt.datetime) -> str:
+    local = ts.astimezone(get_cst_tz())
+    hour = local.strftime("%I").lstrip("0") or "12"
+    return f"{hour}:{local.strftime('%M %p %Z')}"
+
+
 def format_utc_short(ts: dt.datetime | None) -> str:
     if ts is None:
         return ""
-    return ts.strftime("%b %d · %H:%M UTC")
+    local = ts.astimezone(get_cst_tz())
+    hour = local.strftime("%I").lstrip("0") or "12"
+    return f"{local.strftime('%b %d')} · {hour}:{local.strftime('%M %p %Z')}"
 
 
 def fetch_feed(source_label: str, url: str) -> list[dict]:
@@ -348,7 +370,7 @@ def main() -> int:
 
     data["news"] = deduped
     meta = data.setdefault("meta", {})
-    stamp = now_utc.strftime("%b %d, %Y · %H:%M UTC")
+    stamp = format_cst_full(now_utc)
     iso_now = now_utc.strftime("%Y-%m-%dT%H:%M:%SZ")
     meta["briefingUpdated"] = stamp
     meta["newsUpdatedAtUtc"] = iso_now
@@ -416,7 +438,7 @@ def build_hourly_analysis(data: dict, news: list[dict], now_utc: dt.datetime, ac
         session = "After-Hours / Global Trade"
 
     top_title = news[0]["title"] if news else "Quiet tape across major equity benchmarks"
-    stamp = now_utc.strftime("%b %d, %Y · %H:%M UTC")
+    stamp = format_cst_full(now_utc)
     summary = (
         f"As of {stamp}, {session.lower()} shows a {sentiment.lower()} tone across {len(news)} tracked headlines "
         f"from {', '.join(active_sources[:4]) or 'live RSS feeds'}. "
@@ -456,7 +478,7 @@ def build_hourly_analysis(data: dict, news: list[dict], now_utc: dt.datetime, ac
         "sentiment": sentiment,
         "sentimentClass": sent_cls,
         "sessionStatus": session,
-        "headline": f"Hourly Brief ({now_utc.strftime('%H:%M UTC')}): {top_title[:105]}",
+        "headline": f"Hourly Brief ({format_cst_time(now_utc)}): {top_title[:105]}",
         "summary": summary,
         "takeaways": takeaways,
         "themes": themes,

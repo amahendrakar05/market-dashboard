@@ -144,14 +144,15 @@
         const res = ML.renderInteractiveChart(wrap, tip, ticker, chartOpts) || { hasHistory: false, barCount: 0 };
         const tag = document.getElementById("chartSourceTag");
         const note = document.getElementById("chartNote");
+        const snapCst = meta.updatedAtUtc ? ML.formatCstLabel(meta.updatedAtUtc) : (meta.snapshotDate || "—");
         if (res.hasHistory) {
           tag.className = "badge badge-green";
           tag.textContent = `${res.barCount} Daily Bars`;
-          note.innerHTML = `<span>Hover or drag over chart for exact daily O/H/L/C &amp; SMAs. Red zone = Resistance (R1–R2) · Green zone = Support (S1–S2).</span><span class="mono">Updated: ${ML.escapeHtml(meta.snapshotDate || "—")}</span>`;
+          note.innerHTML = `<span>Hover or drag over chart for exact daily O/H/L/C &amp; SMAs. Red zone = Resistance (R1–R2) · Green zone = Support (S1–S2).</span><span class="mono">Updated: ${ML.escapeHtml(snapCst)}</span>`;
         } else {
           tag.className = "badge badge-amber";
           tag.textContent = "S/R Price Ladder";
-          note.innerHTML = `<span>Exact-scale Support/Resistance &amp; SMA ladder.</span><span class="mono">Updated: ${ML.escapeHtml(meta.snapshotDate || "—")}</span>`;
+          note.innerHTML = `<span>Exact-scale Support/Resistance &amp; SMA ladder.</span><span class="mono">Updated: ${ML.escapeHtml(snapCst)}</span>`;
         }
       }
 
@@ -210,7 +211,7 @@
               <span class="badge ${t.badgeClass}">${ML.escapeHtml(t.biasLabel)}</span>
               <span class="badge badge-muted">${ML.escapeHtml(t.category)}</span>
             </h1>
-            <div class="dh-sub">${ML.escapeHtml(t.name)} · Snapshot: ${ML.escapeHtml(meta.snapshotDate || "—")}</div>
+            <div class="dh-sub">${ML.escapeHtml(t.name)} · Snapshot: ${ML.escapeHtml(meta.updatedAtUtc ? ML.formatCstLabel(meta.updatedAtUtc) : (meta.snapshotDate || "—"))}</div>
           </div>
           <div class="dh-price-block">
             <div class="dh-price num">${ML.escapeHtml(t.price)}</div>
@@ -372,7 +373,7 @@
         `;
 
         document.getElementById("footerMeta").textContent =
-          `Snapshot: ${meta.snapshotDate || "—"} · Auto-refreshed via GitHub Actions + Vercel`;
+          `Snapshot: ${meta.updatedAtUtc ? ML.formatCstLabel(meta.updatedAtUtc) : (meta.snapshotDate || "—")} · Auto-refreshed via GitHub Actions + Vercel`;
       }
 
       document.getElementById("exportChartPngBtn")?.addEventListener("click", () => {

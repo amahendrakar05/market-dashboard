@@ -40,7 +40,7 @@
     </div>
 
     <footer>
-      <span id="footerMeta">Updated (UTC): —</span>
+      <span id="footerMeta">Updated (CST): —</span>
       <span><a href="index.html" style="color:var(--accent-text);font-weight:600;">← Markets</a> · <a href="stocks.html" style="color:var(--accent-text);font-weight:600;">Equities →</a></span>
     </footer>
   </main>
@@ -83,8 +83,11 @@
         /bear/i.test(sentimentLabel) ? "badge-red" : "badge-amber"
       );
       const sessionStatus = ha.sessionStatus || "Hourly Market Digest";
-      const headline = ha.headline || "Hourly Market Snapshot & Catalyst Brief";
-      const summary = ha.summary || "Live hourly market analysis refreshes automatically via GitHub Actions alongside RSS news headlines.";
+      const headlineRaw = ha.headline || "Hourly Market Snapshot & Catalyst Brief";
+      const summaryRaw = ha.summary || "Live hourly market analysis refreshes automatically via GitHub Actions alongside RSS news headlines.";
+      const timeOnlyCst = updatedIso ? new Date(updatedIso).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", hour12: true, timeZone: "America/Chicago", timeZoneName: "short" }) : "";
+      const headline = timeOnlyCst ? headlineRaw.replace(/\(\d{1,2}:\d{2}\s*UTC\)/i, `(${timeOnlyCst})`) : headlineRaw;
+      const summary = updatedUtc !== "Unavailable" ? summaryRaw.replace(/[A-Z][a-z]{2}\s+\d{1,2},\s+\d{4}\s*[·•]\s*\d{1,2}:\d{2}\s*UTC/g, updatedUtc) : summaryRaw;
       const takeaways = Array.isArray(ha.takeaways) && ha.takeaways.length
         ? ha.takeaways
         : [];
@@ -121,7 +124,7 @@
             <span>·</span>
             <span>OHLC Bars: <strong>${ML.escapeHtml(dataUtc)}</strong></span>
             <span>·</span>
-            <span>Window: <strong>Auto-runs every hour (UTC)</strong></span>
+            <span>Window: <strong>Auto-runs every hour (CST)</strong></span>
           </div>
         </div>
       `;
@@ -360,7 +363,7 @@
           </div>
           ${nextWeek.length ? `
             <div class="card table-scroll" style="margin-bottom:14px;">
-              <div class="mini-kicker"><span>Week of Dec 28, 2026 – Jan 1, 2027 Economic Schedule</span><span>All times ET</span></div>
+              <div class="mini-kicker"><span>Week of Dec 28, 2026 – Jan 1, 2027 Economic Schedule</span><span>ET (CST = −1 hr)</span></div>
               <table class="compact-table">
                 <thead><tr><th>Day</th><th>Impact</th><th>Event &amp; Trading Note</th></tr></thead>
                 <tbody>

@@ -585,11 +585,18 @@ def main() -> int:
     prev_by_symbol = {t["symbol"]: t for t in existing.get("tickers", [])}
 
     now_utc = dt.datetime.now(dt.timezone.utc)
+    try:
+        from zoneinfo import ZoneInfo
+        cst_tz = ZoneInfo("America/Chicago")
+    except Exception:
+        cst_tz = dt.timezone(dt.timedelta(hours=-6), name="CST")
+    now_cst = now_utc.astimezone(cst_tz)
     dte60 = now_utc + dt.timedelta(days=60)
     dte90 = now_utc + dt.timedelta(days=90)
     dte_window = f"{dte60.strftime('%b %d')} – {dte90.strftime('%b %d, %Y')}"
-    date_label = now_utc.strftime("%b %d, %Y")
-    time_label = now_utc.strftime("%H:%M UTC")
+    date_label = now_cst.strftime("%b %d, %Y")
+    hr12 = now_cst.strftime("%I").lstrip("0") or "12"
+    time_label = f"{hr12}:{now_cst.strftime('%M %p %Z')}"
 
     updated_tickers: list[dict] = []
     live_count = 0

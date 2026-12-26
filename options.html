@@ -107,8 +107,9 @@
       ML.mountTickerTape(data);
       ML.attachScrollSpy();
 
+      const snapCst = meta.updatedAtUtc ? ML.formatCstLabel(meta.updatedAtUtc) : (meta.snapshotDate || "—");
       document.getElementById("footerMeta").textContent =
-        `Snapshot: ${meta.snapshotDate || "—"} · Auto-refreshed via GitHub Actions + Vercel`;
+        `Snapshot: ${snapCst} · Auto-refreshed via GitHub Actions + Vercel`;
 
       const oi = data.optionsIntel;
       if (oi && Array.isArray(oi.volRegime) && oi.volRegime.length) {
