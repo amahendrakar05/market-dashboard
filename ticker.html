@@ -36,6 +36,10 @@
           <button type="button" class="chip-toggle on" data-toggle="showSMA20"><span class="swatch" style="background:var(--sma20);"></span>SMA 20</button>
           <button type="button" class="chip-toggle on" data-toggle="showSMA50"><span class="swatch" style="background:var(--sma50);"></span>SMA 50</button>
           <button type="button" class="chip-toggle" data-toggle="showSMA200"><span class="swatch" style="background:var(--sma200);"></span>SMA 200</button>
+          <button type="button" class="export-png-btn" id="exportChartPngBtn" title="Download high-res PNG chart for social media">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span>Save PNG</span>
+          </button>
         </div>
       </div>
 
@@ -365,6 +369,10 @@
           `Snapshot: ${meta.snapshotDate || "—"} · Auto-refreshed via GitHub Actions + Vercel`;
       }
 
+      document.getElementById("exportChartPngBtn")?.addEventListener("click", () => {
+        const cur = tickers.find(t => t.symbol === activeSym);
+        if (cur) ML.downloadChartCardPng(cur, meta, document.getElementById("chartStage"));
+      });
       ["calcAcct", "calcRiskPct", "calcEntry", "calcStop"].forEach(id => document.getElementById(id).addEventListener("input", updateCalc));
       document.querySelectorAll("[data-mode]").forEach(btn => btn.addEventListener("click", () => {
         chartOpts.mode = btn.dataset.mode;

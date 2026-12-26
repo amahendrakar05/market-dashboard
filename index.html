@@ -14794,7 +14794,7 @@
       /* Structured Fed & Macro Context Table */
       document.getElementById("fedCard").innerHTML = mi.fedContext ? `
         <div class="card table-scroll">
-          <div class="mini-kicker"><span>Macro &amp; Fed Policy Backdrop</span><span class="mono">${ML.escapeHtml(ic.date || "")}</span></div>
+          <div class="mini-kicker" style="align-items:center;gap:8px;flex-wrap:wrap;"><span>Macro &amp; Fed Policy Backdrop</span><span style="display:flex;align-items:center;gap:10px;"><span class="mono">${ML.escapeHtml(ic.date || "")}</span><button type="button" class="export-png-btn" id="exportMacroFedBtn" title="Download high-res PNG for social media"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span>Save PNG</span></button></span></div>
           <table class="compact-table">
             <thead><tr><th>Metric</th><th>Summary</th></tr></thead>
             <tbody>
@@ -14808,6 +14808,9 @@
       ` : "";
 
       /* Breaking News Cards */
+      document.getElementById("exportMacroFedBtn")?.addEventListener("click", () => {
+        ML.downloadMacroFedPng(mi, meta, bySym);
+      });
       if (Array.isArray(data.news) && data.news.length) {
         const newsStamp = meta.newsUpdatedAtUtc ? ML.formatUtcLabel(meta.newsUpdatedAtUtc) : (meta.briefingUpdated || "");
         document.getElementById("headlines").innerHTML = `
@@ -15055,7 +15058,7 @@
         document.getElementById("earnings-calendar").innerHTML = `
           <div class="section-head">
             <h2>Earnings Calendar</h2>
-            <span>${ML.escapeHtml(er.weekNote || "Current week + Early 2027 watchlist")}</span>
+            <span style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;"><span>${ML.escapeHtml(er.weekNote || "Current week + Early 2027 watchlist")}</span><button type="button" class="export-png-btn" id="exportEarningsBtn" title="Download high-res PNG for social media"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span>Save PNG</span></button></span>
           </div>
           <div class="intel-grid">
             <div class="card table-scroll">
@@ -15084,6 +15087,9 @@
       }
 
       /* Top Movers & Losers with Magnitude Bars */
+      document.getElementById("exportEarningsBtn")?.addEventListener("click", () => {
+        ML.downloadEarningsPng(er, meta);
+      });
       const mv = data.movers;
       if (mv) {
         const row = (x, pos) => `
@@ -15096,7 +15102,7 @@
         document.getElementById("movers").innerHTML = `
           <div class="section-head">
             <h2>S&amp;P 500 &amp; Nasdaq Top Movers &amp; Losers</h2>
-            <span>${ML.escapeHtml(mv.sessionDate || "")}</span>
+            <span style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;"><span>${ML.escapeHtml(mv.sessionDate || "")}</span><button type="button" class="export-png-btn" id="exportMoversBtn" title="Download high-res PNG for social media"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span>Save PNG</span></button></span>
           </div>
           <div class="intel-grid">
             <div class="card table-scroll">
@@ -15111,6 +15117,9 @@
           ${mv.note ? `<div class="cell-sub" style="margin-top:6px;">${ML.escapeHtml(mv.note)}</div>` : ""}
         `;
       }
+      document.getElementById("exportMoversBtn")?.addEventListener("click", () => {
+        ML.downloadMoversPng(mv, meta);
+      });
     })();
   </script>
 </body>
