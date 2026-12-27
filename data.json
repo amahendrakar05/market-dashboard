@@ -8,10 +8,10 @@
     "dteWindow": "Feb 23 – Mar 25, 2027",
     "sourceNote": "Automated refresh (14/14 tickers fetched on Dec 25, 2026 at 2:40 PM CST). Daily OHLCV bars power 20/50/200-day SMAs, RSI(14), MACD, and pivot S/R levels. Live option quotes, Greeks, and IV Rank require a dedicated options feed and are explicitly marked Unavailable.",
     "updatedAtUtc": "2026-12-25T20:40:54Z",
-    "briefingUpdated": "Dec 26, 2026 · 2:32 PM CST",
-    "newsUpdatedAtUtc": "2026-12-26T20:32:35Z",
+    "briefingUpdated": "Dec 26, 2026 · 6:12 PM CST",
+    "newsUpdatedAtUtc": "2026-12-27T00:12:41Z",
     "newsSources": "CNBC, CNBC Markets, MarketWatch, Google News · Markets, Google News · Watchlist",
-    "analysisUpdatedAtUtc": "2026-12-26T20:32:35Z"
+    "analysisUpdatedAtUtc": "2026-12-27T00:12:41Z"
   },
   "macro": [
     {
@@ -14329,82 +14329,82 @@
     {
       "tag": "Watchlist",
       "badgeClass": "badge-blue",
-      "title": "SpaceX Is Worth $2 Trillion but Isn't in the S&P 500. Here's What It Needs to Get In.",
-      "body": "AOL.com",
-      "source": "AOL.com",
-      "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTFBtVlByd0xab1JVNTdLQmhFUjB3Wm9tcnFsVUJCRktaVFAtWFRSdU9rOVZCM3NOUUt0SFFFMDVJeTJvNjJnSnRFdk15RXJ0bVhpTHpTX01CSzJxVnduNm5CYmhxdDQzSFBXWUVtOTRzVXoyVXl4SzJSVU5tQXg?oc=5",
-      "publishedAt": "2026-12-26T20:05:02Z",
-      "publishedLabel": "Dec 26 · 2:05 PM CST"
+      "title": "Dow Jones Futures: Will Market Extend Santa Claus Rally? Amazon, SpaceX, Visa Lead 10 Stocks Near Buy Points",
+      "body": "Investor's Business Daily",
+      "source": "Investor's Business Daily",
+      "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxPQjRhYWE3bWFjTl85ZnpLX0hFNlByZHhhRmxCLTQ3c3BqaExFSEQzMDcxVDVfYmx5cENXZENTU05yQ2ZMVWJlX0JZWkdlTERYOVJRV3RpV05BVjFpb3JTR3JRSWJjX3daUWhaS2FNckhpOUtOVHlpS3NMZ2xOM1hLN0VUb0RsSzNDUnZwaDdLQ2hNM2NjcHMtU3Z4dkdDSjViM09EQUJDZ2pqZHJnOENUQVktU2ZqYzVWTGJZdTJPM25WR0pYX2pNVEdiWjdEVmttX1RpcXNR?oc=5",
+      "publishedAt": "2026-12-26T23:15:00Z",
+      "publishedLabel": "Dec 26 · 5:15 PM CST"
     },
     {
-      "tag": "Watchlist",
-      "badgeClass": "badge-blue",
-      "title": "SpaceX, worth about $2 trillion, cannot join the S&P 500 before June 12, 2027",
-      "body": "PrimeXBT",
-      "source": "PrimeXBT",
-      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOSUVnSWpTWGhHMGJDLXpENU5KSjdIX3BBeWQ2VUFCMUZLODV4R2JzNzZXOE52aGpVbGk5VnI5RVU2M0lVSDVLMXV4SDN2aDZXRU9zVE1nVnZwemFfdDQ5bmhEVUJubUVUeEY2dHJfUms5M1NnTXpmWVBpdG1obF94STgxRlpudTNycjVyVlk2ZWNhN1pZeVhodWliUDQ1Q3B4?oc=5",
-      "publishedAt": "2026-12-26T20:02:13Z",
-      "publishedLabel": "Dec 26 · 2:02 PM CST"
-    },
-    {
-      "tag": "Markets",
-      "badgeClass": "badge-blue",
-      "title": "‘The house feels hostile as we age’: We spent $35,000 making our ‘forever’ home safe for our retirement",
-      "body": "Our home of 30 years isn’t meant for aging in place, but we can’t afford to leave it.",
-      "source": "MarketWatch",
-      "url": "https://www.marketwatch.com/story/the-house-feels-hostile-as-we-age-we-spent-35-000-making-our-forever-home-safe-for-our-retirement-dc9fb13f?mod=mw_rss_topstories",
-      "publishedAt": "2026-12-26T19:58:00Z",
-      "publishedLabel": "Dec 26 · 1:58 PM CST"
+      "tag": "Chips / AI",
+      "badgeClass": "badge-purple",
+      "title": "Super Micro Computer (SMCI) Seeks Approval For 750 Million More Authorized Shares",
+      "body": "Simply Wall St",
+      "source": "Simply Wall St",
+      "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxOQXI2TVY4WnYwMXdCV3ZWcHRTbjJaMkFheGZnYnpNUERJV1R6WDRLNGc0NE1JTHRIRmE5LTBFZi1EdWtzZVlRNTVvVW40NFJnMHFXMUlKZkJ4NEVqUl9NaVg2el9uOTJoUkFfU2p2UFJTRXhaRzVVclRtWnMxZk1hVEo4cU9pUURCMkxCM01xaDRXeG5felZGUGJBLURuc3NhN21MNVZGSURCWUdWcnp2N3FRTmczdjZNSUhqRnRsRjVwMmpMZnlxZS00X2FDSEx50gHWAUFVX3lxTE9Ib2VfUW5YVjlNTDZsUmFDdEFTYVNuT21Jb1RIN3FpdldneU5XOWg0ZHZTaFp6MnFoZnRIb2M4UDVZbnlUZWhqeGFnd3hGQjJYbVB5QlN0aWVMWFNQYmpIamtYNDVzeVZGMUdNXzR6RGFjektKUXNEZ1ZDa1VWODdoRTdWZGpVOGY5VTE4NURSYWZXd19SR2xGVlBYcXFfYkdqTkxhdG92cVVUb3ViTW5MM0JjTFdtN21yZzVpX2ZZdkRQbFRTMHlDWTN3RFVNZ2p0SEhPenc?oc=5",
+      "publishedAt": "2026-12-26T23:10:13Z",
+      "publishedLabel": "Dec 26 · 5:10 PM CST"
     },
     {
       "tag": "Markets",
       "badgeClass": "badge-blue",
-      "title": "My daughter, 39, earns $115,000, lives rent-free — and has $30,000 for retirement. Is it too late to catch up?",
-      "body": "“Her employer does not offer any retirement plan.”",
-      "source": "MarketWatch",
-      "url": "https://www.marketwatch.com/story/she-has-no-plans-for-marriage-my-daughter-39-earns-115-000-lives-rent-free-but-only-has-30-000-for-retirement-what-should-she-do-923c358a?mod=mw_rss_topstories",
-      "publishedAt": "2026-12-26T19:30:00Z",
-      "publishedLabel": "Dec 26 · 1:30 PM CST"
-    },
-    {
-      "tag": "Markets",
-      "badgeClass": "badge-blue",
-      "title": "Why USA Rare Earth Stock Surged 19.7% This Week",
+      "title": "3 Key Takeaways Investors Should Know About Embraer Stock",
       "body": "Nasdaq",
       "source": "Nasdaq",
-      "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE9Ia1BfU015NHJrSWVOSHU2dVNoVC1XcGRvcndNa0FucVN5dmh2LW9hRWltbTB0V0gxbFh4OVBMYmlTVXhXa2N0T3RieWtCaU1WdUxSeFcwZG1SQThRajJRbWNrd3ZpVDNHbTFrSXVIa1NoNmZ5ZnI3ZUxBQ1Q?oc=5",
-      "publishedAt": "2026-12-26T19:28:00Z",
-      "publishedLabel": "Dec 26 · 1:28 PM CST"
+      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNbUdkUDh5dFRNNGk0cHBRVHlCVzgzbXVNOW03YS1zTzhsWW9Zc1I0UmtMdFNDOWJNMDczZmlSYVVqTXpwUmJfVlVMVEpWOVFyM1QzN3pFRUlLdGdJbjNnS3NkQ0RUNXJkbl9mdFBwVUcwZFE1Wkh5SG53Ym9tTHVQNThvZGo3akVVWWRqSDRiX3BIQkk?oc=5",
+      "publishedAt": "2026-12-26T23:10:00Z",
+      "publishedLabel": "Dec 26 · 5:10 PM CST"
+    },
+    {
+      "tag": "Markets",
+      "badgeClass": "badge-purple",
+      "title": "S&P 500 Price Prediction: Can the Index Reach 9,000 in 2027?",
+      "body": "Coinpaper",
+      "source": "Coinpaper",
+      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNdl8zN082VzRGUDJBUnZNV3VYaHhBM0dQRVRLY0RnUWRyOUNJMXhzZkZ3U1hsSW5JNkNGc2JBZ1J2bDZabnV1V3ZzRU9WT3h1M3JGQ3hsUE5WQWhmRXpEWGxTV3VFaVBoWnAzM2I3RXB6VnBYbmtmRGZYUXNpQkRGZkZ5b0V4M01WYzQ4N2dXUjVRcUoy?oc=5",
+      "publishedAt": "2026-12-26T22:54:09Z",
+      "publishedLabel": "Dec 26 · 4:54 PM CST"
+    },
+    {
+      "tag": "Macro / Geo",
+      "badgeClass": "badge-amber",
+      "title": "Nvidia Lost a Notch on Its Credit Rating and Faces New China Limits. Why NVDA Stock Investors Shouldn’t Ignore Either",
+      "body": "Barchart.com",
+      "source": "Barchart.com",
+      "url": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxOSktla0F3SEp1bU95ZEdPdGNpOENsVUFOQkhwYzVBcG9LbVJkU2wtRGg2a0lhOEJwV05qU2txUDExZkJnN0JvbDg2NndWbWd6c09RUXFCaGxpRGRjZ2tmVU1Zc1VwRV9mSG1oU1p2dXFSOG12SWFvR0pxOU16dzZXaEd3VjJkV2hHZlRiUTRBcWZfRnVLdmdHUkxJckRBLURjQ3N3anVobl9RemNuYlZsVnhkcExEREJyX1BEOGxzNGV0czFIaEtTbGxvT0V0SlByX2dzb1NoQ1VzbEJHekVKXzR3UXRQU1k3bzQ1RUVEM0o?oc=5",
+      "publishedAt": "2026-12-26T22:40:35Z",
+      "publishedLabel": "Dec 26 · 4:40 PM CST"
+    },
+    {
+      "tag": "Markets",
+      "badgeClass": "badge-purple",
+      "title": "Bitcoin vs. S&P 500: Has BTC Lost Its Advantage Over Stocks?",
+      "body": "Coinpaper",
+      "source": "Coinpaper",
+      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOV1N6TXh0X1ozSjFid21HNGJKUHFNLWJ5OUxhRUpiam9za2x6eTU0OGZpLVFpWlhRU0pNWFJLVURWT3Jkbkh0TExraEd0WUVoY1daNlBvRXdWRnhYZU1ITTRIUURhd1FtRERWWnVFbS01eGJQM2RvSkZNYkpSck9aTmR0M1o3WlFFOHRTcUpwRWs2eWM?oc=5",
+      "publishedAt": "2026-12-26T22:39:09Z",
+      "publishedLabel": "Dec 26 · 4:39 PM CST"
     },
     {
       "tag": "Markets",
       "badgeClass": "badge-blue",
-      "title": "Growth Stocks vs. Value Stocks: Which Should You Buy in 2027?",
+      "title": "Meet the Unstoppable Vanguard ETF With 56.9% of Its Portfolio Parked in the \"Magnificent Seven\" Stocks",
       "body": "Nasdaq",
       "source": "Nasdaq",
-      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOd0FORk85dDNDdGpXWE1HNk8wdDRZN3VsWjNiTEEtYkxJQWMwcDBhVzEyU2k5Sjl6eXNUMFlaY01GQlpnSTVrcVZkY2pvaml4MHZZc2NSTWxhRTJRVFZBM3NMWFhNekdNZFI3X3dBdTNtRmRocUpjNy1qeVFyaXRzQi1mZ0VkVUZnZl9GZEVwSmM?oc=5",
-      "publishedAt": "2026-12-26T19:20:00Z",
-      "publishedLabel": "Dec 26 · 1:20 PM CST"
+      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNY3kza0taNVpiVXd6YWhzXzJBTWNNYTEybUJnU192SFZMOGNzaDV4aDNVV0Z2SWlqWW9ZOTB1Y0xMeVRhajNrcmY2OHQtSFZicEFyc1E2TXRtSjNZd0pOY2NiYTBJZVZUN0dXS1JhcElabURTcUl2aHBiRl9XdDdnT3g3NXNYM1F3LVlGdkJMMlNkYVl2SmF1ZHhUNkdLUTh5X2JzOWxuV19BcGZfQlBaOQ?oc=5",
+      "publishedAt": "2026-12-26T22:35:00Z",
+      "publishedLabel": "Dec 26 · 4:35 PM CST"
     },
     {
-      "tag": "Markets",
-      "badgeClass": "badge-blue",
-      "title": "I retired at 45 with $5 million and no debt. Why can I only justify splurging on business-class travel?",
-      "body": "“I cannot get my head around spending.”",
-      "source": "MarketWatch",
-      "url": "https://www.marketwatch.com/story/i-cannot-get-my-head-around-spending-i-retired-at-45-with-5-million-and-no-kids-yet-i-only-splurge-on-business-class-flights-06fc8d3b?mod=mw_rss_topstories",
-      "publishedAt": "2026-12-26T19:15:00Z",
-      "publishedLabel": "Dec 26 · 1:15 PM CST"
-    },
-    {
-      "tag": "Markets",
-      "badgeClass": "badge-blue",
-      "title": "Caesartstone files Chapter 11; gets delisted from Nasdaq",
-      "body": "Woodworking Network",
-      "source": "Woodworking Network",
-      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOTGRDcEJWNWFGV25FVnNqREJCVXBMakptQzNMUDRJVFBxN2hPSl82ZF9LbUJqcWMwMklUQ2JVMHBsUkxtd2xFc0tQMUVKUGw3MDlrd0xlYTBqZ0p3dUN0QmdmeGwzNVRLd1czRlk1SW5KZjVmRm9mNnhXd0NGelVWcERzUUZyQkhNTFo4dFhnNFpQclh3RzBtWmg4TUo0ZXdDSmZIZnRZWkpSYVFPbnpVaTE3amcyTUE?oc=5",
-      "publishedAt": "2026-12-26T18:59:17Z",
-      "publishedLabel": "Dec 26 · 12:59 PM CST"
+      "tag": "Chips / AI",
+      "badgeClass": "badge-purple",
+      "title": "What Worries Investors Most Right Now Isn't an AI Bubble",
+      "body": "Nasdaq",
+      "source": "Nasdaq",
+      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPYXA1WmllQU0wLXlDelR0TDJrT05nb1BCanNaRjBneXh6VDlsVDZNVWFLVmNKWlhuN2hHbW1UQVVLNXp2NE80Uk1mamhaak1mYTlMSk5Ba05IWWlfMHZneVhhYnU5ODVXS0xuLUdjS0dOME5fUkt1WldJMG1XYWk0Z2ZnUGhNRkdkcFN3bw?oc=5",
+      "publishedAt": "2026-12-26T21:42:00Z",
+      "publishedLabel": "Dec 26 · 3:42 PM CST"
     }
   ],
   "playbook": {
@@ -14671,31 +14671,46 @@
     ]
   },
   "hourlyAnalysis": {
-    "updatedAtUtc": "2026-12-26T20:32:35Z",
+    "updatedAtUtc": "2026-12-27T00:12:41Z",
     "sentiment": "Mixed / Two-Way",
     "sentimentClass": "badge-amber",
     "sessionStatus": "Weekend · Markets Closed",
-    "headline": "Hourly Brief (2:32 PM CST): SpaceX Is Worth $2 Trillion but Isn't in the S&P 500. Here's What It Needs to Get In.",
-    "summary": "As of Dec 26, 2026 · 2:32 PM CST, weekend · markets closed shows a mixed / two-way tone across 8 tracked headlines from CNBC, CNBC Markets, MarketWatch, Google News · Markets. On the 14-ticker watchlist, technical breadth sits at 6 Bullish / 3 Neutral / 5 Bearish (SPY $740.23, QQQ $680.84, GLD $332.44). Lead driver this hour: SpaceX Is Worth $2 Trillion but Isn't in the S&P 500. Here's What It Needs to Get In..",
+    "headline": "Hourly Brief (6:12 PM CST): Dow Jones Futures: Will Market Extend Santa Claus Rally? Amazon, SpaceX, Visa Lead 10 Stocks Near Buy Poi",
+    "summary": "As of Dec 26, 2026 · 6:12 PM CST, weekend · markets closed shows a mixed / two-way tone across 8 tracked headlines from CNBC, CNBC Markets, MarketWatch, Google News · Markets. On the 14-ticker watchlist, technical breadth sits at 6 Bullish / 3 Neutral / 5 Bearish (SPY $740.23, QQQ $680.84, GLD $332.44). Lead driver this hour: Dow Jones Futures: Will Market Extend Santa Claus Rally? Amazon, SpaceX, Visa Lead 10 Stocks Near Buy Points.",
     "takeaways": [
-      "Top story (AOL.com): SpaceX Is Worth $2 Trillion but Isn't in the S&P 500. Here's What It Needs to Get In.",
+      "Top story (Investor's Business Daily): Dow Jones Futures: Will Market Extend Santa Claus Rally? Amazon, SpaceX, Visa Lead 10 Stocks Near Buy Points",
       "Watchlist technical split: 6 Bullish, 3 Neutral/±3x, 5 Bearish.",
-      "Index reference (Thu, Dec 24, 2026 (Holiday Fri, Dec 25)): S&P 500 7,430.93 (+0.71%) · Nasdaq 25,187.15 (+0.63%) · VIX 14.82 (−5.48%)."
+      "Index reference (Thu, Dec 24, 2026 (Holiday Fri, Dec 25)): S&P 500 7,430.93 (+0.71%) · Nasdaq 25,187.15 (+0.63%) · VIX 14.82 (−5.48%).",
+      "Most-mentioned watchlist tickers in this hour's news: NVDA, SMCI."
     ],
     "themes": [
       {
         "name": "Watchlist",
-        "bias": "2 headlines",
+        "bias": "1 headline",
         "badgeClass": "badge-blue",
-        "detail": "SpaceX Is Worth $2 Trillion but Isn't in the S&P 500. Here's What It Needs to Get In. — AOL.com",
-        "tickers": "SPY, QQQ"
+        "detail": "Dow Jones Futures: Will Market Extend Santa Claus Rally? Amazon, SpaceX, Visa Lead 10 Stocks Near Buy Points — Investor's Business Daily",
+        "tickers": "NVDA, SMCI"
+      },
+      {
+        "name": "Chips / AI",
+        "bias": "2 headlines",
+        "badgeClass": "badge-purple",
+        "detail": "Super Micro Computer (SMCI) Seeks Approval For 750 Million More Authorized Shares — Simply Wall St",
+        "tickers": "NVDA, SMCI"
       },
       {
         "name": "Markets",
-        "bias": "6 headlines",
+        "bias": "4 headlines",
         "badgeClass": "badge-blue",
-        "detail": "‘The house feels hostile as we age’: We spent $35,000 making our ‘forever’ home safe for our retirement — Our home of 30 years isn’t meant for aging in place, but we can’t afford to leave it.",
-        "tickers": "SPY, QQQ"
+        "detail": "3 Key Takeaways Investors Should Know About Embraer Stock — Nasdaq",
+        "tickers": "NVDA, SMCI"
+      },
+      {
+        "name": "Macro / Geo",
+        "bias": "1 headline",
+        "badgeClass": "badge-amber",
+        "detail": "Nvidia Lost a Notch on Its Credit Rating and Faces New China Limits. Why NVDA Stock Investors Shouldn’t Ignore Either — Barchart.com",
+        "tickers": "NVDA, SMCI"
       }
     ],
     "watchNext": [
