@@ -2,16 +2,16 @@
   "meta": {
     "title": "14-Ticker Market & Options Snapshot",
     "subtitle": "Technical indicators, key support/resistance, entries, and 60\u201390 DTE options setups",
-    "statusLabel": "Auto-Updated \u00b7 Dec 26, 2026 20:59 UTC",
+    "statusLabel": "Auto-Updated \u00b7 Dec 27, 2026 00:44 UTC",
     "statusBadgeClass": "badge-green",
-    "snapshotDate": "Dec 26, 2026 (20:59 UTC)",
-    "dteWindow": "Feb 24 \u2013 Mar 26, 2027",
-    "sourceNote": "Automated refresh (14/14 tickers fetched on Dec 26, 2026 at 20:59 UTC). Daily OHLCV bars power 20/50/200-day SMAs, RSI(14), MACD, and pivot S/R levels. Live option quotes, Greeks, and IV Rank require a dedicated options feed and are explicitly marked Unavailable.",
-    "updatedAtUtc": "2026-12-26T20:59:07Z",
-    "briefingUpdated": "Dec 27, 2026 \u00b7 00:12 UTC",
-    "newsUpdatedAtUtc": "2026-12-27T00:12:41Z",
+    "snapshotDate": "Dec 27, 2026 (00:44 UTC)",
+    "dteWindow": "Feb 25 \u2013 Mar 27, 2027",
+    "sourceNote": "Automated refresh (14/14 tickers fetched on Dec 27, 2026 at 00:44 UTC). Daily OHLCV bars power 20/50/200-day SMAs, RSI(14), MACD, and pivot S/R levels. Live option quotes, Greeks, and IV Rank require a dedicated options feed and are explicitly marked Unavailable.",
+    "updatedAtUtc": "2026-12-27T00:44:11Z",
+    "briefingUpdated": "Dec 27, 2026 \u00b7 00:44 UTC",
+    "newsUpdatedAtUtc": "2026-12-27T00:44:17Z",
     "newsSources": "CNBC, CNBC Markets, MarketWatch, Google News \u00b7 Markets, Google News \u00b7 Watchlist",
-    "analysisUpdatedAtUtc": "2026-12-27T00:12:41Z"
+    "analysisUpdatedAtUtc": "2026-12-27T00:44:17Z"
   },
   "macro": [
     {
@@ -49,21 +49,21 @@
       "symbol": "SMCI",
       "price": "$27.68",
       "thesis": "50d SMA: $27.37 \u00b7 200d SMA: $31.49 \u00b7 RSI(14): 57.9. MACD: -0.16 / sig -1.02 (hist +0.87).",
-      "action": "Bull Call Spread ($26/$28) (Feb 24 \u2013 Mar 26, 2027) \u2014 pullback ~$26.27 (invalidated <$20.76) or breakout >$28.01 (invalidated <$27.26)."
+      "action": "Bull Call Spread ($26/$28) (Feb 25 \u2013 Mar 27, 2027) \u2014 pullback ~$26.27 (invalidated <$20.76) or breakout >$28.01 (invalidated <$27.26)."
     },
     {
       "rank": "#2 \u00b7 Bullish Technical Setup",
       "symbol": "SPCX",
       "price": "$155.15",
       "thesis": "50d SMA: $141.58 \u00b7 200d SMA: Unavailable \u00b7 RSI(14): 62.2. MACD: +4.12 / sig +2.45 (hist +1.68).",
-      "action": "Bull Call Spread ($152.5/$160) (Feb 24 \u2013 Mar 26, 2027) \u2014 pullback ~$151.31 (invalidated <$126.88) or breakout >$159.20 (invalidated <$152.82)."
+      "action": "Bull Call Spread ($152.5/$160) (Feb 25 \u2013 Mar 27, 2027) \u2014 pullback ~$151.31 (invalidated <$126.88) or breakout >$159.20 (invalidated <$152.82)."
     },
     {
       "rank": "#3 \u00b7 Bullish Technical Setup",
       "symbol": "TSLA",
       "price": "$393.52",
       "thesis": "50d SMA: $382.97 \u00b7 200d SMA: $378.92 \u00b7 RSI(14): 55.3. MACD: +1.41 / sig -1.24 (hist +2.65).",
-      "action": "Bull Call Spread ($390/$400) (Feb 24 \u2013 Mar 26, 2027) \u2014 pullback ~$387.79 (invalidated <$343.60) or breakout >$397.62 (invalidated <$387.62)."
+      "action": "Bull Call Spread ($390/$400) (Feb 25 \u2013 Mar 27, 2027) \u2014 pullback ~$387.79 (invalidated <$343.60) or breakout >$397.62 (invalidated <$387.62)."
     }
   ],
   "tickers": [
@@ -93,7 +93,7 @@
       "pullback": "~$388.87 (invalidated <$300.21)",
       "breakout": ">$405.55 (invalidated <$392.40)",
       "setupShort": "Bull Call Spread ($390/$405)",
-      "setupDetail": "Trend leans bullish; prefer a defined-risk bull call debit spread (~$390/$405) for Feb 24 \u2013 Mar 26, 2027 on pullback near $388.87 or breakout above $405.55. Live option quotes and IV Rank unavailable.",
+      "setupDetail": "Trend leans bullish; prefer a defined-risk bull call debit spread (~$390/$405) for Feb 25 \u2013 Mar 27, 2027 on pullback near $388.87 or breakout above $405.55. Live option quotes and IV Rank unavailable.",
       "levels": {
         "spot": 398.38,
         "prevClose": 399.65,
@@ -269,7 +269,7 @@
           "c": 359.54,
           "s20": 368.96,
           "s50": 381.86,
-          "s200": 367.99
+          "s200": null
         },
         {
           "d": "2026-09-11",
@@ -1039,7 +1039,7 @@
       "pullback": "~$135.83 (invalidated <$118.25)",
       "breakout": ">$143.56 (invalidated <$139.70)",
       "setupShort": "Bear Put Spread ($142.5/$127.5)",
-      "setupDetail": "Trend leans bearish; prefer a defined-risk bear put debit spread (~$142.5/$127.5) for Feb 24 \u2013 Mar 26, 2027 on rejection near $143.56 or break below $135.83. Live option quotes and IV Rank unavailable.",
+      "setupDetail": "Trend leans bearish; prefer a defined-risk bear put debit spread (~$142.5/$127.5) for Feb 25 \u2013 Mar 27, 2027 on rejection near $143.56 or break below $135.83. Live option quotes and IV Rank unavailable.",
       "levels": {
         "spot": 141.83,
         "prevClose": 140.81,
@@ -1215,7 +1215,7 @@
           "c": 218.0,
           "s20": 219.91,
           "s50": 211.58,
-          "s200": 196.58
+          "s200": null
         },
         {
           "d": "2026-09-11",
@@ -1985,7 +1985,7 @@
       "pullback": "~$85.01 (invalidated <$77.10)",
       "breakout": ">$88.76 (invalidated <$86.15)",
       "setupShort": "Bear Put Spread ($87.5/$77.5)",
-      "setupDetail": "Trend leans bearish; prefer a defined-risk bear put debit spread (~$87.5/$77.5) for Feb 24 \u2013 Mar 26, 2027 on rejection near $88.76 or break below $85.01. Live option quotes and IV Rank unavailable.",
+      "setupDetail": "Trend leans bearish; prefer a defined-risk bear put debit spread (~$87.5/$77.5) for Feb 25 \u2013 Mar 27, 2027 on rejection near $88.76 or break below $85.01. Live option quotes and IV Rank unavailable.",
       "levels": {
         "spot": 87.46,
         "prevClose": 87.31,
@@ -2161,7 +2161,7 @@
           "c": 211.57,
           "s20": 199.61,
           "s50": 190.73,
-          "s200": 128.31
+          "s200": null
         },
         {
           "d": "2026-09-11",
@@ -2931,7 +2931,7 @@
       "pullback": "~$26.27 (invalidated <$20.76)",
       "breakout": ">$28.01 (invalidated <$27.26)",
       "setupShort": "Bull Call Spread ($26/$28)",
-      "setupDetail": "Trend leans bullish; prefer a defined-risk bull call debit spread (~$26/$28) for Feb 24 \u2013 Mar 26, 2027 on pullback near $26.27 or breakout above $28.01. Live option quotes and IV Rank unavailable.",
+      "setupDetail": "Trend leans bullish; prefer a defined-risk bull call debit spread (~$26/$28) for Feb 25 \u2013 Mar 27, 2027 on pullback near $26.27 or breakout above $28.01. Live option quotes and IV Rank unavailable.",
       "levels": {
         "spot": 27.68,
         "prevClose": 27.4,
@@ -3107,7 +3107,7 @@
           "c": 37.38,
           "s20": 37.83,
           "s50": 32.28,
-          "s200": 31.45
+          "s200": null
         },
         {
           "d": "2026-09-11",
@@ -3877,7 +3877,7 @@
       "pullback": "~$387.79 (invalidated <$343.60)",
       "breakout": ">$397.62 (invalidated <$387.62)",
       "setupShort": "Bull Call Spread ($390/$400)",
-      "setupDetail": "Trend leans bullish; prefer a defined-risk bull call debit spread (~$390/$400) for Feb 24 \u2013 Mar 26, 2027 on pullback near $387.79 or breakout above $397.62. Live option quotes and IV Rank unavailable.",
+      "setupDetail": "Trend leans bullish; prefer a defined-risk bull call debit spread (~$390/$400) for Feb 25 \u2013 Mar 27, 2027 on pullback near $387.79 or breakout above $397.62. Live option quotes and IV Rank unavailable.",
       "levels": {
         "spot": 393.52,
         "prevClose": 394.02,
@@ -4053,7 +4053,7 @@
           "c": 363.56,
           "s20": 353.86,
           "s50": 355.7,
-          "s200": 399.05
+          "s200": null
         },
         {
           "d": "2026-09-11",
@@ -4823,7 +4823,7 @@
       "pullback": "~$151.31 (invalidated <$126.88)",
       "breakout": ">$159.20 (invalidated <$152.82)",
       "setupShort": "Bull Call Spread ($152.5/$160)",
-      "setupDetail": "Trend leans bullish; prefer a defined-risk bull call debit spread (~$152.5/$160) for Feb 24 \u2013 Mar 26, 2027 on pullback near $151.31 or breakout above $159.20. Live option quotes and IV Rank unavailable.",
+      "setupDetail": "Trend leans bullish; prefer a defined-risk bull call debit spread (~$152.5/$160) for Feb 25 \u2013 Mar 27, 2027 on pullback near $151.31 or breakout above $159.20. Live option quotes and IV Rank unavailable.",
       "levels": {
         "spot": 155.15,
         "prevClose": 154.91,
@@ -5769,7 +5769,7 @@
       "pullback": "~$756.39 (invalidated <$607.27)",
       "breakout": ">$781.29 (invalidated <$748.79)",
       "setupShort": "Bear Put Spread ($760/$685)",
-      "setupDetail": "Trend leans bearish; prefer a defined-risk bear put debit spread (~$760/$685) for Feb 24 \u2013 Mar 26, 2027 on rejection near $781.29 or break below $756.39. Live option quotes and IV Rank unavailable.",
+      "setupDetail": "Trend leans bearish; prefer a defined-risk bear put debit spread (~$760/$685) for Feb 25 \u2013 Mar 27, 2027 on rejection near $781.29 or break below $756.39. Live option quotes and IV Rank unavailable.",
       "levels": {
         "spot": 760.19,
         "prevClose": 771.03,
@@ -5945,7 +5945,7 @@
           "c": 977.25,
           "s20": 961.38,
           "s50": 929.59,
-          "s200": 617.98
+          "s200": null
         },
         {
           "d": "2026-09-11",
@@ -6715,7 +6715,7 @@
       "pullback": "~$669.85 (invalidated <$625.25)",
       "breakout": ">$684.24 (invalidated <$670.63)",
       "setupShort": "Bull Call Spread ($670/$685)",
-      "setupDetail": "Trend leans bullish; prefer a defined-risk bull call debit spread (~$670/$685) for Feb 24 \u2013 Mar 26, 2027 on pullback near $669.85 or breakout above $684.24. Live option quotes and IV Rank unavailable.",
+      "setupDetail": "Trend leans bullish; prefer a defined-risk bull call debit spread (~$670/$685) for Feb 25 \u2013 Mar 27, 2027 on pullback near $669.85 or breakout above $684.24. Live option quotes and IV Rank unavailable.",
       "levels": {
         "spot": 680.84,
         "prevClose": 677.26,
@@ -6891,7 +6891,7 @@
           "c": 706.74,
           "s20": 714.56,
           "s50": 708.66,
-          "s200": 656.81
+          "s200": null
         },
         {
           "d": "2026-09-11",
@@ -7661,7 +7661,7 @@
       "pullback": "~$729.31 (invalidated <$685.56)",
       "breakout": ">$743.93 (invalidated <$729.13)",
       "setupShort": "Bull Call Spread ($730/$745)",
-      "setupDetail": "Trend leans bullish; prefer a defined-risk bull call debit spread (~$730/$745) for Feb 24 \u2013 Mar 26, 2027 on pullback near $729.31 or breakout above $743.93. Live option quotes and IV Rank unavailable.",
+      "setupDetail": "Trend leans bullish; prefer a defined-risk bull call debit spread (~$730/$745) for Feb 25 \u2013 Mar 27, 2027 on pullback near $729.31 or breakout above $743.93. Live option quotes and IV Rank unavailable.",
       "levels": {
         "spot": 740.23,
         "prevClose": 734.44,
@@ -7837,7 +7837,7 @@
           "c": 753.53,
           "s20": 763.21,
           "s50": 753.95,
-          "s200": 707.48
+          "s200": null
         },
         {
           "d": "2026-09-11",
@@ -8607,7 +8607,7 @@
       "pullback": "~$456.43 (invalidated <$418.67)",
       "breakout": ">$468.96 (invalidated <$459.63)",
       "setupShort": "Defined-Risk Vertical ($445/$490)",
-      "setupDetail": "Neutral/mixed trend; wait for a confirmed break above $468.96 (bull call spread) or below $456.43 (bear put spread) for Feb 24 \u2013 Mar 26, 2027. Live option quotes and IV Rank unavailable.",
+      "setupDetail": "Neutral/mixed trend; wait for a confirmed break above $468.96 (bull call spread) or below $456.43 (bear put spread) for Feb 25 \u2013 Mar 27, 2027. Live option quotes and IV Rank unavailable.",
       "levels": {
         "spot": 466.63,
         "prevClose": 460.21,
@@ -8783,7 +8783,7 @@
           "c": 491.47,
           "s20": 493.3,
           "s50": 449.99,
-          "s200": 428.67
+          "s200": null
         },
         {
           "d": "2026-09-11",
@@ -9553,7 +9553,7 @@
       "pullback": "~$343.51 (invalidated <$325.25)",
       "breakout": ">$352.10 (invalidated <$345.09)",
       "setupShort": "Bear Put Spread ($350/$325)",
-      "setupDetail": "Trend leans bearish; prefer a defined-risk bear put debit spread (~$350/$325) for Feb 24 \u2013 Mar 26, 2027 on rejection near $352.10 or break below $343.51. Live option quotes and IV Rank unavailable.",
+      "setupDetail": "Trend leans bearish; prefer a defined-risk bear put debit spread (~$350/$325) for Feb 25 \u2013 Mar 27, 2027 on rejection near $352.10 or break below $343.51. Live option quotes and IV Rank unavailable.",
       "levels": {
         "spot": 350.35,
         "prevClose": 346.31,
@@ -9729,7 +9729,7 @@
           "c": 383.46,
           "s20": 390.29,
           "s50": 405.03,
-          "s200": 346.14
+          "s200": null
         },
         {
           "d": "2026-09-11",
@@ -10499,7 +10499,7 @@
       "pullback": "~$52.01 (invalidated <$42.74)",
       "breakout": ">$54.76 (invalidated <$53.67)",
       "setupShort": "Prefer QQQ verticals (avoid 3x decay)",
-      "setupDetail": "3x daily-rebalanced ETF; avoid unhedged 60\u201390 DTE (Feb 24 \u2013 Mar 26, 2027) calls due to compounding decay. Express directional views via QQQ spreads instead. Live option quotes and IV unavailable.",
+      "setupDetail": "3x daily-rebalanced ETF; avoid unhedged 60\u201390 DTE (Feb 25 \u2013 Mar 27, 2027) calls due to compounding decay. Express directional views via QQQ spreads instead. Live option quotes and IV unavailable.",
       "levels": {
         "spot": 54.49,
         "prevClose": 53.72,
@@ -10675,7 +10675,7 @@
           "c": 68.82,
           "s20": 71.57,
           "s50": 70.79,
-          "s200": 61.35
+          "s200": null
         },
         {
           "d": "2026-09-11",
@@ -11445,7 +11445,7 @@
       "pullback": "~$37.90 (invalidated <$37.14)",
       "breakout": ">$39.96 (invalidated <$37.52)",
       "setupShort": "Prefer QQQ bear put spreads (avoid -3x decay)",
-      "setupDetail": "-3x daily-rebalanced ETF; avoid long 60\u201390 DTE (Feb 24 \u2013 Mar 26, 2027) SQQQ options due to compounding decay. Prefer QQQ bear put debit spreads instead. Live option quotes and IV unavailable.",
+      "setupDetail": "-3x daily-rebalanced ETF; avoid long 60\u201390 DTE (Feb 25 \u2013 Mar 27, 2027) SQQQ options due to compounding decay. Prefer QQQ bear put debit spreads instead. Live option quotes and IV unavailable.",
       "levels": {
         "spot": 38.09,
         "prevClose": 38.64,
@@ -11621,7 +11621,7 @@
           "c": 38.64,
           "s20": 37.32,
           "s50": 38.59,
-          "s200": 53.06
+          "s200": null
         },
         {
           "d": "2026-09-11",
@@ -12391,7 +12391,7 @@
       "pullback": "~$328.09 (invalidated <$321.53)",
       "breakout": ">$334.10 (invalidated <$327.45)",
       "setupShort": "Bear Put Spread ($330/$320)",
-      "setupDetail": "Trend leans bearish; prefer a defined-risk bear put debit spread (~$330/$320) for Feb 24 \u2013 Mar 26, 2027 on rejection near $334.10 or break below $328.09. Live option quotes and IV Rank unavailable.",
+      "setupDetail": "Trend leans bearish; prefer a defined-risk bear put debit spread (~$330/$320) for Feb 25 \u2013 Mar 27, 2027 on rejection near $334.10 or break below $328.09. Live option quotes and IV Rank unavailable.",
       "levels": {
         "spot": 332.44,
         "prevClose": 331.31,
@@ -12567,7 +12567,7 @@
           "c": 396.36,
           "s20": 409.44,
           "s50": 390.65,
-          "s200": 415.81
+          "s200": null
         },
         {
           "d": "2026-09-11",
@@ -14289,6 +14289,16 @@
   },
   "news": [
     {
+      "tag": "Markets",
+      "badgeClass": "badge-purple",
+      "title": "Prediction: Anthropic Stock Will Underperform the S&P 500 in 2027. Here's Why.",
+      "body": "The Motley Fool",
+      "source": "The Motley Fool",
+      "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPdzZYVGFfalFpU3VrVGI5S0txNmNVTmdiVVVUZ3FjOWtCS0NVYWVEdzNZNjQ0OTJXRE5uQ19kR2lsZmF6UldHM0EwZl8tYzZQZUtPbTFYTzNULS13ekZoMWRKVzNUOG1ic3hjYXpyZ1VESXIxVGFzRmRQdXM2WEhFUlZXbXBaT3RjZUhlUVhicmNlNjlWWGZrZW5RYlhRbjFTUXFITERWUk1SYk53QWhkVDhTc1dFMWQyeHNmaHRDMA?oc=5",
+      "publishedAt": "2026-12-27T00:33:00Z",
+      "publishedLabel": "Dec 27 \u00b7 00:33 UTC"
+    },
+    {
       "tag": "Watchlist",
       "badgeClass": "badge-blue",
       "title": "Dow Jones Futures: Will Market Extend Santa Claus Rally? Amazon, SpaceX, Visa Lead 10 Stocks Near Buy Points",
@@ -14340,6 +14350,16 @@
     },
     {
       "tag": "Markets",
+      "badgeClass": "badge-blue",
+      "title": "Meet the Unstoppable Vanguard ETF With 56.9% of Its Portfolio Parked in the \"Magnificent Seven\" Stocks",
+      "body": "The Globe and Mail",
+      "source": "The Globe and Mail",
+      "url": "https://news.google.com/rss/articles/CBMilAJBVV95cUxNNzdxZkM1X1dpX3BHOER1WFB1eFRYcDF0RDEtdlU5M3duWTRiZW1oSi1WTTF0WVdaVl92MVoxTzRkal9iYmJzRzcwcEVidVZpbVhHRzZDei14VnZuaUFWbzV1Qm5zYm5BcEhva1NVRWZQSmRaSWk0OFRRZ3JWeWhqUVZMWTNTRTQ5UFlBMGdwMUJOOTNvZ0c0TGZrdU1vRTBWaVZ6YTdrOHpuZGJ3VTVZcmJKMmJFQU9oNldVMk1TRkZtREVhVkthTjBRZk9yRUFzMXB2T0xCcWRpLUF0ZUh4VElraW00eWF3TTVCYTNBd1lxNzlseU1tRDMyaTcwTkN6WTFCVnhIQ1M0RHpxVWRXTkNSdWI?oc=5",
+      "publishedAt": "2026-12-26T22:39:49Z",
+      "publishedLabel": "Dec 26 \u00b7 22:39 UTC"
+    },
+    {
+      "tag": "Markets",
       "badgeClass": "badge-purple",
       "title": "Bitcoin vs. S&P 500: Has BTC Lost Its Advantage Over Stocks?",
       "body": "Coinpaper",
@@ -14347,26 +14367,6 @@
       "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOV1N6TXh0X1ozSjFid21HNGJKUHFNLWJ5OUxhRUpiam9za2x6eTU0OGZpLVFpWlhRU0pNWFJLVURWT3Jkbkh0TExraEd0WUVoY1daNlBvRXdWRnhYZU1ITTRIUURhd1FtRERWWnVFbS01eGJQM2RvSkZNYkpSck9aTmR0M1o3WlFFOHRTcUpwRWs2eWM?oc=5",
       "publishedAt": "2026-12-26T22:39:09Z",
       "publishedLabel": "Dec 26 \u00b7 22:39 UTC"
-    },
-    {
-      "tag": "Markets",
-      "badgeClass": "badge-blue",
-      "title": "Meet the Unstoppable Vanguard ETF With 56.9% of Its Portfolio Parked in the \"Magnificent Seven\" Stocks",
-      "body": "Nasdaq",
-      "source": "Nasdaq",
-      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNY3kza0taNVpiVXd6YWhzXzJBTWNNYTEybUJnU192SFZMOGNzaDV4aDNVV0Z2SWlqWW9ZOTB1Y0xMeVRhajNrcmY2OHQtSFZicEFyc1E2TXRtSjNZd0pOY2NiYTBJZVZUN0dXS1JhcElabURTcUl2aHBiRl9XdDdnT3g3NXNYM1F3LVlGdkJMMlNkYVl2SmF1ZHhUNkdLUTh5X2JzOWxuV19BcGZfQlBaOQ?oc=5",
-      "publishedAt": "2026-12-26T22:35:00Z",
-      "publishedLabel": "Dec 26 \u00b7 22:35 UTC"
-    },
-    {
-      "tag": "Chips / AI",
-      "badgeClass": "badge-purple",
-      "title": "What Worries Investors Most Right Now Isn't an AI Bubble",
-      "body": "Nasdaq",
-      "source": "Nasdaq",
-      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPYXA1WmllQU0wLXlDelR0TDJrT05nb1BCanNaRjBneXh6VDlsVDZNVWFLVmNKWlhuN2hHbW1UQVVLNXp2NE80Uk1mamhaak1mYTlMSk5Ba05IWWlfMHZneVhhYnU5ODVXS0xuLUdjS0dOME5fUkt1WldJMG1XYWk0Z2ZnUGhNRkdkcFN3bw?oc=5",
-      "publishedAt": "2026-12-26T21:42:00Z",
-      "publishedLabel": "Dec 26 \u00b7 21:42 UTC"
     }
   ],
   "playbook": {
@@ -14633,19 +14633,26 @@
     ]
   },
   "hourlyAnalysis": {
-    "updatedAtUtc": "2026-12-27T00:12:41Z",
+    "updatedAtUtc": "2026-12-27T00:44:17Z",
     "sentiment": "Mixed / Two-Way",
     "sentimentClass": "badge-amber",
     "sessionStatus": "Weekend \u00b7 Markets Closed",
-    "headline": "Hourly Brief (00:12 UTC): Dow Jones Futures: Will Market Extend Santa Claus Rally? Amazon, SpaceX, Visa Lead 10 Stocks Near Buy Poi",
-    "summary": "As of Dec 27, 2026 \u00b7 00:12 UTC, weekend \u00b7 markets closed shows a mixed / two-way tone across 8 tracked headlines from CNBC, CNBC Markets, MarketWatch, Google News \u00b7 Markets. On the 14-ticker watchlist, technical breadth sits at 6 Bullish / 3 Neutral / 5 Bearish (SPY $740.23, QQQ $680.84, GLD $332.44). Lead driver this hour: Dow Jones Futures: Will Market Extend Santa Claus Rally? Amazon, SpaceX, Visa Lead 10 Stocks Near Buy Points.",
+    "headline": "Hourly Brief (00:44 UTC): Prediction: Anthropic Stock Will Underperform the S&P 500 in 2027. Here's Why.",
+    "summary": "As of Dec 27, 2026 \u00b7 00:44 UTC, weekend \u00b7 markets closed shows a mixed / two-way tone across 8 tracked headlines from CNBC, CNBC Markets, MarketWatch, Google News \u00b7 Markets. On the 14-ticker watchlist, technical breadth sits at 6 Bullish / 3 Neutral / 5 Bearish (SPY $740.23, QQQ $680.84, GLD $332.44). Lead driver this hour: Prediction: Anthropic Stock Will Underperform the S&P 500 in 2027. Here's Why..",
     "takeaways": [
-      "Top story (Investor's Business Daily): Dow Jones Futures: Will Market Extend Santa Claus Rally? Amazon, SpaceX, Visa Lead 10 Stocks Near Buy Points",
+      "Top story (The Motley Fool): Prediction: Anthropic Stock Will Underperform the S&P 500 in 2027. Here's Why.",
       "Watchlist technical split: 6 Bullish, 3 Neutral/\u00b13x, 5 Bearish.",
       "Index reference (Thu, Dec 24, 2026 (Holiday Fri, Dec 25)): S&P 500 7,430.93 (+0.71%) \u00b7 Nasdaq 25,187.15 (+0.63%) \u00b7 VIX 14.82 (\u22125.48%).",
       "Most-mentioned watchlist tickers in this hour's news: NVDA, SMCI."
     ],
     "themes": [
+      {
+        "name": "Markets",
+        "bias": "5 headlines",
+        "badgeClass": "badge-purple",
+        "detail": "Prediction: Anthropic Stock Will Underperform the S&P 500 in 2027. Here's Why. \u2014 The Motley Fool",
+        "tickers": "NVDA, SMCI"
+      },
       {
         "name": "Watchlist",
         "bias": "1 headline",
@@ -14655,16 +14662,9 @@
       },
       {
         "name": "Chips / AI",
-        "bias": "2 headlines",
+        "bias": "1 headline",
         "badgeClass": "badge-purple",
         "detail": "Super Micro Computer (SMCI) Seeks Approval For 750 Million More Authorized Shares \u2014 Simply Wall St",
-        "tickers": "NVDA, SMCI"
-      },
-      {
-        "name": "Markets",
-        "bias": "4 headlines",
-        "badgeClass": "badge-blue",
-        "detail": "3 Key Takeaways Investors Should Know About Embraer Stock \u2014 Nasdaq",
         "tickers": "NVDA, SMCI"
       },
       {
