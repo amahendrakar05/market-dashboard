@@ -23,15 +23,17 @@
     </div>
   </nav>
 
-  <main class="container" style="padding-top:18px;">
-    <!-- Market Pulse KPIs & Macro Backdrop Table -->
+  <main class="container" style="padding-top:14px;">
+    <!-- Inline Markets Strip w/ Mini Sparklines (Yahoo × Barchart style) -->
     <section id="pulse">
-      <div class="kpi-strip" id="pulseKpis"></div>
-      <div id="fedCard"></div>
+      <div class="markets-strip" id="pulseKpis"></div>
     </section>
 
-    <!-- Breaking News & Geopolitics -->
-    <section id="headlines"></section>
+    <!-- 2-Column Editorial Command Center (70% Markets Today + 30% Sticky Dock) -->
+    <section id="headlines" class="portal-layout"></section>
+
+    <!-- Macro & Fed Policy Backdrop -->
+    <section id="fedCard" style="margin-top:18px;"></section>
 
     <!-- Interactive Monthly / H1 2027 Calendar + This Week Schedule + Rebalancing -->
     <section id="macro-calendar"></section>
@@ -15485,15 +15487,175 @@
       document.getElementById("footerMeta").textContent =
         `Latest update: ${latestUtc} · Auto-refreshed via GitHub Actions + Vercel`;
 
-      /* Pulse KPI Strip */
-      const spy = bySym.SPY, qqq = bySym.QQQ;
+      /* 1. Inline Markets Strip with Real Mini Sparklines */
+      const spy = bySym.SPY, qqq = bySym.QQQ, gld = bySym.GLD;
+      const spark = (symObj) => symObj ? `<div class="mkt-spark">${ML.renderSparkline(symObj, 76, 28)}</div>` : "";
       document.getElementById("pulseKpis").innerHTML = `
-        <a href="ticker.html?s=SPY" class="kpi" style="display:block;"><div class="kpi-label">S&amp;P 500 Close</div><div class="kpi-value num" style="font-size:19px;">${ML.renderKpiPriceDelta(ic.sp500 || "—")}</div><div class="kpi-sub">SPY ${ML.escapeHtml(spy ? spy.price : "—")}</div></a>
-        <div class="kpi"><div class="kpi-label">Dow Jones Close</div><div class="kpi-value num" style="font-size:19px;">${ML.renderKpiPriceDelta(ic.dow || "50,539.15 (+0.86%)")}</div><div class="kpi-sub">439–444/500 advancers</div></div>
-        <a href="ticker.html?s=QQQ" class="kpi" style="display:block;"><div class="kpi-label">Nasdaq Close</div><div class="kpi-value num" style="font-size:19px;">${ML.renderKpiPriceDelta(ic.nasdaq || "—")}</div><div class="kpi-sub">QQQ ${ML.escapeHtml(qqq ? qqq.price : "—")}</div></a>
-        <div class="kpi"><div class="kpi-label">VIX / 10Y Yield</div><div class="kpi-value num" style="font-size:19px;">${ML.renderKpiPriceDelta(ic.vix || "—")}</div><div class="kpi-sub">10Y: ${ML.escapeHtml(ic.yield10y || "—")}</div></div>
-        <div class="kpi"><div class="kpi-label">Brent / Gold</div><div class="kpi-value num" style="font-size:19px;color:var(--text);">${ML.renderKpiPriceDelta(ic.brent || "—")}</div><div class="kpi-sub">${ML.formatSignedHtml(ic.goldSpot || "—")}</div></div>
+        <a href="ticker.html?s=SPY" class="mkt-tile">
+          <div class="mkt-tile-txt"><div class="mkt-lbl">S&amp;P 500</div><div class="mkt-val num">${ML.renderKpiPriceDelta(ic.sp500 || "—")}</div><div class="mkt-sub">SPY ${ML.escapeHtml(spy ? spy.price : "—")}</div></div>
+          ${spark(spy)}
+        </a>
+        <div class="mkt-tile">
+          <div class="mkt-tile-txt"><div class="mkt-lbl">Dow 30</div><div class="mkt-val num">${ML.renderKpiPriceDelta(ic.dow || "50,539.15 (+0.86%)")}</div><div class="mkt-sub">439–444/500 advancers</div></div>
+        </div>
+        <a href="ticker.html?s=QQQ" class="mkt-tile">
+          <div class="mkt-tile-txt"><div class="mkt-lbl">Nasdaq</div><div class="mkt-val num">${ML.renderKpiPriceDelta(ic.nasdaq || "—")}</div><div class="mkt-sub">QQQ ${ML.escapeHtml(qqq ? qqq.price : "—")}</div></div>
+          ${spark(qqq)}
+        </a>
+        <div class="mkt-tile">
+          <div class="mkt-tile-txt"><div class="mkt-lbl">VIX / 10Y</div><div class="mkt-val num">${ML.renderKpiPriceDelta(ic.vix || "—")}</div><div class="mkt-sub">10Y: ${ML.escapeHtml(ic.yield10y || "—")}</div></div>
+        </div>
+        <a href="ticker.html?s=GLD" class="mkt-tile">
+          <div class="mkt-tile-txt"><div class="mkt-lbl">Brent / Gold</div><div class="mkt-val num">${ML.renderKpiPriceDelta(ic.brent || "—")}</div><div class="mkt-sub">${ML.formatSignedHtml(ic.goldSpot || "—")}</div></div>
+          ${spark(gld)}
+        </a>
       `;
+
+      /* Helper: Auto-link mentioned watchlist tickers with live green/red % pills */
+      const watchSyms = (data.tickers || []).map(t => t.symbol);
+      const tickerChipsForText = (txt) => {
+        const upper = String(txt || "").toUpperCase();
+        const found = [];
+        for (const sym of watchSyms) {
+          if (new RegExp(`\\b${sym}\\b`).test(upper)) {
+            const t = bySym[sym];
+            const chg = t && t.levels && Number.isFinite(t.levels.chgPct) ? t.levels.chgPct : null;
+            const cls = chg === null ? "badge-muted" : (chg >= 0 ? "pill-pos" : "pill-neg");
+            const chgTxt = chg === null ? "" : ` ${chg >= 0 ? "+" : ""}${chg.toFixed(2)}%`;
+            found.push(`<a href="ticker.html?s=${encodeURIComponent(sym)}" class="story-sym-pill ${cls}">${ML.escapeHtml(sym)}${chgTxt}</a>`);
+            if (found.length >= 4) break;
+          }
+        }
+        return found.length ? `<div class="story-sym-row">${found.join("")}</div>` : "";
+      };
+
+      /* 2. Yahoo × Barchart 2-Column Editorial Portal + Sticky Watchlist Dock */
+      const newsList = Array.isArray(data.news) ? data.news : [];
+      const ha = data.hourlyAnalysis || {};
+      const mp = data.marketPulseDec26 || {};
+      const newsStamp = meta.newsUpdatedAtUtc ? ML.formatUtcLabel(meta.newsUpdatedAtUtc) : (meta.briefingUpdated || "");
+      const leadStory = newsList[0] || null;
+      const secondaryStories = newsList.slice(1, 5);
+      const wireStories = newsList.slice(5);
+      const trending = [...(data.tickers || [])]
+        .filter(t => t.levels && Number.isFinite(t.levels.chgPct))
+        .sort((a, b) => Math.abs(b.levels.chgPct) - Math.abs(a.levels.chgPct))
+        .slice(0, 7);
+      const leadTitleHtml = leadStory
+        ? (leadStory.url ? `<a href="${ML.escapeHtml(leadStory.url)}" target="_blank" rel="noopener noreferrer">${ML.escapeHtml(leadStory.title)}</a>` : ML.escapeHtml(leadStory.title))
+        : ML.escapeHtml(ha.headline || "Markets Today");
+
+      const storyItemHtml = (n) => {
+        const tHtml = n.url
+          ? `<a href="${ML.escapeHtml(n.url)}" target="_blank" rel="noopener noreferrer" class="wire-title">${ML.escapeHtml(n.title)}</a>`
+          : `<span class="wire-title">${ML.escapeHtml(n.title)}</span>`;
+        const metaTxt = [n.source, n.publishedLabel].filter(Boolean).map(ML.escapeHtml).join(" · ");
+        return `
+          <article class="wire-item">
+            <div class="wire-head">${tHtml}<span class="badge ${n.badgeClass || "badge-blue"}" style="flex-shrink:0;">${ML.escapeHtml(n.tag || "Markets")}</span></div>
+            <p class="wire-body">${ML.escapeHtml(n.body)}</p>
+            <div class="wire-foot">
+              <span class="wire-meta">${metaTxt}</span>
+              ${tickerChipsForText(`${n.title} ${n.body}`)}
+            </div>
+          </article>`;
+      };
+
+      document.getElementById("headlines").innerHTML = `
+        <div class="portal-main">
+          <div class="section-head" style="margin-top:0;">
+            <h2>Markets Today</h2>
+            <span>${newsList.length} live stories${newsStamp ? ` · ${ML.escapeHtml(newsStamp)}` : ""} · <a href="analysis.html" style="color:var(--accent-text);font-weight:700;">Full Analysis →</a></span>
+          </div>
+          ${leadStory ? `
+            <div class="lead-story card">
+              <div class="lead-kicker">
+                <span class="badge badge-blue">Lead Story</span>
+                <span class="badge ${leadStory.badgeClass || "badge-amber"}">${ML.escapeHtml(leadStory.tag || "Markets")}</span>
+                <span class="wire-meta" style="margin-left:auto;">${ML.escapeHtml([leadStory.source, leadStory.publishedLabel].filter(Boolean).join(" · "))}</span>
+              </div>
+              <h1 class="lead-headline">${leadTitleHtml}</h1>
+              <p class="lead-body">${ML.escapeHtml(leadStory.body)}</p>
+              ${tickerChipsForText(`${leadStory.title} ${leadStory.body}`)}
+              ${(Array.isArray(ha.takeaways) && ha.takeaways.length) ? `
+                <ul class="lead-bullets">${ha.takeaways.slice(0, 3).map(t => `<li>${ML.escapeHtml(t)}</li>`).join("")}</ul>
+              ` : ""}
+            </div>
+          ` : ""}
+          ${secondaryStories.length ? `
+            <div class="editorial-cols">
+              <div class="card editorial-list-card">
+                <div class="mini-kicker"><span>Top Stories &amp; Catalysts</span><span>Latest RSS</span></div>
+                <div class="wire-list">${secondaryStories.slice(0, 2).map(storyItemHtml).join("")}</div>
+              </div>
+              <div class="card editorial-list-card">
+                <div class="mini-kicker"><span>Markets &amp; Watchlist Wire</span><span>Live Feed</span></div>
+                <div class="wire-list">${secondaryStories.slice(2).map(storyItemHtml).join("")}</div>
+              </div>
+            </div>
+          ` : ""}
+          ${wireStories.length ? `
+            <div class="card editorial-list-card" style="margin-top:14px;">
+              <div class="mini-kicker"><span>More Headlines</span><span>${wireStories.length} stories</span></div>
+              <div class="wire-list">${wireStories.map(storyItemHtml).join("")}</div>
+            </div>
+          ` : ""}
+        </div>
+
+        <aside class="portal-dock">
+          <div class="card dock-card">
+            <div class="mini-kicker"><span>Quote Lookup</span><span class="badge badge-muted">Ctrl+K</span></div>
+            <form id="dockLookupForm" class="dock-search" autocomplete="off">
+              <input type="text" id="dockLookupInput" placeholder="Enter ticker (e.g. AVGO, NVDA)…" aria-label="Lookup ticker" />
+              <button type="submit">Go</button>
+            </form>
+            <div class="dock-subhead"><span>Trending Watchlist</span><a href="stocks.html" style="color:var(--accent-text);font-weight:700;">All 14 →</a></div>
+            <div class="dock-tickers">
+              ${trending.map(t => {
+                const chg = t.levels.chgPct;
+                const pos = chg >= 0;
+                return `
+                  <a href="ticker.html?s=${encodeURIComponent(t.symbol)}" class="dock-row">
+                    <div class="dock-sym-col"><strong>${ML.escapeHtml(t.symbol)}</strong><span>${ML.escapeHtml(t.name)}</span></div>
+                    <div class="dock-spark">${ML.renderSparkline(t, 64, 24)}</div>
+                    <div class="dock-px-col"><strong>${ML.escapeHtml(t.price)}</strong><span class="${pos ? "chg-pos" : "chg-neg"}">${pos ? "+" : ""}${chg.toFixed(2)}%</span></div>
+                  </a>`;
+              }).join("")}
+            </div>
+          </div>
+
+          ${Array.isArray(mp.breadthStats) && mp.breadthStats.length ? `
+            <div class="card dock-card" style="margin-top:14px;">
+              <div class="mini-kicker"><span>Market Breadth Pulse</span><a href="analysis.html#breadth-sectors" style="color:var(--accent-text);font-weight:700;">Details →</a></div>
+              <div class="dock-breadth">
+                ${mp.breadthStats.map(b => `
+                  <div class="dock-b-row">
+                    <span>${ML.escapeHtml(b.label)}</span>
+                    <strong style="color:${b.tone === "green" ? "var(--green)" : "var(--accent-text)"};">${ML.escapeHtml(b.value)}</strong>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+          ` : ""}
+
+          <div class="card dock-card" style="margin-top:14px;">
+            <div class="mini-kicker"><span>Quick Research</span><span>Jump</span></div>
+            <div class="dock-links">
+              <a href="stocks.html#valuation-landscape">S&amp;P 500 Valuation &amp; ERP →</a>
+              <a href="stocks.html#stock-of-the-day">Stock of the Day (AVGO) →</a>
+              <a href="options.html">60–90 DTE Options Playbook →</a>
+              <a href="studio.html">Image Studio (White Card) →</a>
+            </div>
+          </div>
+        </aside>
+      `;
+
+      document.getElementById("dockLookupForm")?.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const sym = (document.getElementById("dockLookupInput").value || "").trim().toUpperCase();
+        if (!sym) { ML.openCommandPalette?.(); return; }
+        location.href = `ticker.html?s=${encodeURIComponent(sym)}`;
+      });
 
       /* Structured Fed & Macro Context Table */
       document.getElementById("fedCard").innerHTML = mi.fedContext ? `
@@ -15510,40 +15672,9 @@
           </table>
         </div>
       ` : "";
-
-      /* Breaking News Cards */
       document.getElementById("exportMacroFedBtn")?.addEventListener("click", () => {
         ML.downloadMacroFedPng(mi, meta, bySym);
       });
-      if (Array.isArray(data.news) && data.news.length) {
-        const newsStamp = meta.newsUpdatedAtUtc ? ML.formatUtcLabel(meta.newsUpdatedAtUtc) : (meta.briefingUpdated || "");
-        document.getElementById("headlines").innerHTML = `
-          <div class="section-head">
-            <h2>Breaking Market News &amp; Catalysts</h2>
-            <span>${data.news.length} active drivers${newsStamp ? ` · Updated ${ML.escapeHtml(newsStamp)}` : ""} · Hourly RSS</span>
-          </div>
-          <div class="intel-grid">
-            ${data.news.map(n => {
-              const titleInner = ML.escapeHtml(n.title);
-              const titleHtml = n.url
-                ? `<a href="${ML.escapeHtml(n.url)}" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:none;border-bottom:1px dotted var(--border-strong);">${titleInner}</a>`
-                : titleInner;
-              const metaParts = [n.source, n.publishedLabel].filter(Boolean).map(ML.escapeHtml);
-              return `
-              <div class="card">
-                <div class="event-item-head" style="margin-bottom:6px;gap:8px;">
-                  <strong style="font-size:14px;line-height:1.35;">${titleHtml}</strong>
-                  <span class="badge ${n.badgeClass}" style="white-space:nowrap;">${ML.escapeHtml(n.tag)}</span>
-                </div>
-                <p style="margin:0;font-size:12.8px;color:var(--text-secondary);">${ML.escapeHtml(n.body)}</p>
-                ${metaParts.length ? `<div class="cell-sub mono" style="margin-top:8px;font-size:11px;">${metaParts.join(" · ")}</div>` : ""}
-              </div>
-              `;
-            }).join("")}
-          </div>
-        `;
-      }
-
       /* Interactive Monthly & H1 2027 Calendar */
       const MONTHS_MAP = { jan: 0, feb: 1, mar: 2, apr: 3, may: 4, jun: 5, jul: 6, aug: 7, sep: 8, oct: 9, nov: 10, dec: 11 };
       const MONTH_NAMES = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
