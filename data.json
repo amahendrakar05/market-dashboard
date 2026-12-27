@@ -8,10 +8,10 @@
     "dteWindow": "Feb 25 \u2013 Mar 27, 2027",
     "sourceNote": "Automated refresh (14/14 tickers fetched on Dec 26, 2026 at 8:44 PM CST). Daily OHLCV bars power 20/50/200-day SMAs, RSI(14), MACD, and pivot S/R levels. Live option quotes, Greeks, and IV Rank require a dedicated options feed and are explicitly marked Unavailable.",
     "updatedAtUtc": "2026-12-27T02:44:06Z",
-    "briefingUpdated": "Dec 26, 2026 \u00b7 8:44 PM CST",
-    "newsUpdatedAtUtc": "2026-12-27T02:44:12Z",
+    "briefingUpdated": "Dec 27, 2026 \u00b7 1:16 PM CST",
+    "newsUpdatedAtUtc": "2026-12-27T19:16:07Z",
     "newsSources": "CNBC, CNBC Markets, MarketWatch, Google News \u00b7 Markets, Google News \u00b7 Watchlist",
-    "analysisUpdatedAtUtc": "2026-12-27T02:44:12Z"
+    "analysisUpdatedAtUtc": "2026-12-27T19:16:07Z"
   },
   "macro": [
     {
@@ -14328,83 +14328,83 @@
   "news": [
     {
       "tag": "Markets",
+      "badgeClass": "badge-blue",
+      "title": "2 ETFs I'm Buying in 2027 and Holding Forever",
+      "body": "The Motley Fool",
+      "source": "The Motley Fool",
+      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNdktZUGVNaWlFcUFXWm9KSnZxaFNZN3RwdEQtMzRrS3R2RDg4NXkyNTBYWVZLT29jNTU0SWx2QTBVSFNDQnhZc3ByUjBTZU9SOGVLb1VESWQ2MWExQ3JnRlZ0T003ajlQS0NxOVB5QXRLU0ptNU56UW9ZbWRyVVRWczhPWFFDeTQyX0xnMXJyd3h4UQ?oc=5",
+      "publishedAt": "2026-12-27T19:07:02Z",
+      "publishedLabel": "Dec 27 \u00b7 1:07 PM CST"
+    },
+    {
+      "tag": "Chips / AI",
       "badgeClass": "badge-purple",
-      "title": "Should You Buy Vanguard's S&P 500 ETF Now or Wait for Another Drop?",
+      "title": "MSFT: Nadella Says AI Agents Pose Internal Security Risks",
+      "body": "GuruFocus",
+      "source": "GuruFocus",
+      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQUTBvWmJ0SjlkdG9BWmhFS21wR1A5eE1lS1BwTFdVVXkxUVhKRUhLWDB1RC01QmJIV19hbmJZUTdhSVBlOW5xSkhxTW83SGNST0VsaTNqbzhkNjBIdGloVjAwVEdhYngxV05nbVdYVW5vM0dHVEhKeG9MWDR5enFGLUYzR0Q0eDc1Nk1YRXlfcXRocjZEemt2ZkxKTQ?oc=5",
+      "publishedAt": "2026-12-27T18:53:16Z",
+      "publishedLabel": "Dec 27 \u00b7 12:53 PM CST"
+    },
+    {
+      "tag": "Chips / AI",
+      "badgeClass": "badge-purple",
+      "title": "NVDA Dec 2026 157.500 call (NVDA261228C00157500) Stock Price, News, Quote & History",
+      "body": "Yahoo! Finance Canada",
+      "source": "Yahoo! Finance Canada",
+      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5BR3NoeG44b3k1Wm1fWlFtalJtMXoxbG1qcWhzWFd0bU9DNW9NcmkyY1hTSGF1VUd1N2FRMlowZFFWS1BKWm5uZm9EdXRwOEUtS1pYMzRobk9NN0pkTTNjendKbkhuQQ?oc=5",
+      "publishedAt": "2026-12-27T18:51:08Z",
+      "publishedLabel": "Dec 27 \u00b7 12:51 PM CST"
+    },
+    {
+      "tag": "Markets",
+      "badgeClass": "badge-blue",
+      "title": "The Great Rotation Into Old-Economy Stocks Is a Myth",
       "body": "The Globe and Mail",
       "source": "The Globe and Mail",
-      "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxONDBaVFBiZEswWkplQ20xbW11WC1Ga25yM0tROHdFcnFSRmtpcU1qcFAtXzVLSWY1Y3lpQjVVYTJsT1lpVXg4NHl4eVV3VVdCN05CZnZGaDljbE9JZTVoUW5zN29DZGU5aVhaUDN2RWE2RnBGWGJDZnd2bzRwN1h3QWsya3EyV1A1dlhwVjNXMTFET2hrVDBlM1c0UnloNHJUZWFzWmxPZmdpTXhBRzJubFJPVTNkS0hZbUZ0TjB3VUtxWVR5bFNiclBvNERFVHZ1RzJkY1JwVnFSTXZIaS1TaHd1U3ZxZw?oc=5",
-      "publishedAt": "2026-12-27T02:15:25Z",
-      "publishedLabel": "Dec 26 \u00b7 8:15 PM CST"
+      "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxOZnhtUldRTWFlQ1pmeWdINlllM1E5emlMMXpsYVRZUWg5NEJ6cHkyWk5oWXBGRWNBY1FwZzY0SUJfSmNBS0FtMDdHSHZWc3RXbExueHdSMnNabmZiZ3lCY2FzR05Ed1ZqcmUzSDNlNFpWYUlMRDJER1JTLXJ6VG1BN3hZUHF2eVlZaWFmSG1IaHNSWGFLbHlLLUwwaExEY3czRUxlWHpTeElXZXdRSWVkQVNqaVZNakVKXzZxN0ZNR0lWa3k3NlJOS2lyT1otRm5pX3lv?oc=5",
+      "publishedAt": "2026-12-27T18:50:17Z",
+      "publishedLabel": "Dec 27 \u00b7 12:50 PM CST"
     },
     {
-      "tag": "Watchlist",
-      "badgeClass": "badge-blue",
-      "title": "SpaceX (SPCX) Is Facing Questions Over A Texas Air Permit",
-      "body": "Simply Wall St",
-      "source": "Simply Wall St",
-      "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxPRVZmTmtGYmlSdkJRdWlsT2JlT1JhSXdFdEhydGlHRlRSSE9nMUZJdG9mSjd6WjNSVUNHMTZrT0xpYzVlWXM1aTBZMlFmUDVYMmpmcmhPeWpuRUJyLXptbWRURkFxVUhtQlBkRFlDanpYNU5JQXduR2dTRk9vcU9NQVBBbEg1OU1TSG16VTlTRUUzb3c0RE9ranlaSzdQUzZxMFlxbHV2Q204bzVXaXk1M3dqd0RKRkhtTDdlTWkwc1I3ck45Y1YxQXVvZzlJV1JMeTktLURzZDVQalnSAeABQVVfeXFMT1g5dzNUem1mRTh0RVN2SWd2M0lHUGczazRqc2lQejM4Z241a0Z6RjRCMkZlN3g1WEtjOWtMRVVYNEFkTFh3WEduYmw5UnpsdHBKNUM0ZjNWZ3JqeF9LYlFwdEN6NjNsc2RiWEItRDBvWTA5X3lCSkZzUDJ5eGpRNXkzeVNKODhOQlNtQVNiZ3FtYjRiRUtNdGJRNDVwS1BDdmdHWEZTNC1sLXFqS3ZpWmpEd0FuNG1CMjNLY3l6THFmVFFGUm1KVWlQTXF6T3pETGF2SVp3U3RMR3lNMXllcGE?oc=5",
-      "publishedAt": "2026-12-27T02:09:45Z",
-      "publishedLabel": "Dec 26 \u00b7 8:09 PM CST"
-    },
-    {
-      "tag": "Markets",
-      "badgeClass": "badge-blue",
-      "title": "Stocks Have Plunged in December. Here's What Long-Term Investors Should Do Next.",
-      "body": "Nasdaq",
-      "source": "Nasdaq",
-      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOSm9XUXhBS3prWkF3YXRfdE9RM05FQkVJajNzdXlyUVJDdUQ3VmZhSjJmOHhaeTBrQkw5OHRZUXljcXFObFBNZW9acTBPcTY1cVhEbG9qclJBeG9WLTZVNzRyQUpudnZkdm5sYWJ6T3lncFVIUFRLNXhZNVFZNGVXZmNlN0JhUTRIU003UDlBQ3FCS1ZuLU9NS2dUWjh3Tnkxc0lkb1pLT2dMUQ?oc=5",
-      "publishedAt": "2026-12-27T01:20:00Z",
-      "publishedLabel": "Dec 26 \u00b7 7:20 PM CST"
-    },
-    {
-      "tag": "Markets",
-      "badgeClass": "badge-blue",
-      "title": "Why FuelCell Energy Stock Slid 12.9% This Week",
-      "body": "Nasdaq",
-      "source": "Nasdaq",
-      "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE9pYzZieDVxS1RkTHBtY0t4NktBUHdBem85N1lGdnZUTlFsMGVyVUt0bXY5b1REcDRlR1RfbjJNZW9zTjdzbXZhNElYSEoyVGFVbWR3ZTFqZ0ExcWxLZ19ueTEweUo3cDBnN3RmMmxCQXAxd3Y4R0hDV1dEaw?oc=5",
-      "publishedAt": "2026-12-27T01:03:00Z",
-      "publishedLabel": "Dec 26 \u00b7 7:03 PM CST"
-    },
-    {
-      "tag": "Markets",
-      "badgeClass": "badge-blue",
-      "title": "Wall Street Ends Holiday-Shortened Week On A High Note",
-      "body": "BusinessToday Malaysia",
-      "source": "BusinessToday Malaysia",
-      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPMkMwRTFGUVNubllLeEN3bGJpYU5iak5sVTZLd0R3MjVyVVRsZ2YtTXQybUlKZzl0WlYxakpndnlWcWs5V1plMVkxbmN0ZndZUHhKOTllcnlSN0hyX2NkbnF3U2MzX3Z5bTJ1ejJMeno5aEJpeXdvUnBCbjBNOFExdmgxeW12M2xjMWNDc0pIQnJPOHhyelhleEFqYXRTSU1u?oc=5",
-      "publishedAt": "2026-12-27T01:00:38Z",
-      "publishedLabel": "Dec 26 \u00b7 7:00 PM CST"
-    },
-    {
-      "tag": "Markets",
+      "tag": "Chips / AI",
       "badgeClass": "badge-purple",
-      "title": "Prediction: Anthropic Stock Will Underperform the S&P 500 in 2027. Here's Why.",
-      "body": "The Globe and Mail",
-      "source": "The Globe and Mail",
-      "url": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxOMGtQakZsdldYVlBDcjRSODVyZktmb1Uyb2JHYVp0YVhMUlRMSl9FczBBNzMteE94Z2lfQTRuSG1FZS16VjBxdHRRYUF4b2RROTh0Nlp4NWE4MW9YNmJYTngtdG02eWlBUkllNFRPN2N5Ymx5eXdUcFZjQndHVEd4QVJua1BnQkxvaVZSd2xnZlRqcDJ2bWRlbGRBdlpFNFpiWlJHWkpPX1N3UGxRb2MwMk5sNlNVdEhWc0RvcS1lYkZkX0NWTG5vUGI1YUtDRHZLWTE2TXdTbUhGLW1FQUwzMEtQMVd5R3VJRkRwdHE2VHBJQ0k?oc=5",
-      "publishedAt": "2026-12-27T00:55:44Z",
-      "publishedLabel": "Dec 26 \u00b7 6:55 PM CST"
-    },
-    {
-      "tag": "Fed / Macro",
-      "badgeClass": "badge-red",
-      "title": "APTOPIX Federal Reserve Warsh",
-      "body": "Columbia Missourian",
-      "source": "Columbia Missourian",
-      "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNN2ZZalNhQVlxR3A4azM1ZVV3T3FLT3FsTE5xSlc5X2VnV0c4UEJucF9zZ3FEajRmZzgwdEFYdFpYcnlTaDYwbkJCbUdmLWFaUkNJYXJRUDRONkIxdUUyb01idHVnQllhbG1kc1owYjY2QU5tVXB2T0lfUjc3QUZHaUw2Q09OLXR4ZEhMQW5NNi1HaTF6bG42VWJGZWp1c2VOTXptYUNYNUQtMWM3Z09oaHVTUGVSdFZBdElPRW82V2tKbGVRSEFDQzNn?oc=5",
-      "publishedAt": "2026-12-27T00:44:48Z",
-      "publishedLabel": "Dec 26 \u00b7 6:44 PM CST"
+      "title": "NVDA Dec 2026 134.000 put (NVDA261228P00134000) Stock Price, News, Quote & History",
+      "body": "Yahoo! Finance Canada",
+      "source": "Yahoo! Finance Canada",
+      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1ieHU2YTA4b1ZubGtsTk1ndUxDUzlLTGl6VXFONHFBU3ZBWWdvSkdHWTJKV05RX1VrMzRkcW5PYVRuRmN5RTlRdWR4eEZZTlp3bkpJWGp6TkZvWFIweFc0anNCV0o4Zw?oc=5",
+      "publishedAt": "2026-12-27T18:48:05Z",
+      "publishedLabel": "Dec 27 \u00b7 12:48 PM CST"
     },
     {
       "tag": "Markets",
       "badgeClass": "badge-blue",
-      "title": "3 Key Takeaways Investors Should Know About Archer Aviation Stock",
-      "body": "Nasdaq",
-      "source": "Nasdaq",
-      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQVGRaS2stWVVLZXRQQUkzWERGdmR4Y05XU2ZWajVXZWo0bUNpclVpcm1id3EyaVR6azd0VWE3TUtUZ0g5RGs4UU9nUE9IYk52WXk3RzgtNWpnajhhUTJPZnQ4YzBLZFkyck0zV1RaSjQzLW80NHlxbHpoMS1GMktpbUhYUzhqR1FEQ1BsbTFoSkVsaTdzUE54X3ZCN2Vwdw?oc=5",
-      "publishedAt": "2026-12-27T00:14:00Z",
-      "publishedLabel": "Dec 26 \u00b7 6:14 PM CST"
+      "title": "Red Violet: Promising Growth Channels",
+      "body": "Seeking Alpha",
+      "source": "Seeking Alpha",
+      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPYUgzZnVEX25BM1FvY1d1bmt4MHFiZVZxaDUzdkVVUWI3U0Z1X3ZJZXJkSEl4eTR1S0VWTHZtUkprVmxwYzJSdVA2VzFmVUpYdnpTb2ViRl84WjFlcS11THhDby1CMWlZcFBydlVZa1lVTVROcDNIbl9Sb2hCcWJ6M0o3Yw?oc=5",
+      "publishedAt": "2026-12-27T18:31:47Z",
+      "publishedLabel": "Dec 27 \u00b7 12:31 PM CST"
+    },
+    {
+      "tag": "Markets",
+      "badgeClass": "badge-blue",
+      "title": "The stock market hasn\u2019t bottomed yet. Here\u2019s why I\u2019m buying anyway.",
+      "body": "Why I buy stocks when the VIX spikes above 30, even when the warning signs suggest more downside ahead",
+      "source": "MarketWatch",
+      "url": "https://www.marketwatch.com/story/the-stock-market-hasnt-bottomed-yet-heres-why-im-buying-anyway-aa98ac39?mod=mw_rss_topstories",
+      "publishedAt": "2026-12-27T18:29:00Z",
+      "publishedLabel": "Dec 27 \u00b7 12:29 PM CST"
+    },
+    {
+      "tag": "Macro / Geo",
+      "badgeClass": "badge-amber",
+      "title": "Stocks Rise After U.S., China Extend Trade Truce",
+      "body": "WSJ",
+      "source": "WSJ",
+      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNb1hweEVvbFZLOXE2TjBPbTlzV0dmanlDVUx6enROdzBGUUdsZWF1SnhkRHVvMmpGS2pWb1V1aW1zNnVlbXJLXzBJNjREWXF5MzBEQ1dld0pGNXdmY1JiU29ia2tULTBGNGV1QmpST0ZhazM4enJmTlJPSFljWUhpN0x1bFNPRDFORkY1dXBGN2dldXEydzFuLWhCbXFJT2FHTU5ncEhiUQ?oc=5",
+      "publishedAt": "2026-12-27T18:20:28Z",
+      "publishedLabel": "Dec 27 \u00b7 12:20 PM CST"
     }
   ],
   "playbook": {
@@ -14671,39 +14671,39 @@
     ]
   },
   "hourlyAnalysis": {
-    "updatedAtUtc": "2026-12-27T02:44:12Z",
+    "updatedAtUtc": "2026-12-27T19:16:07Z",
     "sentiment": "Mixed / Two-Way",
     "sentimentClass": "badge-amber",
     "sessionStatus": "Weekend \u00b7 Markets Closed",
-    "headline": "Hourly Brief (8:44 PM CST): Should You Buy Vanguard's S&P 500 ETF Now or Wait for Another Drop?",
-    "summary": "As of Dec 26, 2026 \u00b7 8:44 PM CST, weekend \u00b7 markets closed shows a mixed / two-way tone across 8 tracked headlines from CNBC, CNBC Markets, MarketWatch, Google News \u00b7 Markets. On the 14-ticker watchlist, technical breadth sits at 6 Bullish / 3 Neutral / 5 Bearish (SPY $740.23, QQQ $680.84, GLD $332.44). Lead driver this hour: Should You Buy Vanguard's S&P 500 ETF Now or Wait for Another Drop?.",
+    "headline": "Hourly Brief (1:16 PM CST): 2 ETFs I'm Buying in 2027 and Holding Forever",
+    "summary": "As of Dec 27, 2026 \u00b7 1:16 PM CST, weekend \u00b7 markets closed shows a mixed / two-way tone across 8 tracked headlines from CNBC, CNBC Markets, MarketWatch, Google News \u00b7 Markets. On the 14-ticker watchlist, technical breadth sits at 6 Bullish / 3 Neutral / 5 Bearish (SPY $740.23, QQQ $680.84, GLD $332.44). Lead driver this hour: 2 ETFs I'm Buying in 2027 and Holding Forever.",
     "takeaways": [
-      "Top story (The Globe and Mail): Should You Buy Vanguard's S&P 500 ETF Now or Wait for Another Drop?",
+      "Top story (The Motley Fool): 2 ETFs I'm Buying in 2027 and Holding Forever",
       "Watchlist technical split: 6 Bullish, 3 Neutral/\u00b13x, 5 Bearish.",
       "Index reference (Thu, Dec 24, 2026 close (Weekend \u00b7 Markets Closed Dec 26)): S&P 500 7,430.93 (+0.71% / +52.49) \u00b7 Nasdaq 25,187.15 (+0.63%) \u00b7 VIX 14.82 (\u22125.48%).",
-      "Most-mentioned watchlist tickers in this hour's news: SPCX."
+      "Most-mentioned watchlist tickers in this hour's news: MSFT, NVDA."
     ],
     "themes": [
       {
         "name": "Markets",
-        "bias": "6 headlines",
-        "badgeClass": "badge-purple",
-        "detail": "Should You Buy Vanguard's S&P 500 ETF Now or Wait for Another Drop? \u2014 The Globe and Mail",
-        "tickers": "SPCX"
-      },
-      {
-        "name": "Watchlist",
-        "bias": "1 headline",
+        "bias": "4 headlines",
         "badgeClass": "badge-blue",
-        "detail": "SpaceX (SPCX) Is Facing Questions Over A Texas Air Permit \u2014 Simply Wall St",
-        "tickers": "SPCX"
+        "detail": "2 ETFs I'm Buying in 2027 and Holding Forever \u2014 The Motley Fool",
+        "tickers": "MSFT, NVDA"
       },
       {
-        "name": "Fed / Macro",
+        "name": "Chips / AI",
+        "bias": "3 headlines",
+        "badgeClass": "badge-purple",
+        "detail": "MSFT: Nadella Says AI Agents Pose Internal Security Risks \u2014 GuruFocus",
+        "tickers": "MSFT, NVDA"
+      },
+      {
+        "name": "Macro / Geo",
         "bias": "1 headline",
-        "badgeClass": "badge-red",
-        "detail": "APTOPIX Federal Reserve Warsh \u2014 Columbia Missourian",
-        "tickers": "SPCX"
+        "badgeClass": "badge-amber",
+        "detail": "Stocks Rise After U.S., China Extend Trade Truce \u2014 WSJ",
+        "tickers": "MSFT, NVDA"
       }
     ],
     "watchNext": [
