@@ -2518,42 +2518,121 @@
     const ctx = canvas.getContext("2d");
     ctx.scale(scale, scale);
 
-    ctx.fillStyle = "#f5f7fb";
+    // Clean Pure White Editorial Theme for Image Studio
+    ctx.fillStyle = "#ffffff";
     ctx.fillRect(0, 0, W, H);
+
+    // Subtle outer hairline border
+    ctx.strokeStyle = "#e2e8f0";
+    ctx.lineWidth = 2;
+    ctx.strokeRect(1, 1, W - 2, H - 2);
 
     const headerTitle = String(cfg.headerTitle || "MarketLens · Market Note").trim();
     const dateTxt = formatUtcDateOnly(cfg.date || Date.now());
-    drawBrandHeaderFooter(ctx, W, H, pad, headerTitle, dateTxt);
 
-    // Override disclaimer text cleanly if customized
-    if (cfg.disclaimer !== undefined) {
-      const footY = H - footerH;
-      // Only redraw text area if different from default
-      const disc = String(cfg.disclaimer).trim();
-      if (disc !== "Informational market analysis only — not financial advice.") {
-        ctx.fillStyle = "#25e9bf";
-        ctx.fillRect(pad - 2, footY + 12, W - pad - 240, footerH - 22);
-        if (disc) {
-          ctx.fillStyle = "#12211f";
-          ctx.textBaseline = "middle";
-          drawFitText(ctx, disc, pad, footY + footerH / 2 + 1, W - pad - 260, uiFont, 14.5, 11, 700);
-        }
-      }
+    // White Header Bar with crisp Royal Cobalt micro-accent rule
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(0, 0, W, topBarH);
+    ctx.fillStyle = "#0f2557";
+    ctx.fillRect(0, 0, W * 0.72, 4);
+    ctx.fillStyle = "#2563eb";
+    ctx.fillRect(W * 0.72, 0, W * 0.18, 4);
+    ctx.fillStyle = "#e8e2c0";
+    ctx.fillRect(W * 0.90, 0, W * 0.10, 4);
+    ctx.fillStyle = "#e2e8f0";
+    ctx.fillRect(0, topBarH - 1, W, 1);
+
+    // MarketLens Lens Emblem inside Royal Navy badge
+    roundRectPath(ctx, pad, 16, 38, 38, 10);
+    ctx.fillStyle = "#0f2557";
+    ctx.fill();
+    ctx.save();
+    ctx.translate(pad + 6, 22);
+    ctx.scale(0.65, 0.65);
+    ctx.strokeStyle = "#ffffff";
+    ctx.lineWidth = 3.6;
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+    ctx.beginPath();
+    ctx.arc(19, 19, 12, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(12.5, 22.5);
+    ctx.lineTo(16.5, 18);
+    ctx.lineTo(20, 20.5);
+    ctx.lineTo(25, 14);
+    ctx.lineWidth = 3;
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(27.8, 27.8);
+    ctx.lineTo(34.5, 34.5);
+    ctx.lineWidth = 4;
+    ctx.stroke();
+    ctx.fillStyle = "#e8e2c0";
+    ctx.beginPath();
+    ctx.arc(25, 14, 2.6, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+
+    ctx.fillStyle = "#0c1629";
+    ctx.font = `800 21px ${uiFont}`;
+    ctx.textBaseline = "middle";
+    ctx.textBaseline = "top"; drawFitText(ctx, headerTitle, pad + 52, 23, W - pad * 2 - 230, uiFont, 21, 15, 800);
+
+    if (dateTxt) {
+      ctx.font = `700 13px ${uiFont}`;
+      const dw = ctx.measureText(dateTxt).width;
+      const bw = dw + 26;
+      const bx = W - pad - bw;
+      roundRectPath(ctx, bx, 20, bw, 30, 15);
+      ctx.fillStyle = "#f1f5f9";
+      ctx.fill();
+      ctx.strokeStyle = "#cbd5e1";
+      ctx.lineWidth = 1;
+      ctx.stroke();
+      ctx.fillStyle = "#0f2557";
+      ctx.textBaseline = "middle";
+      ctx.fillText(dateTxt, bx + 13, 35.5);
     }
 
-    // Main Card
+    // Clean White Footer Bar
+    const footY = H - footerH;
+    ctx.fillStyle = "#f8fafc";
+    ctx.fillRect(0, footY, W, footerH);
+    ctx.fillStyle = "#e2e8f0";
+    ctx.fillRect(0, footY, W, 1);
+    const disc = cfg.disclaimer !== undefined ? String(cfg.disclaimer).trim() : "Informational market analysis only — not financial advice.";
+    if (disc) {
+      ctx.fillStyle = "#475569";
+      ctx.textBaseline = "middle";
+      ctx.textBaseline = "top"; drawFitText(ctx, disc, pad, footY + 23, W - pad * 2 - 220, uiFont, 14, 11, 600);
+    }
+    const sigTxt = "MarketLens Research";
+    ctx.font = `700 12.5px ${uiFont}`;
+    const sw = ctx.measureText(sigTxt).width + 24;
+    roundRectPath(ctx, W - pad - sw, footY + 18, sw, 26, 13);
+    ctx.fillStyle = "#ffffff";
+    ctx.fill();
+    ctx.strokeStyle = "#cbd5e1";
+    ctx.lineWidth = 1;
+    ctx.stroke();
+    ctx.fillStyle = "#0f2557";
+    ctx.textBaseline = "middle";
+    ctx.fillText(sigTxt, W - pad - sw + 12, footY + 31.5);
+
+    // Main Content Card (White with crisp slate border)
     const cardY = topBarH + 28;
     roundRectPath(ctx, pad, cardY, innerW, cardH, 16);
     ctx.fillStyle = "#ffffff";
     ctx.fill();
-    ctx.strokeStyle = "#d2e2e0";
+    ctx.strokeStyle = "#e2e8f0";
     ctx.lineWidth = 1.5;
     ctx.stroke();
 
     ctx.save();
     roundRectPath(ctx, pad, cardY, innerW, cardH, 16);
     ctx.clip();
-    const barColor = cfg.tagTone === "rose" ? "#c21f48" : (cfg.tagTone === "sky" ? "#3c94e7" : (cfg.tagTone === "cream" ? "#b6a34a" : (cfg.tagTone === "dark" ? "#12211f" : "#25e9bf")));
+    const barColor = cfg.tagTone === "rose" ? "#c21f48" : (cfg.tagTone === "sky" ? "#2563eb" : (cfg.tagTone === "cream" ? "#b6a34a" : (cfg.tagTone === "dark" ? "#0f2557" : "#0a7a60")));
     ctx.fillStyle = barColor;
     ctx.fillRect(pad, cardY, 7, cardH);
     ctx.restore();
@@ -2573,7 +2652,7 @@
     }
 
     if (headLines.length) {
-      ctx.fillStyle = "#12211f";
+      ctx.fillStyle = "#0c1629";
       ctx.font = `800 ${headPx}px ${uiFont}`;
       ctx.textBaseline = "top";
       headLines.forEach(ln => { ctx.fillText(ln, pad + 30, cy); cy += headLineH; });
