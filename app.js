@@ -1236,7 +1236,7 @@
     ctx.scale(scale, scale);
 
     // Background (#f4fafa)
-    ctx.fillStyle = "#f5f7fb";
+    ctx.fillStyle = "#ffffff";
     ctx.fillRect(0, 0, W, H);
 
     // Branded Header & Footer
@@ -1259,7 +1259,7 @@
     ctx.clip();
 
     // Warm #e8e2c0 tint header strip
-    ctx.fillStyle = "rgba(232, 226, 192, 0.48)";
+    ctx.fillStyle = "#f8fafc";
     ctx.fillRect(pad, cardY, innerW, headStripH);
     ctx.fillStyle = "#d2e2e0";
     ctx.fillRect(pad, cardY + headStripH - 1, innerW, 1);
@@ -1328,7 +1328,7 @@
     let curY = cardY + headStripH;
     rowLayouts.forEach((r, idx) => {
       if (idx % 2 === 1) {
-        ctx.fillStyle = "#f0f3f9";
+        ctx.fillStyle = "#ffffff";
         ctx.fillRect(pad + 6, curY, innerW - 6, r.h);
       }
       if (idx > 0) {
@@ -1392,7 +1392,7 @@
     const ctx = canvas.getContext("2d");
     ctx.scale(scale, scale);
 
-    ctx.fillStyle = "#f5f7fb";
+    ctx.fillStyle = "#ffffff";
     ctx.fillRect(0, 0, W, H);
 
     // Branded Header & Footer
@@ -1516,7 +1516,7 @@
     const ctx = canvas.getContext("2d");
     ctx.scale(scale, scale);
 
-    ctx.fillStyle = "#f5f7fb";
+    ctx.fillStyle = "#ffffff";
     ctx.fillRect(0, 0, W, H);
 
     const dateTxt = formatUtcDateOnly((meta && (meta.analysisUpdatedAtUtc || meta.newsUpdatedAtUtc || meta.updatedAtUtc)) || Date.now());
@@ -1550,7 +1550,7 @@
 
     // Table header
     const thY = cardY + cardHeadH;
-    ctx.fillStyle = "rgba(232, 226, 192, 0.48)";
+    ctx.fillStyle = "#f8fafc";
     ctx.fillRect(pad, thY, innerW, tblHeadH);
     ctx.fillStyle = "#d2e2e0";
     ctx.fillRect(pad, thY, innerW, 1);
@@ -1565,7 +1565,7 @@
     let curY = thY + tblHeadH;
     layouts.forEach((r, idx) => {
       if (idx % 2 === 1) {
-        ctx.fillStyle = "#f0f3f9";
+        ctx.fillStyle = "#ffffff";
         ctx.fillRect(pad, curY, innerW, r.h);
       }
       if (idx > 0) {
@@ -1650,7 +1650,7 @@
     const ctx = canvas.getContext("2d");
     ctx.scale(scale, scale);
 
-    ctx.fillStyle = "#f5f7fb";
+    ctx.fillStyle = "#ffffff";
     ctx.fillRect(0, 0, W, H);
 
     const dateTxt = formatUtcDateOnly((meta && (meta.analysisUpdatedAtUtc || meta.newsUpdatedAtUtc || meta.updatedAtUtc)) || Date.now());
@@ -1680,7 +1680,7 @@
     ctx.fillText(effTxt, W - pad - 26 - ctx.measureText(effTxt).width, cardY + cardHeadH / 2);
 
     const thY = cardY + cardHeadH;
-    ctx.fillStyle = "rgba(232, 226, 192, 0.48)";
+    ctx.fillStyle = "#f8fafc";
     ctx.fillRect(pad, thY, innerW, tblHeadH);
     ctx.fillStyle = "#d2e2e0";
     ctx.fillRect(pad, thY, innerW, 1);
@@ -1697,7 +1697,7 @@
     let curY = thY + tblHeadH;
     rows.forEach((r, idx) => {
       if (idx % 2 === 1) {
-        ctx.fillStyle = "#f0f3f9";
+        ctx.fillStyle = "#ffffff";
         ctx.fillRect(pad, curY, innerW, r.h);
       }
       if (idx > 0) {
@@ -1739,49 +1739,20 @@
     ctx.rect(0, 0, W, topBarH);
     ctx.clip();
 
-    const hGrad = ctx.createLinearGradient(0, 0, W, 0);
-    hGrad.addColorStop(0, "#0f2557");
-    hGrad.addColorStop(0.60, "#1e3a8a");
-    hGrad.addColorStop(1, "#2563eb");
-    ctx.fillStyle = hGrad;
+    ctx.fillStyle = "#ffffff";
     ctx.fillRect(0, 0, W, topBarH);
-
-    // Translucent diagonal architectural bands on right
-    ctx.fillStyle = "rgba(255, 255, 255, 0.06)";
-    for (const ox of [W - 340, W - 210, W - 90]) {
-      ctx.beginPath();
-      ctx.moveTo(ox, 0);
-      ctx.lineTo(ox + 58, 0);
-      ctx.lineTo(ox + 22, topBarH);
-      ctx.lineTo(ox - 36, topBarH);
-      ctx.closePath();
-      ctx.fill();
-    }
-    ctx.fillStyle = "rgba(232, 226, 192, 0.18)";
-    ctx.beginPath();
-    ctx.moveTo(W - 140, 0);
-    ctx.lineTo(W, 0);
-    ctx.lineTo(W, topBarH);
-    ctx.closePath();
-    ctx.fill();
     ctx.restore();
+    ctx.fillStyle = "#e5e7eb";
+    ctx.fillRect(0, topBarH - 1, W, 1);
 
-    // Crisp bottom accent rule (#0f2557 -> #3b82f6 -> #e8e2c0)
-    ctx.fillStyle = "#0f2557";
-    ctx.fillRect(0, topBarH - 3, W, 3);
-    ctx.fillStyle = "#3b82f6";
-    ctx.fillRect(W * 0.76, topBarH - 3, W * 0.14, 3);
-    ctx.fillStyle = "#e8e2c0";
-    ctx.fillRect(W * 0.90, topBarH - 3, W * 0.10, 3);
-
-    // Custom MarketLens Lens + Sparkline vector emblem inside Warm Cream badge
+    // Minimal MarketLens emblem badge
     roundRectPath(ctx, pad, 14, 38, 38, 10);
-    ctx.fillStyle = "#e8e2c0";
+    ctx.fillStyle = "#0f172a";
     ctx.fill();
     ctx.save();
     ctx.translate(pad + 6, 20);
     ctx.scale(0.65, 0.65);
-    ctx.strokeStyle = "#0f2557";
+    ctx.strokeStyle = "#ffffff";
     ctx.lineWidth = 3.6;
     ctx.lineCap = "round";
     ctx.lineJoin = "round";
@@ -1806,7 +1777,7 @@
     ctx.fill();
     ctx.restore();
 
-    ctx.fillStyle = "#ffffff";
+    ctx.fillStyle = "#0f172a";
     ctx.font = "800 21px Inter, Roboto, -apple-system, Segoe UI, sans-serif";
     ctx.textBaseline = "middle";
     ctx.fillText(titleText, pad + 52, 34);
@@ -1820,12 +1791,12 @@
         const bw = dw + 28;
         const bx = W - pad - bw;
         roundRectPath(ctx, bx, 18, bw, 30, 15);
-        ctx.fillStyle = "rgba(255, 255, 255, 0.14)";
+        ctx.fillStyle = "#f8fafc";
         ctx.fill();
-        ctx.strokeStyle = "rgba(232, 226, 192, 0.36)";
+        ctx.strokeStyle = "#e5e7eb";
         ctx.lineWidth = 1;
         ctx.stroke();
-        ctx.fillStyle = "#e8e2c0";
+        ctx.fillStyle = "#0f172a";
         ctx.fillText(dateStr, bx + 14, 33.5);
       }
     }
@@ -1837,54 +1808,27 @@
     ctx.rect(0, footY, W, footerH);
     ctx.clip();
 
-    const fGrad = ctx.createLinearGradient(0, footY, W, footY);
-    fGrad.addColorStop(0, "#0f2557");
-    fGrad.addColorStop(0.60, "#1e3a8a");
-    fGrad.addColorStop(1, "#2563eb");
-    ctx.fillStyle = fGrad;
+    ctx.fillStyle = "#ffffff";
     ctx.fillRect(0, footY, W, footerH);
-
-    ctx.fillStyle = "rgba(255, 255, 255, 0.06)";
-    for (const ox of [W - 260, W - 150, W - 55]) {
-      ctx.beginPath();
-      ctx.moveTo(ox, footY);
-      ctx.lineTo(ox + 42, footY);
-      ctx.lineTo(ox + 16, H);
-      ctx.lineTo(ox - 26, H);
-      ctx.closePath();
-      ctx.fill();
-    }
-    ctx.fillStyle = "rgba(232, 226, 192, 0.18)";
-    ctx.beginPath();
-    ctx.moveTo(W - 95, footY);
-    ctx.lineTo(W, footY);
-    ctx.lineTo(W, H);
-    ctx.closePath();
-    ctx.fill();
     ctx.restore();
+    ctx.fillStyle = "#e5e7eb";
+    ctx.fillRect(0, footY, W, 1);
 
-    ctx.fillStyle = "#0f2557";
-    ctx.fillRect(0, footY, W, 3);
-    ctx.fillStyle = "#e8e2c0";
-    ctx.fillRect(0, footY, W * 0.14, 3);
-    ctx.fillStyle = "#3b82f6";
-    ctx.fillRect(W * 0.14, footY, W * 0.14, 3);
-
-    ctx.fillStyle = "rgba(255, 255, 255, 0.90)";
+    ctx.fillStyle = "#475569";
     ctx.textBaseline = "middle";
-    ctx.font = "700 14.5px Inter, Roboto, -apple-system, Segoe UI, sans-serif";
+    ctx.font = "600 14px Inter, Roboto, -apple-system, Segoe UI, sans-serif";
     ctx.fillText("Informational market analysis only — not financial advice.", pad, footY + footerH / 2 + 1);
 
     const sigTxt = "MarketLens Research";
-    ctx.font = "700 12.5px Inter, Roboto, -apple-system, Segoe UI, sans-serif";
+    ctx.font = "700 12px Inter, Roboto, -apple-system, Segoe UI, sans-serif";
     const sw = ctx.measureText(sigTxt).width + 24;
     roundRectPath(ctx, W - pad - sw, footY + 18, sw, 26, 13);
-    ctx.fillStyle = "rgba(255, 255, 255, 0.14)";
+    ctx.fillStyle = "#f8fafc";
     ctx.fill();
-    ctx.strokeStyle = "rgba(232, 226, 192, 0.36)";
+    ctx.strokeStyle = "#e5e7eb";
     ctx.lineWidth = 1;
     ctx.stroke();
-    ctx.fillStyle = "#e8e2c0";
+    ctx.fillStyle = "#0f172a";
     ctx.fillText(sigTxt, W - pad - sw + 12, footY + 31.5);
   }
 
@@ -1906,7 +1850,7 @@
     const ctx = canvas.getContext("2d");
     ctx.scale(scale, scale);
 
-    ctx.fillStyle = "#f5f7fb";
+    ctx.fillStyle = "#ffffff";
     ctx.fillRect(0, 0, W, H);
     const utcTxt = formatUtcLabel((meta && (meta.analysisUpdatedAtUtc || meta.newsUpdatedAtUtc || meta.updatedAtUtc)) || Date.now());
     drawBrandHeaderFooter(ctx, W, H, pad, "MarketLens · Macro & Fed Backdrop", utcTxt);
@@ -1948,7 +1892,7 @@
     ctx.save();
     roundRectPath(ctx, pad, cy, innerW, cardH, 16);
     ctx.clip();
-    ctx.fillStyle = "rgba(232, 226, 192, 0.48)";
+    ctx.fillStyle = "#f8fafc";
     ctx.fillRect(pad, cy, innerW, 56);
     ctx.fillStyle = "#d2e2e0";
     ctx.fillRect(pad, cy + 55, innerW, 1);
@@ -2010,7 +1954,7 @@
     const ctx = canvas.getContext("2d");
     ctx.scale(scale, scale);
 
-    ctx.fillStyle = "#f5f7fb";
+    ctx.fillStyle = "#ffffff";
     ctx.fillRect(0, 0, W, H);
     const utcTxt = formatUtcLabel((meta && (meta.analysisUpdatedAtUtc || meta.newsUpdatedAtUtc || meta.updatedAtUtc)) || Date.now());
     drawBrandHeaderFooter(ctx, W, H, pad, "MarketLens · Earnings Calendar", utcTxt);
@@ -2035,7 +1979,7 @@
 
     let y = cardY + cardPadTop;
     const drawSectionHeader = (title) => {
-      ctx.fillStyle = "rgba(232, 226, 192, 0.48)";
+      ctx.fillStyle = "#f8fafc";
       ctx.fillRect(pad, y, innerW, sectionHeadH);
       ctx.fillStyle = "#d2e2e0";
       ctx.fillRect(pad, y, innerW, 1);
@@ -2050,7 +1994,7 @@
     if (curLay.length) {
       drawSectionHeader("THIS WEEK'S REPORTS");
       curLay.forEach((c, idx) => {
-        if (idx % 2 === 1) { ctx.fillStyle = "#f0f3f9"; ctx.fillRect(pad, y, innerW, c.h); }
+        if (idx % 2 === 1) { ctx.fillStyle = "#ffffff"; ctx.fillRect(pad, y, innerW, c.h); }
         if (idx > 0) { ctx.fillStyle = "#d2e2e0"; ctx.fillRect(pad, y, innerW, 1); }
         ctx.fillStyle = "#12211f"; ctx.textBaseline = "top";
         ctx.font = "700 15.5px Inter, -apple-system, Segoe UI, sans-serif";
@@ -2069,7 +2013,7 @@
     if (recLay.length) {
       drawSectionHeader("JUST REPORTED · REACTIONS");
       recLay.forEach((r, idx) => {
-        if (idx % 2 === 1) { ctx.fillStyle = "#f0f3f9"; ctx.fillRect(pad, y, innerW, r.h); }
+        if (idx % 2 === 1) { ctx.fillStyle = "#ffffff"; ctx.fillRect(pad, y, innerW, r.h); }
         if (idx > 0) { ctx.fillStyle = "#d2e2e0"; ctx.fillRect(pad, y, innerW, 1); }
         ctx.fillStyle = "#12211f"; ctx.textBaseline = "top";
         ctx.font = "800 16px 'JetBrains Mono', ui-monospace, Menlo, monospace";
@@ -2088,7 +2032,7 @@
     if (up.length) {
       drawSectionHeader("UPCOMING WATCHLIST EARNINGS");
       up.forEach((u, idx) => {
-        if (idx % 2 === 1) { ctx.fillStyle = "#f0f3f9"; ctx.fillRect(pad, y, innerW, upRowH); }
+        if (idx % 2 === 1) { ctx.fillStyle = "#ffffff"; ctx.fillRect(pad, y, innerW, upRowH); }
         if (idx > 0) { ctx.fillStyle = "#d2e2e0"; ctx.fillRect(pad, y, innerW, 1); }
         ctx.textBaseline = "middle";
         ctx.fillStyle = "#12211f";
@@ -2132,7 +2076,7 @@
     const ctx = canvas.getContext("2d");
     ctx.scale(scale, scale);
 
-    ctx.fillStyle = "#f5f7fb";
+    ctx.fillStyle = "#ffffff";
     ctx.fillRect(0, 0, W, H);
     const utcTxt = formatUtcLabel((meta && (meta.analysisUpdatedAtUtc || meta.newsUpdatedAtUtc || meta.updatedAtUtc)) || Date.now());
     drawBrandHeaderFooter(ctx, W, H, pad, "MarketLens · Top Movers & Losers", utcTxt);
@@ -2170,7 +2114,7 @@
       y += sectionHeadH;
 
       list.forEach((x, idx) => {
-        if (idx % 2 === 1) { ctx.fillStyle = "#f0f3f9"; ctx.fillRect(pad, y, innerW, x.h); }
+        if (idx % 2 === 1) { ctx.fillStyle = "#ffffff"; ctx.fillRect(pad, y, innerW, x.h); }
         if (idx > 0) { ctx.fillStyle = "#d2e2e0"; ctx.fillRect(pad, y, innerW, 1); }
         ctx.textBaseline = "top";
         ctx.fillStyle = "#12211f";
@@ -2247,7 +2191,7 @@
       const ctx = canvas.getContext("2d");
       ctx.scale(scale, scale);
 
-      ctx.fillStyle = "#f5f7fb";
+      ctx.fillStyle = "#ffffff";
       ctx.fillRect(0, 0, W, H);
       const utcTxt = formatUtcLabel((meta && (meta.analysisUpdatedAtUtc || meta.newsUpdatedAtUtc || meta.updatedAtUtc)) || Date.now());
       drawBrandHeaderFooter(ctx, W, H, pad, `MarketLens · ${ticker.symbol} Chart`, utcTxt);
@@ -2260,7 +2204,7 @@
       ctx.save();
       roundRectPath(ctx, pad, cardY, innerW, cardH, 16);
       ctx.clip();
-      ctx.fillStyle = "rgba(232, 226, 192, 0.48)";
+      ctx.fillStyle = "#f8fafc";
       ctx.fillRect(pad, cardY, innerW, headH);
       ctx.fillStyle = "#d2e2e0";
       ctx.fillRect(pad, cardY + headH - 1, innerW, 1);
@@ -2291,7 +2235,7 @@
 
       // Bottom technical strip
       const sy = cardY + headH + chartDrawH + 24;
-      ctx.fillStyle = "#f0f3f9";
+      ctx.fillStyle = "#ffffff";
       ctx.fillRect(pad + 1, sy, innerW - 2, stripH - 1);
       ctx.fillStyle = "#d2e2e0";
       ctx.fillRect(pad, sy, innerW, 1);
@@ -2368,7 +2312,7 @@
     const ctx = canvas.getContext("2d");
     ctx.scale(scale, scale);
 
-    ctx.fillStyle = "#f5f7fb";
+    ctx.fillStyle = "#ffffff";
     ctx.fillRect(0, 0, W, H);
     const tag = filterLabel && filterLabel !== "all" ? filterLabel : `All ${rows.length}`;
     const utcTxt = formatUtcDateOnly(asOf || (meta && meta.updatedAtUtc) || Date.now());
@@ -2393,7 +2337,7 @@
     ctx.fillText(rightNote, W - pad - 20 - ctx.measureText(rightNote).width, cardY + cardHeadH / 2);
 
     const thY = cardY + cardHeadH;
-    ctx.fillStyle = "rgba(232, 226, 192, 0.48)";
+    ctx.fillStyle = "#f8fafc";
     ctx.fillRect(pad, thY, innerW, tblHeadH);
     ctx.fillStyle = "#d2e2e0";
     ctx.fillRect(pad, thY, innerW, 1);
@@ -2408,7 +2352,7 @@
     layouts.forEach((r, idx) => {
       const isUnder = r.status === "Undervalued";
       const isGroupStart = idx > 0 && layouts[idx - 1].status !== r.status;
-      if (idx % 2 === 1) { ctx.fillStyle = "#f0f3f9"; ctx.fillRect(pad, y, innerW, r.h); }
+      if (idx % 2 === 1) { ctx.fillStyle = "#ffffff"; ctx.fillRect(pad, y, innerW, r.h); }
       if (idx > 0) {
         ctx.fillStyle = isGroupStart ? "#b6cbc8" : "#d2e2e0";
         ctx.fillRect(pad, y, innerW, isGroupStart ? 2 : 1);
@@ -2769,7 +2713,7 @@
     const ctx = canvas.getContext("2d");
     ctx.scale(scale, scale);
 
-    ctx.fillStyle = "#f5f7fb";
+    ctx.fillStyle = "#ffffff";
     ctx.fillRect(0, 0, W, H);
     drawBrandHeaderFooter(ctx, W, H, pad, `MarketLens · Stock of the Day (${sotd.symbol})`, formatUtcDateOnly((meta && meta.updatedAtUtc) || Date.now()));
 
@@ -2782,7 +2726,7 @@
     roundRectPath(ctx, pad, cardY, innerW, cardH, 16);
     ctx.clip();
     const hg = ctx.createLinearGradient(pad, 0, W - pad, 0);
-    hg.addColorStop(0, "rgba(232, 226, 192, 0.48)");
+    hg.addColorStop(0, "#f8fafc");
     hg.addColorStop(1, "rgba(30, 58, 138, 0.08)");
     ctx.fillStyle = hg;
     ctx.fillRect(pad, cardY, innerW, headBandH);
@@ -2829,7 +2773,7 @@
       ctx.clip();
 
       // Tinted table header bar
-      ctx.fillStyle = "rgba(232, 226, 192, 0.48)";
+      ctx.fillStyle = "#f8fafc";
       ctx.fillRect(x, y, colW, tblHeaderH);
       ctx.fillStyle = "#12211f";
       ctx.font = `800 12.5px ${uiFont}`;
@@ -2847,7 +2791,7 @@
       let ry = y + tblHeaderH;
       rows.forEach((r, idx) => {
         if (idx % 2 === 1) {
-          ctx.fillStyle = "#f0f3f9";
+          ctx.fillStyle = "#ffffff";
           ctx.fillRect(x, ry, colW, r.h);
         }
         if (idx > 0) {
@@ -3267,7 +3211,7 @@
     const ctx = canvas.getContext("2d");
     ctx.scale(scale, scale);
 
-    ctx.fillStyle = "#f5f7fb";
+    ctx.fillStyle = "#ffffff";
     ctx.fillRect(0, 0, W, H);
     const metaRef = (_cachedData && _cachedData.meta) || {};
     drawBrandHeaderFooter(ctx, W, H, pad, `MarketLens · ${titleText}`, metaRef.analysisUpdatedAtUtc || metaRef.newsUpdatedAtUtc || metaRef.updatedAtUtc || Date.now());
@@ -3303,7 +3247,7 @@
         ctx.fillRect(x0, y + b.h - 4, contentW, 1.5);
       } else if (b.type === "kicker") {
         roundRectPath(ctx, x0, y, contentW, 34, 8);
-        ctx.fillStyle = "rgba(232, 226, 192, 0.48)";
+        ctx.fillStyle = "#f8fafc";
         ctx.fill();
         ctx.fillStyle = "#12211f";
         ctx.font = `800 12px ${uiFont}`;
@@ -3334,7 +3278,7 @@
           const col = i % b.cols, row = Math.floor(i / b.cols);
           const kx = x0 + col * (kw + kgap), ky = y + row * (b.kh + kgap);
           roundRectPath(ctx, kx, ky, kw, b.kh, 11);
-          ctx.fillStyle = "#f5f7fb"; ctx.fill();
+          ctx.fillStyle = "#ffffff"; ctx.fill();
           ctx.strokeStyle = "#d2e2e0"; ctx.lineWidth = 1.2; ctx.stroke();
           ctx.textBaseline = "top";
           ctx.fillStyle = "#556e6b";
@@ -3438,7 +3382,7 @@
 
         let ty = y;
         if (b.headH) {
-          ctx.fillStyle = "rgba(232, 226, 192, 0.48)";
+          ctx.fillStyle = "#f8fafc";
           ctx.fillRect(x0, ty, contentW, b.headH);
           let cx = x0;
           ctx.textBaseline = "middle";
@@ -3454,7 +3398,7 @@
 
         b.rowLay.forEach((r, rIdx) => {
           if (rIdx % 2 === 1) {
-            ctx.fillStyle = "#f0f3f9";
+            ctx.fillStyle = "#ffffff";
             ctx.fillRect(x0, ty, contentW, r.h);
           }
           if (rIdx > 0) {

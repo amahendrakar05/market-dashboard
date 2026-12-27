@@ -3994,107 +3994,110 @@ section[id] {
 }
 
 /* ══════════════════════════════════════════════════════════════════════════
-   ACTIVE THEME: Royal Cobalt & Warm Cream (Option C)
-   #0f2557 -> #1e3a8a -> #2563eb header/footer · #f5f7fb bg · #e8e2c0 accent
+   ACTIVE THEME: Pure Minimal White (Flat, Clean, No Decorative Design)
    ══════════════════════════════════════════════════════════════════════════ */
 :root {
   --bg: #ffffff;
-  --bg-subtle: #f8fafc;
+  --bg-subtle: #ffffff;
   --surface: #ffffff;
-  --surface-hover: #f8fafd;
-  --nav-bg: rgba(15, 37, 87, 0.96);
-  --border: #e2e8f0;
-  --border-strong: #cbd5e1;
-  --text: #0c1629;
-  --text-secondary: #3e4d67;
-  --text-muted: #5d6c86;
-  --text-faint: #8492ab;
-  --primary: #1e3a8a;
-  --primary-hover: #172f70;
-  --primary-text: #1e3a8a;
-  --accent-text: #1e3a8a;
-  --primary-soft: rgba(30, 58, 138, 0.08);
-  --primary-border: rgba(30, 58, 138, 0.24);
+  --surface-hover: #f8fafc;
+  --nav-bg: #ffffff;
+  --border: #e5e7eb;
+  --border-strong: #d1d5db;
+  --text: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #64748b;
+  --text-faint: #94a3b8;
+  --primary: #0f172a;
+  --primary-hover: #1e293b;
+  --primary-text: #0f172a;
+  --accent-text: #1d4ed8;
+  --primary-soft: #f1f5f9;
+  --primary-border: #cbd5e1;
 }
 
 body {
-  background: linear-gradient(180deg, #ffffff 0%, #fdfeff 60%, #f8fafd 100%);
-  color: #0c1629;
+  background: #ffffff;
+  color: #0f172a;
 }
 
-/* Royal Cobalt Geometric Header */
+/* Plain Flat White Header */
 .topbar {
-  background:
-    linear-gradient(110deg, transparent 0%, transparent 72%, rgba(255, 255, 255, 0.06) 72%, rgba(255, 255, 255, 0.06) 76%, transparent 76%, transparent 80%, rgba(255, 255, 255, 0.05) 80%, rgba(255, 255, 255, 0.05) 84%, transparent 84%, transparent 88%, rgba(232, 226, 192, 0.18) 88%, rgba(232, 226, 192, 0.18) 100%),
-    linear-gradient(90deg, #0f2557 0%, #1e3a8a 60%, #2563eb 100%);
-  box-shadow: 0 4px 18px rgba(15, 37, 87, 0.22);
+  background: #ffffff;
+  border-bottom: 1px solid #e5e7eb;
+  box-shadow: none;
+  backdrop-filter: none;
 }
 
 .topbar::after {
-  background: linear-gradient(90deg, #0f2557 0%, #0f2557 76%, #3b82f6 76%, #3b82f6 90%, #e8e2c0 90%, #e8e2c0 100%);
+  display: none;
 }
 
 .topbar .brand {
-  color: #ffffff;
+  color: #0f172a;
 }
 
 .topbar .brand-sub {
-  color: rgba(255, 255, 255, 0.78);
+  color: #64748b;
 }
 
 .topbar .brand-mark {
-  background: #e8e2c0;
-  color: #0f2557;
-  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.24);
+  background: #0f172a;
+  color: #ffffff;
+  box-shadow: none;
+}
+
+.topbar .nav-links {
+  background: transparent;
+  border: none;
 }
 
 .topbar .nav-link {
-  color: rgba(255, 255, 255, 0.80);
+  color: #475569;
+  border-bottom: 2px solid transparent;
 }
 
 .topbar .nav-link:hover {
-  color: #ffffff;
+  color: #0f172a;
 }
 
 .topbar .nav-link.active {
-  color: #ffffff;
-  border-bottom-color: #e8e2c0;
+  color: #0f172a;
+  font-weight: 700;
+  border-bottom-color: #0f172a;
 }
 
 .topbar .badge-green,
 .topbar .badge-amber,
 .topbar .badge-red {
-  background: rgba(255, 255, 255, 0.14);
-  color: #e8e2c0;
-  border-color: rgba(232, 226, 192, 0.34);
+  background: #f8fafc;
+  color: #0f172a;
+  border-color: #e5e7eb;
   box-shadow: none;
 }
 
-.topbar .badge-amber { color: #fde68a; }
-.topbar .badge-red { color: #fecdd3; }
-
 .topbar .icon-btn,
 .topbar .cmd-trigger {
-  background: rgba(255, 255, 255, 0.12);
-  border-color: rgba(255, 255, 255, 0.24);
-  color: #f8fafc;
+  background: #ffffff;
+  border-color: #e5e7eb;
+  color: #0f172a;
   box-shadow: none;
 }
 
 .topbar .icon-btn:hover,
 .topbar .cmd-trigger:hover {
-  background: rgba(255, 255, 255, 0.20);
-  border-color: #e8e2c0;
+  background: #f8fafc;
+  border-color: #cbd5e1;
 }
 
-/* Subnav sticky rail */
+/* Plain Flat White Subnav */
 .subnav {
-  background: rgba(255, 255, 255, 0.94);
-  border-bottom: 1px solid #cdd5e3;
-  backdrop-filter: blur(12px);
+  background: #ffffff;
+  border-bottom: 1px solid #e5e7eb;
+  backdrop-filter: none;
 }
 
-/* Simple Glossy White Cards & KPIs */
+/* Flat White Cards, KPIs & Markets Strip */
 .card,
 .table-card,
 .chart-card,
@@ -4106,117 +4109,134 @@ body {
 .val-stock-card,
 .analysis-hero,
 .sotd-mini-card,
-.markets-strip {
-  background: linear-gradient(180deg, #ffffff 0%, #fcfdff 100%);
-  border-color: #e2e8f0;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 1),
-    0 2px 10px rgba(15, 37, 87, 0.035);
-}
-
+.markets-strip,
 .kpi {
-  background: linear-gradient(180deg, #ffffff 0%, #fbfdff 100%);
-  border-color: #e2e8f0;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 1),
-    0 1px 6px rgba(15, 37, 87, 0.03);
+  background: #ffffff;
+  border-color: #e5e7eb;
+  box-shadow: none;
 }
 
-/* Warm Cream Tinted Table Headers & Subtle Zebra Rows */
+.lead-story {
+  border-left: 1px solid #e5e7eb;
+}
+
+/* Clean Minimal Table Headers & Dividers */
 .compact-table thead th,
 .data-table thead th,
 .sotd-mini-head {
-  background: rgba(232, 226, 192, 0.48);
-  border-bottom-color: #c5cedd;
-  color: #0c1629;
+  background: #f8fafc;
+  border-bottom: 1px solid #e5e7eb;
+  color: #0f172a;
   box-shadow: none;
 }
 
 .sotd-mini-table tr:nth-child(even) th,
 .sotd-mini-table tr:nth-child(even) td,
 .compact-table tbody tr:nth-child(even) {
-  background: #f0f3f9;
+  background: #ffffff;
 }
 
 .sotd-mini-table th {
-  color: #3e4d67;
-  border-right-color: #dde3ee;
+  color: #475569;
+  border-right-color: #e5e7eb;
 }
 
 .sotd-mini-table tr + tr th,
 .sotd-mini-table tr + tr td {
-  border-top-color: #dfe5ef;
+  border-top-color: #e5e7eb;
 }
 
 .sotd-card .val-stock-head {
-  background: linear-gradient(90deg, rgba(232, 226, 192, 0.48) 0%, rgba(30, 58, 138, 0.08) 100%);
-  border-bottom: 1px solid #cdd5e3;
+  background: #ffffff;
+  border-bottom: 1px solid #e5e7eb;
 }
 
-/* Active pills / segmented buttons */
+/* Minimal Active Pills */
 .pill.active,
 .cal-tab.active {
-  background: #0f2557;
-  color: #e8e2c0;
-  border-color: #0f2557;
+  background: #0f172a;
+  color: #ffffff;
+  border-color: #0f172a;
 }
 
-/* Transparent bold download icon in Royal Navy */
+/* Transparent bold download icon */
 .export-png-btn:not(.studio-dl-btn),
 .export-png-btn.is-mini {
-  color: #0f2557;
+  color: #0f172a;
 }
 
 .export-png-btn:not(.studio-dl-btn):hover,
 .export-png-btn.is-mini:hover {
-  background: rgba(30, 58, 138, 0.12);
-  color: #1e3a8a;
+  background: #f1f5f9;
+  color: #0f172a;
 }
 
 .studio-dl-btn {
-  background: linear-gradient(135deg, #0f2557 0%, #2563eb 100%);
-  border-color: #0f2557;
+  background: #0f172a;
+  border-color: #0f172a;
   color: #ffffff;
-  box-shadow: 0 3px 10px rgba(15, 37, 87, 0.25);
+  box-shadow: none;
 }
 
-/* Royal Cobalt Geometric Footer */
-.firm-footer {
-  background:
-    linear-gradient(110deg, transparent 0%, transparent 74%, rgba(255, 255, 255, 0.06) 74%, rgba(255, 255, 255, 0.06) 79%, transparent 79%, transparent 83%, rgba(255, 255, 255, 0.05) 83%, rgba(255, 255, 255, 0.05) 87%, transparent 87%, transparent 90%, rgba(232, 226, 192, 0.18) 90%, rgba(232, 226, 192, 0.18) 100%),
-    linear-gradient(90deg, #0f2557 0%, #1e3a8a 60%, #2563eb 100%);
+/* Clean Minimal Dock Search & Links */
+.dock-search input {
+  background: #ffffff;
+  border-color: #d1d5db;
+}
+.dock-search button {
+  background: #0f172a;
   color: #ffffff;
-  box-shadow: 0 -4px 18px rgba(15, 37, 87, 0.14);
+}
+.dock-search button:hover {
+  background: #1e293b;
+}
+.dock-links a {
+  background: #ffffff;
+  border-color: #e5e7eb;
+  color: #0f172a;
+}
+.dock-links a:hover {
+  background: #f8fafc;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+
+/* Plain Flat White Footer */
+.firm-footer {
+  background: #ffffff;
+  border-top: 1px solid #e5e7eb;
+  color: #0f172a;
+  box-shadow: none;
 }
 
 .firm-footer::before {
-  background: linear-gradient(90deg, #e8e2c0 0%, #e8e2c0 14%, #3b82f6 14%, #3b82f6 28%, #0f2557 28%, #0f2557 100%);
+  display: none;
 }
 
 .firm-footer .brand-mark {
-  background: #e8e2c0;
-  color: #0f2557;
+  background: #0f172a;
+  color: #ffffff;
 }
 
 .firm-footer h4,
 .firm-footer strong,
 .firm-footer a:hover {
-  color: #ffffff;
+  color: #0f172a;
 }
 
 .firm-footer p,
 .firm-footer a,
 .firm-footer-bottom {
-  color: rgba(255, 255, 255, 0.80);
+  color: #475569;
 }
 
 .firm-footer-bottom {
-  border-top-color: rgba(255, 255, 255, 0.16);
+  border-top-color: #e5e7eb;
 }
 
 .studio-canvas-frame {
-  background: #f5f7fb;
-  border-color: #cdd5e3;
+  background: #ffffff;
+  border-color: #e5e7eb;
 }
 
 /* ══════════════════════════════════════════════════════════════════════════
