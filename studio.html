@@ -3,120 +3,274 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MarketLens — Image Studio</title>
+  <title>MarketLens — Editorial Image Studio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Roboto:wght@400;500;700;900&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,700&family=JetBrains+Mono:wght@500;700&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600;1,700&family=Merriweather:ital,wght@0,400;0,700;1,400;1,700&family=Playfair+Display:ital,wght@0,500;0,700;0,800;1,400;1,600;1,700&family=Roboto:ital,wght@0,400;0,500;0,700;1,400;1,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <header id="topbar"></header>
 
-  <main class="container" style="padding-top:22px;">
-    <div class="page-hero" style="margin-bottom:18px;">
+  <main class="container" style="padding-top:20px;">
+    <div class="page-hero" style="margin-bottom:16px;">
       <div>
-        <h1>Image Studio</h1>
-        <p>Type or paste any text below to generate a branded, 2× Retina PNG card ready for X, LinkedIn, Instagram, Discord, or WhatsApp.</p>
+        <h1>Editorial Image Studio</h1>
+        <p>Create Investor Playbook / Field Guide graphics with custom fonts, <strong>bold</strong>, <em>italic</em>, accent words, tables, rule boxes, and <strong>automatic multi-slide splitting</strong>.</p>
       </div>
-      <div class="hero-actions">
-        <button type="button" class="btn" data-tpl="note">Market Note</button>
-        <button type="button" class="btn" data-tpl="thesis">Stock Thesis</button>
-        <button type="button" class="btn" data-tpl="alert">Breaking Alert</button>
+      <div class="hero-actions" style="flex-wrap:wrap;gap:6px;">
+        <button type="button" class="btn" data-tpl="fieldguide">Field Guide</button>
+        <button type="button" class="btn" data-tpl="white">Minimal White</button>
+        <button type="button" class="btn" data-tpl="dark">Dark Research</button>
         <button type="button" class="btn" data-tpl="blank">Blank</button>
       </div>
     </div>
 
-    <div class="studio-grid">
-      <!-- Left: Open Text Editor -->
-      <section class="card" style="display:grid;gap:14px;">
+    <div class="studio-grid" style="grid-template-columns:minmax(340px, 500px) minmax(0, 1fr);">
+      <!-- Left: Full Editorial Controls -->
+      <section class="card" style="display:grid;gap:12px;">
+        <!-- Header Metadata -->
         <div class="studio-row-2">
           <div class="studio-field">
-            <label for="stHeader">Header Title</label>
-            <input id="stHeader" type="text" value="MarketLens · Market Note" />
+            <label for="stPubLeft">Top Left Label</label>
+            <input id="stPubLeft" type="text" value="MARKETLENS / THE INVESTOR'S PLAYBOOK" />
           </div>
           <div class="studio-field">
-            <label for="stDate">Date (Shown on Right)</label>
-            <input id="stDate" type="text" placeholder="Dec 26, 2026" />
+            <label for="stPubRight">Top Right Label</label>
+            <input id="stPubRight" type="text" value="FIELD GUIDE 05" />
           </div>
         </div>
 
         <div class="studio-row-2">
           <div class="studio-field">
-            <label for="stTag">Tag Pill</label>
-            <input id="stTag" type="text" value="MARKET BRIEF" placeholder="Optional pill label" />
+            <label for="stSecNum">Section Tag (Accent)</label>
+            <input id="stSecNum" type="text" value="SECTION 03" />
           </div>
           <div class="studio-field">
-            <label for="stTone">Pill Color</label>
-            <select id="stTone">
-              <option value="mint">Mint / Bullish</option>
-              <option value="sky" selected>Sky / Info</option>
-              <option value="cream">Cream / Neutral</option>
-              <option value="rose">Rose / Risk</option>
-              <option value="dark">Obsidian / Bold</option>
+            <label for="stSecName">Section Topic</label>
+            <input id="stSecName" type="text" value="/ REVENUE MIX" />
+          </div>
+        </div>
+
+        <div class="studio-field">
+          <label for="stHeadline">Headline (use <code>*words*</code> for colored italic accent)</label>
+          <input id="stHeadline" type="text" value="Find the *growth engine*" />
+        </div>
+
+        <div class="studio-field">
+          <label for="stDeck">Subtitle / Deck Line (italic)</label>
+          <input id="stDeck" type="text" value="One business accounted for about 94% of NVIDIA's five-year revenue increase." />
+        </div>
+
+        <!-- Typography Controls -->
+        <div class="mini-kicker" style="margin:2px 0 -4px;"><span>Fonts, Style &amp; Colors</span><span>Instant preview</span></div>
+        <div class="studio-row-2">
+          <div class="studio-field">
+            <label for="stHeadFont">Headline Font</label>
+            <select id="stHeadFont">
+              <option value="'Playfair Display', Georgia, serif" selected>Playfair Display (Serif)</option>
+              <option value="'Lora', Georgia, serif">Lora (Classic Serif)</option>
+              <option value="'Source Serif 4', Georgia, serif">Source Serif 4</option>
+              <option value="'Merriweather', Georgia, serif">Merriweather (Serif)</option>
+              <option value="'Inter', sans-serif">Inter (Modern Sans)</option>
+              <option value="'Roboto', sans-serif">Roboto (Clean Sans)</option>
+              <option value="'JetBrains Mono', monospace">JetBrains Mono</option>
+            </select>
+          </div>
+          <div class="studio-field">
+            <label for="stBodyFont">Body Font</label>
+            <select id="stBodyFont">
+              <option value="'Lora', Georgia, serif" selected>Lora (Classic Serif)</option>
+              <option value="'Source Serif 4', Georgia, serif">Source Serif 4</option>
+              <option value="'Merriweather', Georgia, serif">Merriweather (Serif)</option>
+              <option value="'Playfair Display', Georgia, serif">Playfair Display</option>
+              <option value="'Inter', sans-serif">Inter (Modern Sans)</option>
+              <option value="'Roboto', sans-serif">Roboto (Clean Sans)</option>
+              <option value="'JetBrains Mono', monospace">JetBrains Mono</option>
             </select>
           </div>
         </div>
 
-        <div class="studio-field">
-          <label for="stHeadline">Headline</label>
-          <input id="stHeadline" type="text" value="Key Levels & Catalysts to Watch Heading Into Monday" />
-        </div>
-
-        <div class="studio-field">
-          <label for="stBody">Open Text Box (paragraphs or start lines with <code>-</code> for bullets)</label>
-          <textarea id="stBody" placeholder="Write or paste anything here...&#10;&#10;- Bullet point one&#10;- Bullet point two">U.S. equities enter the final week of 2026 with VIX back below 15 and resilient breadth across major sectors.
-
-- S&amp;P 500 closed at 7,430.93 (+0.71%) with Dow holding above 50,500
-- 10-year Treasury yield near 5.02%–5.04% remains the key valuation watchpoint
-- Watch AVGO, NVDA, TSLA, and QQQ key support/resistance pivots at Monday's open</textarea>
-        </div>
-
-        <div class="mini-kicker" style="margin-bottom:-6px;"><span>Optional KPI Strip (up to 4)</span><span>Leave blank to hide</span></div>
         <div class="studio-row-2">
-          <div class="studio-field"><input id="k1l" type="text" value="S&amp;P 500" placeholder="Label 1" /><input id="k1v" type="text" value="7,430.93" placeholder="Value 1" /></div>
-          <div class="studio-field"><input id="k2l" type="text" value="NASDAQ" placeholder="Label 2" /><input id="k2v" type="text" value="25,187.15" placeholder="Value 2" /></div>
-          <div class="studio-field"><input id="k3l" type="text" value="VIX" placeholder="Label 3" /><input id="k3v" type="text" value="14.82" placeholder="Value 3" /></div>
-          <div class="studio-field"><input id="k4l" type="text" value="10Y YIELD" placeholder="Label 4" /><input id="k4v" type="text" value="5.04%" placeholder="Value 4" /></div>
+          <div class="studio-field">
+            <label>Headline Style</label>
+            <div class="studio-toggle-row">
+              <button type="button" class="studio-fmt-btn" id="togHeadBold" title="Headline Bold"><strong>B</strong></button>
+              <button type="button" class="studio-fmt-btn" id="togHeadItalic" title="Headline Italic"><em>I</em></button>
+              <input id="stHeadSize" type="range" min="34" max="76" value="58" title="Headline size" style="flex:1;" />
+              <span class="cell-sub" id="lblHeadSize">58px</span>
+            </div>
+          </div>
+          <div class="studio-field">
+            <label>Body Style</label>
+            <div class="studio-toggle-row">
+              <button type="button" class="studio-fmt-btn" id="togBodyBold" title="Body Bold"><strong>B</strong></button>
+              <button type="button" class="studio-fmt-btn" id="togBodyItalic" title="Body Italic"><em>I</em></button>
+              <input id="stBodySize" type="range" min="15" max="30" value="21" title="Body size" style="flex:1;" />
+              <span class="cell-sub" id="lblBodySize">21px</span>
+            </div>
+          </div>
         </div>
 
         <div class="studio-row-2">
           <div class="studio-field">
-            <label for="stPreset">Image Size Preset</label>
+            <label for="stBgTheme">Paper / Background</label>
+            <select id="stBgTheme">
+              <option value="cream" selected>Cream Paper (#f5f2e9)</option>
+              <option value="white">Pure White (#ffffff)</option>
+              <option value="sand">Warm Ivory (#faf8f3)</option>
+              <option value="slate">Dark Slate (#0f172a)</option>
+            </select>
+          </div>
+          <div class="studio-field">
+            <label for="stAccent">Accent Color</label>
+            <div class="studio-swatches">
+              <button type="button" class="studio-sw active" data-col="#8b2d22" style="background:#8b2d22;" title="Terracotta"></button>
+              <button type="button" class="studio-sw" data-col="#0f2557" style="background:#0f2557;" title="Royal Navy"></button>
+              <button type="button" class="studio-sw" data-col="#1d4ed8" style="background:#1d4ed8;" title="Cobalt Blue"></button>
+              <button type="button" class="studio-sw" data-col="#0a7a60" style="background:#0a7a60;" title="Forest Green"></button>
+              <button type="button" class="studio-sw" data-col="#1c1917" style="background:#1c1917;" title="Charcoal"></button>
+              <input id="stAccent" type="color" value="#8b2d22" aria-label="Custom accent color" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Rich Text Box + Formatting Toolbar -->
+        <div class="studio-field">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+            <label for="stBody" style="margin:0;">Body Text</label>
+            <div class="studio-toolbar" aria-label="Formatting tools">
+              <button type="button" class="studio-fmt-btn" data-wrap="**" title="Bold (**text**)"><strong>B</strong></button>
+              <button type="button" class="studio-fmt-btn" data-wrap="*" title="Italic (*text*)"><em>I</em></button>
+              <button type="button" class="studio-fmt-btn" data-wrap="***" title="Bold Italic (***text***)"><strong><em>BI</em></strong></button>
+              <button type="button" class="studio-fmt-btn" data-line="## " title="Subheading (## Heading)">H</button>
+              <button type="button" class="studio-fmt-btn" data-line="- " title="Bullet (- Item)">•</button>
+              <button type="button" class="studio-fmt-btn" data-wrap="~~" title="Accent Color (~~text~~)" style="color:#8b2d22;font-weight:800;">A</button>
+              <button type="button" class="studio-fmt-btn" data-insert="\n\n---\n\n" title="Manual Page Break (---)">÷ Split</button>
+            </div>
+          </div>
+          <textarea id="stBody" style="min-height:210px;font-size:13.5px;line-height:1.5;">## Start with the small line
+In fiscal 2020, NVIDIA generated $10.92 billion of revenue. Data Center contributed **$2.98 billion**, or 27 cents of each sales dollar. That was already large enough to matter.
+
+By fiscal 2025, Data Center represented roughly **88 cents** of each dollar. What did that shift contribute to the company's growth?
+
+## Subtract before you divide
+Data Center revenue rose by $112.20 billion. Total revenue rose by $119.58 billion. Dividing the first change by the second gives **93.8%**.
+
+## Try it on a candidate
+Find three years of comparable sales by product. Which line added the most dollars? Look for a reason it could keep growing, such as *repeat orders from existing buyers*. Check for acquisitions or changes in reporting.</textarea>
+        </div>
+
+        <!-- Optional Exhibit Table -->
+        <details class="studio-details" open>
+          <summary>Optional Exhibit Table</summary>
+          <div style="display:grid;gap:8px;margin-top:8px;">
+            <div class="studio-field">
+              <label for="stExTitle">Exhibit Header</label>
+              <input id="stExTitle" type="text" value="EXHIBIT 03 / NVIDIA REVENUE BY MARKET PLATFORM, USD BILLIONS" />
+            </div>
+            <div class="studio-field">
+              <label for="stTable">Rows (separate columns with <code>|</code> or tab — first row = header)</label>
+              <textarea id="stTable" style="min-height:92px;font-size:12.5px;font-family:'JetBrains Mono',monospace;">REVENUE | FY2020 | FY2025 | INCREASE
+Data Center | $2.98 | $115.19 | $112.20
+All other markets | $7.94 | $15.31 | $7.38
+Total | $10.92 | $130.50 | $119.58</textarea>
+            </div>
+          </div>
+        </details>
+
+        <!-- Optional Rule Callout + Footnote -->
+        <details class="studio-details" open>
+          <summary>Rule Callout Box &amp; Footer</summary>
+          <div style="display:grid;gap:8px;margin-top:8px;">
+            <div class="studio-row-2">
+              <div class="studio-field">
+                <label for="stRuleLabel">Callout Label</label>
+                <input id="stRuleLabel" type="text" value="RULE" />
+              </div>
+              <div class="studio-field">
+                <label for="stHandle">Bottom Left Handle</label>
+                <input id="stHandle" type="text" value="@MarketLensResearch" />
+              </div>
+            </div>
+            <div class="studio-field">
+              <label for="stRuleText">Callout Text (italic)</label>
+              <input id="stRuleText" type="text" value="A fast growth rate matters more when the product can add enough dollars to change companywide results." />
+            </div>
+            <div class="studio-field">
+              <label for="stSource">Source Footnote</label>
+              <input id="stSource" type="text" value="NVIDIA FY2020 10-K · NVIDIA FY2025 10-K · Market platform tables. Changes use unrounded figures." />
+            </div>
+          </div>
+        </details>
+
+        <!-- Layout & Auto-Split Options -->
+        <div class="studio-row-2">
+          <div class="studio-field">
+            <label for="stCols">Columns</label>
+            <select id="stCols">
+              <option value="2" selected>2 Columns (Field Guide)</option>
+              <option value="1">1 Column (Single Flow)</option>
+            </select>
+          </div>
+          <div class="studio-field">
+            <label for="stPreset">Slide Size</label>
             <select id="stPreset">
-              <option value="auto" selected>Auto Landscape (1200w · X / LinkedIn)</option>
-              <option value="square">Square (1080×1080 · Instagram / Threads)</option>
-              <option value="portrait">Portrait (1080×1350 · Carousel / Mobile)</option>
+              <option value="editorial" selected>Editorial 4:5 (1080×1350)</option>
+              <option value="square">Square 1:1 (1080×1080)</option>
+              <option value="landscape">Landscape (1200×675)</option>
+              <option value="tall">Auto-Height (1080w · 1 Image)</option>
             </select>
-          </div>
-          <div class="studio-field">
-            <label for="stFile">Filename</label>
-            <input id="stFile" type="text" value="MarketLens-Custom-Card.png" />
           </div>
         </div>
 
-        <div class="studio-field">
-          <label for="stDisc">Footer Note</label>
-          <input id="stDisc" type="text" value="Informational market analysis only — not financial advice." />
+        <div class="studio-row-2">
+          <div class="studio-field">
+            <label for="stSplitMode">When Text Overflows</label>
+            <select id="stSplitMode">
+              <option value="auto" selected>Auto-Split Into Multiple Slides</option>
+              <option value="manual">Split Only at --- Markers</option>
+              <option value="stretch">Fit All on 1 Tall Image</option>
+            </select>
+          </div>
+          <div class="studio-field">
+            <label for="stFile">Filename Prefix</label>
+            <input id="stFile" type="text" value="MarketLens-Playbook" />
+          </div>
         </div>
       </section>
 
-      <!-- Right: Live Canvas Preview & Export -->
+      <!-- Right: Multi-Slide Live Preview & Export -->
       <section class="studio-preview-wrap">
         <div class="card" style="padding:16px;">
-          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;">
-            <strong style="font-size:14.5px;">Live Preview (2× Retina PNG)</strong>
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;">
+            <div>
+              <strong style="font-size:14.5px;">Live Preview (2× Retina)</strong>
+              <span class="badge badge-muted" id="stSlideBadge" style="margin-left:8px;">Slide 1 of 1</span>
+            </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
-              <button type="button" class="btn" id="stCopyBtn">Copy Image</button>
-              <button type="button" class="export-png-btn studio-dl-btn" id="stDownloadBtn">
+              <button type="button" class="btn" id="stCopyBtn">Copy Slide</button>
+              <button type="button" class="export-png-btn studio-dl-btn" id="stDownloadOneBtn">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
                 <span>Download</span>
               </button>
+              <button type="button" class="btn" id="stDownloadAllBtn" hidden>Download All (1)</button>
             </div>
           </div>
-          <div class="studio-canvas-frame">
+
+          <div class="studio-slides-bar" id="stSlideNav" hidden>
+            <button type="button" class="btn" id="stPrevSlide" style="padding:4px 10px;">← Prev</button>
+            <div id="stSlidePills" style="display:flex;gap:5px;flex-wrap:wrap;justify-content:center;"></div>
+            <button type="button" class="btn" id="stNextSlide" style="padding:4px 10px;">Next →</button>
+          </div>
+
+          <div class="studio-canvas-frame" style="background:#f1f5f9;">
             <canvas id="studioCanvas"></canvas>
           </div>
-          <div class="cell-sub" id="stDims" style="margin-top:8px;text-align:right;">—</div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;">
+            <span class="cell-sub" id="stTip">Tip: Select text and click B / I / A, or type --- on its own line to force a new slide.</span>
+            <span class="cell-sub" id="stDims">—</span>
+          </div>
         </div>
       </section>
     </div>
@@ -127,112 +281,681 @@
     (async function () {
       const ML = window.MarketLens;
       const data = await ML.loadDashboardData();
-      const meta = (data && data.meta) || {};
-      ML.mountTopbar("studio", meta);
+      ML.mountTopbar("studio", (data && data.meta) || {});
 
       const $ = (id) => document.getElementById(id);
-      $("stDate").value = ML.formatUtcDateOnly(meta.analysisUpdatedAtUtc || meta.newsUpdatedAtUtc || meta.updatedAtUtc || Date.now());
-
       const canvas = $("studioCanvas");
-      function draw() {
-        const cfg = {
-          headerTitle: $("stHeader").value,
-          date: $("stDate").value,
-          tag: $("stTag").value,
-          tagTone: $("stTone").value,
-          headline: $("stHeadline").value,
-          body: $("stBody").value,
-          preset: $("stPreset").value,
-          disclaimer: $("stDisc").value,
-          kpis: [
-            { lbl: $("k1l").value, val: $("k1v").value },
-            { lbl: $("k2l").value, val: $("k2v").value },
-            { lbl: $("k3l").value, val: $("k3v").value },
-            { lbl: $("k4l").value, val: $("k4v").value },
-          ],
-        };
-        ML.renderCustomSocialCard(canvas, cfg);
-        $("stDims").textContent = `Output: ${canvas.width} × ${canvas.height} px (2× PNG)`;
-      }
 
-      const TEMPLATES = {
-        note: {
-          header: "MarketLens · Market Note", tag: "MARKET BRIEF", tone: "sky",
-          headline: "Key Levels & Catalysts to Watch Heading Into Monday",
-          body: "U.S. equities enter the final week of 2026 with VIX back below 15 and resilient breadth across major sectors.\n\n- S&P 500 closed at 7,430.93 (+0.71%) with Dow holding above 50,500\n- 10-year Treasury yield near 5.02%–5.04% remains the key valuation watchpoint\n- Watch AVGO, NVDA, TSLA, and QQQ key support/resistance pivots at Monday's open",
-          kpis: [["S&P 500", "7,430.93"], ["NASDAQ", "25,187.15"], ["VIX", "14.82"], ["10Y YIELD", "5.04%"]],
-          file: "MarketLens-Market-Note.png",
-        },
-        thesis: {
-          header: "MarketLens · Equity Thesis", tag: "UNDERVALUED", tone: "mint",
-          headline: "Broadcom (AVGO) — Custom AI Silicon & Cash Conversion",
-          body: "Wide-moat semiconductor and infrastructure software leader benefiting from hyperscaler custom XPU ramps.\n\n- Q4 FY26 revenue jumped +97% YoY to $35.44B; non-GAAP EPS $3.91\n- Morningstar FVE $625.00 vs. Street consensus ~$500–$502\n- Key risk: hyperscaler AI CapEx digestion or export controls",
-          kpis: [["PRICE", "$400.96"], ["MARKET CAP", "~$1.88T"], ["M* FVE", "$625.00"], ["UPSIDE", "+55.9%"]],
-          file: "MarketLens-AVGO-Thesis.png",
-        },
-        alert: {
-          header: "MarketLens · Market Alert", tag: "KEY WATCH", tone: "rose",
-          headline: "10-Year Yield Near 5% Keeps Valuation Pressure on Growth",
-          body: "Sticky inflation prints and elevated rates remain the primary macro headwind heading into Q1 2027.\n\n- Verify live prices, options IV, and event dates before placing trades\n- Watch SPY / QQQ support zones on pullbacks rather than chasing gaps",
-          kpis: [["10Y YIELD", "5.04%"], ["FED RATE", "4.00–4.25%"], ["CORE PCE", "3.4% YoY"], ["NEXT FOMC", "Jan 26–27"]],
-          file: "MarketLens-Alert.png",
-        },
-        blank: {
-          header: "MarketLens · Research", tag: "", tone: "mint",
-          headline: "", body: "",
-          kpis: [["", ""], ["", ""], ["", ""], ["", ""]],
-          file: "MarketLens-Custom-Card.png",
-        },
+      const THEMES = {
+        cream: { bg: "#f5f2e9", ink: "#1c1917", sub: "#3f3a34", muted: "#6b6459", rule: "#1c1917", line: "#d6d0c0", thBg: "#e9e3d3", boxBg: "#f2eee2" },
+        white: { bg: "#ffffff", ink: "#0f172a", sub: "#334155", muted: "#64748b", rule: "#0f172a", line: "#e2e8f0", thBg: "#f1f5f9", boxBg: "#f8fafc" },
+        sand:  { bg: "#faf8f3", ink: "#1f1c18", sub: "#443e36", muted: "#756d61", rule: "#292524", line: "#ddd7c9", thBg: "#efeae0", boxBg: "#f6f3eb" },
+        slate: { bg: "#0f172a", ink: "#f8fafc", sub: "#cbd5e1", muted: "#94a3b8", rule: "#e2e8f0", line: "#334155", thBg: "#1e293b", boxBg: "#162036" },
       };
 
-      document.querySelectorAll("[data-tpl]").forEach(btn => {
+      let headBold = false;
+      let headItalic = false;
+      let bodyBold = false;
+      let bodyItalic = false;
+      let activeSlide = 0;
+      let renderedSlides = [];
+
+      function syncToggleButtons() {
+        $("togHeadBold").classList.toggle("active", headBold);
+        $("togHeadItalic").classList.toggle("active", headItalic);
+        $("togBodyBold").classList.toggle("active", bodyBold);
+        $("togBodyItalic").classList.toggle("active", bodyItalic);
+      }
+
+      /* ── Inline Markdown Tokenizer: ***bi***, **bold**, *italic*, ~~accent~~ ── */
+      function tokenizeInline(text, baseBold, baseItalic, defaultAccent) {
+        const re = /(\*\*\*([^*]+)\*\*\*|\*\*([^*]+)\*\*|\*([^*]+)\*|~~([^~]+)~~)/g;
+        const tokens = [];
+        let last = 0, m;
+        while ((m = re.exec(text)) !== null) {
+          if (m.index > last) {
+            tokens.push({ t: text.slice(last, m.index), b: baseBold, i: baseItalic, a: defaultAccent });
+          }
+          if (m[2] !== undefined) tokens.push({ t: m[2], b: true, i: true, a: defaultAccent });
+          else if (m[3] !== undefined) tokens.push({ t: m[3], b: true, i: baseItalic, a: defaultAccent });
+          else if (m[4] !== undefined) tokens.push({ t: m[4], b: baseBold, i: true, a: true });
+          else if (m[5] !== undefined) tokens.push({ t: m[5], b: baseBold, i: true, a: true });
+          last = re.lastIndex;
+        }
+        if (last < text.length) {
+          tokens.push({ t: text.slice(last), b: baseBold, i: baseItalic, a: defaultAccent });
+        }
+        return tokens;
+      }
+
+      function makeFontStr(size, family, isBold, isItalic) {
+        const weight = isBold ? "700" : "400";
+        const style = isItalic ? "italic" : "normal";
+        return `${style} ${weight} ${size}px ${family}`;
+      }
+
+      /* Wrap rich inline runs into styled lines without splitting words */
+      function wrapRichRuns(ctx, tokens, maxW, size, family) {
+        const words = [];
+        for (const tk of tokens) {
+          const parts = tk.t.split(/(\s+)/);
+          for (const p of parts) {
+            if (!p) continue;
+            ctx.font = makeFontStr(size, family, tk.b, tk.i);
+            words.push({ text: p, w: ctx.measureText(p).width, b: tk.b, i: tk.i, a: tk.a, ws: /^\s+$/.test(p) });
+          }
+        }
+        const lines = [];
+        let cur = [], curW = 0;
+        for (const wd of words) {
+          if (wd.ws && cur.length === 0) continue;
+          if (curW + wd.w > maxW && cur.length > 0 && !wd.ws) {
+            while (cur.length && cur[cur.length - 1].ws) cur.pop();
+            lines.push(cur);
+            cur = [wd];
+            curW = wd.w;
+          } else {
+            cur.push(wd);
+            curW += wd.w;
+          }
+        }
+        while (cur.length && cur[cur.length - 1].ws) cur.pop();
+        if (cur.length) lines.push(cur);
+        return lines;
+      }
+
+      function drawRichLines(ctx, lines, x, y, lineH, size, family, baseColor, accentColor) {
+        ctx.textBaseline = "top";
+        for (const ln of lines) {
+          let cx = x;
+          for (const seg of ln) {
+            ctx.font = makeFontStr(size, family, seg.b, seg.i);
+            ctx.fillStyle = seg.a ? accentColor : baseColor;
+            ctx.fillText(seg.text, cx, y);
+            cx += seg.w;
+          }
+          y += lineH;
+        }
+        return y;
+      }
+
+      /* Parse body text into structured blocks (subheading, bullet, paragraph, pagebreak) */
+      function parseBodyBlocks(raw, bBold, bItalic) {
+        const lines = String(raw || "").split(/\r?\n/);
+        const blocks = [];
+        let paraBuf = [];
+        const flushPara = () => {
+          if (!paraBuf.length) return;
+          const txt = paraBuf.join(" ").trim();
+          if (txt) blocks.push({ type: "para", tokens: tokenizeInline(txt, bBold, bItalic, false) });
+          paraBuf = [];
+        };
+        for (const rawLn of lines) {
+          const ln = rawLn.trim();
+          if (!ln) { flushPara(); continue; }
+          if (/^-{3,}$/.test(ln)) { flushPara(); blocks.push({ type: "pagebreak" }); continue; }
+          if (ln.startsWith("## ")) {
+            flushPara();
+            blocks.push({ type: "sub", tokens: tokenizeInline(ln.slice(3).trim(), true, false, false) });
+            continue;
+          }
+          if (/^[-•]\s+/.test(ln)) {
+            flushPara();
+            blocks.push({ type: "bullet", tokens: tokenizeInline(ln.replace(/^[-•]\s+/, ""), bBold, bItalic, false) });
+            continue;
+          }
+          paraBuf.push(ln);
+        }
+        flushPara();
+        return blocks;
+      }
+
+      function parseTableData(raw) {
+        const lines = String(raw || "").split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+        if (!lines.length) return null;
+        const rows = lines.map(l => l.split(/\s*\|\s*|\t+/).map(c => c.trim()));
+        return { headers: rows[0], rows: rows.slice(1) };
+      }
+
+      function readCfg() {
+        return {
+          pubLeft: $("stPubLeft").value.trim(),
+          pubRight: $("stPubRight").value.trim(),
+          secNum: $("stSecNum").value.trim(),
+          secName: $("stSecName").value.trim(),
+          headline: $("stHeadline").value.trim(),
+          deck: $("stDeck").value.trim(),
+          headFont: $("stHeadFont").value,
+          bodyFont: $("stBodyFont").value,
+          headSize: parseInt($("stHeadSize").value, 10) || 58,
+          bodySize: parseInt($("stBodySize").value, 10) || 21,
+          bgTheme: $("stBgTheme").value,
+          accent: $("stAccent").value || "#8b2d22",
+          body: $("stBody").value,
+          exTitle: $("stExTitle").value.trim(),
+          table: parseTableData($("stTable").value),
+          ruleLabel: $("stRuleLabel").value.trim(),
+          ruleText: $("stRuleText").value.trim(),
+          source: $("stSource").value.trim(),
+          handle: $("stHandle").value.trim(),
+          cols: parseInt($("stCols").value, 10) || 2,
+          preset: $("stPreset").value,
+          splitMode: $("stSplitMode").value,
+          filePrefix: ($("stFile").value.trim() || "MarketLens-Playbook").replace(/\.png$/i, ""),
+          headBold, headItalic, bodyBold, bodyItalic,
+        };
+      }
+
+      /* Measure one editorial block inside a column width */
+      function measureBlock(ctx, blk, colW, cfg) {
+        const bodyLH = Math.round(cfg.bodySize * 1.44);
+        if (blk.type === "sub") {
+          const sz = Math.max(16, Math.round(cfg.bodySize * 0.94));
+          const lines = wrapRichRuns(ctx, blk.tokens, colW, sz, cfg.headFont.includes("Inter") || cfg.bodyFont.includes("Inter") ? cfg.bodyFont : "'Inter', sans-serif");
+          return { ...blk, lines, sz, lh: Math.round(sz * 1.32), h: lines.length * Math.round(sz * 1.32) + 8, gapAfter: 6 };
+        }
+        if (blk.type === "bullet") {
+          const lines = wrapRichRuns(ctx, blk.tokens, colW - 22, cfg.bodySize, cfg.bodyFont);
+          return { ...blk, lines, sz: cfg.bodySize, lh: bodyLH, h: lines.length * bodyLH + 6, gapAfter: 8 };
+        }
+        const lines = wrapRichRuns(ctx, blk.tokens, colW, cfg.bodySize, cfg.bodyFont);
+        return { ...blk, lines, sz: cfg.bodySize, lh: bodyLH, h: lines.length * bodyLH, gapAfter: 16 };
+      }
+
+      /* Measure Exhibit Table + Rule Box + Source height */
+      function measureExtras(ctx, cfg, innerW) {
+        let exH = 0;
+        let tbl = cfg.table;
+        let thH = 38, trH = 42;
+        if (tbl && tbl.headers.length) {
+          exH += (cfg.exTitle ? 26 : 0) + thH + Math.max(1, tbl.rows.length) * trH + 22;
+        }
+        let ruleH = 0, ruleLines = [];
+        if (cfg.ruleText) {
+          const sz = Math.max(16, Math.round(cfg.bodySize * 0.94));
+          const tk = tokenizeInline(cfg.ruleText, false, true, false);
+          ruleLines = wrapRichRuns(ctx, tk, innerW - 130, sz, cfg.bodyFont);
+          ruleH = Math.max(58, ruleLines.length * Math.round(sz * 1.38) + 28) + 18;
+        }
+        let srcH = 0, srcLines = [];
+        if (cfg.source) {
+          ctx.font = `400 13.5px 'Inter', sans-serif`;
+          srcLines = wrapRichRuns(ctx, [{ t: cfg.source, b: false, i: false, a: false }], innerW, 13.5, "'Inter', sans-serif");
+          srcH = srcLines.length * 19 + 14;
+        }
+        return { exH, thH, trH, ruleH, ruleLines, srcH, srcLines, total: exH + ruleH + srcH };
+      }
+
+      /* Build paginated slides cleanly for 1 or 2 columns + manual/auto split */
+      function buildSlides(cfg) {
+        const mCtx = document.createElement("canvas").getContext("2d");
+        const W = cfg.preset === "landscape" ? 1200 : 1080;
+        const padX = 60, innerW = W - padX * 2;
+        const topPubH = 74, footH = 62;
+        const colGap = 48;
+        const colW = cfg.cols === 2 ? (innerW - colGap) / 2 : innerW;
+        const fixedH = cfg.preset === "square" ? 1080 : (cfg.preset === "landscape" ? 675 : (cfg.preset === "editorial" ? 1350 : 0));
+
+        // Measure Header (Section + Headline + Deck) for Slide 1 (and compact continuation header on Slide 2+)
+        const headTokens = tokenizeInline(cfg.headline, cfg.headBold, cfg.headItalic, false);
+        const headLH = Math.round(cfg.headSize * 1.12);
+        const headLines = cfg.headline ? wrapRichRuns(mCtx, headTokens, innerW, cfg.headSize, cfg.headFont) : [];
+        let deckLines = [];
+        if (cfg.deck) {
+          const dSz = Math.max(18, Math.round(cfg.bodySize * 1.05));
+          deckLines = wrapRichRuns(mCtx, [{ t: cfg.deck, b: false, i: true, a: false }], innerW, dSz, cfg.bodyFont);
+        }
+        const firstHeadH = (cfg.secNum || cfg.secName ? 32 : 0) + headLines.length * headLH + (deckLines.length ? 12 + deckLines.length * Math.round(cfg.bodySize * 1.4) : 0) + 28;
+        const contHeadH = 38;
+        const extras = measureExtras(mCtx, cfg, innerW);
+        const rawBlocks = parseBodyBlocks(cfg.body, cfg.bodyBold, cfg.bodyItalic);
+
+        // Stretch / single auto-height mode
+        if (cfg.splitMode === "stretch" || cfg.preset === "tall") {
+          const measured = rawBlocks.filter(b => b.type !== "pagebreak").map(b => measureBlock(mCtx, b, colW, cfg));
+          const col1 = [], col2 = [];
+          if (cfg.cols === 2) {
+            const totalH = measured.reduce((s, b) => s + b.h + b.gapAfter, 0);
+            let run = 0;
+            for (const b of measured) {
+              if (run + b.h * 0.5 > totalH / 2 && col1.length > 0) col2.push(b);
+              else { col1.push(b); run += b.h + b.gapAfter; }
+            }
+          } else {
+            col1.push(...measured);
+          }
+          const c1H = col1.reduce((s, b) => s + b.h + b.gapAfter, 0);
+          const c2H = col2.reduce((s, b) => s + b.h + b.gapAfter, 0);
+          const H = Math.max(fixedH || 900, topPubH + firstHeadH + Math.max(c1H, c2H) + 24 + extras.total + footH + 20);
+          return [{ W, H, isFirst: true, col1, col2, showExtras: true, headLines, deckLines, extras }];
+        }
+
+        // Split strictly by manual --- markers first
+        const groups = [[]];
+        for (const b of rawBlocks) {
+          if (b.type === "pagebreak") groups.push([]);
+          else groups[groups.length - 1].push(b);
+        }
+
+        const slides = [];
+        const maxColCapacity = (isFirst, reserveExtras) => {
+          const hUsed = topPubH + (isFirst ? firstHeadH : contHeadH) + footH + 26 + (reserveExtras ? extras.total + 20 : 12);
+          return Math.max(120, fixedH - hUsed);
+        };
+
+        for (let gIdx = 0; gIdx < groups.length; gIdx++) {
+          const isLastGroup = gIdx === groups.length - 1;
+          const blocks = groups[gIdx].map(b => measureBlock(mCtx, b, colW, cfg));
+
+          if (cfg.splitMode === "manual") {
+            const col1 = [], col2 = [];
+            if (cfg.cols === 2) {
+              const tot = blocks.reduce((s, b) => s + b.h + b.gapAfter, 0);
+              let run = 0;
+              for (const b of blocks) {
+                if (run + b.h * 0.5 > tot / 2 && col1.length) col2.push(b);
+                else { col1.push(b); run += b.h + b.gapAfter; }
+              }
+            } else {
+              col1.push(...blocks);
+            }
+            slides.push({ W, H: fixedH, isFirst: slides.length === 0, col1, col2, showExtras: isLastGroup, headLines, deckLines, extras });
+            continue;
+          }
+
+          // Auto-split pagination: fill column 1, then column 2 (if 2-col), spill excess to new slides!
+          let idx = 0;
+          while (idx < blocks.length || (blocks.length === 0 && gIdx === 0 && slides.length === 0)) {
+            const isFirst = slides.length === 0;
+            const remainingH = blocks.slice(idx).reduce((s, b) => s + b.h + b.gapAfter, 0);
+            const capWithEx = maxColCapacity(isFirst, isLastGroup && extras.total > 0);
+            const fitsWithExtras = isLastGroup && remainingH <= capWithEx * cfg.cols * 0.96;
+            const cap = fitsWithExtras ? capWithEx : maxColCapacity(isFirst, false);
+
+            const col1 = [], col2 = [];
+            let y1 = 0;
+            while (idx < blocks.length) {
+              const blk = blocks[idx];
+              const nextIsBody = blk.type === "sub" && idx + 1 < blocks.length ? blocks[idx + 1].h : 0;
+              if (col1.length > 0 && y1 + blk.h + (blk.type === "sub" ? Math.min(nextIsBody, 70) : 0) > cap) break;
+              col1.push(blk);
+              y1 += blk.h + blk.gapAfter;
+              idx++;
+            }
+            if (cfg.cols === 2) {
+              let y2 = 0;
+              while (idx < blocks.length) {
+                const blk = blocks[idx];
+                const nextIsBody = blk.type === "sub" && idx + 1 < blocks.length ? blocks[idx + 1].h : 0;
+                if (col2.length > 0 && y2 + blk.h + (blk.type === "sub" ? Math.min(nextIsBody, 70) : 0) > cap) break;
+                col2.push(blk);
+                y2 += blk.h + blk.gapAfter;
+                idx++;
+              }
+            }
+            const showEx = isLastGroup && idx >= blocks.length && fitsWithExtras;
+            slides.push({ W, H: fixedH, isFirst, col1, col2, showExtras: showEx, headLines, deckLines, extras });
+            if (blocks.length === 0) break;
+          }
+
+          // If extras didn't fit on the last text slide, add a dedicated Exhibit & Rule slide
+          if (isLastGroup && extras.total > 0 && !slides[slides.length - 1].showExtras) {
+            slides.push({ W, H: fixedH, isFirst: false, col1: [], col2: [], showExtras: true, headLines, deckLines, extras });
+          }
+        }
+        return slides;
+      }
+
+      function renderSlideToCanvas(targetCanvas, slide, idx, total, cfg) {
+        const theme = THEMES[cfg.bgTheme] || THEMES.cream;
+        const { W, H } = slide;
+        const padX = 60, innerW = W - padX * 2;
+        const colGap = 48;
+        const colW = cfg.cols === 2 ? (innerW - colGap) / 2 : innerW;
+        const scale = 2;
+
+        targetCanvas.width = W * scale;
+        targetCanvas.height = H * scale;
+        const ctx = targetCanvas.getContext("2d");
+        ctx.scale(scale, scale);
+
+        // Background
+        ctx.fillStyle = theme.bg;
+        ctx.fillRect(0, 0, W, H);
+
+        // Subtle outer hairline frame
+        ctx.strokeStyle = theme.line;
+        ctx.lineWidth = 2;
+        ctx.strokeRect(1, 1, W - 2, H - 2);
+
+        // Top publication bar + crisp rule
+        ctx.textBaseline = "middle";
+        ctx.font = `700 14.5px 'Inter', sans-serif`;
+        ctx.fillStyle = theme.ink;
+        ctx.fillText(cfg.pubLeft.toUpperCase(), padX, 42);
+        if (cfg.pubRight) {
+          ctx.font = `600 13.5px 'Inter', sans-serif`;
+          ctx.fillStyle = theme.muted;
+          const rw = ctx.measureText(cfg.pubRight.toUpperCase()).width;
+          ctx.fillText(cfg.pubRight.toUpperCase(), W - padX - rw, 42);
+        }
+        ctx.fillStyle = theme.rule;
+        ctx.fillRect(padX, 62, innerW, 2);
+
+        let y = 84;
+        if (slide.isFirst) {
+          if (cfg.secNum || cfg.secName) {
+            ctx.textBaseline = "top";
+            ctx.font = `800 14.5px 'Inter', sans-serif`;
+            ctx.fillStyle = cfg.accent;
+            ctx.fillText(cfg.secNum.toUpperCase(), padX, y);
+            const nw = ctx.measureText(cfg.secNum.toUpperCase()).width;
+            ctx.font = `600 14.5px 'Inter', sans-serif`;
+            ctx.fillStyle = theme.muted;
+            ctx.fillText(cfg.secName.toUpperCase(), padX + nw + 16, y);
+            y += 30;
+          }
+          if (slide.headLines.length) {
+            y = drawRichLines(ctx, slide.headLines, padX, y, Math.round(cfg.headSize * 1.12), cfg.headSize, cfg.headFont, theme.ink, cfg.accent);
+          }
+          if (slide.deckLines.length) {
+            y += 10;
+            const dSz = Math.max(18, Math.round(cfg.bodySize * 1.05));
+            y = drawRichLines(ctx, slide.deckLines, padX, y, Math.round(cfg.bodySize * 1.4), dSz, cfg.bodyFont, theme.sub, cfg.accent);
+          }
+          y += 28;
+        } else {
+          ctx.textBaseline = "top";
+          ctx.font = `700 13px 'Inter', sans-serif`;
+          ctx.fillStyle = cfg.accent;
+          const contLabel = `${cfg.secNum ? cfg.secNum + " · " : ""}CONTINUED`;
+          ctx.fillText(contLabel.toUpperCase(), padX, y);
+          y += 32;
+        }
+
+        // Draw Body Columns
+        const bodyStartY = y;
+        const drawCol = (colBlocks, cx) => {
+          let cy = bodyStartY;
+          for (const b of colBlocks) {
+            if (b.type === "sub") {
+              const sf = cfg.headFont.includes("Inter") || cfg.bodyFont.includes("Inter") ? cfg.bodyFont : "'Inter', sans-serif";
+              cy = drawRichLines(ctx, b.lines, cx, cy, b.lh, b.sz, sf, theme.ink, cfg.accent);
+              cy += b.gapAfter;
+            } else if (b.type === "bullet") {
+              ctx.fillStyle = cfg.accent;
+              ctx.beginPath();
+              ctx.arc(cx + 6, cy + b.sz * 0.62, 3.6, 0, Math.PI * 2);
+              ctx.fill();
+              cy = drawRichLines(ctx, b.lines, cx + 22, cy, b.lh, b.sz, cfg.bodyFont, theme.ink, cfg.accent);
+              cy += b.gapAfter;
+            } else {
+              cy = drawRichLines(ctx, b.lines, cx, cy, b.lh, b.sz, cfg.bodyFont, theme.ink, cfg.accent);
+              cy += b.gapAfter;
+            }
+          }
+          return cy;
+        };
+
+        const end1 = drawCol(slide.col1, padX);
+        let end2 = bodyStartY;
+        if (cfg.cols === 2 && slide.col2.length) {
+          end2 = drawCol(slide.col2, padX + colW + colGap);
+          // Delicate vertical hairline between columns
+          ctx.fillStyle = theme.line;
+          ctx.fillRect(padX + colW + colGap / 2, bodyStartY + 2, 1.2, Math.max(end1, end2) - bodyStartY - 14);
+        }
+
+        // Exhibit Table + Rule Box + Footnote on designated slide
+        if (slide.showExtras) {
+          const ex = slide.extras;
+          let ey = Math.max(Math.max(end1, end2) + 22, H - 62 - ex.total - 10);
+          if (ey < Math.max(end1, end2) + 14) ey = Math.max(end1, end2) + 14;
+
+          if (cfg.table && cfg.table.headers.length) {
+            ctx.fillStyle = theme.line;
+            ctx.fillRect(padX, ey - 10, innerW, 1.2);
+            if (cfg.exTitle) {
+              ctx.textBaseline = "top";
+              ctx.font = `700 13px 'Inter', sans-serif`;
+              ctx.fillStyle = theme.muted;
+              ctx.fillText(cfg.exTitle.toUpperCase(), padX, ey);
+              ey += 26;
+            }
+            const tCols = cfg.table.headers.length;
+            const firstColW = innerW * 0.44;
+            const numColW = tCols > 1 ? (innerW - firstColW) / (tCols - 1) : innerW;
+
+            // Header band
+            ctx.fillStyle = theme.thBg;
+            ctx.fillRect(padX, ey, innerW, ex.thH);
+            ctx.textBaseline = "middle";
+            ctx.font = `700 12.5px 'Inter', sans-serif`;
+            ctx.fillStyle = theme.muted;
+            cfg.table.headers.forEach((h, c) => {
+              if (c === 0) ctx.fillText(h.toUpperCase(), padX + 12, ey + ex.thH / 2);
+              else {
+                const w = ctx.measureText(h.toUpperCase()).width;
+                ctx.fillText(h.toUpperCase(), padX + firstColW + numColW * c - 12 - w, ey + ex.thH / 2);
+              }
+            });
+            ey += ex.thH;
+
+            cfg.table.rows.forEach((row, rIdx) => {
+              if (rIdx > 0) {
+                ctx.fillStyle = theme.line;
+                ctx.fillRect(padX, ey, innerW, 1);
+              }
+              const isTotal = rIdx === cfg.table.rows.length - 1 && /total/i.test(row[0] || "");
+              ctx.font = `${isTotal ? 700 : 400} 18px ${cfg.bodyFont}`;
+              ctx.fillStyle = theme.ink;
+              row.forEach((val, c) => {
+                if (c === 0) ctx.fillText(val, padX + 12, ey + ex.trH / 2);
+                else {
+                  const w = ctx.measureText(val).width;
+                  ctx.fillText(val, padX + firstColW + numColW * c - 12 - w, ey + ex.trH / 2);
+                }
+              });
+              ey += ex.trH;
+            });
+            ctx.fillStyle = theme.line;
+            ctx.fillRect(padX, ey, innerW, 1.2);
+            ey += 18;
+          }
+
+          if (cfg.ruleText && ex.ruleLines.length) {
+            const sz = Math.max(16, Math.round(cfg.bodySize * 0.94));
+            const boxH = Math.max(58, ex.ruleLines.length * Math.round(sz * 1.38) + 28);
+            ctx.fillStyle = theme.boxBg;
+            ctx.fillRect(padX, ey, innerW, boxH);
+            ctx.strokeStyle = cfg.accent;
+            ctx.lineWidth = 1.4;
+            ctx.strokeRect(padX, ey, innerW, boxH);
+
+            ctx.textBaseline = "middle";
+            ctx.font = `800 13px 'Inter', sans-serif`;
+            ctx.fillStyle = cfg.accent;
+            ctx.fillText((cfg.ruleLabel || "RULE").toUpperCase(), padX + 18, ey + boxH / 2);
+            const tH = ex.ruleLines.length * Math.round(sz * 1.38);
+            drawRichLines(ctx, ex.ruleLines, padX + 106, ey + (boxH - tH) / 2, Math.round(sz * 1.38), sz, cfg.bodyFont, theme.ink, cfg.accent);
+            ey += boxH + 18;
+          }
+
+          if (cfg.source && ex.srcLines.length) {
+            drawRichLines(ctx, ex.srcLines, padX, ey, 19, 13.5, "'Inter', sans-serif", theme.muted, cfg.accent);
+          }
+        }
+
+        // Bottom footer hairline + handle + slide counter (01 / 03)
+        const footY = H - 62;
+        ctx.fillStyle = theme.rule;
+        ctx.fillRect(padX, footY, innerW, 2);
+        ctx.textBaseline = "middle";
+        ctx.font = `700 15px 'Inter', sans-serif`;
+        ctx.fillStyle = theme.ink;
+        ctx.fillText(cfg.handle || "@MarketLensResearch", padX, footY + 31);
+        const pgTxt = `${String(idx + 1).padStart(2, "0")} / ${String(total).padStart(2, "0")}`;
+        ctx.font = `700 15px 'JetBrains Mono', monospace`;
+        const pw = ctx.measureText(pgTxt).width;
+        ctx.fillText(pgTxt, W - padX - pw, footY + 31);
+      }
+
+      function refresh() {
+        const cfg = readCfg();
+        $("lblHeadSize").textContent = `${cfg.headSize}px`;
+        $("lblBodySize").textContent = `${cfg.bodySize}px`;
+        renderedSlides = buildSlides(cfg);
+        if (activeSlide >= renderedSlides.length) activeSlide = renderedSlides.length - 1;
+        if (activeSlide < 0) activeSlide = 0;
+
+        renderSlideToCanvas(canvas, renderedSlides[activeSlide], activeSlide, renderedSlides.length, cfg);
+        $("stSlideBadge").textContent = `Slide ${activeSlide + 1} of ${renderedSlides.length}`;
+        $("stDims").textContent = `${canvas.width} × ${canvas.height}px (2× Retina)`;
+
+        const multi = renderedSlides.length > 1;
+        $("stSlideNav").hidden = !multi;
+        $("stDownloadAllBtn").hidden = !multi;
+        $("stDownloadAllBtn").textContent = `Download All (${renderedSlides.length})`;
+        $("stSlidePills").innerHTML = renderedSlides.map((_, i) =>
+          `<button type="button" class="pill ${i === activeSlide ? "active" : ""}" data-sl="${i}" style="min-height:28px;padding:2px 10px;">${String(i + 1).padStart(2, "0")}</button>`
+        ).join("");
+        $("stSlidePills").querySelectorAll("[data-sl]").forEach(b => {
+          b.addEventListener("click", () => { activeSlide = parseInt(b.dataset.sl, 10); refresh(); });
+        });
+      }
+
+      /* Toolbar Formatting Helpers */
+      document.querySelectorAll("[data-wrap]").forEach(btn => {
         btn.addEventListener("click", () => {
-          const t = TEMPLATES[btn.dataset.tpl];
-          if (!t) return;
-          $("stHeader").value = t.header;
-          $("stTag").value = t.tag;
-          $("stTone").value = t.tone;
-          $("stHeadline").value = t.headline;
-          $("stBody").value = t.body;
-          $("stFile").value = t.file;
-          t.kpis.forEach(([l, v], i) => { $(`k${i + 1}l`).value = l; $(`k${i + 1}v`).value = v; });
-          draw();
+          const ta = $("stBody"), w = btn.dataset.wrap;
+          const s = ta.selectionStart, e = ta.selectionEnd;
+          const sel = ta.value.slice(s, e) || "text";
+          ta.value = ta.value.slice(0, s) + w + sel + w + ta.value.slice(e);
+          ta.focus();
+          ta.setSelectionRange(s + w.length, s + w.length + sel.length);
+          refresh();
+        });
+      });
+      document.querySelectorAll("[data-line]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const ta = $("stBody"), pfx = btn.dataset.line;
+          const s = ta.selectionStart;
+          const lineStart = ta.value.lastIndexOf("\n", s - 1) + 1;
+          ta.value = ta.value.slice(0, lineStart) + pfx + ta.value.slice(lineStart);
+          ta.focus();
+          refresh();
+        });
+      });
+      document.querySelectorAll("[data-insert]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const ta = $("stBody"), ins = btn.dataset.insert.replace(/\\n/g, "\n");
+          const s = ta.selectionStart;
+          ta.value = ta.value.slice(0, s) + ins + ta.value.slice(s);
+          ta.focus();
+          refresh();
         });
       });
 
-      document.querySelectorAll("input, textarea, select").forEach(el => {
-        el.addEventListener("input", draw);
-        el.addEventListener("change", draw);
+      /* Bold / Italic toggles */
+      $("togHeadBold").addEventListener("click", () => { headBold = !headBold; syncToggleButtons(); refresh(); });
+      $("togHeadItalic").addEventListener("click", () => { headItalic = !headItalic; syncToggleButtons(); refresh(); });
+      $("togBodyBold").addEventListener("click", () => { bodyBold = !bodyBold; syncToggleButtons(); refresh(); });
+      $("togBodyItalic").addEventListener("click", () => { bodyItalic = !bodyItalic; syncToggleButtons(); refresh(); });
+
+      /* Accent swatches */
+      document.querySelectorAll(".studio-sw").forEach(sw => {
+        sw.addEventListener("click", () => {
+          $("stAccent").value = sw.dataset.col;
+          document.querySelectorAll(".studio-sw").forEach(x => x.classList.toggle("active", x === sw));
+          refresh();
+        });
       });
 
-      $("stDownloadBtn").addEventListener("click", () => {
-        draw();
-        let name = ($("stFile").value || "MarketLens-Custom-Card.png").trim();
-        if (!name.toLowerCase().endsWith(".png")) name += ".png";
-        canvas.toBlob(blob => {
-          if (!blob) { ML.showToast("Could not export image."); return; }
-          const url = URL.createObjectURL(blob);
-          const a = document.createElement("a");
-          a.href = url; a.download = name;
-          document.body.appendChild(a); a.click(); a.remove();
-          setTimeout(() => URL.revokeObjectURL(url), 1500);
-          ML.showToast(`Saved ${name}`);
-        }, "image/png");
+      /* Slide nav */
+      $("stPrevSlide").addEventListener("click", () => { activeSlide = (activeSlide - 1 + renderedSlides.length) % renderedSlides.length; refresh(); });
+      $("stNextSlide").addEventListener("click", () => { activeSlide = (activeSlide + 1) % renderedSlides.length; refresh(); });
+
+      /* Templates */
+      const TPLS = {
+        fieldguide: () => {
+          $("stBgTheme").value = "cream"; $("stAccent").value = "#8b2d22";
+          $("stHeadFont").value = "'Playfair Display', Georgia, serif";
+          $("stBodyFont").value = "'Lora', Georgia, serif";
+          $("stCols").value = "2"; $("stPreset").value = "editorial";
+          headBold = false; headItalic = false; bodyBold = false; bodyItalic = false;
+        },
+        white: () => {
+          $("stBgTheme").value = "white"; $("stAccent").value = "#1d4ed8";
+          $("stHeadFont").value = "'Inter', sans-serif";
+          $("stBodyFont").value = "'Inter', sans-serif";
+          $("stCols").value = "1"; $("stPreset").value = "editorial";
+          headBold = true; headItalic = false; bodyBold = false; bodyItalic = false;
+        },
+        dark: () => {
+          $("stBgTheme").value = "slate"; $("stAccent").value = "#38bdf8";
+          $("stHeadFont").value = "'Playfair Display', Georgia, serif";
+          $("stBodyFont").value = "'Inter', sans-serif";
+          $("stCols").value = "2"; $("stPreset").value = "editorial";
+          headBold = false; headItalic = false; bodyBold = false; bodyItalic = false;
+        },
+        blank: () => {
+          $("stSecNum").value = "SECTION 01"; $("stSecName").value = "/ MARKET NOTE";
+          $("stHeadline").value = "Your *headline* here"; $("stDeck").value = "";
+          $("stBody").value = "## Main Point\nWrite or paste your full article here. Switch to Auto-Split to automatically break long posts into multiple carousel slides.";
+          $("stTable").value = ""; $("stExTitle").value = ""; $("stRuleText").value = ""; $("stSource").value = "";
+        },
+      };
+      document.querySelectorAll("[data-tpl]").forEach(b => {
+        b.addEventListener("click", () => { TPLS[b.dataset.tpl](); syncToggleButtons(); activeSlide = 0; refresh(); });
       });
 
+      /* Downloads */
+      const downloadCanvas = (c, name) => {
+        const a = document.createElement("a");
+        a.download = name;
+        a.href = c.toDataURL("image/png");
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+      };
+      $("stDownloadOneBtn").addEventListener("click", () => {
+        const cfg = readCfg();
+        const suffix = renderedSlides.length > 1 ? `-${String(activeSlide + 1).padStart(2, "0")}-of-${String(renderedSlides.length).padStart(2, "0")}` : "";
+        downloadCanvas(canvas, `${cfg.filePrefix}${suffix}.png`);
+        ML.showToast(`Downloaded slide ${activeSlide + 1}!`);
+      });
+      $("stDownloadAllBtn").addEventListener("click", async () => {
+        const cfg = readCfg();
+        const off = document.createElement("canvas");
+        for (let i = 0; i < renderedSlides.length; i++) {
+          renderSlideToCanvas(off, renderedSlides[i], i, renderedSlides.length, cfg);
+          const name = `${cfg.filePrefix}-${String(i + 1).padStart(2, "0")}-of-${String(renderedSlides.length).padStart(2, "0")}.png`;
+          downloadCanvas(off, name);
+          await new Promise(r => setTimeout(r, 240));
+        }
+        ML.showToast(`Downloaded all ${renderedSlides.length} slides!`);
+      });
       $("stCopyBtn").addEventListener("click", async () => {
-        draw();
         try {
           const blob = await new Promise(res => canvas.toBlob(res, "image/png"));
-          if (!blob || !window.ClipboardItem) throw new Error("unsupported");
           await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
-          ML.showToast("Image copied to clipboard!");
+          ML.showToast("Slide copied to clipboard!");
         } catch (_) {
-          ML.showToast("Copy blocked in this browser — use Download PNG.");
+          ML.showToast("Copy blocked in this browser — use Download.");
         }
       });
 
-      draw();
+      /* Bind all inputs live */
+      ["stPubLeft","stPubRight","stSecNum","stSecName","stHeadline","stDeck","stHeadFont","stBodyFont","stHeadSize","stBodySize","stBgTheme","stAccent","stBody","stExTitle","stTable","stRuleLabel","stRuleText","stSource","stHandle","stCols","stPreset","stSplitMode","stFile"].forEach(id => {
+        $(id).addEventListener("input", refresh);
+        $(id).addEventListener("change", refresh);
+      });
+
+      syncToggleButtons();
+      refresh();
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(refresh);
+      }
     })();
   </script>
 </body>
