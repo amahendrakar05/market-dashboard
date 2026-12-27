@@ -561,47 +561,10 @@
           return { catalyst: s, risk: "" };
         };
 
-        const renderValTableCard = (item, idx) => {
-          const isUnder = item.status === "Undervalued";
-          const cr = splitCatalystRisk(item.catalystRisk);
-          const upColor = isUnder ? "var(--green)" : "var(--red)";
-          return `
-            <div class="val-stock-card ${isUnder ? "is-under" : "is-over"}" id="val-${ML.escapeHtml(item.symbol)}">
-              <div class="val-stock-head">
-                <div class="val-stock-title">
-                  <span class="mono" style="font-size:11.5px;color:var(--text-muted);font-weight:700;">#${idx + 1}</span>
-                  <strong style="font-size:15px;color:var(--text);">${ML.escapeHtml(item.name)}</strong>
-                  <span class="badge badge-muted mono">${symMarkup(item.symbol)}</span>
-                  <span class="badge badge-blue">${ML.escapeHtml(item.moat || "—")}</span>
-                  <span class="badge ${isUnder ? "badge-green" : "badge-red"}">${ML.escapeHtml(item.status)}</span>
-                </div>
-                <div class="val-stock-kpis">
-                  <div class="val-kpi"><div class="lbl">Price</div><div class="val">${ML.escapeHtml(item.priceShort)}</div></div>
-                  ${item.range52w ? `<div class="val-kpi"><div class="lbl">52W Range</div><div class="val" style="font-size:12.5px;">${ML.escapeHtml(item.range52w)}</div></div>` : `<div class="val-kpi"><div class="lbl">Market Cap</div><div class="val">${ML.escapeHtml(item.capShort)}</div></div>`}
-                  <div class="val-kpi"><div class="lbl">Implied Move</div><div class="val" style="color:${upColor};">${ML.escapeHtml(item.upsideShort)}</div></div>
-                  <button type="button" class="export-png-btn" data-export-val="${ML.escapeHtml(item.symbol)}" title="Download high-res PNG for social media">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                  </button>
-                </div>
-              </div>
-              <table class="val-kv-table">
-                <tbody>
-                  <tr><th>Price, Cap &amp; Catalyst</th><td>${ML.escapeHtml(item.priceCapCatalyst)}</td></tr>
-                  <tr><th>Fundamentals</th><td>${ML.escapeHtml(item.fundamentals)}</td></tr>
-                  <tr><th>Multiples</th><td style="font-variant-numeric:tabular-nums;font-weight:500;">${ML.escapeHtml(item.multiples)}</td></tr>
-                  <tr><th>Fair Value</th><td>${ML.escapeHtml(item.fairValue)}</td></tr>
-                  ${cr.risk
-                    ? `<tr><th><span class="badge badge-green">Catalyst</span></th><td>${ML.escapeHtml(cr.catalyst)}</td></tr>
-                       <tr><th><span class="badge badge-red">Risk</span></th><td>${ML.escapeHtml(cr.risk)}</td></tr>`
-                    : `<tr><th>Catalyst / Risk</th><td>${ML.escapeHtml(item.catalystRisk)}</td></tr>`
-                  }
-                  ${item.reconciliation ? `<tr><th>Reconciliation</th><td style="color:var(--text-secondary);">${ML.escapeHtml(item.reconciliation)}</td></tr>` : ""}
-                  ${item.sourceAsOf ? `<tr><th>Source / As-Of</th><td class="cell-sub" style="font-weight:600;">${ML.escapeHtml(item.sourceAsOf)}</td></tr>` : ""}
-                </tbody>
-              </table>
-            </div>
-          `;
-        };
+        const renderValTableCard = (item, idx) => ML.renderValuationCardHtml(item, idx, {
+          symHtml: symMarkup(item.symbol),
+          dlAttr: `data-export-val="${ML.escapeHtml(item.symbol)}"`,
+        });
 
         const formatStackedCell = (raw, sep) => {
           const parts = String(raw || "—").split(sep).map(s => s.trim()).filter(Boolean);

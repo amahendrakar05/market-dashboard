@@ -2859,6 +2859,206 @@
     triggerCanvasPng(canvas, `MarketLens-Stock-of-the-Day-${sotd.symbol}.png`);
   }
 
+  /* ── Structured S&P 500 Valuation Tear-Sheet Renderer ─────────────────── */
+  function parseMultipleTiles(raw) {
+    const s = String(raw || "").replace(/\.$/, "").trim();
+    if (!s) return [];
+    const parts = s.includes("|")
+      ? s.split(/\s*\|\s*/)
+      : s.split(/,\s*(?=(?:Trailing|Forward|Fwd|P\/S|EV\/EBITDA|PEG|Dividend|Yield|Forward EV)\b)/i);
+    return parts.map(p => {
+      const m = p.match(/^(Trailing P\/E|Forward P\/E|Fwd P\/E|Forward EV\/Sales|EV\/EBITDA|Dividend Yield|Yield|P\/S|PEG)\s+(.+)$/i);
+      if (!m) return { lbl: "METRIC", val: p.trim(), note: "" };
+      let lbl = m[1].toUpperCase().replace("DIVIDEND YIELD", "YIELD").replace("FORWARD P/E", "FWD P/E");
+      const rest = m[2].trim();
+      const paren = rest.match(/^([^()]+?)\s*\(([^)]+)\)$/);
+      return { lbl, val: (paren ? paren[1] : rest).trim(), note: paren ? paren[2].trim() : "" };
+    }).filter(x => x.val);
+  }
+
+  function parseFairValueTiles(raw) {
+    const s = String(raw || "").replace(/\.$/, "").trim();
+    const parts = s.split(/\s*;\s*(?=(?:Morningstar|Street|Consensus|InvestingPro|Independent|Broad|Quantitative|GuruFocus|Top-tier|Bullish)\b)/i);
+    return parts.map(p => {
+      const clean = p.trim();
+      if (/^Consensus|^Street|^Top-tier|^Bullish/i.test(clean)) {
+        const idx = clean.match(/([~]?\$[\d,.]+(?:[–-]\$?[\d,.]+)?)/);
+        const noteM = clean.match(/\(([^)]+)\)/);
+        return { lbl: "STREET 12M TARGET", val: idx ? idx[1] : clean, note: noteM ? noteM[1] : "", tone: "neutral" };
+      }
+      if (/^Morningstar/i.test(clean)) {
+        const idx = clean.match(/([~]?\$[\d,.]+(?:[–-]\$?[\d,.]+)?)/);
+        const noteM = clean.match(/\(([^)]+)\)/);
+        const lbl = /Analyst/i.test(clean) ? "MORNINGSTAR ANALYST FVE" : "MORNINGSTAR FVE";
+        return { lbl, val: idx ? idx[1] : clean, note: noteM ? noteM[1] : "", tone: "accent" };
+      }
+      if (/^InvestingPro/i.test(clean)) {
+        return { lbl: "INVESTINGPRO / DCF", val: /N\/A|unavailable/i.test(clean) ? "N/A (unverified)" : clean.replace(/^InvestingPro[^:]*:\s*/i, ""), note: "", tone: "muted" };
+      }
+      return { lbl: "OTHER MODEL", val: clean, note: "", tone: "muted" };
+    });
+  }
+
+  function parseFundamentalStats(raw) {
+    const s = String(raw || "").trim();
+    const stats = [];
+    const pick = (lbl, re) => {
+      const m = s.match(re);
+      if (m) stats.push({ lbl, val: m[1].trim().replace(/[,.;]+$/, "") });
+    };
+    pick("REVENUE", /(?:FY26|TTM|Q\d(?:\s*FY\d+)?|Annualized)\s+(?:GAAP\s+|subscription\s+)?rev(?:enue)?\s+(?:rose\s+(?:\+?[\d.%]+\s+YoY\s+to\s+)?|grew\s+|surged\s+)?([~$\d.,BMT+–\-]+(?:\s*\([^)]{1,36}\))?)/i);
+    pick("EPS", /(?:Diluted|Core|Adjusted|non-GAAP|GAAP|TTM)\s+EPS\s+([~$\d.,+–\-]+(?:\s*\([^)]{1,32}\))?)/i);
+    pick("GROSS MARGIN", /gross margin[s]?\s+(?:exceed\s+|expanded\s+\d+\s+bps\s+to\s+)?([~>]?[\d.,]+%?(?:[–\-][\d.,]+%?)?\+?)/i);
+    pick("OP MARGIN", /(?:GAAP\s+|Adjusted\s+|Core\s+)?op(?:erating)?\s+margin\s+(?:hit\s+|expanded\s+\d+\s+bps\s+to\s+)?([~>]?[\d.,]+%?(?:[–\-][\d.,]+%?)?\+?)/i);
+    pick("ROE", /\bROE\s+([~>]?[\d.,]+%?(?:[–\-][\d.,]+%?)?\+?)/i);
+    pick("ROIC", /\bROIC\s+([~>]?[\d.,]+%?(?:[–\-][\d.,]+%?)?\+?)/i);
+    pick("D / E", /\b(?:Total\s+)?(?:Debt\/Equity|D\/E)\s+([~>]?[\d.,]+[%x]?(?:[–\-][\d.,]+[%x]?)?)/i);
+    const moatM = s.match(/Morningstar Moat:\s*([^(.]+)(?:\(([^)]+)\))?/i);
+    const narrative = s
+      .replace(/Morningstar Moat:[^.]+\.?/i, "")
+      .replace(/\s{2,}/g, " ")
+      .trim();
+    return { stats: stats.slice(0, 7), moatNote: moatM ? (moatM[2] ? moatM[1].trim() + " — " + moatM[2].trim() : moatM[1].trim()) : "", narrative };
+  }
+
+  function parsePriceCapRow(raw) {
+    const s = String(raw || "").trim();
+    const catSplit = s.split(/\.\s*(?:Recent\s+)?Catalyst:\s*/i);
+    const top = catSplit[0] || "";
+    const catalyst = catSplit[1] ? catSplit[1].trim() : "";
+    const chips = top.split(/\s*[|;]\s*/).map(x => x.trim()).filter(Boolean);
+    return { chips, catalyst };
+  }
+
+  function renderValuationCardHtml(item, idx, opts = {}) {
+    const isUnder = item.status === "Undervalued";
+    const statusCls = isUnder ? "badge-green" : "badge-red";
+    const upColor = isUnder ? "var(--green)" : "var(--red)";
+    const symHtml = opts.symHtml || `<strong>${escapeHtml(item.symbol)}</strong>`;
+    const mCR = String(item.catalystRisk || "").match(/Catalyst:\s*([\s\S]*?)\s*Risk:\s*([\s\S]*)$/i);
+    const catTxt = mCR ? mCR[1].trim() : String(item.catalystRisk || "");
+    const riskTxt = mCR ? mCR[2].trim() : "";
+    const upParts = String(item.upsideShort || "").split(/\s*\/\s*/).filter(Boolean);
+
+    const pc = parsePriceCapRow(item.priceCapCatalyst);
+    const mults = parseMultipleTiles(item.multiples);
+    const fves = parseFairValueTiles(item.fairValue);
+    const fund = parseFundamentalStats(item.fundamentals);
+
+    const dlBtn = opts.dlAttr
+      ? `<button type="button" class="export-png-btn" ${opts.dlAttr} title="Download card"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></button>`
+      : "";
+
+    return `
+      <div class="val-stock-card vc-card ${isUnder ? "is-under" : "is-over"}" id="${escapeHtml(opts.id || ("val-" + item.symbol))}">
+        <div class="vc-head">
+          <div class="vc-title">
+            ${opts.showRank !== false ? `<span class="vc-rank">#${idx + 1}</span>` : ""}
+            <strong class="vc-name">${escapeHtml(opts.heading || item.name)}</strong>
+            <span class="badge badge-muted">${symHtml}</span>
+            <span class="badge badge-blue">${escapeHtml(item.moat || "—")}</span>
+            <span class="badge ${statusCls}">${escapeHtml(item.status)}</span>
+          </div>
+          <div class="vc-kpis">
+            <div class="vc-kpi"><div class="lbl">Price</div><div class="val">${escapeHtml(item.priceShort)}</div></div>
+            ${item.range52w
+              ? `<div class="vc-kpi"><div class="lbl">52W Range</div><div class="val vc-range">${escapeHtml(item.range52w)}</div></div>`
+              : `<div class="vc-kpi"><div class="lbl">Market Cap</div><div class="val vc-range">${escapeHtml(item.capShort)}</div></div>`}
+            <div class="vc-kpi">
+              <div class="lbl">Implied Move</div>
+              <div class="vc-moves" style="color:${upColor};">${upParts.map(u => `<span>${formatSignedHtml(u)}</span>`).join("")}</div>
+            </div>
+            ${dlBtn}
+          </div>
+        </div>
+
+        <div class="vc-body">
+          <!-- Row 1: Price, Cap & Catalyst -->
+          <div class="vc-section">
+            <div class="vc-sec-lbl">Price, Cap &amp; Catalyst</div>
+            <div class="vc-sec-content">
+              ${pc.chips.length ? `<div class="vc-chip-row">${pc.chips.map(c => `<span class="vc-meta-chip">${formatSignedHtml(c)}</span>`).join("")}</div>` : ""}
+              ${pc.catalyst ? `<p class="vc-prose">${formatSignedHtml(pc.catalyst)}</p>` : ""}
+            </div>
+          </div>
+
+          <!-- Row 2: Multiples Metric Grid -->
+          <div class="vc-section">
+            <div class="vc-sec-lbl">Multiples</div>
+            <div class="vc-sec-content">
+              <div class="vc-tile-grid">
+                ${mults.map(t => `
+                  <div class="vc-tile">
+                    <div class="vc-tile-lbl">${escapeHtml(t.lbl)}</div>
+                    <div class="vc-tile-val ${/^N\/A/i.test(t.val) ? "is-na" : ""}">${escapeHtml(t.val)}</div>
+                    ${t.note ? `<div class="vc-tile-note">${escapeHtml(t.note)}</div>` : ""}
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+          </div>
+
+          <!-- Row 3: Fair Value Comparison -->
+          <div class="vc-section">
+            <div class="vc-sec-lbl">Fair Value</div>
+            <div class="vc-sec-content">
+              <div class="vc-fv-grid">
+                ${fves.map(f => `
+                  <div class="vc-fv-box is-${f.tone}">
+                    <div class="vc-tile-lbl">${escapeHtml(f.lbl)}</div>
+                    <div class="vc-fv-val ${f.tone === "muted" ? "is-na" : ""}">${escapeHtml(f.val)}</div>
+                    ${f.note ? `<div class="vc-fv-note">${formatSignedHtml(f.note)}</div>` : ""}
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+          </div>
+
+          <!-- Row 4: Fundamentals Grid + Moat Note -->
+          <div class="vc-section">
+            <div class="vc-sec-lbl">Fundamentals</div>
+            <div class="vc-sec-content">
+              ${fund.stats.length ? `
+                <div class="vc-tile-grid">
+                  ${fund.stats.map(st => `
+                    <div class="vc-tile">
+                      <div class="vc-tile-lbl">${escapeHtml(st.lbl)}</div>
+                      <div class="vc-tile-val">${formatSignedHtml(st.val)}</div>
+                    </div>
+                  `).join("")}
+                </div>
+              ` : ""}
+              ${fund.narrative ? `<p class="vc-prose" style="margin-top:8px;">${formatSignedHtml(fund.narrative)}</p>` : ""}
+              ${fund.moatNote ? `<div class="vc-moat-line"><strong>Moat:</strong> ${escapeHtml(fund.moatNote)}</div>` : ""}
+            </div>
+          </div>
+
+          <!-- Row 5: Split Catalyst / Risk -->
+          <div class="vc-cr-grid">
+            <div class="vc-cr-box is-cat">
+              <span class="badge badge-green">Catalyst</span>
+              <p>${formatSignedHtml(catTxt)}</p>
+            </div>
+            ${riskTxt ? `
+              <div class="vc-cr-box is-risk">
+                <span class="badge badge-red">Risk</span>
+                <p>${formatSignedHtml(riskTxt)}</p>
+              </div>
+            ` : ""}
+          </div>
+
+          ${(item.reconciliation || item.sourceAsOf) ? `
+            <div class="vc-foot-notes">
+              ${item.reconciliation ? `<div><strong>Reconciliation:</strong> ${formatSignedHtml(item.reconciliation)}</div>` : ""}
+              ${item.sourceAsOf ? `<div class="vc-source"><strong>Source / As-Of:</strong> ${escapeHtml(item.sourceAsOf)}</div>` : ""}
+            </div>
+          ` : ""}
+        </div>
+        ${opts.footerHtml || ""}
+      </div>
+    `;
+  }
+
   /* ── Universal Branded PNG Exporter (Pure Canvas, Zero CORS) ───────────── */
   const PNG_ICON_SVG = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>`;
 
@@ -3608,6 +3808,7 @@
     downloadStockOfTheDayPng,
     exportElementToPng,
     attachAutoPngButtons,
+    renderValuationCardHtml,
     renderCustomSocialCard,
     downloadAnalysisCardPng,
     downloadWeekSchedulePng,
