@@ -8,10 +8,10 @@
     "dteWindow": "Feb 25 \u2013 Mar 27, 2027",
     "sourceNote": "Automated refresh (14/14 tickers fetched on Dec 27, 2026 at 1:56 PM CST). Daily OHLCV bars power 20/50/200-day SMAs, RSI(14), MACD, and pivot S/R levels. Live option quotes, Greeks, and IV Rank require a dedicated options feed and are explicitly marked Unavailable.",
     "updatedAtUtc": "2026-12-27T19:56:36Z",
-    "briefingUpdated": "Dec 27, 2026 \u00b7 9:39 PM CST",
-    "newsUpdatedAtUtc": "2026-12-28T03:39:09Z",
+    "briefingUpdated": "Dec 28, 2026 \u00b7 6:36 AM CST",
+    "newsUpdatedAtUtc": "2026-12-28T12:36:39Z",
     "newsSources": "CNBC, CNBC Markets, MarketWatch, Google News \u00b7 Markets, Google News \u00b7 Watchlist",
-    "analysisUpdatedAtUtc": "2026-12-28T03:39:09Z"
+    "analysisUpdatedAtUtc": "2026-12-28T12:36:39Z"
   },
   "macro": [
     {
@@ -14327,84 +14327,84 @@
   },
   "news": [
     {
-      "tag": "Chips / AI",
-      "badgeClass": "badge-purple",
-      "title": "AVGO Draws Michael Burry Bet as Custom AI Chips Gain Ground",
-      "body": "GuruFocus",
-      "source": "GuruFocus",
-      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPek1XVVM0T0hNRE91dElLYnF6MFQ2OUdyanowT3ZCLW9aX0RyME1tOGphSjMzRVRFOUxXTi1XYnVpODhNcG1iRjhGTm9aUVJHUGdDME5CSW01MVBhZEJBd0xkRlg5dmJlV3pWa0hFdnFBWGI4WFRPeEVoS0NYek9RYUpOLVc0RGV4dVJtcWh0MFpqT2xkRDVpdHFQa0t1M0k?oc=5",
-      "publishedAt": "2026-12-28T03:28:29Z",
-      "publishedLabel": "Dec 27 \u00b7 9:28 PM CST"
-    },
-    {
-      "tag": "Earnings",
-      "badgeClass": "badge-green",
-      "title": "MSFT Stock: Citi Lowers Target to $650, Keeps Buy Rating",
-      "body": "GuruFocus",
-      "source": "GuruFocus",
-      "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPQzVxTWlIckktRFVmTkVIek90c2Uyd1FRbTFtRndDODRKTHI3S1liT1NZQnBrNlBQYlVSVmxtb2p5NjRPb1JwWGY0TG5mZ1BUWkpfMGxvUTlaakJvR1poTDRnOFZKbS03NTVMVXNTUDZrbE90Z0dldXB5UUZFN1JoazU2VGFHNE1HTFdQTkc3MHlESERxdkIw?oc=5",
-      "publishedAt": "2026-12-28T03:13:36Z",
-      "publishedLabel": "Dec 27 \u00b7 9:13 PM CST"
+      "tag": "Markets",
+      "badgeClass": "badge-blue",
+      "title": "Michael Lee Pursues Nasdaq Listing at UMeWorld with 6.2% Stake",
+      "body": "TradingView",
+      "source": "TradingView",
+      "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOanhDcHhaZFRCSTc2Q19uWGlFWWt3MWtwd2ZwNnhoUE13OElBdDBDRHF4Y2NCSy1mendJTXEzalhXRTNIMHIwTVBXYVJPRWJBRWxyQUlpbEM1Z1lQNW12M3EySWZlTm9TbUdpVFA3UV9yRFhJRW9TZTR5ajUwV1FaMVd6US1hTXJwNERlLWtLWWg3bEhReHhzT3ZPVGF0UkNQRjBVQUo3dnJ2eFl6Q1JhTVIxNTdCZDllazJMQm9TM04?oc=5",
+      "publishedAt": "2026-12-28T12:31:27Z",
+      "publishedLabel": "Dec 28 \u00b7 6:31 AM CST"
     },
     {
       "tag": "Markets",
       "badgeClass": "badge-purple",
-      "title": "An Equal-Weight ETF Could Hedge Mega-Cap Risk When Investing in the S&P 500 Index (GSPC). Here's the Catch.",
+      "title": "Dell Is the 3rd Best-Performing S&P 500 Stock in 2026. Can It Repeat in 2027?",
       "body": "The Motley Fool",
       "source": "The Motley Fool",
-      "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxQV0lRakdBRkd2eDA1QzBjTHVaaXlvV3JoeXBSd0JhT19mMEZIbTVWZlZWUTBjUTNCX0Y3clVBN1VkTXEzb2pWMmQtZFE3WnJyamVVVzRVNFBrSTFBN1RXbGlJY0tmTXZkYi1HNERzbzZLckRtTU4tWU1nSVhvUGtWUE9zYkNhV0hQYjE1N0JRTlFaRk0wNHRMcVc0YVZ5WG9qSXR3bEN5ZnBHOFdZQ0h1VDBZUFZsN2VPeUFCbUlGU1NxWkZDbzFjSXA0Rl8wLWdXb2NZRUEzUnF3SlZJLWQ2MmpoaGg?oc=5",
-      "publishedAt": "2026-12-28T02:54:00Z",
-      "publishedLabel": "Dec 27 \u00b7 8:54 PM CST"
+      "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOWkdKTTNwX0M4YVd0cmtvZUNWbE9aU05KN0w3RnNlRjJuZW1QWWRzYXExM0dyY2N6VjJNMXlkc0VodVhwU3ZEbDBwM0FBOXpUYy1ISFVKaW5ubE9oLTlrb3p4ejRoc0NPMF9QRVM1NVZEdi05WUVaYVdhUC1Qa1BLZmRXVXJndHFPNW9QQ2lpdmtNYmRmWU1Zd3FLUm9VYlBEaVVhT3lWd1hoR1dicTRueGtBNlN4QmplQTNHdTZSRQ?oc=5",
+      "publishedAt": "2026-12-28T12:30:02Z",
+      "publishedLabel": "Dec 28 \u00b7 6:30 AM CST"
     },
     {
-      "tag": "Chips / AI",
+      "tag": "Markets",
       "badgeClass": "badge-purple",
-      "title": "Asian stocks, Nasdaq futures slip on chip concerns",
-      "body": "The Business Times",
-      "source": "The Business Times",
-      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNcVk2WlRyZDIwN1ctVDBWakozRlV5cHpNbGdTMUJoR3lIZmt3NmxKOFJZOXN1SnBURGtGNzF5WC1Id0UwTW9QVDFOOThPSDZjbjJrZjlmWEFGaGhldkRSNkg5d3ZQWVdySEdGNVBVcEVsWlJBTjF2NFhFeG1uXzJiSV9WeUFLLW1obnBMRXlmdlB5TkxpQjM1RUJiU050Zw?oc=5",
-      "publishedAt": "2026-12-28T02:46:00Z",
-      "publishedLabel": "Dec 27 \u00b7 8:46 PM CST"
+      "title": "S&P 500 Futures Drop in Premarket Trading; Public Storage, Liberty Live Holdings A Lead",
+      "body": "Barron's",
+      "source": "Barron's",
+      "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNcHNsX2twTzZYaXh4SzNjV2w5QlZvd2ZyRkRFUldlZXJhZFF6QUh3Q0JRZ3Uzc1dCWmNjVUIxZS1sOVoyQVBOS3BoeWNod3hsa2NkdDhwLTBLU0pTc0k5UDFpeTBuZFY1cFhBc3pma2JUNGpGTWctMzlOVEppS2s1THliLXdtSXd6TDg2R0xodWRWTjA3R2Z5SS1wNkdZQkRaX0RGWEszZUNrbkFOd1I1MFlXcUdvN201eFQ3VVJaMWl1RVhXZ3c?oc=5",
+      "publishedAt": "2026-12-28T12:30:00Z",
+      "publishedLabel": "Dec 28 \u00b7 6:30 AM CST"
     },
     {
-      "tag": "Macro / Geo",
-      "badgeClass": "badge-amber",
-      "title": "Trump Names America\u2019s Biggest Enemy\u2014and It\u2019s Not China",
-      "body": "The Daily Beast",
-      "source": "The Daily Beast",
-      "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPT3hxQV9Tc1dVUXRSZ2g0MnA0blN5WjBxWTd1Y0lEOTNtd2NtSlFKQXF6NlZSQk8xblN0c2RLNTdLc19LWnhTQTNDOVdLYkVwQm9mU2JsY0s1bUM4ZXpIMWIzLTI3SmkyMGd4UHlDbWtBd2Y5a2ZOOEw1dnFtcWRSQ2JjaW5IOXAwSnFB?oc=5",
-      "publishedAt": "2026-12-28T02:44:00Z",
-      "publishedLabel": "Dec 27 \u00b7 8:44 PM CST"
+      "tag": "Markets",
+      "badgeClass": "badge-purple",
+      "title": "These Are The Top S&P 500 Picks For 2027, Analysts Say",
+      "body": "Investor's Business Daily",
+      "source": "Investor's Business Daily",
+      "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTFBQOWhUazBGRWhjTl9PdGZndWlDczZxeWtBZWlTTnB2TEtXWjdhVHN5LUNJb2FtRVVwdXBqUnlkczlmbjBrT0VWdnVyTjBjRTNCTG5HNGhndzZKSkowUFVnWG9POHJXaXk2cHhVQnd5WmhLbTVP?oc=5",
+      "publishedAt": "2026-12-28T12:29:00Z",
+      "publishedLabel": "Dec 28 \u00b7 6:29 AM CST"
     },
     {
       "tag": "Markets",
       "badgeClass": "badge-blue",
-      "title": "Indian Shares Seen Higher At Open",
-      "body": "Nasdaq",
-      "source": "Nasdaq",
-      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE9vNEpnRGNBcGJKV2h0bGZvM1d5bVMtZzk0bW5KTWw0Njh2d1BNYlhDanE0VXNjS0RHWUZLVDMwb29YWm96Qk9MdkZlazN2UWZjYkVaOHpXSS1jVXY0R3dGZmVNand4NF9Ea0lFNENiYThsdw?oc=5",
-      "publishedAt": "2026-12-28T02:41:00Z",
-      "publishedLabel": "Dec 27 \u00b7 8:41 PM CST"
+      "title": "U.S. closes Cuba airspace to commercial flights after attack",
+      "body": "American Airlines operates more flights between the U.S. and Cuba than any U.S. airline.",
+      "source": "CNBC",
+      "url": "https://www.cnbc.com/2026/12/28/cuba-flights-halted-after-us-attack.html",
+      "publishedAt": "2026-12-28T12:25:14Z",
+      "publishedLabel": "Dec 28 \u00b7 6:25 AM CST"
     },
     {
       "tag": "Watchlist",
       "badgeClass": "badge-blue",
-      "title": "Dow Jones Futures Fall: Trump Says This Is Our 'Most Dangerous Enemy'; Amazon, SpaceX, Visa Near Buy Points",
-      "body": "Investor's Business Daily",
-      "source": "Investor's Business Daily",
-      "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxPQjRhYWE3bWFjTl85ZnpLX0hFNlByZHhhRmxCLTQ3c3BqaExFSEQzMDcxVDVfYmx5cENXZENTU05yQ2ZMVWJlX0JZWkdlTERYOVJRV3RpV05BVjFpb3JTR3JRSWJjX3daUWhaS2FNckhpOUtOVHlpS3NMZ2xOM1hLN0VUb0RsSzNDUnZwaDdLQ2hNM2NjcHMtU3Z4dkdDSjViM09EQUJDZ2pqZHJnOENUQVktU2ZqYzVWTGJZdTJPM25WR0pYX2pNVEdiWjdEVmttX1RpcXNR?oc=5",
-      "publishedAt": "2026-12-28T02:39:00Z",
-      "publishedLabel": "Dec 27 \u00b7 8:39 PM CST"
+      "title": "Tesla deliveries preview: Europe strength puts the annual record in sight (TSLA)",
+      "body": "Seeking Alpha",
+      "source": "Seeking Alpha",
+      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQRUc3ejFvWXFUVzhyR0tlVmdIUDVfSm1YcG1TY05hbU0zTzlLVmxvaE9nTEp3YmgyQ01MVEtlcDlZYkpQWEpGZ0dsRmhrOFI2Y2UxYjZvN3JzXzFweEVwU1VGSFdFSWdOaDBJQkVleFZ5S2lfbkJQaEFJTzBNUjJydkpWbWh4VUx0cE5pNjB5Q3poYmNMTVVBYS13NHN3OEx5aU9LYkJlbWxlelBYWUo4?oc=5",
+      "publishedAt": "2026-12-28T12:23:23Z",
+      "publishedLabel": "Dec 28 \u00b7 6:23 AM CST"
     },
     {
-      "tag": "Fed / Macro",
-      "badgeClass": "badge-red",
-      "title": "The Federal Reserve is the 'most dangerous enemy' of the U.S., Trump says, calling for lower rates",
-      "body": "\"The Federal Reserve, not China, Russia, or anyone else, is our Country's biggest and most dangerous enemy\": Trump",
-      "source": "CNBC",
-      "url": "https://www.cnbc.com/2026/12/28/trump-fed-rates-inflation-warsh.html",
-      "publishedAt": "2026-12-28T02:29:02Z",
-      "publishedLabel": "Dec 27 \u00b7 8:29 PM CST"
+      "tag": "Markets",
+      "badgeClass": "badge-blue",
+      "title": "Is Comfort Systems Stock Outperforming the Nasdaq?",
+      "body": "Barchart.com",
+      "source": "Barchart.com",
+      "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQYWlSVzlPZUlZLUFZVWkxYXlGTnhaLXJZMUxlZkhMUW5OOTVqN1BiZC1pZU9CTzAxTUU5T2JRdW9aT05VNmJQZEdjLXFuZ1YxRkVzX29qWkZEMXcwdDdTUnltWWJCaHhqdzZkRXdkMDlmdmpjODdOcTJYdnpjbTVRUWxZTGJocGdFekdla0NpOEdmT2o4NGx4Qg?oc=5",
+      "publishedAt": "2026-12-28T12:22:13Z",
+      "publishedLabel": "Dec 28 \u00b7 6:22 AM CST"
+    },
+    {
+      "tag": "Watchlist",
+      "badgeClass": "badge-blue",
+      "title": "UNH DCF Analysis: Intrinsic Value $262 vs Price $350",
+      "body": "GuruFocus",
+      "source": "GuruFocus",
+      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPV2V2TXQyT3JKbHJqbktwUWtqNHdhVFBVMmlSODVqUmxEMGozYVpjakxvZUxPZVJrM3BadUdTSmJrSWQ0ekpEUVhOMnh5SlRwdmNnWTZZSlctb243X0xQU1A1MVVzb2RKVnh2YVVlZ21Sek16OC1veDQ5djVoTHNyQ3FwckVsSUdVUUNnbk5XN0dfZw?oc=5",
+      "publishedAt": "2026-12-28T12:16:14Z",
+      "publishedLabel": "Dec 28 \u00b7 6:16 AM CST"
     }
   ],
   "playbook": {
@@ -14671,53 +14671,32 @@
     ]
   },
   "hourlyAnalysis": {
-    "updatedAtUtc": "2026-12-28T03:39:09Z",
+    "updatedAtUtc": "2026-12-28T12:36:39Z",
     "sentiment": "Mixed / Two-Way",
     "sentimentClass": "badge-amber",
-    "sessionStatus": "After-Hours / Global Trade",
-    "headline": "Hourly Brief (9:39 PM CST): AVGO Draws Michael Burry Bet as Custom AI Chips Gain Ground",
-    "summary": "As of Dec 27, 2026 \u00b7 9:39 PM CST, after-hours / global trade shows a mixed / two-way tone across 8 tracked headlines from CNBC, CNBC Markets, MarketWatch, Google News \u00b7 Markets. On the 14-ticker watchlist, technical breadth sits at 6 Bullish / 3 Neutral / 5 Bearish (SPY $740.23, QQQ $680.84, GLD $332.44). Lead driver this hour: AVGO Draws Michael Burry Bet as Custom AI Chips Gain Ground.",
+    "sessionStatus": "U.S. Pre-Market",
+    "headline": "Hourly Brief (6:36 AM CST): Michael Lee Pursues Nasdaq Listing at UMeWorld with 6.2% Stake",
+    "summary": "As of Dec 28, 2026 \u00b7 6:36 AM CST, u.s. pre-market shows a mixed / two-way tone across 8 tracked headlines from CNBC, CNBC Markets, MarketWatch, Google News \u00b7 Markets. On the 14-ticker watchlist, technical breadth sits at 6 Bullish / 3 Neutral / 5 Bearish (SPY $740.23, QQQ $680.84, GLD $332.44). Lead driver this hour: Michael Lee Pursues Nasdaq Listing at UMeWorld with 6.2% Stake.",
     "takeaways": [
-      "Top story (GuruFocus): AVGO Draws Michael Burry Bet as Custom AI Chips Gain Ground",
+      "Top story (TradingView): Michael Lee Pursues Nasdaq Listing at UMeWorld with 6.2% Stake",
       "Watchlist technical split: 6 Bullish, 3 Neutral/\u00b13x, 5 Bearish.",
       "Index reference (Thu, Dec 24, 2026 close (Weekend \u00b7 Markets Closed Dec 26)): S&P 500 7,430.93 (+0.71% / +52.49) \u00b7 Nasdaq 25,187.15 (+0.63%) \u00b7 VIX 14.82 (\u22125.48%).",
-      "Most-mentioned watchlist tickers in this hour's news: AVGO, MSFT."
+      "Most-mentioned watchlist tickers in this hour's news: TSLA, UNH."
     ],
     "themes": [
       {
-        "name": "Chips / AI",
-        "bias": "2 headlines",
-        "badgeClass": "badge-purple",
-        "detail": "AVGO Draws Michael Burry Bet as Custom AI Chips Gain Ground \u2014 GuruFocus",
-        "tickers": "AVGO, MSFT"
-      },
-      {
-        "name": "Earnings",
-        "bias": "1 headline",
-        "badgeClass": "badge-green",
-        "detail": "MSFT Stock: Citi Lowers Target to $650, Keeps Buy Rating \u2014 GuruFocus",
-        "tickers": "AVGO, MSFT"
-      },
-      {
         "name": "Markets",
-        "bias": "2 headlines",
-        "badgeClass": "badge-purple",
-        "detail": "An Equal-Weight ETF Could Hedge Mega-Cap Risk When Investing in the S&P 500 Index (GSPC). Here's the Catch. \u2014 The Motley Fool",
-        "tickers": "AVGO, MSFT"
-      },
-      {
-        "name": "Macro / Geo",
-        "bias": "1 headline",
-        "badgeClass": "badge-amber",
-        "detail": "Trump Names America\u2019s Biggest Enemy\u2014and It\u2019s Not China \u2014 The Daily Beast",
-        "tickers": "AVGO, MSFT"
+        "bias": "6 headlines",
+        "badgeClass": "badge-blue",
+        "detail": "Michael Lee Pursues Nasdaq Listing at UMeWorld with 6.2% Stake \u2014 TradingView",
+        "tickers": "TSLA, UNH"
       },
       {
         "name": "Watchlist",
-        "bias": "1 headline",
+        "bias": "2 headlines",
         "badgeClass": "badge-blue",
-        "detail": "Dow Jones Futures Fall: Trump Says This Is Our 'Most Dangerous Enemy'; Amazon, SpaceX, Visa Near Buy Points \u2014 Investor's Business Daily",
-        "tickers": "AVGO, MSFT"
+        "detail": "Tesla deliveries preview: Europe strength puts the annual record in sight (TSLA) \u2014 Seeking Alpha",
+        "tickers": "TSLA, UNH"
       }
     ],
     "watchNext": [
