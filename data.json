@@ -8,10 +8,10 @@
     "dteWindow": "Feb 27 \u2013 Mar 29, 2027",
     "sourceNote": "Automated refresh (14/14 tickers fetched on Dec 29, 2026 at 2:55 PM CST). Daily OHLCV bars power 20/50/200-day SMAs, RSI(14), MACD, and pivot S/R levels. Live option quotes, Greeks, and IV Rank require a dedicated options feed and are explicitly marked Unavailable.",
     "updatedAtUtc": "2026-12-29T20:55:41Z",
-    "briefingUpdated": "Dec 29, 2026 \u00b7 2:55 PM CST",
-    "newsUpdatedAtUtc": "2026-12-29T20:55:48Z",
+    "briefingUpdated": "Dec 29, 2026 \u00b7 3:38 PM CST",
+    "newsUpdatedAtUtc": "2026-12-29T21:38:28Z",
     "newsSources": "CNBC, CNBC Markets, MarketWatch, Google News \u00b7 Markets, Google News \u00b7 Watchlist",
-    "analysisUpdatedAtUtc": "2026-12-29T20:55:48Z"
+    "analysisUpdatedAtUtc": "2026-12-29T21:38:28Z"
   },
   "macro": [
     {
@@ -14327,84 +14327,84 @@
   },
   "news": [
     {
-      "tag": "Markets",
-      "badgeClass": "badge-purple",
-      "title": "Why so many first-time investors start with the S&P 500",
-      "body": "Dalton Daily Citizen",
-      "source": "Dalton Daily Citizen",
-      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQLTJ1S3AyS19tbEZHcDc5Wk9jcmJvZk9qVkNoUHVBTnNSWV9DVmI3Ym51ZVJYUFNWc0ZRQWNESTJIcExmNjUxOUFlZWM5Q1R3M0drYkk0MmF1MUlENFYwNDE4aHNFUkpGMmZIVVNiT0pFbUVMa3M0Y2FiVUdCemRvTFJlenNOX0hvZkxJLTdfaUNzVW9nak1WVlVFck9FTzg?oc=5",
-      "publishedAt": "2026-12-29T20:35:34Z",
-      "publishedLabel": "Dec 29 \u00b7 2:35 PM CST"
+      "tag": "Macro / Geo",
+      "badgeClass": "badge-amber",
+      "title": "What Trump\u2019s Cuba strike could mean for China\u2019s Taiwan plans",
+      "body": "Trump reportedly warned lawmakers over the holidays that a Chinese attack on Taiwan is \"inevitable\" now that an export controls bill has passed.",
+      "source": "CNBC",
+      "url": "https://www.cnbc.com/2026/12/29/trump-cuba-china-taiwan.html",
+      "publishedAt": "2026-12-29T21:31:47Z",
+      "publishedLabel": "Dec 29 \u00b7 3:31 PM CST"
     },
     {
       "tag": "Fed / Macro",
       "badgeClass": "badge-red",
-      "title": "Mid-America Apartment Communities (MAA) Shares Cross 5% Yield Mark",
+      "title": "U.S. Stocks Fall Amid Higher Treasury Yields, Light Trading",
+      "body": "WSJ",
+      "source": "WSJ",
+      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQekJvOXZFdmdoVTZfd2RTdEhtNG95Unk5SlJ0THFmTF9LRVN6LXJQQm51bGs5MmxRRFRKQ2hwRFRta0dKWF9HdXlEckZ6S2t4MWZWSjJxTTVCMTNGbDFwRGtia0RPcURmUGF4VDlnZFhVOVF3WGRhNzFadkVfWFRUbGtBckxWS2pvbmplcElYZklvV0Nuc1M5eXJrUDItR2xqWlhB?oc=5",
+      "publishedAt": "2026-12-29T21:30:00Z",
+      "publishedLabel": "Dec 29 \u00b7 3:30 PM CST"
+    },
+    {
+      "tag": "Markets",
+      "badgeClass": "badge-blue",
+      "title": "Market Tests Key Levels; Three Titans Near Buy Points",
+      "body": "Investor's Business Daily",
+      "source": "Investor's Business Daily",
+      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQdnVGWWdoZ3VDRDY0S2tEU1pqeW56QjNUN1hmQl9USjBDdGN2S19zWnZ0Nkk5YWRzUXQxbEwzRTQ0X3Qtb3p2RUhlNlNYUmpkeHBYdTctRERTdEFiS1pZbFFKcUQ5ZE5pdHR3bi1PN0QzZGt5bDl5Sjl1MHE0U3RTeUJLd185SXVIdFk1SFpXZ282QzFhZnZjM3F0STRHYTh0ZmhseGhaVVdoWGZHTEx5UW5n?oc=5",
+      "publishedAt": "2026-12-29T21:18:00Z",
+      "publishedLabel": "Dec 29 \u00b7 3:18 PM CST"
+    },
+    {
+      "tag": "Gold / FX",
+      "badgeClass": "badge-amber",
+      "title": "Dollar Strength and Ample ICE Inventories Hammer Cocoa Prices",
       "body": "Nasdaq",
       "source": "Nasdaq",
-      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNUTJRbm1FbFh0djNLOE02MVJKSEdBdW5XSUdfblVxMVZlNFoxanZvUTZ6NGlhMjBRVFR5NVFzVjBweHdWaXpQSlpScWJtdGtxQzBUT0h6TU5nNXIxZ3ZhS3hadURncm40cF80R21GVGkwX2psUXAxUnNrcWdsTG9xV3U4S2RTcGVNSExmVExzS2VQOHdUZHBESS11bw?oc=5",
-      "publishedAt": "2026-12-29T20:29:00Z",
-      "publishedLabel": "Dec 29 \u00b7 2:29 PM CST"
+      "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPUnVIMnVqOUIzVUVNc2Vvdlc4OUU5Q3VBbXZMSlduTU1QNXEwZWNSYXJkaV9OQTZVMGpVdUtpdm9qQVhxUUV3NGR2NnE1NV9ZNE9DWnpnVEc1dVhJNF8yNFhITll6WVhQZ1dSMUxkZlgydzAwWHV1T0xKLVl2U09KaTlud0dxSXJNRzVwVC1EcjdnR2lJcWNpRQ?oc=5",
+      "publishedAt": "2026-12-29T21:13:00Z",
+      "publishedLabel": "Dec 29 \u00b7 3:13 PM CST"
+    },
+    {
+      "tag": "Markets",
+      "badgeClass": "badge-blue",
+      "title": "Coffee Prices Fall as the Brazilian Real Weakens",
+      "body": "Nasdaq",
+      "source": "Nasdaq",
+      "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE8xMGFVMlJHZ0xZNXdZR3BBTUxCekxoc3RpeEJyNm9FeHJJRWliRkRPSWlmSnN2aWlKcVZjWFFNZ3pSWVJjejA0bGZaWGtOZUQyWWVVY3dBWmJNWlNpOEFOQm0tUVRDX0FzUGlXVll2SlRLMkJVSkI2eXVQSE9oUQ?oc=5",
+      "publishedAt": "2026-12-29T21:13:00Z",
+      "publishedLabel": "Dec 29 \u00b7 3:13 PM CST"
+    },
+    {
+      "tag": "Markets",
+      "badgeClass": "badge-blue",
+      "title": "Short Covering Boosts NY Sugar Prices",
+      "body": "Nasdaq",
+      "source": "Nasdaq",
+      "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE5uM1lRVzhQYU8xb1ctbHJTMGE0UDBiOXlRcThRQ0xRVVRqRkd1ZjNGVzZacXgyZTZQR09jRmdLRHJvYmFGX2hMSXpEeW9uN0ZmOWRsSnMzSkZKcHhaRV8wdWd2ek1CSFI5dFhYTDFYLTZVSU11cFZacw?oc=5",
+      "publishedAt": "2026-12-29T21:13:00Z",
+      "publishedLabel": "Dec 29 \u00b7 3:13 PM CST"
     },
     {
       "tag": "Markets",
       "badgeClass": "badge-purple",
-      "title": "3 Reasons Why You Should Not Buy the S&P 500 in 2027",
-      "body": "Nasdaq",
-      "source": "Nasdaq",
-      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNRDBLQ3RCTk4tX2FNOEtSekVhRzJ3UUF4YU9CV1ZuZGNvb3RFTnlnaXhaYm14c2xpQUQ2V3otMUlEOWYxVmJGaVZWM0h0Wnk0cmJjdDR0c2ZTUzIycE1nblN5MUMya3BoZXp1RXpGQTRwMXJuaHFVR2djY0w4RUwwTHl3?oc=5",
-      "publishedAt": "2026-12-29T20:20:00Z",
-      "publishedLabel": "Dec 29 \u00b7 2:20 PM CST"
+      "title": "Dow and S&P 500 see their first \u2018death crosses\u2019 since April 2025",
+      "body": "The \u2018death cross\u2019 is more often than not a lagging indicator. But it is still worth watching, analysts say.",
+      "source": "MarketWatch",
+      "url": "https://www.marketwatch.com/story/dow-and-s-p-500-are-on-track-for-their-first-death-crosses-since-april-2025-6021fc3f?mod=mw_rss_topstories",
+      "publishedAt": "2026-12-29T21:12:00Z",
+      "publishedLabel": "Dec 29 \u00b7 3:12 PM CST"
     },
     {
       "tag": "Markets",
       "badgeClass": "badge-blue",
-      "title": "BancFirst's Preferred Securities About To Put More Money In Your Pocket",
-      "body": "Nasdaq",
-      "source": "Nasdaq",
-      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPR0dreEQ2ekhFN1pwM0sxM3RCek1TMWJiTXIyWUJMQmRfVmJUb1EyMVFDcFNVQllKNjNicDVfM3k4UGdDT0VMOXBLWDFYV05wdnFIUno3QUx1VTNxQ1ZXRkRNellvVEFJcUVscmo0aEVmZ0hTT3QzTk9mNDhxbS1iZVN4Qm9objhpX3ZwN00zNER0cW9VYURheEczeGs?oc=5",
-      "publishedAt": "2026-12-29T20:16:00Z",
-      "publishedLabel": "Dec 29 \u00b7 2:16 PM CST"
-    },
-    {
-      "tag": "Markets",
-      "badgeClass": "badge-blue",
-      "title": "EigenQ stock hits Wall Street",
-      "body": "The Business Journals",
-      "source": "The Business Journals",
-      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQWGZtdkRZQ0kyb21HMDFTdnJpc1k2VHZYWjE3cktYMjg5NE9NT1pZZ1RMei1fbXlmMDNoMHdJbnRlaTJQTElUWmVNcXdEa1c5TkRZcDJuNmJPUDBfSzJRVjcyRDJsV3B5NURsdXhDeVM4WFE3S3BQbktaRlhTN1pkYllva1EzbHNBQUJ6S0NR?oc=5",
-      "publishedAt": "2026-12-29T20:11:00Z",
-      "publishedLabel": "Dec 29 \u00b7 2:11 PM CST"
-    },
-    {
-      "tag": "Markets",
-      "badgeClass": "badge-blue",
-      "title": "Cotton Extending Losses to Tuesday, with Outside Pressure",
-      "body": "Nasdaq",
-      "source": "Nasdaq",
-      "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNSW83S2JaT25SWWUyblh2SkZvdHVRRkNqLUNZcFpmOUpxZnhVdkg5aUJVN3pnYTd2UW5QcnZheUJfS05TRXYxRzRzM0VoMVhxUFpWMFl4ZTAzVXZ4c1ktWFI4SmNOSklkUlFRbHM4dEx0bzk2RE9tY28zWFNnV2xJUEtZTDlzMjg?oc=5",
-      "publishedAt": "2026-12-29T20:10:00Z",
-      "publishedLabel": "Dec 29 \u00b7 2:10 PM CST"
-    },
-    {
-      "tag": "Markets",
-      "badgeClass": "badge-blue",
-      "title": "Hogs Fading Lower on Tuesday",
-      "body": "Nasdaq",
-      "source": "Nasdaq",
-      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFAyRk1laXFGMm52ZW1EclRZUkFQMTJPcWpXYlVtWUtNYTJEY002X0JscjhmNzZ6Xy1iV0pnaXJWVVpwZnBITzExN1ExUEpMVDhBTTZuWnpwdng4ZUw5dHloZklUNFZPS1Q3?oc=5",
-      "publishedAt": "2026-12-29T20:03:00Z",
-      "publishedLabel": "Dec 29 \u00b7 2:03 PM CST"
-    },
-    {
-      "tag": "Markets",
-      "badgeClass": "badge-blue",
-      "title": "Cattle are Mixed on Tuesday with Feeders Leading the charge Lower",
-      "body": "Nasdaq",
-      "source": "Nasdaq",
-      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPcTNFcklfZGtyOFRtWVJ1RlNYQzZmUUUtaHFITGpxWTh1LUlwdXFNVkc1enRiR0s0UXhiTWpudnZYcnpqdnJKQkdPSkpUMVdVdUlLLXdKNllDaTlZS3dmZUVUSk1jSTJyT2c0Ml9WNkVsTnFtbmVtb2VTNnNxcTgwbHJ5bU9YUnN0dUt3V2Fn?oc=5",
-      "publishedAt": "2026-12-29T20:03:00Z",
-      "publishedLabel": "Dec 29 \u00b7 2:03 PM CST"
+      "title": "Key rate behind mortgages set for highest year-end level in 25 years",
+      "body": "The Washington Post",
+      "source": "The Washington Post",
+      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNSm1VVXNFY25fVk5fZXBJamFoSDllRUVONkFNZUpVX0RvTzBhRnoyNGtiSTk1eHUwc0R5eUxrMlBjOURQdWREbWR3elBkQ3pDLUpJVzRGYlg2Q19Hdi0zOU1QWnRLU0JRQlpDUmk4SS1aZmozLU8yU1V4d2wzRkVqMHVqYjZpOU05LVBaNVNBYllWUXpMSXBDcUI3dkR3NEJZUEItX2t3?oc=5",
+      "publishedAt": "2026-12-29T21:09:22Z",
+      "publishedLabel": "Dec 29 \u00b7 3:09 PM CST"
     }
   ],
   "playbook": {
@@ -14671,30 +14671,44 @@
     ]
   },
   "hourlyAnalysis": {
-    "updatedAtUtc": "2026-12-29T20:55:48Z",
+    "updatedAtUtc": "2026-12-29T21:38:28Z",
     "sentiment": "Mixed / Two-Way",
     "sentimentClass": "badge-amber",
-    "sessionStatus": "U.S. Regular Session",
-    "headline": "Hourly Brief (2:55 PM CST): Why so many first-time investors start with the S&P 500",
-    "summary": "As of Dec 29, 2026 \u00b7 2:55 PM CST, u.s. regular session shows a mixed / two-way tone across 8 tracked headlines from CNBC, CNBC Markets, MarketWatch, Google News \u00b7 Markets. On the 14-ticker watchlist, technical breadth sits at 5 Bullish / 3 Neutral / 6 Bearish (SPY $738.58, QQQ $678.67, GLD $329.02). Lead driver this hour: Why so many first-time investors start with the S&P 500.",
+    "sessionStatus": "After-Hours / Global Trade",
+    "headline": "Hourly Brief (3:38 PM CST): What Trump\u2019s Cuba strike could mean for China\u2019s Taiwan plans",
+    "summary": "As of Dec 29, 2026 \u00b7 3:38 PM CST, after-hours / global trade shows a mixed / two-way tone across 8 tracked headlines from CNBC, CNBC Markets, MarketWatch, Google News \u00b7 Markets. On the 14-ticker watchlist, technical breadth sits at 5 Bullish / 3 Neutral / 6 Bearish (SPY $738.58, QQQ $678.67, GLD $329.02). Lead driver this hour: What Trump\u2019s Cuba strike could mean for China\u2019s Taiwan plans.",
     "takeaways": [
-      "Top story (Dalton Daily Citizen): Why so many first-time investors start with the S&P 500",
+      "Top story (CNBC): What Trump\u2019s Cuba strike could mean for China\u2019s Taiwan plans",
       "Watchlist technical split: 5 Bullish, 3 Neutral/\u00b13x, 6 Bearish.",
       "Index reference (Thu, Dec 24, 2026 close (Weekend \u00b7 Markets Closed Dec 26)): S&P 500 7,430.93 (+0.71% / +52.49) \u00b7 Nasdaq 25,187.15 (+0.63%) \u00b7 VIX 14.82 (\u22125.48%)."
     ],
     "themes": [
       {
-        "name": "Markets",
-        "bias": "7 headlines",
-        "badgeClass": "badge-purple",
-        "detail": "Why so many first-time investors start with the S&P 500 \u2014 Dalton Daily Citizen",
+        "name": "Macro / Geo",
+        "bias": "1 headline",
+        "badgeClass": "badge-amber",
+        "detail": "What Trump\u2019s Cuba strike could mean for China\u2019s Taiwan plans \u2014 Trump reportedly warned lawmakers over the holidays that a Chinese attack on Taiwan is \"inevitable\" now that an export controls bill has passed.",
         "tickers": "SPY, QQQ"
       },
       {
         "name": "Fed / Macro",
         "bias": "1 headline",
         "badgeClass": "badge-red",
-        "detail": "Mid-America Apartment Communities (MAA) Shares Cross 5% Yield Mark \u2014 Nasdaq",
+        "detail": "U.S. Stocks Fall Amid Higher Treasury Yields, Light Trading \u2014 WSJ",
+        "tickers": "SPY, QQQ"
+      },
+      {
+        "name": "Markets",
+        "bias": "5 headlines",
+        "badgeClass": "badge-blue",
+        "detail": "Market Tests Key Levels; Three Titans Near Buy Points \u2014 Investor's Business Daily",
+        "tickers": "SPY, QQQ"
+      },
+      {
+        "name": "Gold / FX",
+        "bias": "1 headline",
+        "badgeClass": "badge-amber",
+        "detail": "Dollar Strength and Ample ICE Inventories Hammer Cocoa Prices \u2014 Nasdaq",
         "tickers": "SPY, QQQ"
       }
     ],
