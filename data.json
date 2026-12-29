@@ -2,16 +2,16 @@
   "meta": {
     "title": "14-Ticker Market & Options Snapshot",
     "subtitle": "Technical indicators, key support/resistance, entries, and 60\u201390 DTE options setups",
-    "statusLabel": "Auto-Updated \u00b7 Dec 28, 2026 5:29 PM CST",
+    "statusLabel": "Auto-Updated \u00b7 Dec 29, 2026 2:55 PM CST",
     "statusBadgeClass": "badge-green",
-    "snapshotDate": "Dec 28, 2026 (5:29 PM CST)",
-    "dteWindow": "Feb 26 \u2013 Mar 28, 2027",
-    "sourceNote": "Automated refresh (14/14 tickers fetched on Dec 28, 2026 at 5:29 PM CST). Daily OHLCV bars power 20/50/200-day SMAs, RSI(14), MACD, and pivot S/R levels. Live option quotes, Greeks, and IV Rank require a dedicated options feed and are explicitly marked Unavailable.",
-    "updatedAtUtc": "2026-12-28T23:29:05Z",
-    "briefingUpdated": "Dec 29, 2026 \u00b7 8:06 AM CST",
-    "newsUpdatedAtUtc": "2026-12-29T14:06:17Z",
+    "snapshotDate": "Dec 29, 2026 (2:55 PM CST)",
+    "dteWindow": "Feb 27 \u2013 Mar 29, 2027",
+    "sourceNote": "Automated refresh (14/14 tickers fetched on Dec 29, 2026 at 2:55 PM CST). Daily OHLCV bars power 20/50/200-day SMAs, RSI(14), MACD, and pivot S/R levels. Live option quotes, Greeks, and IV Rank require a dedicated options feed and are explicitly marked Unavailable.",
+    "updatedAtUtc": "2026-12-29T20:55:41Z",
+    "briefingUpdated": "Dec 29, 2026 \u00b7 2:55 PM CST",
+    "newsUpdatedAtUtc": "2026-12-29T20:55:48Z",
     "newsSources": "CNBC, CNBC Markets, MarketWatch, Google News \u00b7 Markets, Google News \u00b7 Watchlist",
-    "analysisUpdatedAtUtc": "2026-12-29T14:06:17Z"
+    "analysisUpdatedAtUtc": "2026-12-29T20:55:48Z"
   },
   "macro": [
     {
@@ -49,21 +49,21 @@
       "symbol": "SPCX",
       "price": "$154.47",
       "thesis": "50d SMA: $141.70 \u00b7 200d SMA: Unavailable \u00b7 RSI(14): 61.2. MACD: +4.26 / sig +2.81 (hist +1.45).",
-      "action": "Bull Call Spread ($152.5/$157.5) (Feb 26 \u2013 Mar 28, 2027) \u2014 pullback ~$153.70 (invalidated <$126.88) or breakout >$156.60 (invalidated <$152.15)."
+      "action": "Bull Call Spread ($152.5/$157.5) (Feb 27 \u2013 Mar 29, 2027) \u2014 pullback ~$153.70 (invalidated <$126.88) or breakout >$156.60 (invalidated <$152.15)."
     },
     {
       "rank": "#2 \u00b7 Bullish Technical Setup",
       "symbol": "TSLA",
       "price": "$385.83",
       "thesis": "50d SMA: $383.44 \u00b7 200d SMA: $378.87 \u00b7 RSI(14): 51.5. MACD: +1.47 / sig -0.70 (hist +2.17).",
-      "action": "Bull Call Spread ($385/$400) (Feb 26 \u2013 Mar 28, 2027) \u2014 pullback ~$383.90 (invalidated <$343.60) or breakout >$397.68 (invalidated <$380.04)."
+      "action": "Bull Call Spread ($385/$400) (Feb 27 \u2013 Mar 29, 2027) \u2014 pullback ~$383.90 (invalidated <$343.60) or breakout >$397.68 (invalidated <$380.04)."
     },
     {
       "rank": "#3 \u00b7 Bullish Technical Setup",
       "symbol": "AVGO",
       "price": "$404.12",
       "thesis": "50d SMA: $338.77 \u00b7 200d SMA: $368.38 \u00b7 RSI(14): 67.8. MACD: +19.15 / sig +12.56 (hist +6.58).",
-      "action": "Bull Call Spread ($395/$405) (Feb 26 \u2013 Mar 28, 2027) \u2014 pullback ~$396.07 (invalidated <$300.21) or breakout >$406.14 (invalidated <$398.06)."
+      "action": "Bull Call Spread ($395/$405) (Feb 27 \u2013 Mar 29, 2027) \u2014 pullback ~$396.07 (invalidated <$300.21) or breakout >$406.14 (invalidated <$398.06)."
     }
   ],
   "tickers": [
@@ -93,7 +93,7 @@
       "pullback": "~$396.07 (invalidated <$300.21)",
       "breakout": ">$406.14 (invalidated <$398.06)",
       "setupShort": "Bull Call Spread ($395/$405)",
-      "setupDetail": "Trend leans bullish; prefer a defined-risk bull call debit spread (~$395/$405) for Feb 26 \u2013 Mar 28, 2027 on pullback near $396.07 or breakout above $406.14. Live option quotes and IV Rank unavailable.",
+      "setupDetail": "Trend leans bullish; prefer a defined-risk bull call debit spread (~$395/$405) for Feb 27 \u2013 Mar 29, 2027 on pullback near $396.07 or breakout above $406.14. Live option quotes and IV Rank unavailable.",
       "levels": {
         "spot": 404.12,
         "prevClose": 398.38,
@@ -1039,7 +1039,7 @@
       "pullback": "~$139.95 (invalidated <$118.25)",
       "breakout": ">$143.64 (invalidated <$139.72)",
       "setupShort": "Bear Put Spread ($142.5/$127.5)",
-      "setupDetail": "Trend leans bearish; prefer a defined-risk bear put debit spread (~$142.5/$127.5) for Feb 26 \u2013 Mar 28, 2027 on rejection near $143.64 or break below $139.95. Live option quotes and IV Rank unavailable.",
+      "setupDetail": "Trend leans bearish; prefer a defined-risk bear put debit spread (~$142.5/$127.5) for Feb 27 \u2013 Mar 29, 2027 on rejection near $143.64 or break below $139.95. Live option quotes and IV Rank unavailable.",
       "levels": {
         "spot": 141.85,
         "prevClose": 141.83,
@@ -1985,7 +1985,7 @@
       "pullback": "~$85.43 (invalidated <$82.11)",
       "breakout": ">$90.50 (invalidated <$86.38)",
       "setupShort": "Bear Put Spread ($87.5/$82.5)",
-      "setupDetail": "Trend leans bearish; prefer a defined-risk bear put debit spread (~$87.5/$82.5) for Feb 26 \u2013 Mar 28, 2027 on rejection near $90.50 or break below $85.43. Live option quotes and IV Rank unavailable.",
+      "setupDetail": "Trend leans bearish; prefer a defined-risk bear put debit spread (~$87.5/$82.5) for Feb 27 \u2013 Mar 29, 2027 on rejection near $90.50 or break below $85.43. Live option quotes and IV Rank unavailable.",
       "levels": {
         "spot": 87.7,
         "prevClose": 87.46,
@@ -2931,7 +2931,7 @@
       "pullback": "~$26.60 (invalidated <$20.76)",
       "breakout": ">$28.23 (invalidated <$26.33)",
       "setupShort": "Bear Put Spread ($27/$24)",
-      "setupDetail": "Trend leans bearish; prefer a defined-risk bear put debit spread (~$27/$24) for Feb 26 \u2013 Mar 28, 2027 on rejection near $28.23 or break below $26.60. Live option quotes and IV Rank unavailable.",
+      "setupDetail": "Trend leans bearish; prefer a defined-risk bear put debit spread (~$27/$24) for Feb 27 \u2013 Mar 29, 2027 on rejection near $28.23 or break below $26.60. Live option quotes and IV Rank unavailable.",
       "levels": {
         "spot": 26.73,
         "prevClose": 27.68,
@@ -3877,7 +3877,7 @@
       "pullback": "~$383.90 (invalidated <$343.60)",
       "breakout": ">$397.68 (invalidated <$380.04)",
       "setupShort": "Bull Call Spread ($385/$400)",
-      "setupDetail": "Trend leans bullish; prefer a defined-risk bull call debit spread (~$385/$400) for Feb 26 \u2013 Mar 28, 2027 on pullback near $383.90 or breakout above $397.68. Live option quotes and IV Rank unavailable.",
+      "setupDetail": "Trend leans bullish; prefer a defined-risk bull call debit spread (~$385/$400) for Feb 27 \u2013 Mar 29, 2027 on pullback near $383.90 or breakout above $397.68. Live option quotes and IV Rank unavailable.",
       "levels": {
         "spot": 385.83,
         "prevClose": 393.52,
@@ -4823,7 +4823,7 @@
       "pullback": "~$153.70 (invalidated <$126.88)",
       "breakout": ">$156.60 (invalidated <$152.15)",
       "setupShort": "Bull Call Spread ($152.5/$157.5)",
-      "setupDetail": "Trend leans bullish; prefer a defined-risk bull call debit spread (~$152.5/$157.5) for Feb 26 \u2013 Mar 28, 2027 on pullback near $153.70 or breakout above $156.60. Live option quotes and IV Rank unavailable.",
+      "setupDetail": "Trend leans bullish; prefer a defined-risk bull call debit spread (~$152.5/$157.5) for Feb 27 \u2013 Mar 29, 2027 on pullback near $153.70 or breakout above $156.60. Live option quotes and IV Rank unavailable.",
       "levels": {
         "spot": 154.47,
         "prevClose": 155.15,
@@ -5769,7 +5769,7 @@
       "pullback": "~$742.53 (invalidated <$653.75)",
       "breakout": ">$777.11 (invalidated <$735.07)",
       "setupShort": "Bear Put Spread ($745/$670)",
-      "setupDetail": "Trend leans bearish; prefer a defined-risk bear put debit spread (~$745/$670) for Feb 26 \u2013 Mar 28, 2027 on rejection near $777.11 or break below $742.53. Live option quotes and IV Rank unavailable.",
+      "setupDetail": "Trend leans bearish; prefer a defined-risk bear put debit spread (~$745/$670) for Feb 27 \u2013 Mar 29, 2027 on rejection near $777.11 or break below $742.53. Live option quotes and IV Rank unavailable.",
       "levels": {
         "spot": 746.26,
         "prevClose": 760.04,
@@ -6715,7 +6715,7 @@
       "pullback": "~$675.28 (invalidated <$625.25)",
       "breakout": ">$683.37 (invalidated <$668.49)",
       "setupShort": "Bull Call Spread ($675/$685)",
-      "setupDetail": "Trend leans bullish; prefer a defined-risk bull call debit spread (~$675/$685) for Feb 26 \u2013 Mar 28, 2027 on pullback near $675.28 or breakout above $683.37. Live option quotes and IV Rank unavailable.",
+      "setupDetail": "Trend leans bullish; prefer a defined-risk bull call debit spread (~$675/$685) for Feb 27 \u2013 Mar 29, 2027 on pullback near $675.28 or breakout above $683.37. Live option quotes and IV Rank unavailable.",
       "levels": {
         "spot": 678.67,
         "prevClose": 680.84,
@@ -7661,7 +7661,7 @@
       "pullback": "~$734.89 (invalidated <$685.56)",
       "breakout": ">$742.27 (invalidated <$727.50)",
       "setupShort": "Bull Call Spread ($735/$740)",
-      "setupDetail": "Trend leans bullish; prefer a defined-risk bull call debit spread (~$735/$740) for Feb 26 \u2013 Mar 28, 2027 on pullback near $734.89 or breakout above $742.27. Live option quotes and IV Rank unavailable.",
+      "setupDetail": "Trend leans bullish; prefer a defined-risk bull call debit spread (~$735/$740) for Feb 27 \u2013 Mar 29, 2027 on pullback near $734.89 or breakout above $742.27. Live option quotes and IV Rank unavailable.",
       "levels": {
         "spot": 738.58,
         "prevClose": 740.23,
@@ -8607,7 +8607,7 @@
       "pullback": "~$461.41 (invalidated <$418.67)",
       "breakout": ">$468.15 (invalidated <$456.77)",
       "setupShort": "Defined-Risk Vertical ($440/$485)",
-      "setupDetail": "Neutral/mixed trend; wait for a confirmed break above $468.15 (bull call spread) or below $461.41 (bear put spread) for Feb 26 \u2013 Mar 28, 2027. Live option quotes and IV Rank unavailable.",
+      "setupDetail": "Neutral/mixed trend; wait for a confirmed break above $468.15 (bull call spread) or below $461.41 (bear put spread) for Feb 27 \u2013 Mar 29, 2027. Live option quotes and IV Rank unavailable.",
       "levels": {
         "spot": 463.73,
         "prevClose": 466.63,
@@ -9553,7 +9553,7 @@
       "pullback": "~$346.36 (invalidated <$325.25)",
       "breakout": ">$356.99 (invalidated <$349.88)",
       "setupShort": "Bear Put Spread ($355/$325)",
-      "setupDetail": "Trend leans bearish; prefer a defined-risk bear put debit spread (~$355/$325) for Feb 26 \u2013 Mar 28, 2027 on rejection near $356.99 or break below $346.36. Live option quotes and IV Rank unavailable.",
+      "setupDetail": "Trend leans bearish; prefer a defined-risk bear put debit spread (~$355/$325) for Feb 27 \u2013 Mar 29, 2027 on rejection near $356.99 or break below $346.36. Live option quotes and IV Rank unavailable.",
       "levels": {
         "spot": 355.21,
         "prevClose": 350.35,
@@ -10499,7 +10499,7 @@
       "pullback": "~$53.74 (invalidated <$42.74)",
       "breakout": ">$55.10 (invalidated <$53.20)",
       "setupShort": "Prefer QQQ verticals (avoid 3x decay)",
-      "setupDetail": "3x daily-rebalanced ETF; avoid unhedged 60\u201390 DTE (Feb 26 \u2013 Mar 28, 2027) calls due to compounding decay. Express directional views via QQQ spreads instead. Live option quotes and IV unavailable.",
+      "setupDetail": "3x daily-rebalanced ETF; avoid unhedged 60\u201390 DTE (Feb 27 \u2013 Mar 29, 2027) calls due to compounding decay. Express directional views via QQQ spreads instead. Live option quotes and IV unavailable.",
       "levels": {
         "spot": 54.01,
         "prevClose": 54.49,
@@ -11445,7 +11445,7 @@
       "pullback": "~$37.66 (invalidated <$36.91)",
       "breakout": ">$38.65 (invalidated <$37.88)",
       "setupShort": "Prefer QQQ bear put spreads (avoid -3x decay)",
-      "setupDetail": "-3x daily-rebalanced ETF; avoid long 60\u201390 DTE (Feb 26 \u2013 Mar 28, 2027) SQQQ options due to compounding decay. Prefer QQQ bear put debit spreads instead. Live option quotes and IV unavailable.",
+      "setupDetail": "-3x daily-rebalanced ETF; avoid long 60\u201390 DTE (Feb 27 \u2013 Mar 29, 2027) SQQQ options due to compounding decay. Prefer QQQ bear put debit spreads instead. Live option quotes and IV unavailable.",
       "levels": {
         "spot": 38.46,
         "prevClose": 38.09,
@@ -12391,7 +12391,7 @@
       "pullback": "~$327.37 (invalidated <$320.82)",
       "breakout": ">$333.68 (invalidated <$324.08)",
       "setupShort": "Bear Put Spread ($330/$320)",
-      "setupDetail": "Trend leans bearish; prefer a defined-risk bear put debit spread (~$330/$320) for Feb 26 \u2013 Mar 28, 2027 on rejection near $333.68 or break below $327.37. Live option quotes and IV Rank unavailable.",
+      "setupDetail": "Trend leans bearish; prefer a defined-risk bear put debit spread (~$330/$320) for Feb 27 \u2013 Mar 29, 2027 on rejection near $333.68 or break below $327.37. Live option quotes and IV Rank unavailable.",
       "levels": {
         "spot": 329.02,
         "prevClose": 332.44,
@@ -14328,83 +14328,83 @@
   "news": [
     {
       "tag": "Markets",
-      "badgeClass": "badge-blue",
-      "title": "Starbucks to test new food items in 2027 as turnaround gains steam",
-      "body": "Starbucks plans to test new food in 2027, with pizza-inspired bites, bakery items and breakfast sandwich updates on the list.",
-      "source": "CNBC",
-      "url": "https://www.cnbc.com/2026/12/29/starbucks-2027-food-menu-tests.html",
-      "publishedAt": "2026-12-29T14:03:05Z",
-      "publishedLabel": "Dec 29 \u00b7 8:03 AM CST"
-    },
-    {
-      "tag": "Watchlist",
-      "badgeClass": "badge-blue",
-      "title": "TSLA Recall Probe Widens to 3.7M Vehicles Over Door Handles",
-      "body": "GuruFocus",
-      "source": "GuruFocus",
-      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOaFFQQ25YLWtnM1o1Qm9BTFhEbmhZWkkwUXo4NjBsaGZlVEJsZWlwT1k4d0cxLUNnRGc5TWtVMDFzVXN6djZjVW8tSzIzeW9xSDR2dXhMamNOSU42WW9YaVpIZHRUdV9YZjNEWGRiNUNhVnZnYk05QkowLUZQNWVtOTNuUUxrQ3lYY29ua0dhbDNwVnFCX2VJNExTR3VmUQ?oc=5",
-      "publishedAt": "2026-12-29T14:02:53Z",
-      "publishedLabel": "Dec 29 \u00b7 8:02 AM CST"
-    },
-    {
-      "tag": "Markets",
-      "badgeClass": "badge-blue",
-      "title": "Blackstone\u2019s new real estate co-chief explains how to make data centers a safe bet",
-      "body": "CNBC's Diana Olick talks with Blackstone's global co-head of real estate David Levine about data centers, entertainment real estate and what he's buying now.",
-      "source": "CNBC",
-      "url": "https://www.cnbc.com/2026/12/29/blackstones-global-co-head-of-real-estate-on-what-hes-buying-now.html",
-      "publishedAt": "2026-12-29T13:58:12Z",
-      "publishedLabel": "Dec 29 \u00b7 7:58 AM CST"
-    },
-    {
-      "tag": "Watchlist",
-      "badgeClass": "badge-blue",
-      "title": "TSLA Faces Expanded NHTSA Probe Over Door Handles",
-      "body": "GuruFocus",
-      "source": "GuruFocus",
-      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOU2wxbngyUUkweUgyejUxa1BpUEgzX3RwLTNuT3FLbmliVENKd09HV1RQN1BNSTdLZUpXTzIwX09TMF9aQ1QyVDB1SDhucHlWWkhuN1ZtNmJLSUhrcm5LT3JOSldxTThJR2pDNjk0dFlfbTg2aGwtbUM3QzVwNUdjbEZPSERicW9DWFljU1poWmRaUQ?oc=5",
-      "publishedAt": "2026-12-29T13:48:52Z",
-      "publishedLabel": "Dec 29 \u00b7 7:48 AM CST"
-    },
-    {
-      "tag": "Chips / AI",
       "badgeClass": "badge-purple",
-      "title": "Micron's Next Downturn Could Be Its Biggest Valuation Catalyst (MU)",
-      "body": "Seeking Alpha",
-      "source": "Seeking Alpha",
-      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPczZkbU1ZWXZYeVhkUmVldnlWUURIMzUtb0RrYlRMU3NaRVBTT3Zyc09CWDFLTllxaV9iT2o5bUtxVUdaRDlTYVBuWUktbWJZSndCeVRzbVEycG04SXQwamFRVTZUTEVkNmtkZkxMdmtrNV9tNUg3WmxPZGV5bDNvalp4N3pVVDRleTUtQ1M0Y0stME40ZC01cVpQRTQ0NlFYQl9CVw?oc=5",
-      "publishedAt": "2026-12-29T13:45:23Z",
-      "publishedLabel": "Dec 29 \u00b7 7:45 AM CST"
+      "title": "Why so many first-time investors start with the S&P 500",
+      "body": "Dalton Daily Citizen",
+      "source": "Dalton Daily Citizen",
+      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQLTJ1S3AyS19tbEZHcDc5Wk9jcmJvZk9qVkNoUHVBTnNSWV9DVmI3Ym51ZVJYUFNWc0ZRQWNESTJIcExmNjUxOUFlZWM5Q1R3M0drYkk0MmF1MUlENFYwNDE4aHNFUkpGMmZIVVNiT0pFbUVMa3M0Y2FiVUdCemRvTFJlenNOX0hvZkxJLTdfaUNzVW9nak1WVlVFck9FTzg?oc=5",
+      "publishedAt": "2026-12-29T20:35:34Z",
+      "publishedLabel": "Dec 29 \u00b7 2:35 PM CST"
+    },
+    {
+      "tag": "Fed / Macro",
+      "badgeClass": "badge-red",
+      "title": "Mid-America Apartment Communities (MAA) Shares Cross 5% Yield Mark",
+      "body": "Nasdaq",
+      "source": "Nasdaq",
+      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNUTJRbm1FbFh0djNLOE02MVJKSEdBdW5XSUdfblVxMVZlNFoxanZvUTZ6NGlhMjBRVFR5NVFzVjBweHdWaXpQSlpScWJtdGtxQzBUT0h6TU5nNXIxZ3ZhS3hadURncm40cF80R21GVGkwX2psUXAxUnNrcWdsTG9xV3U4S2RTcGVNSExmVExzS2VQOHdUZHBESS11bw?oc=5",
+      "publishedAt": "2026-12-29T20:29:00Z",
+      "publishedLabel": "Dec 29 \u00b7 2:29 PM CST"
+    },
+    {
+      "tag": "Markets",
+      "badgeClass": "badge-purple",
+      "title": "3 Reasons Why You Should Not Buy the S&P 500 in 2027",
+      "body": "Nasdaq",
+      "source": "Nasdaq",
+      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNRDBLQ3RCTk4tX2FNOEtSekVhRzJ3UUF4YU9CV1ZuZGNvb3RFTnlnaXhaYm14c2xpQUQ2V3otMUlEOWYxVmJGaVZWM0h0Wnk0cmJjdDR0c2ZTUzIycE1nblN5MUMya3BoZXp1RXpGQTRwMXJuaHFVR2djY0w4RUwwTHl3?oc=5",
+      "publishedAt": "2026-12-29T20:20:00Z",
+      "publishedLabel": "Dec 29 \u00b7 2:20 PM CST"
     },
     {
       "tag": "Markets",
       "badgeClass": "badge-blue",
-      "title": "S&P Dow Jones Indices Adds IonQ",
-      "body": "Quantum Zeitgeist",
-      "source": "Quantum Zeitgeist",
-      "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE95TlpwOUt3aUN4aTNNLUh4Q25MQWQ0c1ZfYUhRV0ZVM3J1ak5LN3Y0NzFqUWJGMjhtd0sweVlhdXhmY0xteFpUMmpWYlZwcWxBUFhHa3dfVnh4cTlYaUl2ZFNtTEloXzBudmRCSlZ6T1JTb1Q4NXI0dXgtY3FzUQ?oc=5",
-      "publishedAt": "2026-12-29T13:41:15Z",
-      "publishedLabel": "Dec 29 \u00b7 7:41 AM CST"
+      "title": "BancFirst's Preferred Securities About To Put More Money In Your Pocket",
+      "body": "Nasdaq",
+      "source": "Nasdaq",
+      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPR0dreEQ2ekhFN1pwM0sxM3RCek1TMWJiTXIyWUJMQmRfVmJUb1EyMVFDcFNVQllKNjNicDVfM3k4UGdDT0VMOXBLWDFYV05wdnFIUno3QUx1VTNxQ1ZXRkRNellvVEFJcUVscmo0aEVmZ0hTT3QzTk9mNDhxbS1iZVN4Qm9objhpX3ZwN00zNER0cW9VYURheEczeGs?oc=5",
+      "publishedAt": "2026-12-29T20:16:00Z",
+      "publishedLabel": "Dec 29 \u00b7 2:16 PM CST"
     },
     {
       "tag": "Markets",
       "badgeClass": "badge-blue",
-      "title": "Here\u2019s how to get your spark back at work in the new year",
-      "body": "U.S. worker engagement fell to 29% this year \u2014 the lowest it\u2019s been since 2011.",
-      "source": "MarketWatch",
-      "url": "https://www.marketwatch.com/story/feeling-checked-out-at-work-heres-how-to-get-your-spark-back-8fa14903?mod=mw_rss_topstories",
-      "publishedAt": "2026-12-29T13:38:00Z",
-      "publishedLabel": "Dec 29 \u00b7 7:38 AM CST"
+      "title": "EigenQ stock hits Wall Street",
+      "body": "The Business Journals",
+      "source": "The Business Journals",
+      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQWGZtdkRZQ0kyb21HMDFTdnJpc1k2VHZYWjE3cktYMjg5NE9NT1pZZ1RMei1fbXlmMDNoMHdJbnRlaTJQTElUWmVNcXdEa1c5TkRZcDJuNmJPUDBfSzJRVjcyRDJsV3B5NURsdXhDeVM4WFE3S3BQbktaRlhTN1pkYllva1EzbHNBQUJ6S0NR?oc=5",
+      "publishedAt": "2026-12-29T20:11:00Z",
+      "publishedLabel": "Dec 29 \u00b7 2:11 PM CST"
     },
     {
-      "tag": "Watchlist",
+      "tag": "Markets",
       "badgeClass": "badge-blue",
-      "title": "Tesla door handles face broader NHTSA engineering analysis (TSLA)",
-      "body": "Seeking Alpha",
-      "source": "Seeking Alpha",
-      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPS3ZTTnR6bXlCZmVraGVfNkRkWXB4TjFGUy10M1RNaU1JbktXUVMxRzJXUXYyMHBHdGE4dDdHLTNsSlF2WW81OGU5UmswUVk1c3AycW9hazg5bmFKQVE4NE8wc1BlbHRubURWZnI1Mk5IUFFESjNzdjhhcFdPaHBQejR4WC1hM2hkZlYycFhVWVV6aHl3YTVSNW5CdjE?oc=5",
-      "publishedAt": "2026-12-29T13:37:42Z",
-      "publishedLabel": "Dec 29 \u00b7 7:37 AM CST"
+      "title": "Cotton Extending Losses to Tuesday, with Outside Pressure",
+      "body": "Nasdaq",
+      "source": "Nasdaq",
+      "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNSW83S2JaT25SWWUyblh2SkZvdHVRRkNqLUNZcFpmOUpxZnhVdkg5aUJVN3pnYTd2UW5QcnZheUJfS05TRXYxRzRzM0VoMVhxUFpWMFl4ZTAzVXZ4c1ktWFI4SmNOSklkUlFRbHM4dEx0bzk2RE9tY28zWFNnV2xJUEtZTDlzMjg?oc=5",
+      "publishedAt": "2026-12-29T20:10:00Z",
+      "publishedLabel": "Dec 29 \u00b7 2:10 PM CST"
+    },
+    {
+      "tag": "Markets",
+      "badgeClass": "badge-blue",
+      "title": "Hogs Fading Lower on Tuesday",
+      "body": "Nasdaq",
+      "source": "Nasdaq",
+      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFAyRk1laXFGMm52ZW1EclRZUkFQMTJPcWpXYlVtWUtNYTJEY002X0JscjhmNzZ6Xy1iV0pnaXJWVVpwZnBITzExN1ExUEpMVDhBTTZuWnpwdng4ZUw5dHloZklUNFZPS1Q3?oc=5",
+      "publishedAt": "2026-12-29T20:03:00Z",
+      "publishedLabel": "Dec 29 \u00b7 2:03 PM CST"
+    },
+    {
+      "tag": "Markets",
+      "badgeClass": "badge-blue",
+      "title": "Cattle are Mixed on Tuesday with Feeders Leading the charge Lower",
+      "body": "Nasdaq",
+      "source": "Nasdaq",
+      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPcTNFcklfZGtyOFRtWVJ1RlNYQzZmUUUtaHFITGpxWTh1LUlwdXFNVkc1enRiR0s0UXhiTWpudnZYcnpqdnJKQkdPSkpUMVdVdUlLLXdKNllDaTlZS3dmZUVUSk1jSTJyT2c0Ml9WNkVsTnFtbmVtb2VTNnNxcTgwbHJ5bU9YUnN0dUt3V2Fn?oc=5",
+      "publishedAt": "2026-12-29T20:03:00Z",
+      "publishedLabel": "Dec 29 \u00b7 2:03 PM CST"
     }
   ],
   "playbook": {
@@ -14671,39 +14671,31 @@
     ]
   },
   "hourlyAnalysis": {
-    "updatedAtUtc": "2026-12-29T14:06:17Z",
+    "updatedAtUtc": "2026-12-29T20:55:48Z",
     "sentiment": "Mixed / Two-Way",
     "sentimentClass": "badge-amber",
-    "sessionStatus": "U.S. Pre-Market",
-    "headline": "Hourly Brief (8:06 AM CST): Starbucks to test new food items in 2027 as turnaround gains steam",
-    "summary": "As of Dec 29, 2026 \u00b7 8:06 AM CST, u.s. pre-market shows a mixed / two-way tone across 8 tracked headlines from CNBC, CNBC Markets, MarketWatch, Google News \u00b7 Markets. On the 14-ticker watchlist, technical breadth sits at 5 Bullish / 3 Neutral / 6 Bearish (SPY $738.58, QQQ $678.67, GLD $329.02). Lead driver this hour: Starbucks to test new food items in 2027 as turnaround gains steam.",
+    "sessionStatus": "U.S. Regular Session",
+    "headline": "Hourly Brief (2:55 PM CST): Why so many first-time investors start with the S&P 500",
+    "summary": "As of Dec 29, 2026 \u00b7 2:55 PM CST, u.s. regular session shows a mixed / two-way tone across 8 tracked headlines from CNBC, CNBC Markets, MarketWatch, Google News \u00b7 Markets. On the 14-ticker watchlist, technical breadth sits at 5 Bullish / 3 Neutral / 6 Bearish (SPY $738.58, QQQ $678.67, GLD $329.02). Lead driver this hour: Why so many first-time investors start with the S&P 500.",
     "takeaways": [
-      "Top story (CNBC): Starbucks to test new food items in 2027 as turnaround gains steam",
+      "Top story (Dalton Daily Citizen): Why so many first-time investors start with the S&P 500",
       "Watchlist technical split: 5 Bullish, 3 Neutral/\u00b13x, 6 Bearish.",
-      "Index reference (Thu, Dec 24, 2026 close (Weekend \u00b7 Markets Closed Dec 26)): S&P 500 7,430.93 (+0.71% / +52.49) \u00b7 Nasdaq 25,187.15 (+0.63%) \u00b7 VIX 14.82 (\u22125.48%).",
-      "Most-mentioned watchlist tickers in this hour's news: MU, TSLA."
+      "Index reference (Thu, Dec 24, 2026 close (Weekend \u00b7 Markets Closed Dec 26)): S&P 500 7,430.93 (+0.71% / +52.49) \u00b7 Nasdaq 25,187.15 (+0.63%) \u00b7 VIX 14.82 (\u22125.48%)."
     ],
     "themes": [
       {
         "name": "Markets",
-        "bias": "4 headlines",
-        "badgeClass": "badge-blue",
-        "detail": "Starbucks to test new food items in 2027 as turnaround gains steam \u2014 Starbucks plans to test new food in 2027, with pizza-inspired bites, bakery items and breakfast sandwich updates on the list.",
-        "tickers": "MU, TSLA"
-      },
-      {
-        "name": "Watchlist",
-        "bias": "3 headlines",
-        "badgeClass": "badge-blue",
-        "detail": "TSLA Recall Probe Widens to 3.7M Vehicles Over Door Handles \u2014 GuruFocus",
-        "tickers": "MU, TSLA"
-      },
-      {
-        "name": "Chips / AI",
-        "bias": "1 headline",
+        "bias": "7 headlines",
         "badgeClass": "badge-purple",
-        "detail": "Micron's Next Downturn Could Be Its Biggest Valuation Catalyst (MU) \u2014 Seeking Alpha",
-        "tickers": "MU, TSLA"
+        "detail": "Why so many first-time investors start with the S&P 500 \u2014 Dalton Daily Citizen",
+        "tickers": "SPY, QQQ"
+      },
+      {
+        "name": "Fed / Macro",
+        "bias": "1 headline",
+        "badgeClass": "badge-red",
+        "detail": "Mid-America Apartment Communities (MAA) Shares Cross 5% Yield Mark \u2014 Nasdaq",
+        "tickers": "SPY, QQQ"
       }
     ],
     "watchNext": [
