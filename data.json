@@ -8,10 +8,10 @@
     "dteWindow": "Feb 26 \u2013 Mar 28, 2027",
     "sourceNote": "Automated refresh (14/14 tickers fetched on Dec 28, 2026 at 5:29 PM CST). Daily OHLCV bars power 20/50/200-day SMAs, RSI(14), MACD, and pivot S/R levels. Live option quotes, Greeks, and IV Rank require a dedicated options feed and are explicitly marked Unavailable.",
     "updatedAtUtc": "2026-12-28T23:29:05Z",
-    "briefingUpdated": "Dec 28, 2026 \u00b7 5:29 PM CST",
-    "newsUpdatedAtUtc": "2026-12-28T23:29:13Z",
+    "briefingUpdated": "Dec 28, 2026 \u00b7 11:05 PM CST",
+    "newsUpdatedAtUtc": "2026-12-29T05:05:37Z",
     "newsSources": "CNBC, CNBC Markets, MarketWatch, Google News \u00b7 Markets, Google News \u00b7 Watchlist",
-    "analysisUpdatedAtUtc": "2026-12-28T23:29:13Z"
+    "analysisUpdatedAtUtc": "2026-12-29T05:05:37Z"
   },
   "macro": [
     {
@@ -14327,84 +14327,84 @@
   },
   "news": [
     {
-      "tag": "Fed / Macro",
-      "badgeClass": "badge-red",
-      "title": "Trump says Federal Reserve is the 'biggest and most dangerous enemy' of the US - ABC News - Breaking News, Latest News and Videos",
-      "body": "Latest coverage via ABC News - Breaking News, Latest News and Videos.",
-      "source": "ABC News - Breaking News, Latest News and Videos",
-      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPSW9VWDRaVjBWaTlZeVZTd0tEaFJvaXVmdkI4X2hRenlaQzYzTHR2Z2IyYU5RaFN4N1RxanZmRUtUMkpGSzlVVXp1V2ZYV2syVXZJTEtZSFZVT0NYd3BWN2VlUGRLN2xqb3VyVGZ0ekhhR0Vha2tBTkNONUFYQnBfZHI4T2U2NzhWTkNkeW5rcW1wNFI2QVNhVmpUODHSAaIBQVVfeXFMTXprS1FCQUxHV0w4c2hjUkpvN2pDb0Q0UG93eVVSTEVPdDVMMG50OWQ1VC1GRVZWYk1mMlQyeUdKS0dVYm9kS3JZZVdoT20wVGpRUTZoUnJneFJYVV9yQ2hHUGFoQnJRek9fSHN0SlhZY3NWM1VoNEVRY0dNMmxiNE9OcFFjcndZWm82Y3dXbDVlOTJlUjh3N193THRRZzFtcTV3?oc=5",
-      "publishedAt": "2026-12-28T23:26:16Z",
-      "publishedLabel": "Dec 28 \u00b7 5:26 PM CST"
-    },
-    {
-      "tag": "Markets",
+      "tag": "Chips / AI",
       "badgeClass": "badge-purple",
-      "title": "Flex Set to Join S&P 500; IonQ to Join S&P MidCap 400; Others to...",
-      "body": "Quantisnow",
-      "source": "Quantisnow",
-      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOanEzQlE4WGZESlJnR1BwenBZX1gxT3dvd1kzRGtsbVZxZUhCbnk4Y0xlVnl6MkE1S2ZGVmVMS28zZjdtV1Zta2dWUXRwVjk3akdfN2lQS214emYzT25XU3FYSjc0UmtpckJEMzktYkpnRTYtb0xRRnNrR0lMaTZjWUdqRkg?oc=5",
-      "publishedAt": "2026-12-28T23:04:10Z",
-      "publishedLabel": "Dec 28 \u00b7 5:04 PM CST"
+      "title": "Microsoft vs. Alibaba: Which AI Cloud Stock Has an Edge Right Now?",
+      "body": "The Globe and Mail",
+      "source": "The Globe and Mail",
+      "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxOQURvVGhPSFk5c19GSmh1M3pCN2NEd1A5U1NKbEgtTWx0dDB1enhkX250Y0FmeVJuT2tMdWdDRzQyalpYR0FFc2hnbHdkc25GSWdDZEh4dmVfaE9mSzAtb0h2UGc1NVNLM2NiS0c3dG4yNjhNLXR6UE1VZWZqMGxRU3ctMWZzOG1iVkplS09VVjN0QVdMVTVBSjFqMTJPcjlFOU5iYkR6cmU3UDVoMl9XaThIOU1wV0g2dFR0WTRPeV8yaG1fTUNUNzc2d2dWSnhXYXQ2U1p2bm9kZmQ0aEk0Q1dyUGw?oc=5",
+      "publishedAt": "2026-12-29T04:48:01Z",
+      "publishedLabel": "Dec 28 \u00b7 10:48 PM CST"
     },
     {
-      "tag": "Markets",
-      "badgeClass": "badge-blue",
-      "title": "South Korea Shares May Extend Monday's Losses",
-      "body": "Nasdaq",
-      "source": "Nasdaq",
-      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQa2ViRVA1WXJzWGkwYzhIR2hmNjZpM2t4OWNUVVZoMFR5R1JRS3ctY21tTmllMF9BLXdCaFNfMzhpSVBReHVvOHBfZEZ2VURhQW5VaTJ2ZnA2VUJoWGhEU09aVzVEQ19iSktSWmhOY0tXNWhSRENDWC1zWFd3bkJMTmZn?oc=5",
-      "publishedAt": "2026-12-28T23:00:00Z",
-      "publishedLabel": "Dec 28 \u00b7 5:00 PM CST"
+      "tag": "Macro / Geo",
+      "badgeClass": "badge-amber",
+      "title": "Tougher U.S. chip curbs put Washington and Beijing\u2019s trade truce to test",
+      "body": "The export-controls legislation comes after a six-month extension of the trade truce between Washington and Beijing.",
+      "source": "CNBC",
+      "url": "https://www.cnbc.com/2026/12/29/chip-export-bill-us-china.html",
+      "publishedAt": "2026-12-29T04:42:42Z",
+      "publishedLabel": "Dec 28 \u00b7 10:42 PM CST"
     },
     {
       "tag": "Earnings",
       "badgeClass": "badge-green",
-      "title": "Stock Market Today, Dec. 28: Grab Shares Slip Amid Tech Sector Decline as Traders Eye Full-Year Earnings Next",
+      "title": "\u2018This keeps me awake at night\u2019: Could rogue AI agents empty my bank account and life savings?",
+      "body": "The National Security Agency warned that AI\u2019s ability to improve itself could overwhelm current security defenses.",
+      "source": "MarketWatch",
+      "url": "https://www.marketwatch.com/story/this-keeps-me-awake-at-night-could-rogue-ai-agents-empty-my-bank-account-and-life-savings-814bf053?mod=mw_rss_topstories",
+      "publishedAt": "2026-12-29T04:25:00Z",
+      "publishedLabel": "Dec 28 \u00b7 10:25 PM CST"
+    },
+    {
+      "tag": "Watchlist",
+      "badgeClass": "badge-blue",
+      "title": "Will Dividends and Buybacks Keep Microsoft Stock Appealing Amid Capex?",
+      "body": "The Globe and Mail",
+      "source": "The Globe and Mail",
+      "url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxOV2NxRUh1ckJmUW1HWHJ6U1E1TnVOM0thaXRUYXRhQm1SM2Z4YUdqbFFJNDVDZ21lRWtBYVJXMVl0TVhKWFVHQlZ0RUhXdHFkM0twTWdlbkRROTdoZWRxYTY3QWIxMHI4ZmZFZ2xPaE1DdGszRjZRNTVPcldIcGYzWlhFVTU4amM0QjQ1X0Vpd2FtZnYxVXgycmNWd2lxTE51ZC1YYVgzTTQwZkhoS1NXaWNST0RFY0dqVVBpS05zdTlnNkZJczZYVGZLcUtnZk9jSE5tSlNGdXlhRzM0X3RTSTFxcjE1eGI0RHc3RA?oc=5",
+      "publishedAt": "2026-12-29T04:15:51Z",
+      "publishedLabel": "Dec 28 \u00b7 10:15 PM CST"
+    },
+    {
+      "tag": "Earnings",
+      "badgeClass": "badge-green",
+      "title": "3 Things Investors Should Know About Ashland\u2019s Q4 Earnings",
       "body": "Nasdaq",
       "source": "Nasdaq",
-      "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOUmpPckFyWEhCQWY0M2djczNKcnFkWFYzcE1aMjhwOWx6SUQ2bVFocVhNTnhlak92RkFiZThoS3FHVWlwUm5BMXJpNDZ0TUpSWmlRVkN1Y3R0M2FZU3dBcDRDMkQxTkw0UjdwZzA2SjFEdXg3cmh3NENjU0hWQTZ1QmZtOTlacGJzQzBOWmlibG1PeWx5UEhkQVg5ZDBlVDNxbXUwOF92T202M3k1b1E2M292UlN6OUF5YjFIY0pR?oc=5",
-      "publishedAt": "2026-12-28T22:57:00Z",
-      "publishedLabel": "Dec 28 \u00b7 4:57 PM CST"
+      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNc0U1TUdTem1qczFScWtUN2xPYkltcFRzVkRqeHZGWFBKcXF6VVNEekxzRTIwSTViQ1FLdWpqdXZQNnhzdTFLZlh2eHVrb3FkZ3VTdzE2U09hRDBTY014M2JBLUV1RTRMRHBpVjFKRlRpOUo4eG1HTHFlR2FPVHJSUUpUVTk1YlBDOWluUXI2VHMyUXM?oc=5",
+      "publishedAt": "2026-12-29T04:15:00Z",
+      "publishedLabel": "Dec 28 \u00b7 10:15 PM CST"
+    },
+    {
+      "tag": "Watchlist",
+      "badgeClass": "badge-blue",
+      "title": "(TSLA) Stock Evaluation Report (TSLA:CA)",
+      "body": "Stock Traders Daily",
+      "source": "Stock Traders Daily",
+      "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOa2NnZjdQdFNfcUU2UC1MUXNhbHpWeXBZb3ZMcU5GNV96a09pellPa3VyTkUyWnR4TVR3M1VrdXJmNjVTaHlTVEtKSWJ2YUt6WXNBM05qaE5GdFgtSUNLS1ByUHBGUjBmTnVBTmpPeUhMSExJQmpBMnp2ZXl4WXRQM3ZGajVwdklicUs2dGh0bw?oc=5",
+      "publishedAt": "2026-12-29T04:13:50Z",
+      "publishedLabel": "Dec 28 \u00b7 10:13 PM CST"
     },
     {
       "tag": "Chips / AI",
       "badgeClass": "badge-purple",
-      "title": "MU Options Show Cautious Tilt as Micron Shares Fall",
+      "title": "NVDA: Michael Burry Declares AI Bubble Burst, Eyes Shorts",
       "body": "GuruFocus",
       "source": "GuruFocus",
-      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQQVNmbDZoVHdfVG5KeDVCNTlOSXVkSDdRbEdsajdLM2hQR1ZKMUZTcWNwWVkzTmdHOW1YU2ZaUlJrWDZxdzk5Yk84Z2RXVUllcURXaS1uWTFIVzFvVHNyYmpTN0FZYVBXb3YzeHFyVzJnZ0RSZ3F5eFRLdmlJTW84dDhLYkRfOHBTVjNxcXA3YjB2cExK?oc=5",
-      "publishedAt": "2026-12-28T22:56:56Z",
-      "publishedLabel": "Dec 28 \u00b7 4:56 PM CST"
+      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNa1lFNVNIdmxHN1dmRDBqcno1ZVF0Z3k3QnNTN1NXMkVDYmNIN1dwSHoxb3A1QkxOak1odHUtWjRiSGs5eXhleUVNVHItcUtZZDFZTXlVSWp6OHJ0WU1nanNRdWg1LVlHVnJPQVJsQTFjN25sWll5SHZXam5La1hNYzZhNy14bFNGczJvR2lWLXNPN19rc0c2U1ZB?oc=5",
+      "publishedAt": "2026-12-29T04:06:11Z",
+      "publishedLabel": "Dec 28 \u00b7 10:06 PM CST"
     },
     {
-      "tag": "Gold / FX",
+      "tag": "Macro / Geo",
       "badgeClass": "badge-amber",
-      "title": "S&P 500 and Nasdaq-100: Futures Hold Key Levels Despite Chip Stock Weakness",
-      "body": "FXEmpire",
-      "source": "FXEmpire",
-      "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOV1ZrMkR5NXdBLWx2OGE2U09iVXhEUTVtXzRfb1ZoNS1ZMW5jZXV0UFYwREtaTS1DSWxhRFJkS1p0cG5MU3NxRnUzU050emNJMVVTNWE1aS1hQXZlOFF6Y0loUG1lT21YSDNQeE5nWUxxeEJwdlI0Q0FYekdHN2hlcW45Uktkb21KdEo3d1gwNVR3Q0RHUFVZZS1MTWtaU2VmX1kxbWNFQ0ZUMW5yU2JIV1BqVnpUdVJveHBjZXlWNVluUQ?oc=5",
-      "publishedAt": "2026-12-28T22:55:32Z",
-      "publishedLabel": "Dec 28 \u00b7 4:55 PM CST"
-    },
-    {
-      "tag": "Earnings",
-      "badgeClass": "badge-green",
-      "title": "3 Earnings Takeaways for Long-Term Andersons Investors",
-      "body": "Nasdaq",
-      "source": "Nasdaq",
-      "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQOXFWTjRCWEh0blViaTl2VVpXSFJwd2lVVTNENHZaLWk1dTFFdXl4TUZibDFpSlFCdDZJem04dUl0TnE3MDdaNmIxMUk0N3FDbGNURi1KaEdqMDBfMlVkazZlVWU1RXQ0cktHV0N0eWI2eXJGSUo5dDJFT2ExWnpOb0s4dzlTVDlyV2c?oc=5",
-      "publishedAt": "2026-12-28T22:50:00Z",
-      "publishedLabel": "Dec 28 \u00b7 4:50 PM CST"
-    },
-    {
-      "tag": "Markets",
-      "badgeClass": "badge-blue",
-      "title": "Trump says Cuba posed \u2018direct threat to our homeland\u2019 after U.S. attacks island",
-      "body": "Trump called the strike on Cuba a \"complete success,\" but suggested that further U.S. military action was still on the table.",
+      "title": "Trump says U.S. has 'total control' of Hormuz as Iran questions Washington's commitment to talks",
+      "body": "Dozens of vessels were attacked in and around Hormuz from Dec. 14. Iran says direct talks hinge on Washington meeting its demands.",
       "source": "CNBC",
-      "url": "https://www.cnbc.com/2026/12/28/trump-cuba-strikes-press-conference.html",
-      "publishedAt": "2026-12-28T22:49:48Z",
-      "publishedLabel": "Dec 28 \u00b7 4:49 PM CST"
+      "url": "https://www.cnbc.com/2026/12/29/us-trump-iran-war-oil.html",
+      "publishedAt": "2026-12-29T03:59:33Z",
+      "publishedLabel": "Dec 28 \u00b7 9:59 PM CST"
     }
   ],
   "playbook": {
@@ -14671,53 +14671,46 @@
     ]
   },
   "hourlyAnalysis": {
-    "updatedAtUtc": "2026-12-28T23:29:13Z",
+    "updatedAtUtc": "2026-12-29T05:05:37Z",
     "sentiment": "Mixed / Two-Way",
     "sentimentClass": "badge-amber",
     "sessionStatus": "After-Hours / Global Trade",
-    "headline": "Hourly Brief (5:29 PM CST): Trump says Federal Reserve is the 'biggest and most dangerous enemy' of the US - ABC News - Breaking News",
-    "summary": "As of Dec 28, 2026 \u00b7 5:29 PM CST, after-hours / global trade shows a mixed / two-way tone across 8 tracked headlines from CNBC, CNBC Markets, MarketWatch, Google News \u00b7 Markets. On the 14-ticker watchlist, technical breadth sits at 5 Bullish / 3 Neutral / 6 Bearish (SPY $738.58, QQQ $678.67, GLD $329.02). Lead driver this hour: Trump says Federal Reserve is the 'biggest and most dangerous enemy' of the US - ABC News - Breaking News, Latest News and Videos.",
+    "headline": "Hourly Brief (11:05 PM CST): Microsoft vs. Alibaba: Which AI Cloud Stock Has an Edge Right Now?",
+    "summary": "As of Dec 28, 2026 \u00b7 11:05 PM CST, after-hours / global trade shows a mixed / two-way tone across 8 tracked headlines from CNBC, CNBC Markets, MarketWatch, Google News \u00b7 Markets. On the 14-ticker watchlist, technical breadth sits at 5 Bullish / 3 Neutral / 6 Bearish (SPY $738.58, QQQ $678.67, GLD $329.02). Lead driver this hour: Microsoft vs. Alibaba: Which AI Cloud Stock Has an Edge Right Now?.",
     "takeaways": [
-      "Top story (ABC News - Breaking News, Latest News and Videos): Trump says Federal Reserve is the 'biggest and most dangerous enemy' of the US - ABC News - Breaking News, Latest News and Videos",
+      "Top story (The Globe and Mail): Microsoft vs. Alibaba: Which AI Cloud Stock Has an Edge Right Now?",
       "Watchlist technical split: 5 Bullish, 3 Neutral/\u00b13x, 6 Bearish.",
       "Index reference (Thu, Dec 24, 2026 close (Weekend \u00b7 Markets Closed Dec 26)): S&P 500 7,430.93 (+0.71% / +52.49) \u00b7 Nasdaq 25,187.15 (+0.63%) \u00b7 VIX 14.82 (\u22125.48%).",
-      "Most-mentioned watchlist tickers in this hour's news: MU."
+      "Most-mentioned watchlist tickers in this hour's news: NVDA, TSLA."
     ],
     "themes": [
       {
-        "name": "Fed / Macro",
-        "bias": "1 headline",
-        "badgeClass": "badge-red",
-        "detail": "Trump says Federal Reserve is the 'biggest and most dangerous enemy' of the US - ABC News - Breaking News, Latest News and Videos \u2014 Latest coverage via ABC News - Breaking News, Latest News and Videos.",
-        "tickers": "MU"
+        "name": "Chips / AI",
+        "bias": "2 headlines",
+        "badgeClass": "badge-purple",
+        "detail": "Microsoft vs. Alibaba: Which AI Cloud Stock Has an Edge Right Now? \u2014 The Globe and Mail",
+        "tickers": "NVDA, TSLA"
       },
       {
-        "name": "Markets",
-        "bias": "3 headlines",
-        "badgeClass": "badge-purple",
-        "detail": "Flex Set to Join S&P 500; IonQ to Join S&P MidCap 400; Others to... \u2014 Quantisnow",
-        "tickers": "MU"
+        "name": "Macro / Geo",
+        "bias": "2 headlines",
+        "badgeClass": "badge-amber",
+        "detail": "Tougher U.S. chip curbs put Washington and Beijing\u2019s trade truce to test \u2014 The export-controls legislation comes after a six-month extension of the trade truce between Washington and Beijing.",
+        "tickers": "NVDA, TSLA"
       },
       {
         "name": "Earnings",
         "bias": "2 headlines",
         "badgeClass": "badge-green",
-        "detail": "Stock Market Today, Dec. 28: Grab Shares Slip Amid Tech Sector Decline as Traders Eye Full-Year Earnings Next \u2014 Nasdaq",
-        "tickers": "MU"
+        "detail": "\u2018This keeps me awake at night\u2019: Could rogue AI agents empty my bank account and life savings? \u2014 The National Security Agency warned that AI\u2019s ability to improve itself could overwhelm current security defenses.",
+        "tickers": "NVDA, TSLA"
       },
       {
-        "name": "Chips / AI",
-        "bias": "1 headline",
-        "badgeClass": "badge-purple",
-        "detail": "MU Options Show Cautious Tilt as Micron Shares Fall \u2014 GuruFocus",
-        "tickers": "MU"
-      },
-      {
-        "name": "Gold / FX",
-        "bias": "1 headline",
-        "badgeClass": "badge-amber",
-        "detail": "S&P 500 and Nasdaq-100: Futures Hold Key Levels Despite Chip Stock Weakness \u2014 FXEmpire",
-        "tickers": "MU"
+        "name": "Watchlist",
+        "bias": "2 headlines",
+        "badgeClass": "badge-blue",
+        "detail": "Will Dividends and Buybacks Keep Microsoft Stock Appealing Amid Capex? \u2014 The Globe and Mail",
+        "tickers": "NVDA, TSLA"
       }
     ],
     "watchNext": [
