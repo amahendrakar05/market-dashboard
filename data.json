@@ -8,10 +8,10 @@
     "dteWindow": "Feb 27 \u2013 Mar 29, 2027",
     "sourceNote": "Automated refresh (14/14 tickers fetched on Dec 29, 2026 at 2:55 PM CST). Daily OHLCV bars power 20/50/200-day SMAs, RSI(14), MACD, and pivot S/R levels. Live option quotes, Greeks, and IV Rank require a dedicated options feed and are explicitly marked Unavailable.",
     "updatedAtUtc": "2026-12-29T20:55:41Z",
-    "briefingUpdated": "Dec 29, 2026 \u00b7 8:18 PM CST",
-    "newsUpdatedAtUtc": "2026-12-30T02:18:54Z",
+    "briefingUpdated": "Dec 30, 2026 \u00b7 4:01 AM CST",
+    "newsUpdatedAtUtc": "2026-12-30T10:01:48Z",
     "newsSources": "CNBC, CNBC Markets, MarketWatch, Google News \u00b7 Markets, Google News \u00b7 Watchlist",
-    "analysisUpdatedAtUtc": "2026-12-30T02:18:54Z"
+    "analysisUpdatedAtUtc": "2026-12-30T10:01:48Z"
   },
   "macro": [
     {
@@ -14329,82 +14329,82 @@
     {
       "tag": "Markets",
       "badgeClass": "badge-blue",
-      "title": "Asian bank cyberattacks led to $20 million in unauthorized transfers. What could change in 2027",
-      "body": "Four attacks on Asian banks led to about $20 million in unauthorized transfers. Customers could face tighter limits and longer waits in 2027.",
+      "title": "Trump says patience with 'Cuban dictatorship is not unlimited' as UN chief condemns American strikes",
+      "body": "\"We want to see a free Cuba, and I think it's going to happen. Hopefully, quickly. If it's not quickly, doesn't matter. It's going to happen,\" Trump said.",
       "source": "CNBC",
-      "url": "https://www.cnbc.com/2026/12/30/asia-bank-cyberattacks-transfer-delays.html",
-      "publishedAt": "2026-12-30T01:46:12Z",
-      "publishedLabel": "Dec 29 \u00b7 7:46 PM CST"
+      "url": "https://www.cnbc.com/2026/12/30/us-cuba-attack-trump-un.html",
+      "publishedAt": "2026-12-30T09:57:05Z",
+      "publishedLabel": "Dec 30 \u00b7 3:57 AM CST"
+    },
+    {
+      "tag": "Fed / Macro",
+      "badgeClass": "badge-red",
+      "title": "Stock Futures Steady as Investors Look to Fed Minutes",
+      "body": "WSJ",
+      "source": "WSJ",
+      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQYldOWjhwemlvWDFUM0VpbEE3MEZIekFJLThZMTMzb2NtY1VwWk1MNHdEaE13NnV1NHpYdUQ3Qm95RE1EZ0VVMjJHN1VZQno1cnFzYjdkWU43YXJLbU9pZUxJajhrQ2RLYzlLcDBRQTNoc1VBOHI0bVl2T0Z2ZWhPSDExNUwzRnpPeWdyczdmcGJyelZ0NzB4QjhvQXo0UQ?oc=5",
+      "publishedAt": "2026-12-30T09:36:00Z",
+      "publishedLabel": "Dec 30 \u00b7 3:36 AM CST"
     },
     {
       "tag": "Markets",
       "badgeClass": "badge-blue",
-      "title": "My late brother left 70% of his estate to his favorite charities. How can I undo this?",
-      "body": "\u201cBoth of my brothers have struggled with mental illness throughout their lives.\u201d",
+      "title": "The Nasdaq Is in Correction Territory. Here's My Top Nasdaq Stock to Buy on the Dip.",
+      "body": "The Globe and Mail",
+      "source": "The Globe and Mail",
+      "url": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxOVjZiaGZTeVZPZ1UtRGt3c001eTRuVHFvTU9RalhBbG11S3draUZPQkZQSkM0RHNiNUhRQ3BncGJBQlRqejduTjVldThxZ0ZYem5sU21ldEk4LWJGT2Q2WTladS1pcGxVYldLa1lWa0ExZnRKeUxxSmNTZGlTMUpRZzNPSDlDTlQ3LS1IeFpueFBQSmJScUxwS3RadkdVajN2NjFKUTlLN1JLNXp3ZUY4OEg2Y1VFbGd5LXp0Zk9vRVZucGEtQkpTSTdTbE9ESklCUGhLWi13UHpPY3loREJLVm1xbzZhTXQtWTBWNTc2XzRxOWx6aFdGQg?oc=5",
+      "publishedAt": "2026-12-30T09:33:23Z",
+      "publishedLabel": "Dec 30 \u00b7 3:33 AM CST"
+    },
+    {
+      "tag": "Markets",
+      "badgeClass": "badge-blue",
+      "title": "European Shares Extend Gains In Cautious Trade",
+      "body": "Nasdaq",
+      "source": "Nasdaq",
+      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQaENCdFN0c1dXTHZLdWt4b2lfZ3FlUlVLUDVJOVhUVmtZLUNLQXNRSlFtSE5qdXRSTkt2emJia2k2ay1XYUhVemsyV29MUGVGOEhIcEJzQXRxY2I5Q2JsNkw4bjZfMV9mRERWMHlFWmMzN3BXc1NadkhWUlp1UmRWbw?oc=5",
+      "publishedAt": "2026-12-30T09:16:00Z",
+      "publishedLabel": "Dec 30 \u00b7 3:16 AM CST"
+    },
+    {
+      "tag": "Fed / Macro",
+      "badgeClass": "badge-red",
+      "title": "Stock Market Today: Nasdaq eyes gains as tech stocks rise, but Dow and S&P 500 called flat as Treasury yields hold recent highs with Fed minutes on tap: live updates",
+      "body": "MarketWatch",
       "source": "MarketWatch",
-      "url": "https://www.marketwatch.com/story/my-brother-left-70-of-his-estate-to-charities-can-i-challenge-these-beneficiary-designations-3130aff3?mod=mw_rss_topstories",
-      "publishedAt": "2026-12-30T01:45:00Z",
-      "publishedLabel": "Dec 29 \u00b7 7:45 PM CST"
-    },
-    {
-      "tag": "Markets",
-      "badgeClass": "badge-purple",
-      "title": "Dow and S&P 500 See Their First 'Death Crosses' Since April 2025",
-      "body": "Moomoo",
-      "source": "Moomoo",
-      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOZTl4LWlWaUdMTmRSMjVoeXNCSVFaamRxRkV3Q1haM1dINkY4Zmk5QVRYaFRjNlZtM2hIejA1dmduelZTSkpRTklzQ2FxU0twYlA5NjZyN3doc2RHcDFGM05hTEN1NXNwejJNNlRUczU3NW4tSU9XMy11dWNDOEU1MzhrX00wZGR6Mkwzd1ExT0wwaEE?oc=5",
-      "publishedAt": "2026-12-30T01:40:52Z",
-      "publishedLabel": "Dec 29 \u00b7 7:40 PM CST"
+      "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQaURIQ3lGMGowVk0wa1JaZzkyYUV4Y2puTVJvLXc3Y3VXbUpyalBWVmdoQ095TXRqOC1KamZNSTdCSEZCVGpYQ1BSaW8xbzZIWExSZVRHakxCOTBlZl9yYnFUMHBPOHVhUjlOemFiYzZZaU5XZm1OdnI0aWRzcmtrVHZQcDFyZzRZRmh2NHFtalVTTURkRDd1dnBlQVYwc1RLaGNqNzZvRFNFMG5tUVJCQldrN29YdU5UTDJPVG43Vm5fcVd4djZJ?oc=5",
+      "publishedAt": "2026-12-30T09:07:00Z",
+      "publishedLabel": "Dec 30 \u00b7 3:07 AM CST"
     },
     {
       "tag": "Chips / AI",
       "badgeClass": "badge-purple",
-      "title": "NVDA Dec 2026 127.000 call (NVDA261230C00127000) Stock Price, News, Quote & History",
-      "body": "Yahoo! Finance Canada",
-      "source": "Yahoo! Finance Canada",
-      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5Wa0lvd1pwamRhX1Mydk5hcU53YjBJYVZvTm9PYTd0LXY4djZudjFPWklka0NIQmZ2akRKTjZxSU1xeWRtUVowTXhMRHgwM1RjWEFNQldleUZfZThkNkYtbWdramlNZw?oc=5",
-      "publishedAt": "2026-12-30T01:27:09Z",
-      "publishedLabel": "Dec 29 \u00b7 7:27 PM CST"
+      "title": "Micron Technology Stock Extends A 7-Day Losing Streak To A 17% Loss",
+      "body": "Trefis",
+      "source": "Trefis",
+      "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOM2o3M3lCZmhlZkUxTy01YTVScEQzYnJKOFlFa0JjbE43SVQtWTRlOHJRa1BlRWRZZUhSeWM0OGprRXZyenpSeE5XcEJ5ZVpTWnlPTzJnckt6VnpuVUFudjMxNjBkRE1vbm5hY2tOa0R0bDE1cWQ2eEZ0YmQyUnNaQWJnUlNuZ2dTRWlvb0lTVlNUcUkxMHJ1cVp6SXJqbWxoQUxfa0tuTlQ0dGtORUF0YUZkNTU2cVVFR0M3TjR4RnpTVjA?oc=5",
+      "publishedAt": "2026-12-30T08:41:46Z",
+      "publishedLabel": "Dec 30 \u00b7 2:41 AM CST"
     },
     {
       "tag": "Fed / Macro",
       "badgeClass": "badge-red",
-      "title": "Wednesday\u2019s Fed Minutes Could Set the Tone for the Stock Market Heading Into 2027",
+      "title": "Asian Shares Mixed As AI Worries Mount, Yields Climb",
       "body": "Nasdaq",
       "source": "Nasdaq",
-      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOb0hiSzVhOWNoUTIxU2xFekN1VFYybHBZTnVFQ2Q3dEpLSkFBZDA1dHM2SUs0LTgzaXZJdy02c0NQU2VZbHZ1YklDTWhKNzNaeUhpUXd2REVKbExIV2NwVTl5RE12aEcyaERQODkzdjUyRUw5ZXkxdUxuNFRwS3pEVW04Tm1TY01QU29udUJyMTZBNU1rQW9LZGxfZw?oc=5",
-      "publishedAt": "2026-12-30T01:20:00Z",
-      "publishedLabel": "Dec 29 \u00b7 7:20 PM CST"
+      "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPaUVGR3RMYlBoajBGOEIxa0d6dmNpYWdaUXl5S1c3azk4LXN0SlZ4czUxdWhVYWJyS1FUcU93TWxqejFzNEpJSzRVWk50NTlTVk9qN0VQMHBMeDBHRVVzRkw1elFSX2pldWxGLUVXa2c2djZzOWRNTGdXUUZUV21NYjBubXBfQjQ?oc=5",
+      "publishedAt": "2026-12-30T08:39:00Z",
+      "publishedLabel": "Dec 30 \u00b7 2:39 AM CST"
     },
     {
-      "tag": "Markets",
-      "badgeClass": "badge-blue",
-      "title": "Hong Kong Stock Market May Hand Back Tuesday's Gains",
-      "body": "Nasdaq",
-      "source": "Nasdaq",
-      "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQa1JKSVcyQjl5bFNrdjNhMDBnX2lIX0FqMnBKbXAzSGs5ZkxKcy12ZS1rMWw2TnRReTRSNmM5ckJybFlZTTlXSGJLaVpVeTU5aGQ5REI1Mkw3MG9za3pYeWktZkszZzdUN1htTTA3bFNKYU0tLTI4TzZ1NnFNeEJ2Mm1Ta1VwUUZueXd3?oc=5",
-      "publishedAt": "2026-12-30T01:19:00Z",
-      "publishedLabel": "Dec 29 \u00b7 7:19 PM CST"
-    },
-    {
-      "tag": "Chips / AI",
-      "badgeClass": "badge-purple",
-      "title": "Nvidia Stock Forecast 2027: Can NVDA Return to $250?",
-      "body": "Coinpaper",
-      "source": "Coinpaper",
-      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPdmFmMkNRcGI4b3RZNV93ZkdSWVF1ZTM0d0tlbkhQaV9mTkhOckFWTHdhRktpYm1qZ0NpQUtMb0ZtOXhkR2Y4aTExNng2MjNIc2tkNnNqVzFmNG5JQTVfVlhCSE5pSDI5VzZ0cE5JOS1hZ1p6cExTWU5EWThrZTdlRWZSSQ?oc=5",
-      "publishedAt": "2026-12-30T01:18:45Z",
-      "publishedLabel": "Dec 29 \u00b7 7:18 PM CST"
-    },
-    {
-      "tag": "Fed / Macro",
-      "badgeClass": "badge-red",
-      "title": "Nasdaq 100: Tech Selling, Rising Treasury Yields Pressure Stocks",
-      "body": "FXEmpire",
-      "source": "FXEmpire",
-      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQR1lfM3VPOVFxZmlTcjlCOFFUbXhnVkZXWkpFcGxMeFVlZWlsNXJYRXNlTENiMFFJVGZpZlhVelBTT3M3NlhtNVlORDdQdXNlLXFrSHhhYnJMc09tOW5QanJSc0dzb2JpYmhhSFBza3ZVOXZXR21GdHFqSERBbFVPSTg1c2R2RlhubV9qMk9Pd3JMV2ZhQTBQMlRmNHhsNEM1UzJtWDdTRWhFeGhxcjVCcFpOYw?oc=5",
-      "publishedAt": "2026-12-30T01:12:18Z",
-      "publishedLabel": "Dec 29 \u00b7 7:12 PM CST"
+      "tag": "Macro / Geo",
+      "badgeClass": "badge-amber",
+      "title": "NVDA, INTC, MU Face Emboldened China In 2027 \u2014 Huawei Touts Record $150B Sales This Year, More Investment",
+      "body": "Yahoo Finance",
+      "source": "Yahoo Finance",
+      "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOQUZuTHVpQ1JtcXVJeDJxa0dTZGdlUDhpV0JPTU01bndPZTBEa1hRTURtVWFQQ1JFakRQeGRCemZtNmp4LXZoNUViYWREc0FuMUZLSFdxcWN6SnFMLVZETDJURW9kU1pUOFJIWG5QbWo2UFNqSEpMeldYT1NYNjdNd0dNdlJTLWxhMkl5bDdleW9zdjhOdXktcQ?oc=5",
+      "publishedAt": "2026-12-30T08:26:37Z",
+      "publishedLabel": "Dec 30 \u00b7 2:26 AM CST"
     }
   ],
   "playbook": {
@@ -14671,39 +14671,46 @@
     ]
   },
   "hourlyAnalysis": {
-    "updatedAtUtc": "2026-12-30T02:18:54Z",
+    "updatedAtUtc": "2026-12-30T10:01:48Z",
     "sentiment": "Mixed / Two-Way",
     "sentimentClass": "badge-amber",
-    "sessionStatus": "After-Hours / Global Trade",
-    "headline": "Hourly Brief (8:18 PM CST): Asian bank cyberattacks led to $20 million in unauthorized transfers. What could change in 2027",
-    "summary": "As of Dec 29, 2026 \u00b7 8:18 PM CST, after-hours / global trade shows a mixed / two-way tone across 8 tracked headlines from CNBC, CNBC Markets, MarketWatch, Google News \u00b7 Markets. On the 14-ticker watchlist, technical breadth sits at 5 Bullish / 3 Neutral / 6 Bearish (SPY $738.58, QQQ $678.67, GLD $329.02). Lead driver this hour: Asian bank cyberattacks led to $20 million in unauthorized transfers. What could change in 2027.",
+    "sessionStatus": "U.S. Pre-Market",
+    "headline": "Hourly Brief (4:01 AM CST): Trump says patience with 'Cuban dictatorship is not unlimited' as UN chief condemns American strikes",
+    "summary": "As of Dec 30, 2026 \u00b7 4:01 AM CST, u.s. pre-market shows a mixed / two-way tone across 8 tracked headlines from CNBC, CNBC Markets, MarketWatch, Google News \u00b7 Markets. On the 14-ticker watchlist, technical breadth sits at 5 Bullish / 3 Neutral / 6 Bearish (SPY $738.58, QQQ $678.67, GLD $329.02). Lead driver this hour: Trump says patience with 'Cuban dictatorship is not unlimited' as UN chief condemns American strikes.",
     "takeaways": [
-      "Top story (CNBC): Asian bank cyberattacks led to $20 million in unauthorized transfers. What could change in 2027",
+      "Top story (CNBC): Trump says patience with 'Cuban dictatorship is not unlimited' as UN chief condemns American strikes",
       "Watchlist technical split: 5 Bullish, 3 Neutral/\u00b13x, 6 Bearish.",
       "Index reference (Thu, Dec 24, 2026 close (Weekend \u00b7 Markets Closed Dec 26)): S&P 500 7,430.93 (+0.71% / +52.49) \u00b7 Nasdaq 25,187.15 (+0.63%) \u00b7 VIX 14.82 (\u22125.48%).",
-      "Most-mentioned watchlist tickers in this hour's news: NVDA."
+      "Most-mentioned watchlist tickers in this hour's news: MU, NVDA."
     ],
     "themes": [
       {
         "name": "Markets",
-        "bias": "4 headlines",
+        "bias": "3 headlines",
         "badgeClass": "badge-blue",
-        "detail": "Asian bank cyberattacks led to $20 million in unauthorized transfers. What could change in 2027 \u2014 Four attacks on Asian banks led to about $20 million in unauthorized transfers. Customers could face tighter limits and longer waits in 2027.",
-        "tickers": "NVDA"
-      },
-      {
-        "name": "Chips / AI",
-        "bias": "2 headlines",
-        "badgeClass": "badge-purple",
-        "detail": "NVDA Dec 2026 127.000 call (NVDA261230C00127000) Stock Price, News, Quote & History \u2014 Yahoo! Finance Canada",
-        "tickers": "NVDA"
+        "detail": "Trump says patience with 'Cuban dictatorship is not unlimited' as UN chief condemns American strikes \u2014 \"We want to see a free Cuba, and I think it's going to happen. Hopefully, quickly. If it's not quickly, doesn't matter. It's going to hap",
+        "tickers": "MU, NVDA"
       },
       {
         "name": "Fed / Macro",
-        "bias": "2 headlines",
+        "bias": "3 headlines",
         "badgeClass": "badge-red",
-        "detail": "Wednesday\u2019s Fed Minutes Could Set the Tone for the Stock Market Heading Into 2027 \u2014 Nasdaq",
-        "tickers": "NVDA"
+        "detail": "Stock Futures Steady as Investors Look to Fed Minutes \u2014 WSJ",
+        "tickers": "MU, NVDA"
+      },
+      {
+        "name": "Chips / AI",
+        "bias": "1 headline",
+        "badgeClass": "badge-purple",
+        "detail": "Micron Technology Stock Extends A 7-Day Losing Streak To A 17% Loss \u2014 Trefis",
+        "tickers": "MU, NVDA"
+      },
+      {
+        "name": "Macro / Geo",
+        "bias": "1 headline",
+        "badgeClass": "badge-amber",
+        "detail": "NVDA, INTC, MU Face Emboldened China In 2027 \u2014 Huawei Touts Record $150B Sales This Year, More Investment \u2014 Yahoo Finance",
+        "tickers": "MU, NVDA"
       }
     ],
     "watchNext": [
