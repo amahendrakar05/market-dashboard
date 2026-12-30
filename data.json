@@ -8,10 +8,10 @@
     "dteWindow": "Feb 27 \u2013 Mar 29, 2027",
     "sourceNote": "Automated refresh (14/14 tickers fetched on Dec 29, 2026 at 2:55 PM CST). Daily OHLCV bars power 20/50/200-day SMAs, RSI(14), MACD, and pivot S/R levels. Live option quotes, Greeks, and IV Rank require a dedicated options feed and are explicitly marked Unavailable.",
     "updatedAtUtc": "2026-12-29T20:55:41Z",
-    "briefingUpdated": "Dec 29, 2026 \u00b7 3:38 PM CST",
-    "newsUpdatedAtUtc": "2026-12-29T21:38:28Z",
+    "briefingUpdated": "Dec 29, 2026 \u00b7 8:18 PM CST",
+    "newsUpdatedAtUtc": "2026-12-30T02:18:54Z",
     "newsSources": "CNBC, CNBC Markets, MarketWatch, Google News \u00b7 Markets, Google News \u00b7 Watchlist",
-    "analysisUpdatedAtUtc": "2026-12-29T21:38:28Z"
+    "analysisUpdatedAtUtc": "2026-12-30T02:18:54Z"
   },
   "macro": [
     {
@@ -14327,84 +14327,84 @@
   },
   "news": [
     {
-      "tag": "Macro / Geo",
-      "badgeClass": "badge-amber",
-      "title": "What Trump\u2019s Cuba strike could mean for China\u2019s Taiwan plans",
-      "body": "Trump reportedly warned lawmakers over the holidays that a Chinese attack on Taiwan is \"inevitable\" now that an export controls bill has passed.",
+      "tag": "Markets",
+      "badgeClass": "badge-blue",
+      "title": "Asian bank cyberattacks led to $20 million in unauthorized transfers. What could change in 2027",
+      "body": "Four attacks on Asian banks led to about $20 million in unauthorized transfers. Customers could face tighter limits and longer waits in 2027.",
       "source": "CNBC",
-      "url": "https://www.cnbc.com/2026/12/29/trump-cuba-china-taiwan.html",
-      "publishedAt": "2026-12-29T21:31:47Z",
-      "publishedLabel": "Dec 29 \u00b7 3:31 PM CST"
-    },
-    {
-      "tag": "Fed / Macro",
-      "badgeClass": "badge-red",
-      "title": "U.S. Stocks Fall Amid Higher Treasury Yields, Light Trading",
-      "body": "WSJ",
-      "source": "WSJ",
-      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQekJvOXZFdmdoVTZfd2RTdEhtNG95Unk5SlJ0THFmTF9LRVN6LXJQQm51bGs5MmxRRFRKQ2hwRFRta0dKWF9HdXlEckZ6S2t4MWZWSjJxTTVCMTNGbDFwRGtia0RPcURmUGF4VDlnZFhVOVF3WGRhNzFadkVfWFRUbGtBckxWS2pvbmplcElYZklvV0Nuc1M5eXJrUDItR2xqWlhB?oc=5",
-      "publishedAt": "2026-12-29T21:30:00Z",
-      "publishedLabel": "Dec 29 \u00b7 3:30 PM CST"
+      "url": "https://www.cnbc.com/2026/12/30/asia-bank-cyberattacks-transfer-delays.html",
+      "publishedAt": "2026-12-30T01:46:12Z",
+      "publishedLabel": "Dec 29 \u00b7 7:46 PM CST"
     },
     {
       "tag": "Markets",
       "badgeClass": "badge-blue",
-      "title": "Market Tests Key Levels; Three Titans Near Buy Points",
-      "body": "Investor's Business Daily",
-      "source": "Investor's Business Daily",
-      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQdnVGWWdoZ3VDRDY0S2tEU1pqeW56QjNUN1hmQl9USjBDdGN2S19zWnZ0Nkk5YWRzUXQxbEwzRTQ0X3Qtb3p2RUhlNlNYUmpkeHBYdTctRERTdEFiS1pZbFFKcUQ5ZE5pdHR3bi1PN0QzZGt5bDl5Sjl1MHE0U3RTeUJLd185SXVIdFk1SFpXZ282QzFhZnZjM3F0STRHYTh0ZmhseGhaVVdoWGZHTEx5UW5n?oc=5",
-      "publishedAt": "2026-12-29T21:18:00Z",
-      "publishedLabel": "Dec 29 \u00b7 3:18 PM CST"
-    },
-    {
-      "tag": "Gold / FX",
-      "badgeClass": "badge-amber",
-      "title": "Dollar Strength and Ample ICE Inventories Hammer Cocoa Prices",
-      "body": "Nasdaq",
-      "source": "Nasdaq",
-      "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPUnVIMnVqOUIzVUVNc2Vvdlc4OUU5Q3VBbXZMSlduTU1QNXEwZWNSYXJkaV9OQTZVMGpVdUtpdm9qQVhxUUV3NGR2NnE1NV9ZNE9DWnpnVEc1dVhJNF8yNFhITll6WVhQZ1dSMUxkZlgydzAwWHV1T0xKLVl2U09KaTlud0dxSXJNRzVwVC1EcjdnR2lJcWNpRQ?oc=5",
-      "publishedAt": "2026-12-29T21:13:00Z",
-      "publishedLabel": "Dec 29 \u00b7 3:13 PM CST"
-    },
-    {
-      "tag": "Markets",
-      "badgeClass": "badge-blue",
-      "title": "Coffee Prices Fall as the Brazilian Real Weakens",
-      "body": "Nasdaq",
-      "source": "Nasdaq",
-      "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE8xMGFVMlJHZ0xZNXdZR3BBTUxCekxoc3RpeEJyNm9FeHJJRWliRkRPSWlmSnN2aWlKcVZjWFFNZ3pSWVJjejA0bGZaWGtOZUQyWWVVY3dBWmJNWlNpOEFOQm0tUVRDX0FzUGlXVll2SlRLMkJVSkI2eXVQSE9oUQ?oc=5",
-      "publishedAt": "2026-12-29T21:13:00Z",
-      "publishedLabel": "Dec 29 \u00b7 3:13 PM CST"
-    },
-    {
-      "tag": "Markets",
-      "badgeClass": "badge-blue",
-      "title": "Short Covering Boosts NY Sugar Prices",
-      "body": "Nasdaq",
-      "source": "Nasdaq",
-      "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE5uM1lRVzhQYU8xb1ctbHJTMGE0UDBiOXlRcThRQ0xRVVRqRkd1ZjNGVzZacXgyZTZQR09jRmdLRHJvYmFGX2hMSXpEeW9uN0ZmOWRsSnMzSkZKcHhaRV8wdWd2ek1CSFI5dFhYTDFYLTZVSU11cFZacw?oc=5",
-      "publishedAt": "2026-12-29T21:13:00Z",
-      "publishedLabel": "Dec 29 \u00b7 3:13 PM CST"
+      "title": "My late brother left 70% of his estate to his favorite charities. How can I undo this?",
+      "body": "\u201cBoth of my brothers have struggled with mental illness throughout their lives.\u201d",
+      "source": "MarketWatch",
+      "url": "https://www.marketwatch.com/story/my-brother-left-70-of-his-estate-to-charities-can-i-challenge-these-beneficiary-designations-3130aff3?mod=mw_rss_topstories",
+      "publishedAt": "2026-12-30T01:45:00Z",
+      "publishedLabel": "Dec 29 \u00b7 7:45 PM CST"
     },
     {
       "tag": "Markets",
       "badgeClass": "badge-purple",
-      "title": "Dow and S&P 500 see their first \u2018death crosses\u2019 since April 2025",
-      "body": "The \u2018death cross\u2019 is more often than not a lagging indicator. But it is still worth watching, analysts say.",
-      "source": "MarketWatch",
-      "url": "https://www.marketwatch.com/story/dow-and-s-p-500-are-on-track-for-their-first-death-crosses-since-april-2025-6021fc3f?mod=mw_rss_topstories",
-      "publishedAt": "2026-12-29T21:12:00Z",
-      "publishedLabel": "Dec 29 \u00b7 3:12 PM CST"
+      "title": "Dow and S&P 500 See Their First 'Death Crosses' Since April 2025",
+      "body": "Moomoo",
+      "source": "Moomoo",
+      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOZTl4LWlWaUdMTmRSMjVoeXNCSVFaamRxRkV3Q1haM1dINkY4Zmk5QVRYaFRjNlZtM2hIejA1dmduelZTSkpRTklzQ2FxU0twYlA5NjZyN3doc2RHcDFGM05hTEN1NXNwejJNNlRUczU3NW4tSU9XMy11dWNDOEU1MzhrX00wZGR6Mkwzd1ExT0wwaEE?oc=5",
+      "publishedAt": "2026-12-30T01:40:52Z",
+      "publishedLabel": "Dec 29 \u00b7 7:40 PM CST"
+    },
+    {
+      "tag": "Chips / AI",
+      "badgeClass": "badge-purple",
+      "title": "NVDA Dec 2026 127.000 call (NVDA261230C00127000) Stock Price, News, Quote & History",
+      "body": "Yahoo! Finance Canada",
+      "source": "Yahoo! Finance Canada",
+      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5Wa0lvd1pwamRhX1Mydk5hcU53YjBJYVZvTm9PYTd0LXY4djZudjFPWklka0NIQmZ2akRKTjZxSU1xeWRtUVowTXhMRHgwM1RjWEFNQldleUZfZThkNkYtbWdramlNZw?oc=5",
+      "publishedAt": "2026-12-30T01:27:09Z",
+      "publishedLabel": "Dec 29 \u00b7 7:27 PM CST"
+    },
+    {
+      "tag": "Fed / Macro",
+      "badgeClass": "badge-red",
+      "title": "Wednesday\u2019s Fed Minutes Could Set the Tone for the Stock Market Heading Into 2027",
+      "body": "Nasdaq",
+      "source": "Nasdaq",
+      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOb0hiSzVhOWNoUTIxU2xFekN1VFYybHBZTnVFQ2Q3dEpLSkFBZDA1dHM2SUs0LTgzaXZJdy02c0NQU2VZbHZ1YklDTWhKNzNaeUhpUXd2REVKbExIV2NwVTl5RE12aEcyaERQODkzdjUyRUw5ZXkxdUxuNFRwS3pEVW04Tm1TY01QU29udUJyMTZBNU1rQW9LZGxfZw?oc=5",
+      "publishedAt": "2026-12-30T01:20:00Z",
+      "publishedLabel": "Dec 29 \u00b7 7:20 PM CST"
     },
     {
       "tag": "Markets",
       "badgeClass": "badge-blue",
-      "title": "Key rate behind mortgages set for highest year-end level in 25 years",
-      "body": "The Washington Post",
-      "source": "The Washington Post",
-      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNSm1VVXNFY25fVk5fZXBJamFoSDllRUVONkFNZUpVX0RvTzBhRnoyNGtiSTk1eHUwc0R5eUxrMlBjOURQdWREbWR3elBkQ3pDLUpJVzRGYlg2Q19Hdi0zOU1QWnRLU0JRQlpDUmk4SS1aZmozLU8yU1V4d2wzRkVqMHVqYjZpOU05LVBaNVNBYllWUXpMSXBDcUI3dkR3NEJZUEItX2t3?oc=5",
-      "publishedAt": "2026-12-29T21:09:22Z",
-      "publishedLabel": "Dec 29 \u00b7 3:09 PM CST"
+      "title": "Hong Kong Stock Market May Hand Back Tuesday's Gains",
+      "body": "Nasdaq",
+      "source": "Nasdaq",
+      "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQa1JKSVcyQjl5bFNrdjNhMDBnX2lIX0FqMnBKbXAzSGs5ZkxKcy12ZS1rMWw2TnRReTRSNmM5ckJybFlZTTlXSGJLaVpVeTU5aGQ5REI1Mkw3MG9za3pYeWktZkszZzdUN1htTTA3bFNKYU0tLTI4TzZ1NnFNeEJ2Mm1Ta1VwUUZueXd3?oc=5",
+      "publishedAt": "2026-12-30T01:19:00Z",
+      "publishedLabel": "Dec 29 \u00b7 7:19 PM CST"
+    },
+    {
+      "tag": "Chips / AI",
+      "badgeClass": "badge-purple",
+      "title": "Nvidia Stock Forecast 2027: Can NVDA Return to $250?",
+      "body": "Coinpaper",
+      "source": "Coinpaper",
+      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPdmFmMkNRcGI4b3RZNV93ZkdSWVF1ZTM0d0tlbkhQaV9mTkhOckFWTHdhRktpYm1qZ0NpQUtMb0ZtOXhkR2Y4aTExNng2MjNIc2tkNnNqVzFmNG5JQTVfVlhCSE5pSDI5VzZ0cE5JOS1hZ1p6cExTWU5EWThrZTdlRWZSSQ?oc=5",
+      "publishedAt": "2026-12-30T01:18:45Z",
+      "publishedLabel": "Dec 29 \u00b7 7:18 PM CST"
+    },
+    {
+      "tag": "Fed / Macro",
+      "badgeClass": "badge-red",
+      "title": "Nasdaq 100: Tech Selling, Rising Treasury Yields Pressure Stocks",
+      "body": "FXEmpire",
+      "source": "FXEmpire",
+      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQR1lfM3VPOVFxZmlTcjlCOFFUbXhnVkZXWkpFcGxMeFVlZWlsNXJYRXNlTENiMFFJVGZpZlhVelBTT3M3NlhtNVlORDdQdXNlLXFrSHhhYnJMc09tOW5QanJSc0dzb2JpYmhhSFBza3ZVOXZXR21GdHFqSERBbFVPSTg1c2R2RlhubV9qMk9Pd3JMV2ZhQTBQMlRmNHhsNEM1UzJtWDdTRWhFeGhxcjVCcFpOYw?oc=5",
+      "publishedAt": "2026-12-30T01:12:18Z",
+      "publishedLabel": "Dec 29 \u00b7 7:12 PM CST"
     }
   ],
   "playbook": {
@@ -14671,45 +14671,39 @@
     ]
   },
   "hourlyAnalysis": {
-    "updatedAtUtc": "2026-12-29T21:38:28Z",
+    "updatedAtUtc": "2026-12-30T02:18:54Z",
     "sentiment": "Mixed / Two-Way",
     "sentimentClass": "badge-amber",
     "sessionStatus": "After-Hours / Global Trade",
-    "headline": "Hourly Brief (3:38 PM CST): What Trump\u2019s Cuba strike could mean for China\u2019s Taiwan plans",
-    "summary": "As of Dec 29, 2026 \u00b7 3:38 PM CST, after-hours / global trade shows a mixed / two-way tone across 8 tracked headlines from CNBC, CNBC Markets, MarketWatch, Google News \u00b7 Markets. On the 14-ticker watchlist, technical breadth sits at 5 Bullish / 3 Neutral / 6 Bearish (SPY $738.58, QQQ $678.67, GLD $329.02). Lead driver this hour: What Trump\u2019s Cuba strike could mean for China\u2019s Taiwan plans.",
+    "headline": "Hourly Brief (8:18 PM CST): Asian bank cyberattacks led to $20 million in unauthorized transfers. What could change in 2027",
+    "summary": "As of Dec 29, 2026 \u00b7 8:18 PM CST, after-hours / global trade shows a mixed / two-way tone across 8 tracked headlines from CNBC, CNBC Markets, MarketWatch, Google News \u00b7 Markets. On the 14-ticker watchlist, technical breadth sits at 5 Bullish / 3 Neutral / 6 Bearish (SPY $738.58, QQQ $678.67, GLD $329.02). Lead driver this hour: Asian bank cyberattacks led to $20 million in unauthorized transfers. What could change in 2027.",
     "takeaways": [
-      "Top story (CNBC): What Trump\u2019s Cuba strike could mean for China\u2019s Taiwan plans",
+      "Top story (CNBC): Asian bank cyberattacks led to $20 million in unauthorized transfers. What could change in 2027",
       "Watchlist technical split: 5 Bullish, 3 Neutral/\u00b13x, 6 Bearish.",
-      "Index reference (Thu, Dec 24, 2026 close (Weekend \u00b7 Markets Closed Dec 26)): S&P 500 7,430.93 (+0.71% / +52.49) \u00b7 Nasdaq 25,187.15 (+0.63%) \u00b7 VIX 14.82 (\u22125.48%)."
+      "Index reference (Thu, Dec 24, 2026 close (Weekend \u00b7 Markets Closed Dec 26)): S&P 500 7,430.93 (+0.71% / +52.49) \u00b7 Nasdaq 25,187.15 (+0.63%) \u00b7 VIX 14.82 (\u22125.48%).",
+      "Most-mentioned watchlist tickers in this hour's news: NVDA."
     ],
     "themes": [
       {
-        "name": "Macro / Geo",
-        "bias": "1 headline",
-        "badgeClass": "badge-amber",
-        "detail": "What Trump\u2019s Cuba strike could mean for China\u2019s Taiwan plans \u2014 Trump reportedly warned lawmakers over the holidays that a Chinese attack on Taiwan is \"inevitable\" now that an export controls bill has passed.",
-        "tickers": "SPY, QQQ"
+        "name": "Markets",
+        "bias": "4 headlines",
+        "badgeClass": "badge-blue",
+        "detail": "Asian bank cyberattacks led to $20 million in unauthorized transfers. What could change in 2027 \u2014 Four attacks on Asian banks led to about $20 million in unauthorized transfers. Customers could face tighter limits and longer waits in 2027.",
+        "tickers": "NVDA"
+      },
+      {
+        "name": "Chips / AI",
+        "bias": "2 headlines",
+        "badgeClass": "badge-purple",
+        "detail": "NVDA Dec 2026 127.000 call (NVDA261230C00127000) Stock Price, News, Quote & History \u2014 Yahoo! Finance Canada",
+        "tickers": "NVDA"
       },
       {
         "name": "Fed / Macro",
-        "bias": "1 headline",
+        "bias": "2 headlines",
         "badgeClass": "badge-red",
-        "detail": "U.S. Stocks Fall Amid Higher Treasury Yields, Light Trading \u2014 WSJ",
-        "tickers": "SPY, QQQ"
-      },
-      {
-        "name": "Markets",
-        "bias": "5 headlines",
-        "badgeClass": "badge-blue",
-        "detail": "Market Tests Key Levels; Three Titans Near Buy Points \u2014 Investor's Business Daily",
-        "tickers": "SPY, QQQ"
-      },
-      {
-        "name": "Gold / FX",
-        "bias": "1 headline",
-        "badgeClass": "badge-amber",
-        "detail": "Dollar Strength and Ample ICE Inventories Hammer Cocoa Prices \u2014 Nasdaq",
-        "tickers": "SPY, QQQ"
+        "detail": "Wednesday\u2019s Fed Minutes Could Set the Tone for the Stock Market Heading Into 2027 \u2014 Nasdaq",
+        "tickers": "NVDA"
       }
     ],
     "watchNext": [
