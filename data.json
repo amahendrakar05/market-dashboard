@@ -8,10 +8,10 @@
     "dteWindow": "Mar 01 \u2013 Mar 31, 2027",
     "sourceNote": "Automated refresh (14/14 tickers fetched on Dec 31, 2026 at 2:39 PM CST). Daily OHLCV bars power 20/50/200-day SMAs, RSI(14), MACD, and pivot S/R levels. Live option quotes, Greeks, and IV Rank require a dedicated options feed and are explicitly marked Unavailable.",
     "updatedAtUtc": "2026-12-31T20:39:23Z",
-    "briefingUpdated": "Dec 31, 2026 \u00b7 2:39 PM CST",
-    "newsUpdatedAtUtc": "2026-12-31T20:39:30Z",
-    "newsSources": "CNBC, CNBC Markets, MarketWatch, Google News \u00b7 Markets, Google News \u00b7 Watchlist",
-    "analysisUpdatedAtUtc": "2026-12-31T20:39:30Z"
+    "briefingUpdated": "Dec 31, 2026 \u00b7 3:37 PM CST",
+    "newsUpdatedAtUtc": "2026-12-31T21:37:39Z",
+    "newsSources": "CNBC, CNBC Markets, MarketWatch",
+    "analysisUpdatedAtUtc": "2026-12-31T21:37:39Z"
   },
   "macro": [
     {
@@ -14329,62 +14329,32 @@
     {
       "tag": "Chips / AI",
       "badgeClass": "badge-purple",
-      "title": "Nvidia\u2019s stock is having its worst year since 2022 \u2014 why analysts are betting on a big 2027 comeback",
-      "body": "The chip maker has been weighed down by concerns over competition and a national security scandal, but Nvidia\u2019s recent moves have given investors reason to be optimistic.",
+      "title": "Social Security\u2019s future, Dolly Parton\u2019s estate and college kids moving into retirement communities: Here are the most popular retirement stories of 2026",
+      "body": "Readers wanted to know about filing taxes and the issues bubbling with Medicare Advantage and Social Security",
+      "source": "MarketWatch",
+      "url": "https://www.marketwatch.com/story/social-securitys-future-dolly-partons-estate-and-college-kids-moving-into-retirement-communities-here-are-the-most-popular-retirement-stories-of-2026-f25492fd?mod=mw_rss_topstories",
+      "publishedAt": "2026-12-31T20:59:00Z",
+      "publishedLabel": "Dec 31 \u00b7 2:59 PM CST"
+    },
+    {
+      "tag": "Chips / AI",
+      "badgeClass": "badge-purple",
+      "title": "Nvidia\u2019s stock just had its worst year since 2022. Why analysts are betting on a big 2027 comeback.",
+      "body": "The chip maker has been weighed down by concerns over competition and a national-security scandal \u2014 but Nvidia\u2019s recent moves could be enough to turn the tide.",
       "source": "MarketWatch",
       "url": "https://www.marketwatch.com/story/nvidias-stock-is-having-its-worst-year-since-2022-why-analysts-are-betting-on-a-big-2027-comeback-74e95c28?mod=mw_rss_topstories",
       "publishedAt": "2026-12-31T20:35:00Z",
       "publishedLabel": "Dec 31 \u00b7 2:35 PM CST"
     },
     {
-      "tag": "Watchlist",
-      "badgeClass": "badge-blue",
-      "title": "MSFT Shares Slip $7.05 as Options Show Rising Hedging Demand",
-      "body": "GuruFocus",
-      "source": "GuruFocus",
-      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPVzBUOXc2SmRHcVJCV0tuNEU4V3JnQnFMeUF2UmM0MUNBeFFQUVBUQnZxSlpDb3VOY2VkZnIwRUY3SWZDRkRyU1Y3R1cyN29kYTlDUXlSbmJPb1ZLSzItcGtEZDhFU0otQmdweHloRTktdjlRc1d0ZjFsT0phV0NiQ0IxOERpdXA5ckJ4aC1tSGhqZ3RhRFlDWW5YS3Rjdw?oc=5",
-      "publishedAt": "2026-12-31T20:33:00Z",
-      "publishedLabel": "Dec 31 \u00b7 2:33 PM CST"
-    },
-    {
-      "tag": "Chips / AI",
-      "badgeClass": "badge-purple",
-      "title": "Micron (MU) Stock Extends Slide to Ninth Straight Decline",
-      "body": "GuruFocus",
-      "source": "GuruFocus",
-      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPRUdpeEUwaXl3cW9iXzF0djk1T0I4Z3h5NnRfNU9YRlg0QjN0MWN4Y09lY3h0T0YtN2ZSbkZTOVRUN2xocHgtRUstYlNLZGprYXhzT0RZdHA5RjR4MXZsVVd4SGxsRUZyOU44UU9GRXd0NW9uY3B2V1E2M1liWWNTSk5sMllzNVhpdWRUaG9QQ3Zfbm55NTlSUXZ3?oc=5",
-      "publishedAt": "2026-12-31T20:24:59Z",
-      "publishedLabel": "Dec 31 \u00b7 2:24 PM CST"
-    },
-    {
-      "tag": "Chips / AI",
-      "badgeClass": "badge-purple",
-      "title": "MU Dec 2026 700.000 call (MU261231C00700000) Stock Price, News, Quote & History",
-      "body": "Yahoo! Finance Canada",
-      "source": "Yahoo! Finance Canada",
-      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE5ZTmxEaDNQOGNzUS1jQUMyOVl0dnVKd2NaaThuRnB5bkFuR2ZmQ0o3VzNhVkFFbzZ3VF9HUXRRNzI3NXdjRXNHcC1LcVR0S1ZGcUwzUE4zSlBkVE1lUWZaMUxzbw?oc=5",
-      "publishedAt": "2026-12-31T20:20:41Z",
-      "publishedLabel": "Dec 31 \u00b7 2:20 PM CST"
-    },
-    {
-      "tag": "Fed / Macro",
-      "badgeClass": "badge-red",
-      "title": "Boeing's Series A Preferred Stock Shares Cross 6% Yield Mark",
-      "body": "Nasdaq",
-      "source": "Nasdaq",
-      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOTG83eTdqZXRBNE9lUWNOREZ6ZjZ2SkEwUV8zUndmTlk1NTVoY04wNVQtLTJ1ODNuR05KVUVPS1RpTjZmUWd5dEhlY09teHhoY1BubzVNVGxXRGttMTBVUlJtSlZpQ3VmY3pVaFV1WmtGVmcyUmVENzU5ZXdRMHY1aEtBM0xjYWxwQzFQTmo3T1hLdw?oc=5",
-      "publishedAt": "2026-12-31T20:04:00Z",
-      "publishedLabel": "Dec 31 \u00b7 2:04 PM CST"
-    },
-    {
-      "tag": "Fed / Macro",
-      "badgeClass": "badge-red",
-      "title": "Bank of America's Preferred Stock, Series L Yield Pushes Past 6.5%",
-      "body": "Nasdaq",
-      "source": "Nasdaq",
-      "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPOXQ4V2FYWlJWOG82b3V1bFJHVHFkUEY0UDNZT2pONGU3Z2g4MnJQM0x0Q3phZzZ0X0pYdFlEOU1NVEhlakZqeFZFcTlEY3dQU3R2Mm4xZW83Rmp5VG1zb2tkTFJaanVRcW15NllnRW9XSl9yRzNGNmQ2NFRBMXpVcm1Lem9seTNjRHFCUVRRV2VOUFdaZFE?oc=5",
-      "publishedAt": "2026-12-31T20:04:00Z",
-      "publishedLabel": "Dec 31 \u00b7 2:04 PM CST"
+      "tag": "Macro / Geo",
+      "badgeClass": "badge-amber",
+      "title": "Oil prices post biggest annual gain in 5 years as Trump weighs renewed Iran strikes",
+      "body": "Brent and WTI crude futures rose after The New York Times reported that President Donald Trump was considering major new strikes on Iran.",
+      "source": "CNBC",
+      "url": "https://www.cnbc.com/2026/12/31/oil-price-trump-iran-war-2026.html",
+      "publishedAt": "2026-12-31T20:07:56Z",
+      "publishedLabel": "Dec 31 \u00b7 2:07 PM CST"
     },
     {
       "tag": "Markets",
@@ -14399,12 +14369,42 @@
     {
       "tag": "Markets",
       "badgeClass": "badge-blue",
-      "title": "Cotton Holding Mixed on New Years Eve Trade",
-      "body": "Nasdaq",
-      "source": "Nasdaq",
-      "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE8zcGZOYmdWeEF1U2JsR3hWdFlySnV1bTgzLTAtWmg0TTRleVY5ZXZDZFhUWU8xeGpyWGM3OUpfelQ1T3o5M29lWk4tZnJSZzJhS2M0LURxamliazBFWmd4X3dCLXBjRW9zTDgzS0FYTGg2cVprUUw5cVJoSlk?oc=5",
-      "publishedAt": "2026-12-31T19:42:00Z",
-      "publishedLabel": "Dec 31 \u00b7 1:42 PM CST"
+      "title": "Our top and bottom 3 stocks this year \u2014 and what the laggards need to get back on track",
+      "body": "Every weekday, the Investing Club releases the Homestretch; an actionable afternoon update just in time for the last hour of trading.",
+      "source": "CNBC",
+      "url": "https://www.cnbc.com/investingclub/2026/12/31/our-top-and-bottom-3-stocks-this-year-and-what-the-laggards-need-to-get-back-on-track.html",
+      "publishedAt": "2026-12-31T19:29:07Z",
+      "publishedLabel": "Dec 31 \u00b7 1:29 PM CST"
+    },
+    {
+      "tag": "Macro / Geo",
+      "badgeClass": "badge-amber",
+      "title": "Copper prices jump the most since July 2025 after Trump\u2019s 15% tariff",
+      "body": "Copper futures rallied after Trump imposed a 15% U.S. tariff on refined copper imports from Jan. 1. The duty rises to 30% in 2028.",
+      "source": "CNBC",
+      "url": "https://www.cnbc.com/2026/12/31/copper-prices-trump-tariff.html",
+      "publishedAt": "2026-12-31T19:21:31Z",
+      "publishedLabel": "Dec 31 \u00b7 1:21 PM CST"
+    },
+    {
+      "tag": "Chips / AI",
+      "badgeClass": "badge-purple",
+      "title": "Mortgage rates stuck above 7% cap a tough year for home buyers. 2027 might not be much better.",
+      "body": "2026 was supposed to be a reset for the housing market. It wasn\u2019t.",
+      "source": "MarketWatch",
+      "url": "https://www.marketwatch.com/story/mortgage-rates-stuck-above-7-cap-a-tough-year-for-home-buyers-2027-might-not-be-much-better-a3e0258a?mod=mw_rss_topstories",
+      "publishedAt": "2026-12-31T19:21:00Z",
+      "publishedLabel": "Dec 31 \u00b7 1:21 PM CST"
+    },
+    {
+      "tag": "Markets",
+      "badgeClass": "badge-blue",
+      "title": "The bond market is flashing a 5% warning for stocks and the economy ahead of 2027",
+      "body": "\u201cAt some point, something is going to crack,\u201d says one economist \u2014 and that\u2019s when the bond market is going to rally.",
+      "source": "MarketWatch",
+      "url": "https://www.marketwatch.com/story/the-bond-market-is-flashing-a-5-warning-for-stocks-and-the-economy-ahead-of-2027-5c24b740?mod=mw_rss_topstories",
+      "publishedAt": "2026-12-31T18:43:00Z",
+      "publishedLabel": "Dec 31 \u00b7 12:43 PM CST"
     }
   ],
   "playbook": {
@@ -14671,46 +14671,38 @@
     ]
   },
   "hourlyAnalysis": {
-    "updatedAtUtc": "2026-12-31T20:39:30Z",
+    "updatedAtUtc": "2026-12-31T21:37:39Z",
     "sentiment": "Cautious / Defensive",
     "sentimentClass": "badge-red",
-    "sessionStatus": "U.S. Regular Session",
-    "headline": "Hourly Brief (2:39 PM CST): Nvidia\u2019s stock is having its worst year since 2022 \u2014 why analysts are betting on a big 2027 comeback",
-    "summary": "As of Dec 31, 2026 \u00b7 2:39 PM CST, u.s. regular session shows a cautious / defensive tone across 8 tracked headlines from CNBC, CNBC Markets, MarketWatch, Google News \u00b7 Markets. On the 14-ticker watchlist, technical breadth sits at 3 Bullish / 4 Neutral / 7 Bearish (SPY $729.61, QQQ $669.63, GLD $322.23). Lead driver this hour: Nvidia\u2019s stock is having its worst year since 2022 \u2014 why analysts are betting on a big 2027 comeback.",
+    "sessionStatus": "After-Hours / Global Trade",
+    "headline": "Hourly Brief (3:37 PM CST): Social Security\u2019s future, Dolly Parton\u2019s estate and college kids moving into retirement communities: Here",
+    "summary": "As of Dec 31, 2026 \u00b7 3:37 PM CST, after-hours / global trade shows a cautious / defensive tone across 8 tracked headlines from CNBC, CNBC Markets, MarketWatch. On the 14-ticker watchlist, technical breadth sits at 3 Bullish / 4 Neutral / 7 Bearish (SPY $729.61, QQQ $669.63, GLD $322.23). Lead driver this hour: Social Security\u2019s future, Dolly Parton\u2019s estate and college kids moving into retirement communities: Here are the most popular retirement stories of 2026.",
     "takeaways": [
-      "Top story (MarketWatch): Nvidia\u2019s stock is having its worst year since 2022 \u2014 why analysts are betting on a big 2027 comeback",
+      "Top story (MarketWatch): Social Security\u2019s future, Dolly Parton\u2019s estate and college kids moving into retirement communities: Here are the most popular retirement stories of 2026",
       "Watchlist technical split: 3 Bullish, 4 Neutral/\u00b13x, 7 Bearish.",
-      "Index reference (Thu, Dec 24, 2026 close (Weekend \u00b7 Markets Closed Dec 26)): S&P 500 7,430.93 (+0.71% / +52.49) \u00b7 Nasdaq 25,187.15 (+0.63%) \u00b7 VIX 14.82 (\u22125.48%).",
-      "Most-mentioned watchlist tickers in this hour's news: MSFT, MU."
+      "Index reference (Thu, Dec 24, 2026 close (Weekend \u00b7 Markets Closed Dec 26)): S&P 500 7,430.93 (+0.71% / +52.49) \u00b7 Nasdaq 25,187.15 (+0.63%) \u00b7 VIX 14.82 (\u22125.48%)."
     ],
     "themes": [
       {
         "name": "Chips / AI",
         "bias": "3 headlines",
         "badgeClass": "badge-purple",
-        "detail": "Nvidia\u2019s stock is having its worst year since 2022 \u2014 why analysts are betting on a big 2027 comeback \u2014 The chip maker has been weighed down by concerns over competition and a national security scandal, but Nvidia\u2019s recent moves have given i",
-        "tickers": "MSFT, MU"
+        "detail": "Social Security\u2019s future, Dolly Parton\u2019s estate and college kids moving into retirement communities: Here are the most popular retirement stories of 2026 \u2014 Readers wanted to know about filing taxes and the issues bubbling with Medicare Adva",
+        "tickers": "SPY, QQQ"
       },
       {
-        "name": "Watchlist",
-        "bias": "1 headline",
-        "badgeClass": "badge-blue",
-        "detail": "MSFT Shares Slip $7.05 as Options Show Rising Hedging Demand \u2014 GuruFocus",
-        "tickers": "MSFT, MU"
-      },
-      {
-        "name": "Fed / Macro",
+        "name": "Macro / Geo",
         "bias": "2 headlines",
-        "badgeClass": "badge-red",
-        "detail": "Boeing's Series A Preferred Stock Shares Cross 6% Yield Mark \u2014 Nasdaq",
-        "tickers": "MSFT, MU"
+        "badgeClass": "badge-amber",
+        "detail": "Oil prices post biggest annual gain in 5 years as Trump weighs renewed Iran strikes \u2014 Brent and WTI crude futures rose after The New York Times reported that President Donald Trump was considering major new strikes on Iran.",
+        "tickers": "SPY, QQQ"
       },
       {
         "name": "Markets",
-        "bias": "2 headlines",
+        "bias": "3 headlines",
         "badgeClass": "badge-blue",
         "detail": "My financial adviser is targeting a double-digit return in my 60s. Should I be suspicious? \u2014 \u201cHe charges between 0.75% and 1% of the value of a client\u2019s portfolio, depending on its size.\u201d",
-        "tickers": "MSFT, MU"
+        "tickers": "SPY, QQQ"
       }
     ],
     "watchNext": [
