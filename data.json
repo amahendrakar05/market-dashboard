@@ -8,10 +8,10 @@
     "dteWindow": "Feb 27 \u2013 Mar 29, 2027",
     "sourceNote": "Automated refresh (14/14 tickers fetched on Dec 29, 2026 at 2:55 PM CST). Daily OHLCV bars power 20/50/200-day SMAs, RSI(14), MACD, and pivot S/R levels. Live option quotes, Greeks, and IV Rank require a dedicated options feed and are explicitly marked Unavailable.",
     "updatedAtUtc": "2026-12-29T20:55:41Z",
-    "briefingUpdated": "Dec 31, 2026 \u00b7 1:30 AM CST",
-    "newsUpdatedAtUtc": "2026-12-31T07:30:28Z",
+    "briefingUpdated": "Dec 31, 2026 \u00b7 9:50 AM CST",
+    "newsUpdatedAtUtc": "2026-12-31T15:50:30Z",
     "newsSources": "CNBC, CNBC Markets, MarketWatch, Google News \u00b7 Markets, Google News \u00b7 Watchlist",
-    "analysisUpdatedAtUtc": "2026-12-31T07:30:28Z"
+    "analysisUpdatedAtUtc": "2026-12-31T15:50:30Z"
   },
   "macro": [
     {
@@ -14327,84 +14327,84 @@
   },
   "news": [
     {
-      "tag": "Markets",
-      "badgeClass": "badge-purple",
-      "title": "History Suggests the S&P 500 Could Rise 17% in 2027. Here's What Investors Should Know.",
-      "body": "The Globe and Mail",
-      "source": "The Globe and Mail",
-      "url": "https://news.google.com/rss/articles/CBMi_wFBVV95cUxQam53Y3pWWUQ2dGhfRTNoSGt6TlRLendzcmRhNHZmb0cxUFZlbzZQb2RGV1lVQnh4a05YMDdYRjN1dzFPUV9lbXNPaElJQzR0LVZUUmJlLTVXVGNCUGc1QWFTdWpNOHZUWTZnYTgzWVNfaXhrTzJBcEJ2cTYtdS1FSjdPdGVxaEFyWE02N3ZJOHJjQTRxZjlVQjhsQXQyNVk5NDA5QUlBcjR3RGVOaFZYRU91ekdOMWJTUTFLRjVQUFRROEdreE9mSDZ6S0VJNHJnSXBrRGpIWjRwNkJtUHJ4M2kzS2tkQ2xiUmY0QlViSUh5VzNPakJORUVwSzkxTms?oc=5",
-      "publishedAt": "2026-12-31T07:22:26Z",
-      "publishedLabel": "Dec 31 \u00b7 1:22 AM CST"
-    },
-    {
-      "tag": "Chips / AI",
-      "badgeClass": "badge-purple",
-      "title": "NVDA Dec 2026 118.000 call (NVDA261231C00118000) Stock Price, News, Quote & History",
-      "body": "Yahoo! Finance Canada",
-      "source": "Yahoo! Finance Canada",
-      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBCcWhmakxsWTRXRVZiV1ZQc2E0WHdHRjRDMnVkUmpPUE8xaDhyZk5oYWFIOXhiR1JvSmlsenlheVExNlRkdXpPZFpRWG1LUFoxMDloVG01QTVfMmtOZ3dGRjdmQ2lkZw?oc=5",
-      "publishedAt": "2026-12-31T07:12:42Z",
-      "publishedLabel": "Dec 31 \u00b7 1:12 AM CST"
-    },
-    {
-      "tag": "Chips / AI",
-      "badgeClass": "badge-purple",
-      "title": "NVDA Dec 2026 121.000 put (NVDA261231P00121000) Stock Price, News, Quote & History",
-      "body": "Yahoo! Finance Canada",
-      "source": "Yahoo! Finance Canada",
-      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5xaGlseTM0ZDdLRmdoODlkVjlSeFc4M095RVQ4YXVhdVFUWXFsWEJucDVuSHlGZl8xTm01c1VRdFhDVFZlZkRDOTdGVlppLVJENHVRcHFyd28tRWtCLWJ2WWlVZnIwQQ?oc=5",
-      "publishedAt": "2026-12-31T07:12:32Z",
-      "publishedLabel": "Dec 31 \u00b7 1:12 AM CST"
-    },
-    {
-      "tag": "Markets",
-      "badgeClass": "badge-purple",
-      "title": "Anthropic Jumped 13% Before Joining the Nasdaq-100, Then Fell 4.2% on Day One",
-      "body": "Nasdaq",
-      "source": "Nasdaq",
-      "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQcXFwSlVWNG5ScFVsclAzMGcxZHJpb3pGajk0YTNOTjNUQlZuNjFGbWtXdEx6TkJXYll6N09pMnpGUmtjV3lWd25XTXNmRjNTS3lJUWMxaEJhX2dvWnpTUHh1MHBXb2NQNW9zVFJ3c0JFUzRvc0g4QTRueFNodnptSEl6U2YxYjZYNkVjaEQ3UlRoT1puWlE?oc=5",
-      "publishedAt": "2026-12-31T06:50:00Z",
-      "publishedLabel": "Dec 31 \u00b7 12:50 AM CST"
-    },
-    {
-      "tag": "Chips / AI",
-      "badgeClass": "badge-purple",
-      "title": "Nvidia Stock Is Down About 25% This Year, but Vanguard's Tech ETF Is Up About 15%. Here's My Pick.",
-      "body": "The Globe and Mail",
-      "source": "The Globe and Mail",
-      "url": "https://news.google.com/rss/articles/CBMiigJBVV95cUxPWmJRUEpLc0xvdkwwVXp1bjNGOGZDWmVfVDN1QS1fWkl2aDBmZ054Z2xCaHVMXzlvbzNaa1FGOHhjOEdIM1lUX1VNb0M4WnFjV05qeDhoQjhoZ1Rlcm5PTTdtVVR0LUFyZWQ2aWJUb3l2YVBhaVNFMDV2SGRUYVpibXdTQ085OHh2Y2tfN1hpcXRzLXVWV3otRkZmdjRsWXFxbzBWS01tQkUyVm9PNDhrQm5LN0gyRGZTWmtkNHNrdmpUQnVsdTF5U1BWNGhiYjZQT0tJaktDOGRCcmpfVF9GTWtnZG9uYTVIR3habGxrMk42QTNlZDViOGpMQWU4WWJ3aV8tOEd4dFpWdw?oc=5",
-      "publishedAt": "2026-12-31T06:25:43Z",
-      "publishedLabel": "Dec 31 \u00b7 12:25 AM CST"
-    },
-    {
-      "tag": "Chips / AI",
-      "badgeClass": "badge-purple",
-      "title": "Rackspace Lands AI Deals Worth About $610 Million",
-      "body": "Nasdaq",
-      "source": "Nasdaq",
-      "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQbHZQWGZOLVNoeFlDWm1fR1V2MHFyeEZjZFJKcDNRSDZnOUtnblJRUmFpM0dSZGhHUWh3bkxYbUtfNHc2NEgzc2Z5TGRxOXV0dURCZ1RSRHJ2WVFMblhVdHhMd1p5TVI4TkhFQ0w0X2ZTa2p6VS12eE1nbHF0VEhPT0pyS29wNnM?oc=5",
-      "publishedAt": "2026-12-31T06:25:00Z",
-      "publishedLabel": "Dec 31 \u00b7 12:25 AM CST"
+      "tag": "Earnings",
+      "badgeClass": "badge-green",
+      "title": "Lyft Stock at 8 Times Forward Earnings, With 21% of Shares Shorted: Buy the Dip?",
+      "body": "24/7 Wall St.",
+      "source": "24/7 Wall St.",
+      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPSTdfTFpQcUVrOHJLQk5ZOEVIMjgzaElTRWZ2Qm5DRzJVSUhlT0pNd1JUOVRwYmsyWGpGVnlMTHdnMXphZHY5VEFLLWxpSGpvVUpfMHFfYmV2STc3UlpHWlFxdEMwM1hTS3YybDdPTWVROFF0Wk8yV3lVaVRFSGEwZTFtWml0WVNmVkcwY29VUGM3UXF0VWQ2T0ZQU1FyRjBLbFZKMW5ROGV2aG9wd0hpODBETDFXRjZ1cElPYw?oc=5",
+      "publishedAt": "2026-12-31T15:38:00Z",
+      "publishedLabel": "Dec 31 \u00b7 9:38 AM CST"
     },
     {
       "tag": "Markets",
       "badgeClass": "badge-blue",
-      "title": "Hallador Sells 95% of Merom Capacity Through 2035",
+      "title": "Cattle Traders Look to Close out the Year",
       "body": "Nasdaq",
       "source": "Nasdaq",
-      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNNlp4M1B5NDk4S2l3a0wxS1piVlZIVHRWSkNvQnZadUlQQ19rNnBTVnc3dk1icXpnQ0lBUHo2c0dmWGVqdVJiLXNlRksxdWUwWV9NQ0p5MVRLcWZNdjdWXzhKQk5sY1NGSml4V3BKa0hKOFJSQmNQTkxkempqQ3E0Uno3Zw?oc=5",
-      "publishedAt": "2026-12-31T06:09:00Z",
-      "publishedLabel": "Dec 31 \u00b7 12:09 AM CST"
+      "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE53akFENDlya25vNVV2bnJWWjJITzdOSHNYMkxfT29ZXzFOOWdEeTBER2ZFVEUyNVBycDZBUEM2dkMtalpOUXl5WmNOak0tQ1RfNkdRb3JQcFpCWDlzNkNFc2NYMFJGcG1GMVZCZENkLVBPSnBE?oc=5",
+      "publishedAt": "2026-12-31T15:38:00Z",
+      "publishedLabel": "Dec 31 \u00b7 9:38 AM CST"
     },
     {
-      "tag": "Markets",
-      "badgeClass": "badge-blue",
-      "title": "Booming pharma stocks face a testing year of cheaper GLP-1s, cancer trials, and patent cliffs",
-      "body": "Pharma stocks enter 2027 with lofty valuations and looming patent cliffs, as cheaper obesity drugs and promising new cancer treatments put growth to the test.",
+      "tag": "Chips / AI",
+      "badgeClass": "badge-purple",
+      "title": "U.S. layoffs fell in 2026 to a 57-year low by one measure. There\u2019s good news and bad news.",
+      "body": "The last time jobless claims were this low was in 1969, when the U.S. population was much smaller.",
+      "source": "MarketWatch",
+      "url": "https://www.marketwatch.com/story/u-s-layoffs-fell-in-2026-to-a-57-year-low-by-one-measure-theres-good-news-and-bad-news-d9f50c34?mod=mw_rss_topstories",
+      "publishedAt": "2026-12-31T15:37:00Z",
+      "publishedLabel": "Dec 31 \u00b7 9:37 AM CST"
+    },
+    {
+      "tag": "Fed / Macro",
+      "badgeClass": "badge-red",
+      "title": "Stock Market Oil Prices Treasury Yields | December 31 Barron\u2019s Daily",
+      "body": "Barron's",
+      "source": "Barron's",
+      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPWHpSOGpVeThqSVRMTWpCd29VNHo4Y2pyYkw4MFR6djFCbElaUDdhaFpTclYzLVprX2hYX2RkNmsxWFZKbE9GaUl4SVZlSHlsa2F5NFRIdmxxLTBsQjVzWW1DZVg1M0ZUMS1TMGJNQ1RXd3Z6cWdldkJRQWdNM2ZFTw?oc=5",
+      "publishedAt": "2026-12-31T15:34:00Z",
+      "publishedLabel": "Dec 31 \u00b7 9:34 AM CST"
+    },
+    {
+      "tag": "Chips / AI",
+      "badgeClass": "badge-purple",
+      "title": "Gucci parent CEO\u2019s leaked remarks about \u2018crazy\u2019 consumers show the luxury industry is losing its way",
+      "body": "Comments made by Luca de Meo, CEO of Gucci parent Kering, show the luxury-goods industry doesn\u2019t care so much about its wealthiest customers.",
+      "source": "MarketWatch",
+      "url": "https://www.marketwatch.com/story/kering-ceos-remarks-about-crazy-consumers-show-the-luxury-industry-is-losing-its-way-2a858124?mod=mw_rss_topstories",
+      "publishedAt": "2026-12-31T15:32:00Z",
+      "publishedLabel": "Dec 31 \u00b7 9:32 AM CST"
+    },
+    {
+      "tag": "Chips / AI",
+      "badgeClass": "badge-purple",
+      "title": "Micron Is Staring Down Its Longest Losing Streak of 2026 While Analysts Defend It\u2014I\u2019m Buying",
+      "body": "24/7 Wall St.",
+      "source": "24/7 Wall St.",
+      "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQTHQ3akhoaXUxXzlLdi1FbmpPYWdTdnJ3aUpzZUhJSlNjRWdwNHlxOGRISDRfYmFHWDcyLWdpNU5nV1EtVkVoRC0xWVdPcWd5bkd6MDNZVm12S2RhR3RKYjBYNFRMa2E0NnJURWh2eGpvTklVWGYwdWNqbEJZZkNRWkp4N0RQMnNMVGp2RG8tYzhxSTNyMWpIaGJvX0o2eDNiZUFGbHl0Vlpsb1BNM1lfTGpEZjVUZ2M5QVJQZkFMOFBNUkh5MEpfcV9JTXpnbk9r?oc=5",
+      "publishedAt": "2026-12-31T15:29:00Z",
+      "publishedLabel": "Dec 31 \u00b7 9:29 AM CST"
+    },
+    {
+      "tag": "Chips / AI",
+      "badgeClass": "badge-purple",
+      "title": "2027 housing market forecast: Mortgage rates, home prices and the AI wild card",
+      "body": "Experts forecast trends in the housing market for 2027, including how the artificial intelligence boom could reshape all aspects of residential real estate.",
       "source": "CNBC",
-      "url": "https://www.cnbc.com/2026/12/31/pharma-2027-obesity-drugs-cancer.html",
-      "publishedAt": "2026-12-31T06:00:01Z",
-      "publishedLabel": "Dec 31 \u00b7 12:00 AM CST"
+      "url": "https://www.cnbc.com/2026/12/31/2027-housing-market-forecast-mortgage-rates-home-prices-and-ai.html",
+      "publishedAt": "2026-12-31T15:27:24Z",
+      "publishedLabel": "Dec 31 \u00b7 9:27 AM CST"
+    },
+    {
+      "tag": "Markets",
+      "badgeClass": "badge-blue",
+      "title": "Your boss can put $5,400 toward your student loans in 2027. Here's what to know",
+      "body": "Your boss could put up to $5,400 toward your student loans in 2027. And if you borrowed for your child\u2019s degree, your loan payments could earn a 401(k) match.",
+      "source": "CNBC",
+      "url": "https://www.cnbc.com/2026/12/31/employer-student-loan-repayment-benefits-2027.html",
+      "publishedAt": "2026-12-31T15:23:57Z",
+      "publishedLabel": "Dec 31 \u00b7 9:23 AM CST"
     }
   ],
   "playbook": {
@@ -14671,32 +14671,45 @@
     ]
   },
   "hourlyAnalysis": {
-    "updatedAtUtc": "2026-12-31T07:30:28Z",
+    "updatedAtUtc": "2026-12-31T15:50:30Z",
     "sentiment": "Mixed / Two-Way",
     "sentimentClass": "badge-amber",
-    "sessionStatus": "After-Hours / Global Trade",
-    "headline": "Hourly Brief (1:30 AM CST): History Suggests the S&P 500 Could Rise 17% in 2027. Here's What Investors Should Know.",
-    "summary": "As of Dec 31, 2026 \u00b7 1:30 AM CST, after-hours / global trade shows a mixed / two-way tone across 8 tracked headlines from CNBC, CNBC Markets, MarketWatch, Google News \u00b7 Markets. On the 14-ticker watchlist, technical breadth sits at 5 Bullish / 3 Neutral / 6 Bearish (SPY $738.58, QQQ $678.67, GLD $329.02). Lead driver this hour: History Suggests the S&P 500 Could Rise 17% in 2027. Here's What Investors Should Know..",
+    "sessionStatus": "U.S. Regular Session",
+    "headline": "Hourly Brief (9:50 AM CST): Lyft Stock at 8 Times Forward Earnings, With 21% of Shares Shorted: Buy the Dip?",
+    "summary": "As of Dec 31, 2026 \u00b7 9:50 AM CST, u.s. regular session shows a mixed / two-way tone across 8 tracked headlines from CNBC, CNBC Markets, MarketWatch, Google News \u00b7 Markets. On the 14-ticker watchlist, technical breadth sits at 5 Bullish / 3 Neutral / 6 Bearish (SPY $738.58, QQQ $678.67, GLD $329.02). Lead driver this hour: Lyft Stock at 8 Times Forward Earnings, With 21% of Shares Shorted: Buy the Dip?.",
     "takeaways": [
-      "Top story (The Globe and Mail): History Suggests the S&P 500 Could Rise 17% in 2027. Here's What Investors Should Know.",
+      "Top story (24/7 Wall St.): Lyft Stock at 8 Times Forward Earnings, With 21% of Shares Shorted: Buy the Dip?",
       "Watchlist technical split: 5 Bullish, 3 Neutral/\u00b13x, 6 Bearish.",
-      "Index reference (Thu, Dec 24, 2026 close (Weekend \u00b7 Markets Closed Dec 26)): S&P 500 7,430.93 (+0.71% / +52.49) \u00b7 Nasdaq 25,187.15 (+0.63%) \u00b7 VIX 14.82 (\u22125.48%).",
-      "Most-mentioned watchlist tickers in this hour's news: NVDA."
+      "Index reference (Thu, Dec 24, 2026 close (Weekend \u00b7 Markets Closed Dec 26)): S&P 500 7,430.93 (+0.71% / +52.49) \u00b7 Nasdaq 25,187.15 (+0.63%) \u00b7 VIX 14.82 (\u22125.48%)."
     ],
     "themes": [
       {
+        "name": "Earnings",
+        "bias": "1 headline",
+        "badgeClass": "badge-green",
+        "detail": "Lyft Stock at 8 Times Forward Earnings, With 21% of Shares Shorted: Buy the Dip? \u2014 24/7 Wall St.",
+        "tickers": "SPY, QQQ"
+      },
+      {
         "name": "Markets",
-        "bias": "4 headlines",
-        "badgeClass": "badge-purple",
-        "detail": "History Suggests the S&P 500 Could Rise 17% in 2027. Here's What Investors Should Know. \u2014 The Globe and Mail",
-        "tickers": "NVDA"
+        "bias": "2 headlines",
+        "badgeClass": "badge-blue",
+        "detail": "Cattle Traders Look to Close out the Year \u2014 Nasdaq",
+        "tickers": "SPY, QQQ"
       },
       {
         "name": "Chips / AI",
         "bias": "4 headlines",
         "badgeClass": "badge-purple",
-        "detail": "NVDA Dec 2026 118.000 call (NVDA261231C00118000) Stock Price, News, Quote & History \u2014 Yahoo! Finance Canada",
-        "tickers": "NVDA"
+        "detail": "U.S. layoffs fell in 2026 to a 57-year low by one measure. There\u2019s good news and bad news. \u2014 The last time jobless claims were this low was in 1969, when the U.S. population was much smaller.",
+        "tickers": "SPY, QQQ"
+      },
+      {
+        "name": "Fed / Macro",
+        "bias": "1 headline",
+        "badgeClass": "badge-red",
+        "detail": "Stock Market Oil Prices Treasury Yields | December 31 Barron\u2019s Daily \u2014 Barron's",
+        "tickers": "SPY, QQQ"
       }
     ],
     "watchNext": [
