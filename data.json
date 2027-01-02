@@ -8,10 +8,10 @@
     "dteWindow": "Mar 02 \u2013 Apr 01, 2027",
     "sourceNote": "Automated refresh (14/14 tickers fetched on Jan 01, 2027 at 2:58 PM CST). Daily OHLCV bars power 20/50/200-day SMAs, RSI(14), MACD, and pivot S/R levels. Live option quotes, Greeks, and IV Rank require a dedicated options feed and are explicitly marked Unavailable.",
     "updatedAtUtc": "2027-01-01T20:58:56Z",
-    "briefingUpdated": "Jan 01, 2027 \u00b7 6:20 PM CST",
-    "newsUpdatedAtUtc": "2027-01-02T00:20:35Z",
+    "briefingUpdated": "Jan 02, 2027 \u00b7 1:19 AM CST",
+    "newsUpdatedAtUtc": "2027-01-02T07:19:05Z",
     "newsSources": "CNBC, CNBC Markets, MarketWatch, Google News \u00b7 Markets, Google News \u00b7 Watchlist",
-    "analysisUpdatedAtUtc": "2027-01-02T00:20:35Z"
+    "analysisUpdatedAtUtc": "2027-01-02T07:19:05Z"
   },
   "macro": [
     {
@@ -14329,82 +14329,82 @@
     {
       "tag": "Macro / Geo",
       "badgeClass": "badge-amber",
-      "title": "Trump says the U.S. has launched airstrikes against Iran",
-      "body": "Latest coverage via CNBC.",
+      "title": "Trump says the U.S. has launched new airstrikes against Iran, as Tehran retaliates",
+      "body": "President Donald Trump warned Tehran the U.S. would obliterate its infrastructure if the regime retaliates by targeting regional energy assets.",
       "source": "CNBC",
       "url": "https://www.cnbc.com/2027/01/01/us-launches-airstrikes-against-iran.html",
-      "publishedAt": "2027-01-02T00:07:36Z",
-      "publishedLabel": "Jan 01 \u00b7 6:07 PM CST"
-    },
-    {
-      "tag": "Macro / Geo",
-      "badgeClass": "badge-amber",
-      "title": "Dow Jones Futures: U.S., Israel Launch New Iran Attacks To Start 2027; Meta, SpaceX, Amazon, Tesla Near Buy Points",
-      "body": "Investor's Business Daily",
-      "source": "Investor's Business Daily",
-      "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxOeUpqaXBYeDRtSTdqNDBCVFhXU1luSllBVUZzZk9jcFR3dVlYSU1GVHZ0b1lGNHRMX0JRSnNFZ3ZKS2x2LUxKMTBSRmtNNHFsTmhuR2JFSUZtZXRfQm9WSGlPLUFCT0ZpdnRaQkVoQ2R4NFk5QnZIMGgtQkF5Rzg4RmNNVjFyRzlDVmFCd1JtTEtibmRZZnlhcjBlcVRUV2VhRmpDekg0Y2R6V2IycGVkVGdNSk9hb0NIbzR1U1c0d3o5VGJNSVg1NUhLcVdleTRqdzZqMXlHcVVQYkxlZG1ScQ?oc=5",
-      "publishedAt": "2027-01-01T23:50:00Z",
-      "publishedLabel": "Jan 01 \u00b7 5:50 PM CST"
+      "publishedAt": "2027-01-02T07:11:40Z",
+      "publishedLabel": "Jan 02 \u00b7 1:11 AM CST"
     },
     {
       "tag": "Markets",
       "badgeClass": "badge-blue",
-      "title": "Is Costco a Buy Below $1,100?",
-      "body": "Nasdaq",
-      "source": "Nasdaq",
-      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE13Qnk2bmRFSHpuemZzMVJhSHVwTzY1b0lMNnNLaWNMWHROQkNvTWo0LUh1YVBGNDZFXy1KVnJvSkIwOGRrUVFZZW5KTmEyM3NCTGlLRWVfTjRhNDVvX21mc2dYZw?oc=5",
-      "publishedAt": "2027-01-01T23:40:00Z",
-      "publishedLabel": "Jan 01 \u00b7 5:40 PM CST"
-    },
-    {
-      "tag": "Markets",
-      "badgeClass": "badge-blue",
-      "title": "Radiant Logistics' Adjusted EBITDA Jumps 79%",
-      "body": "Nasdaq",
-      "source": "Nasdaq",
-      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBMMlJYX2s4cjhZRnE0X3dCc21LZ1FLaExuR1pKbXlRSFFCcGhUMV9na0huY3IxYzlQc2I0YTdLbVdjcEpwS2tQM0R3ZzhyeEVRVjRFTXR3QXpJWFZ6MUxSN3Nxd25JZDRqbTdOM1UzV1BVRmcxNkU1WkpBZ3VlbGc?oc=5",
-      "publishedAt": "2027-01-01T23:26:00Z",
-      "publishedLabel": "Jan 01 \u00b7 5:26 PM CST"
-    },
-    {
-      "tag": "Markets",
-      "badgeClass": "badge-blue",
-      "title": "3 Key Takeaways Investors Should Know About Nexstar Stock",
-      "body": "Nasdaq",
-      "source": "Nasdaq",
-      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQVmtfdk9ndFB6OTVJQ2pRS3ZYQkxUM2Vtb0VyYUtmQnRFNEJmV1JZcW5jX3dheFl4TG9rZXZLc2JUNU5FdGo1SC1yc2V0QnlxOU02QjROSXk4b1B0YVg5c01FcnNmc3RZbnVqSmJaWF9JVlQtZnNfMDlGWHlYbkRmTDQ2UUk3Y2lKZ2lNZ0luTk5ROTA?oc=5",
-      "publishedAt": "2027-01-01T23:24:00Z",
-      "publishedLabel": "Jan 01 \u00b7 5:24 PM CST"
-    },
-    {
-      "tag": "Markets",
-      "badgeClass": "badge-blue",
-      "title": "Babcock & Wilcox's Backlog Soars 571% to $2.5B",
-      "body": "Nasdaq",
-      "source": "Nasdaq",
-      "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTFBoQXBXOVZIN3FJSzJtN2U1MkZ2VzcwdmRqWHpSSVBISjlSZlV3OGVYUVRJN01HdUJ0dXZlUDI0NE9lX0dKeWN1SUppQ2tlRWRYSHFFRWtXN2JBZy1OZldEWEFrTDQ2TWhuSE1tVmNGcEd4dTRnT2E0Vg?oc=5",
-      "publishedAt": "2027-01-01T23:08:00Z",
-      "publishedLabel": "Jan 01 \u00b7 5:08 PM CST"
-    },
-    {
-      "tag": "Markets",
-      "badgeClass": "badge-purple",
-      "title": "S&P 500 Analysis: Is Caution Returning to Markets?",
-      "body": "Forex.com",
-      "source": "Forex.com",
-      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNVXZCa1Z0eVBBd1FKOHpROEdUVlZhRmRWX08xZjNlZ3A2X2RjVVlZUFA0RjQxYW1LelktLVpKRWw2ZjNkMlJvWmR6eWMzaDZIRVdJVDkwOUJZQ1Q1cG1xYUs3OUpiVUZVY3VTNlVDcG81RDZ4Q3dHNTBWUjZVRzJrUEcybERJYXoyUDdwWE15M3RRZHdaT3BRSTJTQ2h5dw?oc=5",
-      "publishedAt": "2027-01-01T22:58:12Z",
-      "publishedLabel": "Jan 01 \u00b7 4:58 PM CST"
-    },
-    {
-      "tag": "Markets",
-      "badgeClass": "badge-blue",
-      "title": "Kaplan Fox Alerts Investors of Freedom Holding Corp. (NASDAQ: FRHC) to an Ongoing Investigation of Possible Securities Law Violations",
+      "title": "Financial Contrast: Donegal Group (NASDAQ:DGICA) vs. Skyward Specialty Insurance Group (NASDAQ:SKWD)",
       "body": "InsuranceNewsNet",
       "source": "InsuranceNewsNet",
-      "url": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxNSGJjVDFsN3hXUXdXY1ZtLTJ1ekJkbkZTc0tYOW45V0JmV1k2V2wyQmU0b3JUZjlEYThjcHdFakRWTmtwWmNoanh0U3dETVB0VllYWUp3aFMyTkRRZmwtMTQ1eEdFNFpXM1V2WEhvaXR5ZUxac2VuZUN0Wmd2QU8xVEhiUzV2Snl5VExQUE1GSEFDa3FmcFdjU05vNF9iT05FVTFoRjZVbWQwdDNkUXdZTEZTNmZRYlBEY0hkN0Jxb05TREpjQlFqRHJiMVdLRWJpdXNjcDQ4cHYxdEdzQmZCYlJOcnd1VXZtMW5BXzBtc2JUcms4WGZLaF9NOA?oc=5",
-      "publishedAt": "2027-01-01T22:44:53Z",
-      "publishedLabel": "Jan 01 \u00b7 4:44 PM CST"
+      "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOZGVOVnJsRkFyMVgwc2pJTko2R2xvQi0tcHJtcE8yZWd2d1p6V3dvUi1SWVdKcFdUbVJ5cTJ4dFl1U3NicmVOaE5rODRmcHdoV2ZHOUgySms5MW92MWdIbU5DQ2dVRGs0dnJjUEFPa1VqTmU4VS1kc3hyN3FpU3NveDlYTmktQkRWRmU2TjhBa0dETUcxNHhCYlBHb2FYeFFnalVicjhmU3ZxNGJqZ1BoNFNhTFVJOVJqMWloRXhEMWpFZnZ6T3F2SlRR?oc=5",
+      "publishedAt": "2027-01-02T06:44:53Z",
+      "publishedLabel": "Jan 02 \u00b7 12:44 AM CST"
+    },
+    {
+      "tag": "Watchlist",
+      "badgeClass": "badge-blue",
+      "title": "Microsoft: Damned If It Spends, Damned If It Doesn't",
+      "body": "Seeking Alpha",
+      "source": "Seeking Alpha",
+      "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQQlBxUHVTOHdyZ2dvSWFiZ21oYXZLRlBIVkNtVFgxYjNabEJfWjREWGtTVGlESVhaZE1ZN3ZTQVJLT2gzLWRuRHV3MUZPWUpWTTMzYlE3QmxOekZDRkdIYUhXVWVBbVptUnl4ZmRwQ3BlUEZ4c3FRbWxITjZFbzU1ZElSeHJROGFjaEVKb0pFdUVpb0hiRWFV?oc=5",
+      "publishedAt": "2027-01-02T06:23:00Z",
+      "publishedLabel": "Jan 02 \u00b7 12:23 AM CST"
+    },
+    {
+      "tag": "Markets",
+      "badgeClass": "badge-blue",
+      "title": "3 Key Takeaways Investors Should Know About Arrow Electronics Stock",
+      "body": "Nasdaq",
+      "source": "Nasdaq",
+      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPMk1MYS0zcEEyZG9UdnRjcHFWZlQzOElrd1NZRnlRcHZfMmREbGxxUHdERWRuQVVHc25PTTE0THpYcWVDYVQ3azhtRXM0cUsxbE5NUHV6MkI2MEdKZEstclQ3aVd1bjNUVjR1OVN2OUUzNlhFV1dzU2hBZEM4czJZYmtlNUFfWlFVWllLdnpUWkFXUmJkU3c0WTdHY3FaSUtp?oc=5",
+      "publishedAt": "2027-01-02T06:05:00Z",
+      "publishedLabel": "Jan 02 \u00b7 12:05 AM CST"
+    },
+    {
+      "tag": "Fed / Macro",
+      "badgeClass": "badge-red",
+      "title": "Dow Jones, S&P500 and Nasdaq 100: 2027 Forecast Favors Gains Despite Fed Hikes",
+      "body": "FXEmpire",
+      "source": "FXEmpire",
+      "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPbGpNSy1PVHZXWFZnbHJsN1Q4SkYtSlpnMUwtOExSSlFwZFJta3VqM1BrTGVvMmlEM09tcW1DbS10R0hITmRVYjh1ZjhQSFRxeWRGS1VSUkhNSGt6Sm43QUk1dHpvQWtLWlB0eUU0THFGOFZHQWR5cFctOHRHVEZNNFA5ZVl0dk94c3ExaFZjbVF6blk0c0ZtM2MwTGFFYW9kYzNUMDVzVnlhQy1TbXZXa2htMjVMNGJ5QUVYY2dGbFFYU083?oc=5",
+      "publishedAt": "2027-01-02T06:02:22Z",
+      "publishedLabel": "Jan 02 \u00b7 12:02 AM CST"
+    },
+    {
+      "tag": "Chips / AI",
+      "badgeClass": "badge-purple",
+      "title": "Broadcom Stock: AI Revenue Momentum To Drive Stock Higher (NASDAQ:AVGO)",
+      "body": "Seeking Alpha",
+      "source": "Seeking Alpha",
+      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNMTRHbXowdXdPcWVMTjNfdmZ4ZTJGWEVYMXN4WDJRaGtPRGcyQWNkZHlyUVFGcnQybUIyLW1fWTBKbGtZdVI5R0lhOHo1eTJYZGhWSHppcnlrRHIzZ3FEeV9ZdHkyam9nZHd0QTdkT1lUcFVfY2pDNzZObG9GcENDSUtXQ25EeHRYcEZ1bHlJUlZCc0tYU0Rwa2dsMzNyQQ?oc=5",
+      "publishedAt": "2027-01-02T05:54:06Z",
+      "publishedLabel": "Jan 01 \u00b7 11:54 PM CST"
+    },
+    {
+      "tag": "Watchlist",
+      "badgeClass": "badge-blue",
+      "title": "Dan Ives Says Microsoft Is The \u2018Most Underrated\u2019 Big Tech Stock, Sees Shares Soaring Over 53% To $700",
+      "body": "Stocktwits",
+      "source": "Stocktwits",
+      "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNTGVhdXU1RlZNT3RWWm56S2dKOHF0YmhES0Jpd2FHNHh0a0hieG9ZUlBkdk8yYmhZaE5WS1UwbjlDNnREdmlkMWdFUTNiOTkzQTh4cDBtdjlZRG9XTjJhbmF0LUR0RC0weGxBb0Y3X3NPQUNxTkdoX0k5cmNyRHdYcjB5RzJaeFlodGhaU2k0dmQ4Z1daOUczWVRIMGlyZVk1cjM4R0IwMC1NX1JQQS1LcmVnWENiYkRFOUxQWW1ZMGxkZ0FaeF9PbGp4WVM?oc=5",
+      "publishedAt": "2027-01-02T05:44:19Z",
+      "publishedLabel": "Jan 01 \u00b7 11:44 PM CST"
+    },
+    {
+      "tag": "Markets",
+      "badgeClass": "badge-blue",
+      "title": "3 Things to Know About Ur-Energy's Q3",
+      "body": "Nasdaq",
+      "source": "Nasdaq",
+      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBaTlBkRm5TaXdkUUFyTTh5UHlZNm9mUzNaUWhyb0pyc2pqVnJ6R0xqRDl6VkJnclBXVXowYW1GSzdEb1VTMEg5R0Q3a2Y2Umc1Z0thODc4QXU0ejZsYnBFUExYRTdSVVo2b2FBckNDWFh2RFU?oc=5",
+      "publishedAt": "2027-01-02T05:06:00Z",
+      "publishedLabel": "Jan 01 \u00b7 11:06 PM CST"
     }
   ],
   "playbook": {
@@ -14671,31 +14671,53 @@
     ]
   },
   "hourlyAnalysis": {
-    "updatedAtUtc": "2027-01-02T00:20:35Z",
+    "updatedAtUtc": "2027-01-02T07:19:05Z",
     "sentiment": "Cautious / Defensive",
     "sentimentClass": "badge-red",
     "sessionStatus": "Weekend \u00b7 Markets Closed",
-    "headline": "Hourly Brief (6:20 PM CST): Trump says the U.S. has launched airstrikes against Iran",
-    "summary": "As of Jan 01, 2027 \u00b7 6:20 PM CST, weekend \u00b7 markets closed shows a cautious / defensive tone across 8 tracked headlines from CNBC, CNBC Markets, MarketWatch, Google News \u00b7 Markets. On the 14-ticker watchlist, technical breadth sits at 3 Bullish / 3 Neutral / 8 Bearish (SPY $723.41, QQQ $662.52, GLD $326.88). Lead driver this hour: Trump says the U.S. has launched airstrikes against Iran.",
+    "headline": "Hourly Brief (1:19 AM CST): Trump says the U.S. has launched new airstrikes against Iran, as Tehran retaliates",
+    "summary": "As of Jan 02, 2027 \u00b7 1:19 AM CST, weekend \u00b7 markets closed shows a cautious / defensive tone across 8 tracked headlines from CNBC, CNBC Markets, MarketWatch, Google News \u00b7 Markets. On the 14-ticker watchlist, technical breadth sits at 3 Bullish / 3 Neutral / 8 Bearish (SPY $723.41, QQQ $662.52, GLD $326.88). Lead driver this hour: Trump says the U.S. has launched new airstrikes against Iran, as Tehran retaliates.",
     "takeaways": [
-      "Top story (CNBC): Trump says the U.S. has launched airstrikes against Iran",
+      "Top story (CNBC): Trump says the U.S. has launched new airstrikes against Iran, as Tehran retaliates",
       "Watchlist technical split: 3 Bullish, 3 Neutral/\u00b13x, 8 Bearish.",
-      "Index reference (Thu, Dec 24, 2026 close (Weekend \u00b7 Markets Closed Dec 26)): S&P 500 7,430.93 (+0.71% / +52.49) \u00b7 Nasdaq 25,187.15 (+0.63%) \u00b7 VIX 14.82 (\u22125.48%)."
+      "Index reference (Thu, Dec 24, 2026 close (Weekend \u00b7 Markets Closed Dec 26)): S&P 500 7,430.93 (+0.71% / +52.49) \u00b7 Nasdaq 25,187.15 (+0.63%) \u00b7 VIX 14.82 (\u22125.48%).",
+      "Most-mentioned watchlist tickers in this hour's news: AVGO."
     ],
     "themes": [
       {
         "name": "Macro / Geo",
-        "bias": "2 headlines",
+        "bias": "1 headline",
         "badgeClass": "badge-amber",
-        "detail": "Trump says the U.S. has launched airstrikes against Iran \u2014 Latest coverage via CNBC.",
-        "tickers": "SPY, QQQ"
+        "detail": "Trump says the U.S. has launched new airstrikes against Iran, as Tehran retaliates \u2014 President Donald Trump warned Tehran the U.S. would obliterate its infrastructure if the regime retaliates by targeting regional energy assets.",
+        "tickers": "AVGO"
       },
       {
         "name": "Markets",
-        "bias": "6 headlines",
+        "bias": "3 headlines",
         "badgeClass": "badge-blue",
-        "detail": "Is Costco a Buy Below $1,100? \u2014 Nasdaq",
-        "tickers": "SPY, QQQ"
+        "detail": "Financial Contrast: Donegal Group (NASDAQ:DGICA) vs. Skyward Specialty Insurance Group (NASDAQ:SKWD) \u2014 InsuranceNewsNet",
+        "tickers": "AVGO"
+      },
+      {
+        "name": "Watchlist",
+        "bias": "2 headlines",
+        "badgeClass": "badge-blue",
+        "detail": "Microsoft: Damned If It Spends, Damned If It Doesn't \u2014 Seeking Alpha",
+        "tickers": "AVGO"
+      },
+      {
+        "name": "Fed / Macro",
+        "bias": "1 headline",
+        "badgeClass": "badge-red",
+        "detail": "Dow Jones, S&P500 and Nasdaq 100: 2027 Forecast Favors Gains Despite Fed Hikes \u2014 FXEmpire",
+        "tickers": "AVGO"
+      },
+      {
+        "name": "Chips / AI",
+        "bias": "1 headline",
+        "badgeClass": "badge-purple",
+        "detail": "Broadcom Stock: AI Revenue Momentum To Drive Stock Higher (NASDAQ:AVGO) \u2014 Seeking Alpha",
+        "tickers": "AVGO"
       }
     ],
     "watchNext": [
