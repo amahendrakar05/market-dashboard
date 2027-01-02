@@ -8,10 +8,10 @@
     "dteWindow": "Mar 02 \u2013 Apr 01, 2027",
     "sourceNote": "Automated refresh (14/14 tickers fetched on Jan 01, 2027 at 2:58 PM CST). Daily OHLCV bars power 20/50/200-day SMAs, RSI(14), MACD, and pivot S/R levels. Live option quotes, Greeks, and IV Rank require a dedicated options feed and are explicitly marked Unavailable.",
     "updatedAtUtc": "2027-01-01T20:58:56Z",
-    "briefingUpdated": "Jan 02, 2027 \u00b7 1:19 AM CST",
-    "newsUpdatedAtUtc": "2027-01-02T07:19:05Z",
+    "briefingUpdated": "Jan 02, 2027 \u00b7 8:54 AM CST",
+    "newsUpdatedAtUtc": "2027-01-02T14:54:19Z",
     "newsSources": "CNBC, CNBC Markets, MarketWatch, Google News \u00b7 Markets, Google News \u00b7 Watchlist",
-    "analysisUpdatedAtUtc": "2027-01-02T07:19:05Z"
+    "analysisUpdatedAtUtc": "2027-01-02T14:54:19Z"
   },
   "macro": [
     {
@@ -14327,84 +14327,84 @@
   },
   "news": [
     {
+      "tag": "Chips / AI",
+      "badgeClass": "badge-purple",
+      "title": "Micron (MU) Stock Fell 9 Days in a Row, a First Since 2015",
+      "body": "FourWeekMBA",
+      "source": "FourWeekMBA",
+      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxObkdRY0EyREVUNDFCLU9kRmM5STJNY0tpeUdhaGxnQ0lOSFA0eC1FMmhsV0RtNnhpekdIMEtBd21SM2t0Z2FfOWFKa3pGc2Qtc3RlaTRVY3gwWmZMRlYtSFNqY244SlhwOXc4NVJfaUthcGxaMGhfcDZNOHpmYVJHSmVHeC0?oc=5",
+      "publishedAt": "2027-01-02T14:46:37Z",
+      "publishedLabel": "Jan 02 \u00b7 8:46 AM CST"
+    },
+    {
       "tag": "Macro / Geo",
       "badgeClass": "badge-amber",
-      "title": "Trump says the U.S. has launched new airstrikes against Iran, as Tehran retaliates",
-      "body": "President Donald Trump warned Tehran the U.S. would obliterate its infrastructure if the regime retaliates by targeting regional energy assets.",
+      "title": "Tesla reports deliveries of 511,000 for fourth quarter and 1.84 million for 2026",
+      "body": "Tesla's stock is coming off its first annual drop since 2022 as EV competition continues to intensify, particularly in China.",
       "source": "CNBC",
-      "url": "https://www.cnbc.com/2027/01/01/us-launches-airstrikes-against-iran.html",
-      "publishedAt": "2027-01-02T07:11:40Z",
-      "publishedLabel": "Jan 02 \u00b7 1:11 AM CST"
+      "url": "https://www.cnbc.com/2027/01/02/tesla-tsla-q4-2026-vehicle-deliveries.html",
+      "publishedAt": "2027-01-02T14:44:45Z",
+      "publishedLabel": "Jan 02 \u00b7 8:44 AM CST"
     },
     {
       "tag": "Markets",
-      "badgeClass": "badge-blue",
-      "title": "Financial Contrast: Donegal Group (NASDAQ:DGICA) vs. Skyward Specialty Insurance Group (NASDAQ:SKWD)",
-      "body": "InsuranceNewsNet",
-      "source": "InsuranceNewsNet",
-      "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOZGVOVnJsRkFyMVgwc2pJTko2R2xvQi0tcHJtcE8yZWd2d1p6V3dvUi1SWVdKcFdUbVJ5cTJ4dFl1U3NicmVOaE5rODRmcHdoV2ZHOUgySms5MW92MWdIbU5DQ2dVRGs0dnJjUEFPa1VqTmU4VS1kc3hyN3FpU3NveDlYTmktQkRWRmU2TjhBa0dETUcxNHhCYlBHb2FYeFFnalVicjhmU3ZxNGJqZ1BoNFNhTFVJOVJqMWloRXhEMWpFZnZ6T3F2SlRR?oc=5",
-      "publishedAt": "2027-01-02T06:44:53Z",
-      "publishedLabel": "Jan 02 \u00b7 12:44 AM CST"
-    },
-    {
-      "tag": "Watchlist",
-      "badgeClass": "badge-blue",
-      "title": "Microsoft: Damned If It Spends, Damned If It Doesn't",
+      "badgeClass": "badge-purple",
+      "title": "Happy New Year? It Depends. Here Are 3 Expected Scenarios For The S&P 500, And One I Favor",
       "body": "Seeking Alpha",
       "source": "Seeking Alpha",
-      "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQQlBxUHVTOHdyZ2dvSWFiZ21oYXZLRlBIVkNtVFgxYjNabEJfWjREWGtTVGlESVhaZE1ZN3ZTQVJLT2gzLWRuRHV3MUZPWUpWTTMzYlE3QmxOekZDRkdIYUhXVWVBbVptUnl4ZmRwQ3BlUEZ4c3FRbWxITjZFbzU1ZElSeHJROGFjaEVKb0pFdUVpb0hiRWFV?oc=5",
-      "publishedAt": "2027-01-02T06:23:00Z",
-      "publishedLabel": "Jan 02 \u00b7 12:23 AM CST"
-    },
-    {
-      "tag": "Markets",
-      "badgeClass": "badge-blue",
-      "title": "3 Key Takeaways Investors Should Know About Arrow Electronics Stock",
-      "body": "Nasdaq",
-      "source": "Nasdaq",
-      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPMk1MYS0zcEEyZG9UdnRjcHFWZlQzOElrd1NZRnlRcHZfMmREbGxxUHdERWRuQVVHc25PTTE0THpYcWVDYVQ3azhtRXM0cUsxbE5NUHV6MkI2MEdKZEstclQ3aVd1bjNUVjR1OVN2OUUzNlhFV1dzU2hBZEM4czJZYmtlNUFfWlFVWllLdnpUWkFXUmJkU3c0WTdHY3FaSUtp?oc=5",
-      "publishedAt": "2027-01-02T06:05:00Z",
-      "publishedLabel": "Jan 02 \u00b7 12:05 AM CST"
-    },
-    {
-      "tag": "Fed / Macro",
-      "badgeClass": "badge-red",
-      "title": "Dow Jones, S&P500 and Nasdaq 100: 2027 Forecast Favors Gains Despite Fed Hikes",
-      "body": "FXEmpire",
-      "source": "FXEmpire",
-      "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPbGpNSy1PVHZXWFZnbHJsN1Q4SkYtSlpnMUwtOExSSlFwZFJta3VqM1BrTGVvMmlEM09tcW1DbS10R0hITmRVYjh1ZjhQSFRxeWRGS1VSUkhNSGt6Sm43QUk1dHpvQWtLWlB0eUU0THFGOFZHQWR5cFctOHRHVEZNNFA5ZVl0dk94c3ExaFZjbVF6blk0c0ZtM2MwTGFFYW9kYzNUMDVzVnlhQy1TbXZXa2htMjVMNGJ5QUVYY2dGbFFYU083?oc=5",
-      "publishedAt": "2027-01-02T06:02:22Z",
-      "publishedLabel": "Jan 02 \u00b7 12:02 AM CST"
+      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOYUM2OU55XzA5djk0T01XV1NsSVF3OE1sb0NYZGs5UTlZVnI4UUxka0FlbnJaOXdjWXVib0NTc1I1WjlQZ21mZWZ6VjZONzF6TUhzWVdhbmNsVGtnaERWeXo4ZlJldVUtdlBQMXhRYktzZ3lqa29KZHNYUHVpTDFHNy05VEJoX2NuRmhnNzFRT09rRmJZaFhDT0s3YzVMR3dvbVQyZHI4ZnpjZw?oc=5",
+      "publishedAt": "2027-01-02T14:38:04Z",
+      "publishedLabel": "Jan 02 \u00b7 8:38 AM CST"
     },
     {
       "tag": "Chips / AI",
       "badgeClass": "badge-purple",
-      "title": "Broadcom Stock: AI Revenue Momentum To Drive Stock Higher (NASDAQ:AVGO)",
-      "body": "Seeking Alpha",
-      "source": "Seeking Alpha",
-      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNMTRHbXowdXdPcWVMTjNfdmZ4ZTJGWEVYMXN4WDJRaGtPRGcyQWNkZHlyUVFGcnQybUIyLW1fWTBKbGtZdVI5R0lhOHo1eTJYZGhWSHppcnlrRHIzZ3FEeV9ZdHkyam9nZHd0QTdkT1lUcFVfY2pDNzZObG9GcENDSUtXQ25EeHRYcEZ1bHlJUlZCc0tYU0Rwa2dsMzNyQQ?oc=5",
-      "publishedAt": "2027-01-02T05:54:06Z",
-      "publishedLabel": "Jan 01 \u00b7 11:54 PM CST"
+      "title": "The Pentagon\u2019s $2.84 Billion SpaceX AI Deal Is Listed as \u201cExperimental Purchases\u201d",
+      "body": "24/7 Wall St.",
+      "source": "24/7 Wall St.",
+      "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNb0pxdjU5aXBTZUVpSUFKcVBmTlFvYmNyanF2T204MXN3ZWx3M0dpZWllYm01NUUzZTJmNlpCYlJCQ25NaUZWTTZ1YnJ4c05oQUJENnRpNFBaRXp0SmF1MHkwWHFmZnZYU0lPS1ZXbjFEUDlKWkFnbGllcW1tNkNSak9BVjNZaEljNm4wV2tJVm1HRGRyaHRPdXBRX256a0xYa3Z2Q0JpOTVpS2M4MkNFZVVlbDk4NEZpbnE4dFJn?oc=5",
+      "publishedAt": "2027-01-02T14:37:00Z",
+      "publishedLabel": "Jan 02 \u00b7 8:37 AM CST"
+    },
+    {
+      "tag": "Markets",
+      "badgeClass": "badge-purple",
+      "title": "If You'd Invested $5,000 in the Vanguard S&P 500 ETF (VOO) 15 Years Ago, Here's What You'd Have Today",
+      "body": "The Motley Fool",
+      "source": "The Motley Fool",
+      "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxObTZQVnltZENVUVYwNWY3c0VVWXhQZ0xKWmRmbkUzdnJkTWQyRGJVR0xua2xxV0FMalB2eDBNMVZ5bUo4V19TMUdsekJiQ1l5Y09sNGxPbDJ3eFV3bjh5ekswcGVVVk5OVF9RTUlwY2VjUGhrMVdxZHB3c05FR29GZ0lNLURIZllWcHVreUdSdlhwUV83YVc5UUNUNDRUUnM1V2dUd0FKQ09Ib2FQOWxyRV9DZmFLYVlJZDV4aG9qYjdEUGpFRnNnczZkSDhtMG1RQ182X2hYVVRKc0w3Sm80SA?oc=5",
+      "publishedAt": "2027-01-02T14:33:02Z",
+      "publishedLabel": "Jan 02 \u00b7 8:33 AM CST"
+    },
+    {
+      "tag": "Chips / AI",
+      "badgeClass": "badge-purple",
+      "title": "Social Security\u2019s future, Dolly Parton\u2019s estate and college kids moving into retirement communities: These were the most popular retirement stories of 2026",
+      "body": "Readers wanted to know about filing taxes and the issues bubbling with Medicare Advantage and Social Security",
+      "source": "MarketWatch",
+      "url": "https://www.marketwatch.com/story/social-securitys-future-dolly-partons-estate-and-college-kids-moving-into-retirement-communities-here-are-the-most-popular-retirement-stories-of-2026-f25492fd?mod=mw_rss_topstories",
+      "publishedAt": "2027-01-02T14:32:00Z",
+      "publishedLabel": "Jan 02 \u00b7 8:32 AM CST"
     },
     {
       "tag": "Watchlist",
       "badgeClass": "badge-blue",
-      "title": "Dan Ives Says Microsoft Is The \u2018Most Underrated\u2019 Big Tech Stock, Sees Shares Soaring Over 53% To $700",
-      "body": "Stocktwits",
-      "source": "Stocktwits",
-      "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNTGVhdXU1RlZNT3RWWm56S2dKOHF0YmhES0Jpd2FHNHh0a0hieG9ZUlBkdk8yYmhZaE5WS1UwbjlDNnREdmlkMWdFUTNiOTkzQTh4cDBtdjlZRG9XTjJhbmF0LUR0RC0weGxBb0Y3X3NPQUNxTkdoX0k5cmNyRHdYcjB5RzJaeFlodGhaU2k0dmQ4Z1daOUczWVRIMGlyZVk1cjM4R0IwMC1NX1JQQS1LcmVnWENiYkRFOUxQWW1ZMGxkZ0FaeF9PbGp4WVM?oc=5",
-      "publishedAt": "2027-01-02T05:44:19Z",
-      "publishedLabel": "Jan 01 \u00b7 11:44 PM CST"
+      "title": "Tesla Stock (TSLA) Before Monday: Down After 5 of 8 Reports",
+      "body": "FourWeekMBA",
+      "source": "FourWeekMBA",
+      "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE5lcnVnUUI0ZHd4a09QdDdDN09Ubml5Y3dOMDJnS2FWcUJoY1QwSkdFNXl2bWpoUWtfSlhBTWM3V1ZFeFQ0eVVGdDU2QlNxVjQ1aU0zUXBheUNZSFVVZkdmVnYzTGtTNlFEN2tPdThUTXJ0dGlMRmZGVkhn?oc=5",
+      "publishedAt": "2027-01-02T14:26:30Z",
+      "publishedLabel": "Jan 02 \u00b7 8:26 AM CST"
     },
     {
-      "tag": "Markets",
-      "badgeClass": "badge-blue",
-      "title": "3 Things to Know About Ur-Energy's Q3",
-      "body": "Nasdaq",
-      "source": "Nasdaq",
-      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBaTlBkRm5TaXdkUUFyTTh5UHlZNm9mUzNaUWhyb0pyc2pqVnJ6R0xqRDl6VkJnclBXVXowYW1GSzdEb1VTMEg5R0Q3a2Y2Umc1Z0thODc4QXU0ejZsYnBFUExYRTdSVVo2b2FBckNDWFh2RFU?oc=5",
-      "publishedAt": "2027-01-02T05:06:00Z",
-      "publishedLabel": "Jan 01 \u00b7 11:06 PM CST"
+      "tag": "Fed / Macro",
+      "badgeClass": "badge-red",
+      "title": "President Donald Trump Just Called the Federal Reserve \"Our Country's Most Dangerous Enemy\" -- but He's Completely Missed the Mark on Inflation",
+      "body": "Yahoo Finance",
+      "source": "Yahoo Finance",
+      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQMWtLTUhuLVNzOWxpWEgya2VON1BUcEhldVYtXzlyYjZpdDNIRDVkRV9EY2stNXVxSE9uZE1ZUjlXMjlpTmNPTTFZdThrWXVwaVg4dVV4R3dNVmtwN2xFRGc4Y3JoeW4wTU5PV3hoOXVYXzdPbTFISFhqMy1abko3RGdlclpzdmVBMDE1Mi1ua1JmTVlWc21zUUNHLTY5RTg4?oc=5",
+      "publishedAt": "2027-01-02T14:26:01Z",
+      "publishedLabel": "Jan 02 \u00b7 8:26 AM CST"
     }
   ],
   "playbook": {
@@ -14671,53 +14671,53 @@
     ]
   },
   "hourlyAnalysis": {
-    "updatedAtUtc": "2027-01-02T07:19:05Z",
+    "updatedAtUtc": "2027-01-02T14:54:19Z",
     "sentiment": "Cautious / Defensive",
     "sentimentClass": "badge-red",
     "sessionStatus": "Weekend \u00b7 Markets Closed",
-    "headline": "Hourly Brief (1:19 AM CST): Trump says the U.S. has launched new airstrikes against Iran, as Tehran retaliates",
-    "summary": "As of Jan 02, 2027 \u00b7 1:19 AM CST, weekend \u00b7 markets closed shows a cautious / defensive tone across 8 tracked headlines from CNBC, CNBC Markets, MarketWatch, Google News \u00b7 Markets. On the 14-ticker watchlist, technical breadth sits at 3 Bullish / 3 Neutral / 8 Bearish (SPY $723.41, QQQ $662.52, GLD $326.88). Lead driver this hour: Trump says the U.S. has launched new airstrikes against Iran, as Tehran retaliates.",
+    "headline": "Hourly Brief (8:54 AM CST): Micron (MU) Stock Fell 9 Days in a Row, a First Since 2015",
+    "summary": "As of Jan 02, 2027 \u00b7 8:54 AM CST, weekend \u00b7 markets closed shows a cautious / defensive tone across 8 tracked headlines from CNBC, CNBC Markets, MarketWatch, Google News \u00b7 Markets. On the 14-ticker watchlist, technical breadth sits at 3 Bullish / 3 Neutral / 8 Bearish (SPY $723.41, QQQ $662.52, GLD $326.88). Lead driver this hour: Micron (MU) Stock Fell 9 Days in a Row, a First Since 2015.",
     "takeaways": [
-      "Top story (CNBC): Trump says the U.S. has launched new airstrikes against Iran, as Tehran retaliates",
+      "Top story (FourWeekMBA): Micron (MU) Stock Fell 9 Days in a Row, a First Since 2015",
       "Watchlist technical split: 3 Bullish, 3 Neutral/\u00b13x, 8 Bearish.",
       "Index reference (Thu, Dec 24, 2026 close (Weekend \u00b7 Markets Closed Dec 26)): S&P 500 7,430.93 (+0.71% / +52.49) \u00b7 Nasdaq 25,187.15 (+0.63%) \u00b7 VIX 14.82 (\u22125.48%).",
-      "Most-mentioned watchlist tickers in this hour's news: AVGO."
+      "Most-mentioned watchlist tickers in this hour's news: MU, TSLA."
     ],
     "themes": [
+      {
+        "name": "Chips / AI",
+        "bias": "3 headlines",
+        "badgeClass": "badge-purple",
+        "detail": "Micron (MU) Stock Fell 9 Days in a Row, a First Since 2015 \u2014 FourWeekMBA",
+        "tickers": "MU, TSLA"
+      },
       {
         "name": "Macro / Geo",
         "bias": "1 headline",
         "badgeClass": "badge-amber",
-        "detail": "Trump says the U.S. has launched new airstrikes against Iran, as Tehran retaliates \u2014 President Donald Trump warned Tehran the U.S. would obliterate its infrastructure if the regime retaliates by targeting regional energy assets.",
-        "tickers": "AVGO"
+        "detail": "Tesla reports deliveries of 511,000 for fourth quarter and 1.84 million for 2026 \u2014 Tesla's stock is coming off its first annual drop since 2022 as EV competition continues to intensify, particularly in China.",
+        "tickers": "MU, TSLA"
       },
       {
         "name": "Markets",
-        "bias": "3 headlines",
-        "badgeClass": "badge-blue",
-        "detail": "Financial Contrast: Donegal Group (NASDAQ:DGICA) vs. Skyward Specialty Insurance Group (NASDAQ:SKWD) \u2014 InsuranceNewsNet",
-        "tickers": "AVGO"
+        "bias": "2 headlines",
+        "badgeClass": "badge-purple",
+        "detail": "Happy New Year? It Depends. Here Are 3 Expected Scenarios For The S&P 500, And One I Favor \u2014 Seeking Alpha",
+        "tickers": "MU, TSLA"
       },
       {
         "name": "Watchlist",
-        "bias": "2 headlines",
+        "bias": "1 headline",
         "badgeClass": "badge-blue",
-        "detail": "Microsoft: Damned If It Spends, Damned If It Doesn't \u2014 Seeking Alpha",
-        "tickers": "AVGO"
+        "detail": "Tesla Stock (TSLA) Before Monday: Down After 5 of 8 Reports \u2014 FourWeekMBA",
+        "tickers": "MU, TSLA"
       },
       {
         "name": "Fed / Macro",
         "bias": "1 headline",
         "badgeClass": "badge-red",
-        "detail": "Dow Jones, S&P500 and Nasdaq 100: 2027 Forecast Favors Gains Despite Fed Hikes \u2014 FXEmpire",
-        "tickers": "AVGO"
-      },
-      {
-        "name": "Chips / AI",
-        "bias": "1 headline",
-        "badgeClass": "badge-purple",
-        "detail": "Broadcom Stock: AI Revenue Momentum To Drive Stock Higher (NASDAQ:AVGO) \u2014 Seeking Alpha",
-        "tickers": "AVGO"
+        "detail": "President Donald Trump Just Called the Federal Reserve \"Our Country's Most Dangerous Enemy\" -- but He's Completely Missed the Mark on Inflation \u2014 Yahoo Finance",
+        "tickers": "MU, TSLA"
       }
     ],
     "watchNext": [
